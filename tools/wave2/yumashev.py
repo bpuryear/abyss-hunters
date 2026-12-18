@@ -48,27 +48,76 @@ def grom(y,z,d):
 
 def bridge(z):
     casing(z,6,31,9,3,1.48)
-    casing(z+3,14,28,8.28,3,1.04)
+    casing(z+3,14,28,8.28,2.76,1.04)
     h=z+6
-    box(0,18.33,h-.24,13.51,5.37,.24,pale,.82,oxide)
-    rings=[ring(0,22+dy,h+t,w,l,1.23) for dy,t,w,l in
-           [(0,0,8.94,10),(0,1.33,8.94,10),(.2,2.26,9.43,10.57),
-            (.2,2.31,9.69,10.83),(.2,2.51,9.69,10.83)]]
-    for a,b,c in zip(rings,rings[1:],[ash,ink,shade,pale]):
-        join(a,b,c)
-    add(rings[-1],oxide)
-    for i in range(8):
-        n=ceil((V(rings[1][i])-V(rings[1][i-1])).length/1.21)
+    # 688 bow quarter. The glazed front projects beyond the lower house
+    # and steps in behind the shoulders to leave open signal wings.
+    box(0,18.61,h-.24,14.21,5.9,.24,pale,.82,oxide)
+    def outline(t,e=0):
+        side=[(3.47,16.91-e),(4.42+e,17.86-e),(4.42+e,20.62-e),
+              (5.78+e,21.56-e),(5.78+e,27.23),(3.63,29.38+e)]
+        return [V((s*x,y,h+t)) for s in (1,-1) for x,y in side[::s]]
+    foot=outline(-.24)
+    # Close the cantilever underside forward of the signal deck.
+    add(foot[3:9][::-1],shade)
+    join(foot,outline(1.39),steel)
+    sill,brow=outline(1.39),outline(2.18,.19)
+    # Recessed lights in pairs with a heavier frame between groups.
+    for i,n in enumerate((0,0,1,1,4,2,6,2,4,1,1,0)):
+        def panel(a,b):
+            return [sill[i-1].lerp(sill[i],a),sill[i-1].lerp(sill[i],b),
+                    brow[i-1].lerp(brow[i],b),brow[i-1].lerp(brow[i],a)]
+        if not n:
+            add(panel(0,1),steel)
+            continue
+        edge=sill[i]-sill[i-1]
+        recess=V((-edge.y,edge.x,0)).normalized()*.095
+        last=0
         for j in range(n):
-            rod(*[V(r[i]).lerp(V(r[i-1]),j/n) for r in rings[1:3]],.086,pale,4)
+            a=(j+(.18 if j%2==0 else .09))/n
+            b=(j+(.82 if j%2 else .91))/n
+            add(panel(last,a),ash)
+            frame=panel(a,b)
+            pane=[p+recess for p in frame]
+            join(frame,pane,shade)
+            add(pane,ink)
+            last=b
+        add(panel(last,1),ash)
+    join(brow,outline(2.29,.46),shade)
+    join(outline(2.29,.46),outline(2.51,.46),pale)
+    add(outline(2.51,.46),oxide)
+    # A fine sill, recessed drains and drip strip break up the fascia.
+    join(outline(1.32,.055),outline(1.39,.055),pale)
+    join(outline(1.32),outline(1.32,.055),shade)
+    join(outline(1.39,.055),sill,ash)
+    for x in (-3,-1.5,0,1.5,3):
+        box(x,29.39,h+.21,.3,.052,.088,deck)
+    for s in sides:
+        # Small service panels and a ladder to the projecting level.
+        x=2.44*s
+        box(x,28,z+3.63,1.32,.09,.87,deck)
+        for j in range(5):
+            box(x,28.07,z+3.72+j*.157,1.28,.12,.067,steel)
+        rod((s*1.85,28,z+4.97),(s*1.85,28.21,z+4.97),.21,deck,10)
+        box(s*2.36,31,z+.54,1.54,.12,1.64,shade,.045)
+        box(s*2.36,31.09,z+.61,1.4,.093,1.49,ash,.04)
+        box(s*2.84,31.18,z+1.43,.22,.13,.06,deck)
+        post(.35*s,31.25,z+.16,.049,3.34,steel,5)
+        rod((.35*s,31.25,z+3.5),(.35*s,30.68,z+3),.049,steel,5)
+    for j in range(10):
+        rod((-.35,31.25,z+.28+j*.29),(.35,31.25,z+.28+j*.29),.04,pale,5)
     grom(19.56,h+2.51,1)
     for s in sides:
-        x=s*6.66
+        x=s*7
         box(x,18.62,h,.18,4.51,1.22,ash)
         box(x,18.62,h+1.22,.22,4.51,.087,pale)
-        box(s*5.63,20.78,h,2.09,.18,1.22,ash)
-        for y in (16.76,18.52,20.44):
-            rod((s*4,y,z+3.51),(x,y,h-.19),.17,steel,4)
+        box(s*5.76,20.78,h,2.42,.18,1.22,ash)
+        for y in (16.76,18.52,20.44,23.24,26.54):
+            # Shallow knees directly above the inclined KT-100 banks.
+            reach,drop=(6.92,.98) if y<20 else (6.92 if y<21 else 5.71,2.48)
+            loft([[(s*u,v,h+t) for u,t in
+                   [(4.08,-drop),(reach,-.24),(4.08,-.24)][::s]]
+                  for v in (y+.11,y-.11)],shade)
         lifering(x,18.48,h+.62,s)
         box(x,20.11,h+.77,.42,.86,.31,deck)
         post(x,20.11,h+1.08,.13,.29,orange if s<0 else '63bfa5')
@@ -79,34 +128,97 @@ def bridge(z):
             rod(p-.47*a,p+.35*a,.48,steel,10)
             rod(p+.35*a,p+.46*a,.42,'fff0cb',10)
         post(s*4,23,h+2.51,.082,5.6,shade,5,.31)
-        rail((s*4.38,21,h+2.51),(s*4.38,25.9,h+2.51))
-        rail((0,27.48,h+2.51),(s*3.35,27.48,h+2.51))
+        rail((s*6.04,21.31,h+2.51),(s*6.04,27.14,h+2.51))
+        rail((s*6.04,27.14,h+2.51),(s*3.54,29.65,h+2.51))
+        rail((0,29.65,h+2.51),(s*3.54,29.65,h+2.51))
+        door(s*4.5,21.76,z,s)
+        vents(s*4.14,24.63,z+4.04,s,1.94)
+        rod((s*5.76,24.63,h+.56),(s*5.94,24.63,h+.56),.45,shade,8)
+        rod((s*5.94,24.63,h+.56),(s*6.04,24.63,h+.56),.34,pale,8)
         box(s*2.63,25.35,h+2.51,1,1.33,.78,steel,.16,shade)
         for y in (27.38,25.43,23.48):
             rod((4.46*s,y,z+1.82),(4.58*s,y,z+1.82),.2,ink,8)
 
 
+def shoulder(s,z):
+    # The 688 quarter view shows a low sill rising to the forecastle
+    # forward of the heavy raked shield. Leave the after gun tub clear.
+    box(s*6.28,14.48,z,3.78,11.12,.68,shade,.12,deck)
+    for y,height in [(10.98,1.28),(17.85,3.9)]:
+        box(s*6.38,y,z+.68,3.22,.53,height-.68,deck)
+    # Section order in YZ faces +X. Reverse for the port side.
+    def plate(profile,inside,outside,color):
+        loft([[(s*x,y,z+h) for y,h in profile[::s]]
+              for x in (inside,outside)],color)
+
+    plate([(8.85,0),(21.22,0),(21.22,2.94),(18.61,2.94),
+           (12.31,1.41),(9.54,1.41)],8.13,8.29,steel)
+    for y,h,v,k in [(9.54,1.41,12.31,1.41),(12.31,1.41,18.61,2.94),
+                    (18.61,2.94,21.22,2.94)]:
+        plate([(y,h),(v,k),(v,k+.09),(y,h+.09)],8.11,8.31,pale)
+    box(s*7.98,20.68,z,.38,1.08,2.92,steel)
+    for y in (18.75,20.38):
+        rod((8.26*s,y,z+1.93),(8.34*s,y,z+1.93),.16,ink,8)
+    # Shoulder rising aft behind the angled bank.
+    plate([(10.52,1.2),(12.39,1.2),(10.87,5.22),
+           (9.39,5.22),(9.15,4.75)],8.1,8.38,ash)
+    for y,h in [(9.83,4.67),(10.38,3.28)]:
+        box(s*8.4,y,z+h,.09,.44,.12,shade)
+
+
+def lid(p,a,b):
+    # Shared vertices on the curved face. Keep the steel gasket crisp.
+    n=20
+    def circle_at(depth,radius):
+        return [p+depth*a+radius*(V((cos(i*tau/n),0,0))-b*sin(i*tau/n))
+                for i in range(n)]
+    back,rim,edge=[circle_at(*row) for row in
+                   ((4.89,.836),(5.04,.836),(5.105,.745))]
+    join(back,rim,deck)
+    join(rim,edge,pale)
+    join(edge,circle_at(5.105,.708),shade)
+    tint=[int(c)/255 for c in bytes.fromhex(white)]+[1.]
+    for j,course in enumerate(((5.105,.708),(5.22,.665),(5.33,.48),(5.38,.23))):
+        start=len(base.v)
+        base.v.extend(circle_at(*course))
+        if j:
+            for i in range(n):
+                k=start+i
+                m=start+(i+1)%n
+                base.smooth.add(len(base.f))
+                base.f.append((k-n,m-n,m,k))
+                base.colors.extend(tint*4)
+    base.smooth.add(len(base.f))
+    base.f.append(tuple(range(start,start+n)))
+    base.colors.extend(tint*n)
+
+
 def metel(s,z):
-    # Four inclined KT-100 containers grouped about a common square flange.
+    # KT-100 local axes along and normal to the inclined housing.
     a=V((0,.933,.36))
     b=V((0,-.36,.933))
-    o=V((s*6.22,14,z+2.57))
-    box(s*6.22,14,z,3.56,7.81,1.51,shade,.33)
-    for y in (10,17.36):
-        box(s*6.22,y,z,3.91,.51,2.23+(y-10)*.38,steel)
-    for t in (-.87,.87):
-        for u in (-.87,.87):
+    o=V((s*6.37,14.1,z+4.24))
+    def section(l,r,k):
+        # X cross -b points along a on both banks.
+        return [o+V((x,0,0))+a*l+b*q for x,q in
+                [(-r+k,r),(r-k,r),(r,r-k),(r,-r+k),
+                 (r-k,-r),(-r+k,-r),(-r,-r+k),(-r,r-k)]]
+
+    loft([section(l,1.73,.28) for l in (-4.85,4.91)],steel,ash)
+    loft([section(l,1.81,.23) for l in (-4.61,-3.15)],ash)
+    for l in (-3.14,4.59):
+        loft([section(v,1.76,.26) for v in (l,l+.13)],shade)
+    # Narrow seams on the outer face of the housing.
+    for l in (-1.68,1.37,4.31):
+        q=o+a*l+V((1.732*s,0,0))
+        rod(q-1.41*b,q+1.41*b,.034,shade,4)
+    for t in (-.85,.85):
+        for u in (-.85,.85):
             p=o+V((t,0,0))+b*u
-            rod(p-4.85*a,p+5.01*a,.87,steel,10)
-            for l in (-4.84,-2.3,2.94,4.89):
-                rod(p+l*a,p+(l+.15)*a,.937,ash,10)
-            rod(p+5.04*a,p+5.25*a,.81,pale,12,.86)
-            rod(p+5.25*a,p+5.4*a,.69,ash,12,.67)
-            rod(p-4.85*a,p-4.93*a,.77,deck,10)
-    for v in (-4.68,4.77):
-        loft([[o+V((x,0,0))+a*l+b*q for x,q in
-               [(-1.86,1.86),(1.86,1.86),(1.86,-1.86),(-1.86,-1.86)]]
-              for l in (v,v+.16)],ash)
+            rod(p-4.82*a,p-4.93*a,.76,deck,10)
+            lid(p,a,b)
+            q=p+b*.55
+            rod(q+5.21*a,q+5.35*a,.096,steel,8)
 
 
 def waist(s,z):
@@ -239,8 +351,8 @@ def draw(z):
     post(0,-20.9,h+3,1.12,1.43,steel)
     oval(0,-20.9,h+5,1.37,1.37,1.18,pale)
     for s in sides:
-        box(s*6.22,14,z,3.91,9.74,.86,steel,.38,oxide)
-        metel(s,z+.86)
+        shoulder(s,z)
+        metel(s,z)
         waist(s,z)
         x=s*3.74
         post(x,56,z+1,1.48,.57,steel,12)
@@ -263,7 +375,9 @@ def draw(z):
         for y in (-32,-30.73,-29.46,30,31.27,32.54):
             x=s*5.63
             box(x,y,h,1.71,.66,.53,shade)
-            rod((x-.94,y,h+.88),(x+.94,y,h+.88),.43,pale,7)
+            rod((x-.94,y,h+.88),(x+.94,y,h+.88),.43,pale,12)
+            for k in (-.62,.62):
+                rod((x+k-.034,y,h+.88),(x+k+.034,y,h+.88),.45,steel,10)
             box(x,y,h+.49,.13,.82,.84,shade)
         for y in (11,15):
             box(s*4.48,y,z,.18,3.34,2.84,shade)

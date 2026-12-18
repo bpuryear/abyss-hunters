@@ -1,0 +1,116 @@
+Parent f18f2b919328e684c54770a81a7f734af7af8beb
+Refit 4d3c0407280a3d900db3fa20ec631b46b158855e
+Fleet review 3a5429a204284fe1b20c97c10cd9cec24e9f766f
+8021ffeab2da54746ea1d405785cdeed6dee92c70b54ba91f805e8a7712faf35  dist/Abyss.html
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 111484 63210
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 115331 65462
+kresta2 289 frames clear {'House1': 0.3170003890991211, 'House2': 0.3170003890991211, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.3030022128518311, 'Barrel2': 0.3030022128518311, 'Barrel3': 1.5793058367061419, 'Barrel4': 1.5793058367061419}
+{"model":"kresta2","samples":5752834,"maxPosition":0.0000022818903977552018,"maxNormal":0.00016392588551090135,"maxRest":0.00015150592048624245,"maxRotation":0.00002609519507271679}
+kresta2 0.0000051428205724436214
+identical
+Kresta I and Kynda byte identical
+kresta1 [ '21.10', '43.71', '156.86' ] -6.8 96070 55192
+kynda [ '18.55', '39.80', '143.06' ] -6.0 129517 72202
+      "id": "kresta2",
+      "triangles": 65462,
+      "distant": 38102,
+      "reductionPct": 41.79524,
+      "side": 0.9829697,
+      "top": 0.999263
+parent
+initial 00:00 62394
+initial depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 62394
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 62394
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 62394
+detail depth draws 0 hull casts false receives false
+shtorm 00:03 / 05:30 62394
+shtorm depth draws 1 hull casts true receives true
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 36014
+distant depth draws 0 hull casts false receives false
+first
+initial 00:00 63210
+initial depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 63210
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 63210
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 63210
+detail depth draws 0 hull casts false receives false
+shtorm 00:03 / 05:30 63210
+shtorm depth draws 1 hull casts true receives true
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 36102
+distant depth draws 0 hull casts false receives false
+polished
+initial 00:00 65462
+initial depth draws 0 hull casts false receives false
+bridge 00:03 / 05:30 65462
+bridge depth draws 1 hull casts true receives true
+beam 00:03 / 05:30 65462
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 65462
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 65462
+detail depth draws 0 hull casts false receives false
+shtorm 00:03 / 05:30 65462
+shtorm depth draws 1 hull casts true receives true
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 38102
+distant depth draws 0 hull casts false receives false
+assembly
+initial 00:00 65462
+initial depth draws 0 hull casts false receives false
+bridge 00:03 / 05:30 65462
+bridge depth draws 1 hull casts true receives true
+beam 00:03 / 05:30 65462
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 65462
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 65462
+detail depth draws 0 hull casts false receives false
+shtorm 00:03 / 05:30 65462
+shtorm depth draws 1 hull casts true receives true
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 38102
+distant depth draws 0 hull casts false receives false
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+00:04 2 true true true
+00:05 3 true true true
+00:06 4 true true true
+00:07 5 true true true
+00:08 6 true true true
+00:09 7 true true true
+reopened bridge
+KRESTA II to SABLE quarter 0
+Switch render completed
+final-focus
+ℹ tests 422
+ℹ pass 422
+ℹ fail 0
+final-suite
+ℹ tests 2232
+ℹ pass 2231
+ℹ fail 1
+test at moss-hold.test.js:72:1
+seated-tests
+ℹ tests 437
+ℹ pass 437
+ℹ fail 0
+720 deck updates per batch, parent then refit, milliseconds
+{"node":"v24.22.3","rows":[[89.937,63.309,80.689,75.682,53.533,55.779,54.332,57.017,60.59,55.888,59.216,76.045,70.097,57.601,59.65,79.397,62.393,83.814,101.395,67.124,64.225,60.458],[63.836,57.914,72.206,91.237,52.303,54.908,53.446,54.056,58.088,58.527,57.26,56.935,95.524,58.601,98.602,95.272,60.451,83.913,57.621,56.801,80.184,85.033]],"medianMs":[61.4915,58.564]}
+{"node":"v24.22.3","rows":[[53.835,48,52,51.997,48,55.996,51.993,48,48.344,52.001,52.001,52.001,52.001,51.99,48.001,48.001,52.002,47.999,51.991,52.001,58.631,55.048],[61.546,51.991,51.999,48.003,52.004,47.999,47.999,48.278,51.998,71.998,47.997,52,51.167,52.001,51.997,51.999,51.991,52,52.003,55.997,48.003,55.999]],"medianMs":[51.9985,51.9985]}
+Viewer cropped RGB, rotated refit, prior, refit again
+3c622ac8a7eab734459b1fbc026ce68e559bb9610ea1470c7bc9d4156440ee89  -
+211dc882185503c7eff156b1087061d594fe4d87c770848cf60651804ac65c35  -
+3c622ac8a7eab734459b1fbc026ce68e559bb9610ea1470c7bc9d4156440ee89  -
+Bridge wing
+resumed 3.13 / 12.00 s []

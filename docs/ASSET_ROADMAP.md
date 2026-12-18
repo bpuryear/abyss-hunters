@@ -16,7 +16,9 @@ The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm 
 
 The [Shtorm refit](SHTORM.md) covers both empty launchers on [Admiral Yumashev](KRESTA.md), the two aboard [Kiev](KIEV.md) and Kiev’s AK-726 twins. The six close views improved in blind review. Neither ship gained at quarter distance.
 
-**Next comparison** · Start at quarter distance. Compare the sloping bulwark behind Yumashev’s four circular covers with the [688 bow](https://commons.wikimedia.org/wiki/File:AdmiralYumashev1985.jpg) and [657 quarter](https://commons.wikimedia.org/wiki/File:Cruiser_Admiral_Yumashev.jpg). Check its profile on both mesh levels before adding more fine fittings. On Kiev compare the platform’s shadow and stern wake against the [1988 view](https://commons.wikimedia.org/wiki/File:Kiev_1988_DN-SC-88-02554r.jpg). Repeat both under neutral light. At close range vary the lockers, soften the lower cradle and add restrained wear to the arms. Require a dated photograph before placing the small saluting guns.
+[Yumashev 688](YUMASHEV.md) now has a projecting bridge, four covered openings on each side and a curved hull number. Both mesh levels retain the identifying shapes. Use **Bridge wing** for the shoulder or **Deck detail** for the mast. The offline viewer lets reviewers compare the old and new ship from the same angle.
+
+**Next comparison** · Start with Kiev at quarter distance. Compare her starboard platform shadow and stern wake against the [1988 view](https://commons.wikimedia.org/wiki/File:Kiev_1988_DN-SC-88-02554r.jpg). Repeat under studio lighting. On Yumashev, check the angular radar domes, repetitive glass, sparse foredeck and the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
 
 ### Register groups
 

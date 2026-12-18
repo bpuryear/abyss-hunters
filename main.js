@@ -2239,6 +2239,8 @@ function photoSubject(){
   $('boforsAngle').hidden=!bofors
   const available=local&&(waveTwo.includes(unit)||lamp||bofors)
   $('detailAngle').hidden=!available
+  $('bridgeAngle').hidden=!available||!render.hasBridge(unit)
+  if($('bridgeAngle').hidden&&$('orbit').value==='bridge')$('orbit').value='quarter'
   for(const view of render.sovietAngles){
     const option=$(view+'Angle')
     option.hidden=!available||!render.hasSovietMount(unit,view)
