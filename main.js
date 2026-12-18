@@ -3200,10 +3200,15 @@ const actions={
     if(!$('weaponDrawer').hidden)setWeapons(false)
     desk.close(fromDesk)
     wakeCamera=true
-    if(!external)return actions.external()
-    startWeaponView()
-    refresh()
-    if(scope.following)act('trackWeapon').focus({preventScroll:true})
+    if(!external)await actions.external()
+    else {
+      startWeaponView()
+      refresh()
+    }
+    // After Briefing, Space should activate the visible camera action.
+    // Leave chart shortcuts and any newer focus during loading alone.
+    if(inWake()&&!panel.open&&(scope.following||document.activeElement===$('patrolTaskNow')))
+      act('trackWeapon').focus({preventScroll:true})
   },
   prepareSingle:()=>prepareTube('single'),
   prepareHeavy:()=>prepareTube('heavy'),

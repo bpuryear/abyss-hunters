@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #102 #385** · Build owns build/impact-focus, main.js and tools/impact-status.mjs. Replay W from closed Orders at 00:56. Check keyboard and pointer focus, return, expiry and preservation of the second order, helm and pause state.
+**Build → Roadmap · #397 #22 #38 #102 #385** · [Camera focus after Briefing](docs/ESCORT.md#what-does-space-do-after-w) on build/impact-focus. W from the Orders opener now focuses the live tracking button. Space activates that button. W from chart focus still permits Space to resume. At 00:58 focus moves to Camera. Both desktop saves matched controls, 85 targeted tests passed. Human and speech checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #73 #385 #102** · [Can I launch from the lens?](docs/ESCORT.md#can-i-launch-from-the-lens) on build/lens-orders. Confirmed the 00:40 mismatch in play. Battle orders and Weapons now share the launch gate. The briefing names F or rebound X and calls for reselection while inspecting traffic. Both desktop runs preserved the intended commands. 130 targeted tests passed. Independent screenshot read only, human and speech checks remain open. Shared files released on merge.
 

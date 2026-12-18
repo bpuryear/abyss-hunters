@@ -16,7 +16,7 @@ const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play'
 await mkdir(out,{recursive:true})
 
-function fixture(time){
+function fixture(time,hold=false){
   const s=startCareerPatrol('raider')
   const inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
@@ -41,7 +41,7 @@ function fixture(time){
     until(52)
     issue('prepare','single')
     until(56)
-    issue('fire')
+    if(!hold)issue('fire')
   }
   until(time)
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
@@ -49,13 +49,14 @@ function fixture(time){
   return storage.value
 }
 
+const focusCheck=process.argv.includes('--focus'),priorFocus=process.argv.includes('--prior-focus')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const pointer=process.argv.includes('--pointer')
 const result={vertical,priorBrief,scale,pointer,browser:browser.version(),sha256:createHash('sha256').update(body).digest('hex'),baseline,runs:[],errors:[]}
 try{
   const p=await browser.newPage({offline:true,viewport:{width:Number(process.env.WIDTH||1440),height:Number(process.env.HEIGHT||900)},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true})},{name:'abyss.captain.1',value:fixture(51)}]}
+    {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,muted:true})},{name:'abyss.captain.1',value:focusCheck?fixture(56,true):fixture(51)}]}
   ]}})
   p.on('pageerror',e=>result.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -139,53 +140,136 @@ try{
     await p.keyboard.press('Escape')
   }
   await use('#continueCareer')
-  assert.equal(await p.innerText('#clock'),clock(51))
-  await seek()
-  await inspect(52,'0052')
-  await use('#ownWeapons')
-  await use('[data-act=prepareSingle]')
-  await seek()
-  await inspect(56,'0056')
-  await use('#ownWeapons')
-  await use('[data-act=fire]')
-  await seek()
-  if(!vertical&&!baseline){
-    assert.equal(await p.innerText('#clock'),'01:28')
-    result.splash=await p.innerText('#crewCall')
-    assert.match(result.splash,/Charges in the water/)
-    await seek()
-  }
-  await inspect(92,'0132')
-  await p.keyboard.press('Escape')
-  await use('[data-act=leaveCareer]')
-  await use('[data-act=saveCaptainExit]')
-  await p.waitForSelector('#continueCareer:visible')
-  const packet=()=>p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
-  const expected=fixture(92)
-  assert.equal(await packet(),expected)
-  result.packetSha256=createHash('sha256').update(expected).digest('hex')
-  await p.reload()
-  await use('#continueCareer')
-  await inspect(92,'0132-reload')
-  assert.equal(await packet(),expected)
-  assert.deepEqual(result.runs[3],{...result.runs[2],label:'0132-reload'})
-  if(process.argv.includes('--camera')){
+  async function cameraFocus(){
+    result.viewport=p.viewportSize()
+    result.priorFocus=priorFocus
+    const track='[data-act=trackWeapon]'
+    const active=()=>p.evaluate(()=>document.activeElement.dataset.act||document.activeElement.id||document.activeElement.tagName)
+    const helm=()=>p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
+    const initial=await helm()
+    async function check(stage){
+      await p.clock.fastForward(100)
+      const row={stage,focus:await active(),time:await p.innerText('#clock'),paused:await paused(),
+        watch:await p.innerText('#watch'),orders:await p.isVisible('#patrolDesk'),helm:await helm()}
+      result.runs.push(row)
+      console.log(row)
+      assert.deepEqual(row.helm,initial)
+      assert.equal(await p.evaluate(()=>localStorage.getItem('abyss.captain.1')),fixture(56,true))
+      return row
+    }
     await use('#patrolTaskNow')
     await use('#patrolDesk [data-act=brief]')
     await p.keyboard.press('Escape')
     await use('#deskClose')
     await p.keyboard.press('w')
     await p.waitForSelector('#game.exterior #sea:visible')
-    await p.clock.fastForward(200)
-    result.camera=await p.innerText('#watch')
-    assert.match(result.camera,/Impact camera/)
-    await p.screenshot({path:out+'/impact.jpg',quality:90})
+    const impact=await check('impact')
+    assert.match(impact.watch,/Impact camera/)
+    assert.equal(impact.focus,priorFocus?'patrolTaskNow':'trackWeapon')
+    await p.screenshot({path:out+'/impact.jpg',quality:88})
     await p.keyboard.press('w')
-    await p.clock.fastForward(100)
-    assert.equal(await p.innerText('[data-act=trackWeapon]'),'View impact [W]')
-    assert.equal(await p.innerText('#clock'),'01:32')
-    assert.ok(await paused())
+    const home=await check('return')
+    assert.match(home.watch,/Sable/i)
+    assert.equal(home.focus,impact.focus)
+    await p.keyboard.press('Space')
+    const space=await check('space')
+    await p.screenshot({path:out+'/space.jpg',quality:88})
+    assert.equal(space.orders,priorFocus)
+    for(const row of result.runs)assert.ok(row.paused&&row.time==='00:56')
+    if(priorFocus)await use('#deskClose')
+    else {
+      assert.match(space.watch,/Impact camera/)
+      await p.keyboard.press('Home')
+    }
+    await use('[data-act=pause]')
+    await use(track)
+    await p.clock.fastForward(1000)
+    const last=await check('last')
+    assert.equal(last.time,'00:57')
+    assert.match(last.watch,/Impact camera/)
+    await p.clock.fastForward(1000)
+    const expired=await check('expired')
+    assert.equal(expired.time,'00:58')
+    assert.equal(expired.focus,'cameraToggle')
+    assert.ok(!await p.isVisible(track))
+    await p.screenshot({path:out+'/expired.jpg',quality:88})
+    await use('[data-act=pause]')
+    await use('#ownWeapons')
+    assert.ok(await p.isEnabled('[data-act=fire]'))
+    assert.match(await p.innerText('#weaponDrawer'),/Launch · Kelda/i)
+    await use('#closeWeapons')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
+    assert.equal(saved,fixture(58,true))
+    result.packetSha256=createHash('sha256').update(saved).digest('hex')
+    if(pointer){
+      await p.evaluate(raw=>localStorage.setItem('abyss.captain.1',raw),fixture(56,true))
+      await p.reload()
+      await use('#continueCareer')
+      await p.locator('#map').focus()
+      await p.keyboard.press('w')
+      await p.waitForSelector('#game.exterior #sea:visible')
+      result.chartFocus=await active()
+      await p.keyboard.press('Space')
+      result.chartPaused=await paused()
+      assert.equal(result.chartFocus,'chart')
+      assert.equal(result.chartPaused,false)
+    }
+  }
+  if(focusCheck)await cameraFocus()
+  else await playSequence()
+  async function playSequence(){
+    assert.equal(await p.innerText('#clock'),clock(51))
+    await seek()
+    await inspect(52,'0052')
+    await use('#ownWeapons')
+    await use('[data-act=prepareSingle]')
+    await seek()
+    await inspect(56,'0056')
+    await use('#ownWeapons')
+    await use('[data-act=fire]')
+    await seek()
+    if(!vertical&&!baseline){
+      assert.equal(await p.innerText('#clock'),'01:28')
+      result.splash=await p.innerText('#crewCall')
+      assert.match(result.splash,/Charges in the water/)
+      await seek()
+    }
+    await inspect(92,'0132')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const packet=()=>p.evaluate(()=>localStorage.getItem('abyss.captain.1'))
+    const expected=fixture(92)
     assert.equal(await packet(),expected)
+    result.packetSha256=createHash('sha256').update(expected).digest('hex')
+    await p.reload()
+    await use('#continueCareer')
+    await inspect(92,'0132-reload')
+    assert.equal(await packet(),expected)
+    assert.deepEqual(result.runs[3],{...result.runs[2],label:'0132-reload'})
+    if(process.argv.includes('--camera')){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      await p.keyboard.press('Escape')
+      await use('#deskClose')
+      await p.keyboard.press('w')
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await p.clock.fastForward(200)
+      result.camera=await p.innerText('#watch')
+      assert.match(result.camera,/Impact camera/)
+      await p.screenshot({path:out+'/impact.jpg',quality:90})
+      await p.keyboard.press('w')
+      await p.clock.fastForward(100)
+      assert.equal(await p.innerText('[data-act=trackWeapon]'),'View impact [W]')
+      assert.equal(await p.innerText('#clock'),'01:32')
+      assert.ok(await paused())
+      assert.equal(await packet(),expected)
+    }
   }
   assert.deepEqual(result.errors,[])
   result.passed=true

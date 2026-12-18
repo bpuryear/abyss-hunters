@@ -1575,3 +1575,18 @@ At 00:40 Sable has a VLS round loaded for Kelda. [Battle orders on b373919c](evi
 An independent Astra reader saw only the two unlabelled screenshots of Battle orders with Kelda selected. They identified the full sequence in the revision. In the original they would look for Weapons without leaving the lens. This was one screenshot comparison. Human play, speech and M2 performance remain unverified.
 
 Reproduce with `npm run build && npm run offline && node tools/lens-restrictions.mjs`. Run `OUT=results/lens-old BUILD=/path/to/b373919c/Abyss.html node tools/lens-restrictions.mjs --prior-orders` for the control. Compare [original](evidence/lens-orders/prior.json) and [revision](evidence/lens-orders/report.json) at 1440×900/120% with pointer and F, and 1920×1080/150% with Enter and X. Escape restores focus to Briefing. Reading orders preserves the helm, 2× optics, clock and saved bytes. Each saved command list adds two selections, Stand down and Single preparation. No weapon was spent. 130 targeted tests passed, including Heavy and Single readiness, evasion and expiry.
+
+## What does Space do after W?
+
+At 00:56 a Single is ready, Kelda is damaged and the previous impact is still visible. Open Briefing from Orders, dismiss it and close Orders. W opens the live impact view. Another W returns to Sable’s exterior. On 4065d755 the Orders opener kept focus, so [Space reopened Orders](evidence/impact-focus/prior.jpg). Now [Space activates the focused camera button](evidence/impact-focus/space.jpg) and the clock stays paused. Home returns to Sable. The camera move never launches the waiting round.
+
+An independent Astra code review flagged the risk of taking Space away from pause on the chart. The focus change applies when an explicit tracking request completes with the Orders opener still focused. The alternate route starts with the chart canvas focused. W transfers focus to Chart and Space resumes play. No global shortcut changed.
+
+The running check reopens the impact view from its button, verifies it at 00:57 and watches it [expire at 00:58](evidence/impact-focus/expired.jpg). Focus moves to Camera. The helm remains at 036°, 9 knots and 38 m. Weapons still offers Launch for Kelda. The test saves and compares the packet byte for byte with the equivalent replay without camera actions.
+
+Run `npm run build && npm run offline` followed by these two checks. For the original add `--prior-focus` and set `BUILD` to the offline HTML from 4065d755 with separate output directories.
+
+- `OUT=results/ic-pointer node tools/impact-status.mjs --focus --pointer` uses a torpedo at 1440×900/120%, including the chart control. [Original](evidence/impact-focus/oldp.json) and [revision](evidence/impact-focus/pointer.json).
+- `OUT=results/ic-new WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --focus --vls` uses keyboard and VLS. [Original](evidence/impact-focus/oldv.json) and [revision](evidence/impact-focus/new.json).
+
+85 targeted tests passed. These checks establish actual focus and control behavior. Human preference, speech output and M2 performance remain open.
