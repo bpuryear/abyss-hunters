@@ -64,7 +64,7 @@ for(const model of ['z36','viic'])test(model+' carries an offset naval cross on 
     assert.ok(Math.abs(position.getY(i)+.6*uv.getY(i))<1e-6)
 })
 
-for(const [model,name,ratio] of [['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
+for(const [model,name,ratio] of [['essex','48-star ensign',1.9],['casablanca','48-star ensign',1.9],['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
   test(model+' flies a period '+name+' with the upper hoist pinned at UV zero',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName(name)
@@ -88,7 +88,7 @@ for(const [model,name,ratio] of [['gato','48-star ensign',1.9],['b1','Japanese n
 
     const rgb=(x,y)=>[...data.slice(4*(y*width+x),4*(y*width+x)+3)]
     const white=[255,255,255]
-    if(model==='gato'){
+    if(model!=='b1'){
       for(let i=0;i<13;i++)assert.deepEqual(rgb(450,10+i*20),i%2?white:[179,25,66])
       for(let row=0;row<6;row++){
         const y=Math.floor((row+.5)*140/6)
