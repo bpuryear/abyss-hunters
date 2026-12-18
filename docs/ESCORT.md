@@ -1944,3 +1944,22 @@ WIDTH=1920 HEIGHT=1080 SCALE=150 COMMIT_CASE=pointer OUT=results/home-ring-v nod
 ```
 
 [Four browser traces](evidence/impact-home-focus) · Each weapon pair matched on native input events, all sampled geometry, helm orders, visible camera, time, saved journal hash and weapons after Continue. Focus left the control on Tab and the ring cleared on expiry at 00:58. No patrol commands were added. 111 focused tests passed.
+
+## Whose weapon is running when Fleet replies?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #352 #22 #6 #102. [Original VLS](evidence/fleet-navigation/before.jpg) · [Your VLS](evidence/fleet-navigation/after.jpg) · [Your torpedo](evidence/fleet-navigation/torpedo.jpg)
+
+Two fresh Astra readers each saw one unnamed VLS screenshot. Both understood that Fleet accepted a sighting and that the hit was still unconfirmed. The original reader questioned who had launched the weapon and whether Fleet triggered it. The revised reader attributed it to Sable, but questioned whether 24 seconds marked impact or report delivery. Both were unsure whether Space would resume or close Contacts. Test that separately. This was a still comparison, with no human motion, speech or hardware result.
+
+Reid seed 7. Select Kelda at 00:12. On Intercept Kelda prepare and launch VLS at 00:20. On Free patrol launch a single torpedo at 00:16. Inspect Battle orders, save, read Continue, resume, submit the sighting, inspect orders, save and resume again. The previous paired test let Playwright focus the requested button directly. The new keyboard route presses Tab until the control actually has focus, Space for Contacts and Send, Enter for other buttons, N to advance and Escape to dismiss. The pointer route uses the same keyboard timing and menu shortcuts. Each departure uses both inputs at 1440×900/120% and 1920×1080/150%.
+
+The keyboard route takes eight Tab presses from the Contacts close button to Send at both scales. The full test includes two saves, two reloads and four visits to Battle orders. It takes 112 Tab presses for VLS and 110 for the torpedo. Reachability alone leaves substantial room to improve navigation.
+
+Build with `npm run build && npm run offline`, then run the following. For the control use BUILD pointing to 88be0abb offline HTML, a separate OUT and --prior-owner. The original control run predates the explicit title and strip checks. The [launch checks](evidence/fleet-navigation/launch.json) include Heavy, Single, VLS and cancellation at both scales.
+
+```sh
+OUT=results/owner-nav node tools/sighting.mjs --navigation
+OUT=results/owner-launch node tools/launch-call.mjs
+```
+
+All eight [revised navigation runs](evidence/fleet-navigation/report.json) matched the corresponding [control](evidence/fleet-navigation/control.json) on both journal hashes, inputs, receipt geometry, previews and Tab counts. The accepted command was the only difference from keeping the report. The disabled receipt stayed visible after Continue. Focus moved to Close after acceptance and returned to Contacts on dismissal. The revised strip cleared the timer and objective. Eight launch and cancellation checks and 133 focused tests passed. Human play and M2 performance remain unverified.

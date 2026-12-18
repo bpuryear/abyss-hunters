@@ -114,7 +114,7 @@ async function play(browser,scale,choice,pointer){
     await shot(name)
     assert.equal(state.clock,clock(time))
     if(time<126){
-      assert.equal(state.wake,'Torpedo · Kelda')
+      assert.equal(state.wake,baseline?'Torpedo · Kelda':'Your torpedo · Kelda')
       assert.equal(state.plan,clock(126-time)+' to report')
       assert.match(state.watch,/Torpedo camera/i)
     }

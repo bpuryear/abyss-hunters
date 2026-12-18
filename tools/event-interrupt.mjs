@@ -97,7 +97,7 @@ async function play(browser,kind,hit){
     console.log(kind,name,view.clock,view.mode,view.hintText)
     await shot(name)
     assert.equal(view.clock,clock(time))
-    assert.equal(view.wakeTitle,weapon+' · Kelda')
+    assert.equal(view.wakeTitle,(baseline?weapon:vertical?'Your VLS':'Your torpedo')+' · Kelda')
     assert.equal(view.wakePlan,clock((vertical?118:126)-time)+' to report')
     const chase=['warning','damage','resumed'].includes(name)
     if(chase){

@@ -48,7 +48,7 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
       // The chart flight strip takes over from the preparation label.
       assert.ok(!await p.isVisible('#ownWeapons small'))
       run.flight=await p.innerText('#wakeTitle')
-      assert.equal(run.flight,(kind==='vls'?'VLS':'Torpedo')+' · Kelda')
+      assert.equal(run.flight,(kind==='vls'?'Your VLS':'Your torpedo')+' · Kelda')
       assert.equal(await p.innerText('#wakePlan'),'00:'+(kind==='vls'?24:36)+' to report')
       for(const selector of ['#wakeTitle','#wakePlan','[data-act=trackWeapon]']){
         const el=p.locator(selector)

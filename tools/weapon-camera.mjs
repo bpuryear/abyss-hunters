@@ -147,7 +147,7 @@ async function play(browser,kind,prep,flight,width,height,scale){
       })
       assert.deepEqual(blocked,[],'Weapon bar covers chart controls')
     }
-    assert.equal(state.weapon,weapon+' · Kelda')
+    assert.equal(state.weapon,(baseline||elapsed>=flight?weapon:kind==='Vls'?'Your VLS':'Your torpedo')+' · Kelda')
     if(elapsed>=flight)assert.match(state.plan,/Impact · Damaged/)
     else assert.equal(state.plan,'00:'+String(flight-elapsed).padStart(2,'0')+' to report')
     if(!exterior)assert.ok(state.trackPixels>20,'Missing weapon trail')

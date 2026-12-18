@@ -129,7 +129,7 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   assert.equal(draw(148,true,true).trackWeapon.textContent,'Return to Sable [Home]')
   assert.equal(draw(148,true,false).trackWeapon.textContent,'Track weapon [W]')
   b.incoming={phase:'possible'}
-  assert.equal(draw(148).wakeTitle.textContent,'Torpedo · Petrel')
+  assert.equal(draw(148).wakeTitle.textContent,'Your torpedo · Petrel')
   b.incoming={phase:'confirmed',confirmed:130}
   assert.equal(draw(149,false,true).watch.lastElementChild.textContent,'Your torpedo')
   b.incoming={...b.incoming,phase:'miss',at:154}
@@ -140,10 +140,13 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   assert.equal(expired.trackWeapon.hidden,true)
   b.seen164.A=true
   b.weapon.start=155
-  assert.equal(draw(182).wakeTitle.textContent,'Torpedo · Petrel')
+  assert.equal(draw(182).wakeTitle.textContent,'Your torpedo · Petrel')
   b.weapon.start=147
   b.weapon.type='vls'
   assert.equal(draw(150,false,true).watch.lastElementChild.textContent,'VLS camera')
+  assert.equal(draw(150).wakeTitle.textContent,'Your VLS · Petrel')
+  b.weapon.hit=true
+  assert.equal(draw(183).wakeTitle.textContent,'VLS · Petrel')
 })
 
 test('impact focus hint belongs only to the available View impact action',()=>{

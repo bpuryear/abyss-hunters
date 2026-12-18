@@ -33,7 +33,10 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     // Keep the same wording after the incoming threat resolves, including
     // when the captain restores midway through the outgoing shot.
     const overlap=!vertical&&b.incoming?.confirmed!=null&&track.start<(b.incoming.at??Infinity)
-    const title=(vertical?'VLS':overlap?'Your torpedo':'Torpedo')+' · '+target
+    // The Fleet receipt and the player's pending weapon can share the chart.
+    const weapon=vertical?'VLS':'Torpedo'
+    const outgoing=vertical?'Your VLS':'Your torpedo'
+    const title=(!track.impact||overlap?outgoing:weapon)+' · '+target
     if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
     const stamp=clock(track.end)

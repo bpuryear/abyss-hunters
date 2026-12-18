@@ -19,7 +19,8 @@ const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
 const urgent=process.argv.includes('--urgent'),oldReceipt=process.argv.includes('--old-receipt')
-const paired=process.argv.includes('--paired'),oldPreview=process.argv.includes('--old-preview')
+const navigation=process.argv.includes('--navigation'),priorOwner=process.argv.includes('--prior-owner')
+const paired=navigation||process.argv.includes('--paired'),oldPreview=process.argv.includes('--old-preview')
 const outgoing=paired||process.argv.includes('--outgoing')
 const late=process.argv.includes('--late')
 const preparing=process.argv.includes('--preparing')
@@ -67,9 +68,9 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
-async function play(width,height,scale,method,hunt=false){
-  const mission=urgent?'raider':method==='pointer'?'raider':'sweep'
+const report={navigation,urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+async function play(width,height,scale,method,hunt=false,departure){
+  const mission=departure??(urgent?'raider':method==='pointer'?'raider':'sweep')
   const warning=hunt?'watch-hunt/before':'escort-choice/early-before'
   const {initial,accepted,returning,inputs,time,submitAt,unsent}=urgent?{initial:(await readFile('docs/evidence/'+warning+'.json','utf8')).trim()}:checkSources
     ?{initial:(await readFile('docs/evidence/sighting/'+mission+'-pursuit.json','utf8')).trim()}
@@ -88,8 +89,31 @@ async function play(width,height,scale,method,hunt=false){
   p.setDefaultTimeout(15000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
-  const shot=name=>p.screenshot({path:out+'/'+width+'-'+(urgent?method+'-':'')+name+'.jpg',quality:88})
-  const use=q=>method==='pointer'?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+  const shot=name=>p.screenshot({path:out+'/'+width+'-'+(navigation?mission+'-'+method+'-':urgent?method+'-':'')+name+'.jpg',quality:88})
+  const keys=navigation&&method==='keyboard'
+  if(keys)run.tabs=[]
+  async function reach(el){
+    if(!navigation)return el.focus()
+    const trail=[]
+    for(let n=0;n<100;n++){
+      if(await el.evaluate(node=>node===document.activeElement)){
+        const target=await el.evaluate(node=>node.id||node.dataset.act)
+        console.log('Tab',target,n)
+        run.tabs.push({target,count:n})
+        return
+      }
+      trail.push(await p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act||document.activeElement.tagName))
+      await p.keyboard.press('Tab')
+    }
+    assert.fail('Unreachable '+el+' via '+trail.join(' '))
+  }
+  async function use(q){
+    const el=p.locator(q+':visible')
+    if(method==='pointer')return el.click()
+    if(!navigation)return el.press('Enter')
+    await reach(el)
+    await p.keyboard.press(q==='#contactToggle'||q==='[data-act=submitSighting]'?'Space':'Enter')
+  }
   const raw=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
   async function slot(){
     const value=await raw()
@@ -101,6 +125,27 @@ async function play(width,height,scale,method,hunt=false){
     assert.ok(await p.isVisible('[data-act=pause].active'))
   }
   const button=p.locator('[data-act=submitSighting]:visible')
+  async function receiptView(){
+    const view=await button.evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return {bounds:[r.left,r.top,r.width,r.height],visible:r.top>=0&&r.bottom<=innerHeight&&
+        [.1,.5,.9].every(x=>[.1,.5,.9].every(y=>el.contains(document.elementFromPoint(r.x+x*r.width,r.y+y*r.height))))}
+    })
+    assert.ok(view.visible,JSON.stringify(view))
+    const weapon=mission==='sweep'?'Your torpedo':'Your VLS'
+    const previous=mission==='sweep'?'Torpedo':'VLS'
+    assert.equal(await p.innerText('#wakeTitle'),(priorOwner?previous:weapon)+' · Kelda')
+    assert.equal(await p.innerText('#wakePlan'),mission==='sweep'?'00:36 to report':'00:24 to report')
+    assert.ok(await p.locator('#wakeRun').evaluate(el=>{
+      const bar=el.getBoundingClientRect()
+      return bar.left>=0&&bar.right<=innerWidth&&el.scrollWidth<=el.clientWidth+1&&
+        [...document.querySelectorAll('#top .timer,#patrolTaskNow')].every(node=>{
+          const r=node.getBoundingClientRect()
+          return r.left>=bar.right||r.right<=bar.left||r.top>=bar.bottom||r.bottom<=bar.top
+        })
+    }))
+    return view
+  }
   async function checkAccepted(){
     assert.match(await button.innerText(),/accepted/i)
     if(late)assert.equal((await button.innerText()).includes('Accepted at 00:17'),!oldOrders)
@@ -116,7 +161,8 @@ async function play(width,height,scale,method,hunt=false){
     await shot(stage)
     await p.keyboard.press('Escape')
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
-    await use('#deskClose')
+    if(keys)await p.keyboard.press('Escape')
+    else await use('#deskClose')
     assert.equal(await raw(),before)
     assert.equal(await p.innerText('#clock'),time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
@@ -521,7 +567,7 @@ async function play(width,height,scale,method,hunt=false){
     await p.reload()
     const entry=p.locator('#continueCareer:visible')
     if(method==='pointer')await entry.hover()
-    else await entry.focus()
+    else await reach(entry)
     await p.waitForSelector('#continueCareer.preferred')
     run[stage]=await p.innerText('#menuHint')
     console.log(stage,run[stage])
@@ -557,7 +603,8 @@ async function play(width,height,scale,method,hunt=false){
         assert.ok(await p.isVisible('[data-act=pause].active'))
       }
       await use(outgoing?'[data-act=fire]':'[data-act=prepareSingle]')
-      await use('#closeWeapons')
+      if(keys)await p.keyboard.press('Escape')
+      else await use('#closeWeapons')
     }
     await brief('local')
     if(paired){
@@ -570,13 +617,20 @@ async function play(width,height,scale,method,hunt=false){
     await use('#contactToggle')
     assert.match(await button.innerText(),/Send Kelda sighting/i)
     assert.ok(await button.isEnabled())
+    if(navigation)run.offer=await receiptView()
     await shot('contacts')
-    if(method==='keyboard')await button.press('Enter')
-    else await button.click()
+    await use('[data-act=submitSighting]')
     await checkAccepted()
     run.accepted=await button.innerText()
+    if(navigation){
+      run.receipt=await receiptView()
+      assert.deepEqual(run.receipt,run.offer)
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'deskClose')
+    }
     await shot('accepted')
-    await use('#deskClose')
+    if(keys)await p.keyboard.press('Escape')
+    else await use('#deskClose')
+    if(navigation)assert.equal(await p.evaluate(()=>document.activeElement.id),'contactToggle')
     await brief('sent')
     if(paired){
       const actual=await saveAndPreview('acceptedPreview',accepted)
@@ -595,6 +649,7 @@ async function play(width,height,scale,method,hunt=false){
     assert.equal(run.sent,run.sentReload)
     await use('#contactToggle')
     await checkAccepted()
+    if(navigation)assert.deepEqual(await receiptView(),run.receipt)
     await shot('restored')
     if(preparing||outgoing){
       assert.equal(await raw(),accepted)
@@ -650,8 +705,17 @@ async function play(width,height,scale,method,hunt=false){
   finally{await p.close()}
 }
 try{
-  await play(1440,900,120,'keyboard')
-  await play(1920,1080,150,'pointer',urgent)
+  if(navigation){
+    for(const mission of ['raider','sweep']){
+      for(const size of [[1440,900,120],[1920,1080,150]])
+        for(const method of ['keyboard','pointer'])await play(...size,method,false,mission)
+      for(const key of ['privateJournal','journal','accepted','privatePreview','acceptedPreview'])
+        assert.equal(new Set(report.runs.slice(-4).map(r=>r[key])).size,1,key)
+    }
+  }else{
+    await play(1440,900,120,'keyboard')
+    await play(1920,1080,150,'pointer',urgent)
+  }
   if(urgent){
     await play(1440,900,120,'pointer',true)
     await play(1920,1080,150,'keyboard')
