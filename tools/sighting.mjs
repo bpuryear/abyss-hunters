@@ -12,6 +12,7 @@ import {clock} from '../operations.js'
 
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
+const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 function checkpoints(mission){
   const s=startCareerPatrol(mission),inputs=[[0,'ocean207-2',0,'manual']]
@@ -45,7 +46,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={prior,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkpoints(mission)
@@ -62,7 +63,7 @@ async function play(width,height,scale,method){
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const shot=name=>p.screenshot({path:out+'/'+width+'-'+name+'.jpg',quality:88})
-  const use=q=>p.locator(q+':visible').press('Enter')
+  const use=q=>method==='pointer'?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
   const raw=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
   async function slot(){
     const value=await raw()
@@ -79,12 +80,42 @@ async function play(width,height,scale,method){
     assert.ok(await button.isDisabled())
     assert.equal(await p.innerText('#clock'),'00:12')
   }
+  async function brief(stage){
+    const before=await raw(),time=await p.innerText('#clock')
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const text=run[stage]=await p.innerText('#panel')
+    console.log(width,stage,text.split('\n').slice(-8))
+    await shot(stage)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
+    await use('#deskClose')
+    assert.equal(await raw(),before)
+    assert.equal(await p.innerText('#clock'),time)
+    assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(time==='00:00'){
+      if(prior)assert.match(text,/Request a report in Contacts/)
+      else{
+        assert.match(text,/Fleet · Kelda · Track · 180 s left/)
+        assert.match(text,/Select Kelda in Contacts.*Resume time once preparation starts/)
+        assert.doesNotMatch(text,/Request a report|Send Kelda|Fleet accepted/)
+      }
+    }else if(!prior){
+      if(stage==='local')assert.match(text,/Send Kelda sighting to Fleet/)
+      else{
+        assert.match(text,/Fleet accepted Kelda sighting from 00:12/)
+        assert.doesNotMatch(text,/Send Kelda|Accepted at 00:12/)
+      }
+    }
+  }
   async function pursuit(stage){
     const next=await slot(),state=next.replay.state
     assert.equal(state.battle.career.mission,'pursuit')
     assert.equal(state.battle.career.second,true)
     assert.equal(state.battle.reportUntil.C05,180)
     assert.ok(state.contacts.some(v=>v.id==='C05'&&!v.loss))
+    assert.equal(state.battle.selected,null)
+    await brief(stage+'Brief')
     await use('#contactToggle')
     run[stage]=await p.innerText('#unitList [data-unit=C05]')
     assert.match(run[stage],/Kelda/i)
@@ -94,6 +125,7 @@ async function play(width,height,scale,method){
   try{
     await p.goto(url)
     await resume(12)
+    await brief('local')
     await use('#contactToggle')
     assert.match(await button.innerText(),/Send Kelda sighting/i)
     assert.ok(await button.isEnabled())
@@ -104,6 +136,7 @@ async function play(width,height,scale,method){
     run.accepted=await button.innerText()
     await shot('accepted')
     await use('#deskClose')
+    await brief('sent')
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
     await use('[data-act=saveCaptainExit]')
@@ -111,6 +144,8 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),accepted)
     await p.reload()
     await resume(12)
+    await brief('sentReload')
+    assert.equal(run.sent,run.sentReload)
     await use('#contactToggle')
     await checkAccepted()
     await shot('restored')
@@ -149,12 +184,19 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),saved)
     await pursuit('reloaded')
     assert.equal(run.reloaded,run.sailed)
+    assert.equal(run.sailedBrief,run.reloadedBrief)
+    await use('#unitList [data-unit=C05]')
+    assert.ok(!await button.isVisible())
+    await use('#deskClose')
+    await use('#ownWeapons')
+    assert.ok(await p.isEnabled('[data-act=prepareSingle]'))
+    assert.equal(await raw(),saved)
   }catch(e){await shot('failure');throw e}
   finally{await p.close()}
 }
 try{
   await play(1440,900,120,'keyboard')
-  await play(1920,1080,100,'pointer')
+  await play(1920,1080,150,'pointer')
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

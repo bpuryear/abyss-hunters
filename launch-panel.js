@@ -18,6 +18,41 @@ const costs={
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
+function sightingLabel(receipt){
+  return receipt?'Fleet accepted Kelda sighting from '+clock(receipt.observed):'Send Kelda sighting to Fleet'
+}
+
+// The opening Fleet report is usable without a survey. It cannot be sent
+// back as Sable's observation, even after the captain selects Kelda.
+function idleOrders(s,released){
+  const b=s.battle,receipt=b.career.sighting
+  const lines=[]
+  const current=id=>b.seen164?.[id]===true&&b.reportUntil?.[id]>s.time
+  const selected=s.contacts.find(v=>v.id===b.selected)
+  const card=b.reports166?.find(r=>r.id==='C05')
+  const kelda=current('C05')&&s.contacts.find(v=>v.id==='C05'&&v.loss!==2)
+  const fleet=kelda&&card?.station==='Fleet'
+  const v=selected&&targets[selected.id]&&current(selected.id)&&selected.loss!==2?selected:kelda
+  if(v&&(available(s,v)||available(s,v,'vls'))){
+    const left=b.reportUntil[v.id]-s.time
+    const fits=Object.keys(names).some(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
+    const next=!fits?'Track too short. Request a new report after expiry in Contacts.':
+      v===selected?'Choose a round in Sable’s Weapons station.':'Select '+v.name+' in Contacts to prepare a round in Weapons.'
+    const resume=fits?' Resume time once preparation starts.':''
+    lines.push((fleet&&v===kelda?'Fleet · ':'')+v.name+' · Track · '+left+' s left · '+next+resume)
+  }else if(!released)lines.push(...weaponBrief(s))
+  if(receipt){
+    const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
+    lines.push(sightingLabel(receipt)+delay+'.')
+  }else if(localSighting(s,b.selected))lines.push('Sable’s report is unsent. In Contacts, choose '+sightingLabel()+'.')
+  else if(fleet&&v===kelda){
+    const update=b.observation?.id==='C05'?'Sable is updating the track.':
+      !b.observation&&b.reportUntil.C05-s.time>updateSeconds?'Update the track in Contacts to send Sable’s own sighting.':''
+    lines.push('Fleet’s report cannot be sent back.'+(update?' '+update:''))
+  }
+  return lines
+}
+
 function releasedOrder(s){
   const {orderNotice:notice,prepared,committed}=s.battle
   if(!notice||prepared||committed||s.time-notice.time>=8)return ''
@@ -150,15 +185,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   const released=releasedOrder(s)
   const idle=!alert&&!lines.length
   if(released)lines.push(released)
-  if(idle){
-    const v=s.contacts.find(unit=>unit.id===b.selected)
-    const left=b.reportUntil?.[v?.id]-s.time
-    if(left>0&&(available(s,v)||available(s,v,'vls'))){
-      const fits=Object.keys(names).some(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
-      const next=fits?'Choose a round in Sable’s Weapons station.':'Track too short. Request a new report after expiry in Contacts.'
-      lines.push(v.name+' · Track · '+left+' s left · '+next)
-    }else if(!released)lines.push(...weaponBrief(s))
-  }
+  if(idle)lines.push(...idleOrders(s,released))
   return {alert,lines}
 }
 
@@ -193,7 +220,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const send=act('submitSighting')
   send.hidden=!localSighting(s,b.selected)
   send.disabled=!!b.career.sighting
-  if(!send.hidden)text(send,send.disabled?'Fleet accepted Kelda sighting from '+clock(b.career.sighting.observed):'Send Kelda sighting to Fleet')
+  if(!send.hidden)text(send,sightingLabel(b.career.sighting))
   const job=b.observation
   track.hidden=!canUpdate(s,v)&&!job?.id
   track.disabled=!!job||left<=updateSeconds

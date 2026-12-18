@@ -240,3 +240,48 @@ for(const kind of ['single','heavy','vls'])test('lens permissions follow Sable鈥
   assert.match(read(),/order cancels/)
   assert.doesNotMatch(read(),/leave lens/)
 })
+
+for(const mission of ['sweep','raider']){
+  test(mission+' distinguishes a local report, submission and expiry',()=>{
+    const s=savedBattle('sighting/'+mission+'-initial')
+    assert.match(briefing(s),/unsent.*Send Kelda sighting to Fleet/)
+    assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+    for(let i=0;i<5;i++){step(s);respond(s)}
+    assert.ok(order(s,'submitSighting','C05'))
+    const receipt=/Fleet accepted Kelda sighting from 00:12 路 Accepted at 00:17/
+    assert.match(briefing(s),receipt)
+    s.battle.selected='P8'
+    assert.match(briefing(s),receipt)
+    while(s.time<192){step(s);respond(s)}
+    assert.match(briefing(s),receipt)
+    assert.doesNotMatch(briefing(s),/Send Kelda|Track 路/)
+  })
+
+  test(mission+' pursuit starts with Fleet intelligence and requires Sable鈥檚 own observation to send',()=>{
+    const s=savedBattle('sighting/'+mission+'-pursuit'),b=s.battle
+    const before=structuredClone(s)
+    assert.match(briefing(s),/Fleet 路 Kelda 路 Track 路 180 s left 路 Select Kelda in Contacts/)
+    assert.doesNotMatch(briefing(s),/Request a report|Send Kelda|Fleet accepted/)
+    assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+    assert.deepEqual(s,before)
+    b.selected='C05'
+    assert.match(briefing(s),/Choose a round/)
+    assert.ok(!order(s,'submitSighting','C05'))
+    assert.ok(order(s,'updateContact','C05'))
+    assert.match(briefing(s),/Sable is updating/)
+    for(let i=0;i<12;i++){step(s);respond(s)}
+    assert.match(briefing(s),/unsent.*Send Kelda sighting/)
+    assert.doesNotMatch(briefing(s),/Fleet 路 Kelda|cannot be sent back/)
+  })
+}
+
+test('Fleet update advice ends at the 12 second cutoff and drops the expired track',()=>{
+  const s=savedBattle('sighting/sweep-pursuit')
+  while(s.time<167){step(s);respond(s)}
+  assert.match(briefing(s),/Update the track/)
+  step(s);respond(s)
+  assert.doesNotMatch(briefing(s),/Update the track/)
+  while(s.time<180){step(s);respond(s)}
+  assert.doesNotMatch(briefing(s),/Fleet 路 Kelda|cannot be sent back|Select Kelda/)
+  assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+})

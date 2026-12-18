@@ -1590,3 +1590,15 @@ Run `npm run build && npm run offline` followed by these two checks. For the ori
 - `OUT=results/ic-new WIDTH=1920 HEIGHT=1080 SCALE=150 node tools/impact-status.mjs --focus --vls` uses keyboard and VLS. [Original](evidence/impact-focus/oldv.json) and [revision](evidence/impact-focus/new.json).
 
 85 targeted tests passed. These checks establish actual focus and control behavior. Human preference, speech output and M2 performance remain open.
+
+## Whose report is it?
+
+Reid’s first Sonar report arrives at 00:12. [Sable has the report](evidence/fleet-brief/1440-local.jpg), and sending it is a separate action in Contacts. [Fleet’s receipt after Continue](evidence/fleet-brief/1920-sentReload.jpg) refers to the original observation. If acceptance comes later, the briefing gives both times. Reporting earns zero tonnes and leaves Intercept Kelda incomplete.
+
+On the second departure, [the old briefing](evidence/fleet-brief/before.jpg) asked for another report while Fleet already had Kelda in sight. [Pursue Kelda](evidence/fleet-brief/1440-sailedBrief.jpg) now identifies the source and remaining time. Select Kelda to prepare a round. Updating the track gives Sable an independent observation which can be sent. [Reloading](evidence/fleet-brief/1920-reloadedBrief.jpg) preserves the track without selecting a target. This guidance appears when the crew has no higher priority call or active weapon order.
+
+An independent Astra reader saw the control and first revision without build labels. They requested a redundant report in the control and correctly selected Kelda in the revision. They missed the explanation of when to resume time, so the final revision restores that cue. They also wanted the send control named. The action label appears once Sable has a valid local sighting selected. This was a screenshot reading. Human play, speech and hardware performance remain open.
+
+Run `npm run build && npm run offline`, then `OUT=results/fb-final node tools/sighting.mjs` and `OUT=results/fb-final node tools/sighting-returns.mjs`. For the [control](evidence/fleet-brief/control.json) run the first script with `BUILD=/path/to/90fd16fd/Abyss.html OUT=results/fb-old` and `--prior-brief`. The [revision](evidence/fleet-brief/report.json) uses keyboard on Free patrol at 1440×900/120% and pointer on Intercept at 1920×1080/150%. Both check focus, elapsed time, stored bytes, the active Fleet track, the unavailable submission and Single preparation availability. 143 targeted tests passed, including delayed acceptance and the last second to request an update.
+
+All ten checkpoint files matched their controls byte for byte. The [return comparison](evidence/fleet-brief/returns.json) preserved Intercept Kelda without the submission and ended the operation after the second accepted sighting without offering a third departure.
