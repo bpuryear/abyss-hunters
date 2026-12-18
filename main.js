@@ -1,3 +1,4 @@
+import {threatCue} from './crew-audio.js'
 import {mountScope} from './patrol-scope.js'
 import {canViewFlight} from './flight-pass.js'
 import {warInventory,patrolTargets} from './war-patrol.js'
@@ -500,6 +501,9 @@ function clearCaption(){
 }
 function crewSound(name,label=crewCaptions[name]){
   sound?.cue(name)
+  showCrewCaption(label)
+}
+function showCrewCaption(label){
   if(!prefs.captions||!s?.single||!label)return
   clearTimeout(captionTimer)
   crewCaption.textContent='Crew · '+label
@@ -548,6 +552,7 @@ function processCrew(){
   if(!s.single)return
   const cue=respond(s)
   if(cue)crewSound(cue)
+  return cue
 }
 function stand(job){
   if(!assignWatch(s,job))return
@@ -4010,11 +4015,17 @@ function tick(){
   // Capture live events before a batch of ticks can pass the Watch display window.
   if(patchExpiry&&!panel.open)crewNotice={text:patchExpiry,incident:s.battle.lastOwn,left:2000}
   step(s)
-  processCrew()
+  const crewCue=processCrew()
   if(s.single)review.push(reviewFrame(s,patchExpiry))
   render?.sample(s)
   breaches.sample(s)
   if(s.battle?.cue)sound.cue(s.battle.cue)
+  const threat=threatCue(s)
+  if(threat){
+    const [cue,label]=threat
+    if(s.battle.cue!==cue)sound.cue(cue)
+    showCrewCaption(crewCue?label+' · '+s.battle.watchNote:label)
+  }
   if(inWake()&&s.battle.weapon?.end===s.time&&rate>1){cancelSeek();rate=1;acc=0}
   if(s.single&&!s.battle.career?.war&&s.battle.secured===s.time)sound.cue('secured')
   if(s.result){

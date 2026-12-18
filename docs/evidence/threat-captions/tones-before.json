@@ -1,0 +1,39 @@
+{
+  "sha256": "3b4ce375041d0ac2efa531789fae6b9c8d57e1f6f2ec9b3747d44d9b2508c400",
+  "control": true,
+  "runs": [
+    {
+      "name": "ready-on",
+      "fixture": "44ce7529e12db4d428a77eee996a9a98213c12ec098fb38b065c20e3de525f8b",
+      "clock": "02:10",
+      "notes": [
+        308,
+        246
+      ],
+      "caption": ""
+    },
+    {
+      "name": "ready-off",
+      "fixture": "44ce7529e12db4d428a77eee996a9a98213c12ec098fb38b065c20e3de525f8b",
+      "clock": "02:10",
+      "notes": [
+        308,
+        246
+      ],
+      "caption": ""
+    },
+    {
+      "name": "idle-on",
+      "fixture": "1cc4f4bc9f006250ec9d22e3c4d16f19b278eb7973bf2ddada366efc406024b4",
+      "clock": "02:10",
+      "notes": [
+        365,
+        365,
+        480
+      ],
+      "caption": ""
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

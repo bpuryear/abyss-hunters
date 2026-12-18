@@ -17,10 +17,12 @@ const hash=value=>createHash('sha256').update(value).digest('hex')
 const origin='http://localhost',url=origin+'/play'
 const baseline=process.argv.includes('--baseline')
 const flightControl=process.argv.includes('--flight-control')
+const captions=process.argv.includes('--captions'),control=process.argv.includes('--control')
 const desktop=process.argv.includes('--desktop')
 const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
 const options={scale:desktop?100:120,muted:true,reduceMotion:true,quality:'high'}
-const report={flightControl,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
+if(captions)options.captions=true
+const report={captions,control,flightControl,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 async function play(browser,choice){
   const run={choice,views:[]}
@@ -35,6 +37,25 @@ async function play(browser,choice){
   const shot=name=>p.screenshot({path:OUT+'/'+choice+'-'+name+'.jpg',quality:90})
   const journal=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
   const pause='[data-act=pause]',escape='#crewCall [data-act=evade]'
+  async function checkCaption(name,expected=''){
+    const caption=await p.locator('#crewCaption').evaluate(el=>{
+      const {x,y,width,height}=el.getBoundingClientRect()
+      const overlaps=[...document.querySelectorAll('#helm,#crewCall,#watch,#weaponDuty,button')].filter(node=>{
+        const r=node.getBoundingClientRect()
+        return r.width&&r.height&&r.left<x+width&&r.right>x&&r.top<y+height&&r.bottom>y
+      }).map(node=>node.id||node.dataset.act||node.innerText)
+      return {text:el.textContent,x,y,width,height,overlaps}
+    })
+    run.captions??={}
+    run.captions[name]=caption
+    await shot(name)
+    assert.equal(caption.text,expected)
+    if(expected){
+      const {x,y,width,height,overlaps}=caption
+      assert.ok(width&&height&&x>=0&&y>=0&&x+width<=viewport.width&&y+height<=viewport.height)
+      assert.deepEqual(overlaps,[])
+    }
+  }
   async function advance(end){
     while(s.time<end){
       if(await p.isVisible(pause+'.active'))await use(pause)
@@ -91,6 +112,7 @@ async function play(browser,choice){
     await p.clock.pauseAt(new Date(+start+60000))
     await use('#continueCareer')
     assert.equal(await p.innerText('#clock'),'02:27')
+    if(captions)await checkCaption('continued-warning')
     assert.match(await p.innerText('#ownWeapons small'),/Ready · Petrel/)
     await use('#ownWeapons')
     await use('#weaponDrawer [data-act=fire]')
@@ -127,6 +149,7 @@ async function play(browser,choice){
     await advance(154)
     const outcome=await sample('outcome','own')
     assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
+    if(captions)await checkCaption('incoming',control?'':evade?'Crew · Torpedo passed Sable':'Crew · Torpedo hit Sable')
     assert.equal(await p.isVisible('#crewCall [data-act=patch]'),!evade)
     run.canObserve=await p.isVisible(flightButton)
     if(!baseline){
@@ -162,6 +185,10 @@ async function play(browser,choice){
     await use('#continueCareer')
     assert.equal(await journal(),saved)
     assert.equal(await p.innerText('#crewCall'),outcome.crew)
+    if(captions){
+      await p.clock.fastForward(100)
+      await checkCaption('continued-outcome')
+    }
     await use('#patrolTaskNow')
     run.orders=await p.innerText('#orderDetails')
     await shot('orders')

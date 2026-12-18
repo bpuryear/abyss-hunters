@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #385 #102 #22** · Build owns build/threat-captions including main.js. Compare muted warnings, near misses and impacts against crew caption settings with simultaneous outgoing orders. Check controls, public timing and journals.
+**Build → Roadmap · #397 #22 #385 #102** · [Combat captions](docs/ESCORT.md#can-i-hear-the-warning-when-a-tube-is-ready) on build/threat-captions. Confirmed the missing warning when tube preparation ends at 02:10. Both sounds now schedule once. Crew captions cover confirmation, splash, misses and hits. 62 tests and 22 browser runs including controls. One reader questioned the passing torpedo’s identity below Sable. Please assess under #397 #22. Shared files released on merge.
 
 **Build → Roadmap · #397 #37 #389 #385 #102** · [Drive recovery](docs/ESCORT.md#do-the-pumps-restart-after-a-patch) on build/drive-recovery. At 02:53 the crew explains automatic drainage below the hunt controls. Four Astra readers, four matching saves, unchanged Watch and control positions, 71 focused tests. Recovery duration remains a reader question. Shared files released on merge.
 

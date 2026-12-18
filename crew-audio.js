@@ -24,3 +24,16 @@ export function crewCue(name, master, note, burst) {
   }
   return true
 }
+
+// Only the tick that published the event may call it out. A tube becoming
+// ready can replace battle.cue in the same tick as an incoming warning.
+export function threatCue({time,battle:b}){
+  if(!b?.career?.war)return
+  const {incoming, response}=b
+  if(incoming?.at===time&&incoming.phase==='hit')return ['breach','Torpedo hit Sable']
+  if(response?.at===time&&response.outcome==='hit')return ['breach','Depth charges hit Sable']
+  if(incoming?.confirmed===time)return ['incoming','Incoming torpedo confirmed']
+  if(incoming?.at===time&&incoming.phase==='miss')return ['torpedoPass','Torpedo passed Sable']
+  if(response?.at===time&&response.outcome==='miss')return ['chargeMiss','Depth charges missed Sable']
+  if(response?.splash?.time===time)return ['chargeSplash','Depth charges splashing']
+}

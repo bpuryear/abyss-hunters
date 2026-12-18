@@ -1180,3 +1180,17 @@ Two independent Astra readers of the original [chart](evidence/drive-recovery/be
 The six-second message sits below the existing hunt controls. It reflects the current boat and clears on a new hit. A partial repair or a second leak cannot trigger it. Compare [Continue](evidence/drive-recovery/continued.jpg), [02:55](evidence/drive-recovery/falling.jpg) and [02:59](evidence/drive-recovery/expired.jpg).
 
 Run `npm run offline` and `OUT=results/drain-after node tools/paused-order.mjs --recovery`. To reproduce the [control](evidence/drive-recovery/before.json), use BUILD pointing to the offline HTML at 7c3c60d4, a different OUT and `--baseline`. The [revised runs](evidence/drive-recovery/after.json) used muted pointer at 1440×900/120% on the chart and keyboard at 1920×1080/150% viewing the helicopter. All four matched on save hash, Watch and action positions. The browser checked speed, order and drainage status. Replay supplied numeric water levels. Run `node --test patch-water.test.js` for the dry tick and constructed exceptions.
+
+## Can I hear the warning when a tube is ready?
+
+On seed 7, Hunt Petrel, start preparing a second Single at 02:06. Four seconds later Sonar confirms an incoming torpedo just as the tube becomes ready. The [original Web Audio trace](evidence/threat-captions/tones-before.json) shows the two ready notes replacing the three warning notes. The [revised trace](evidence/threat-captions/tones.json) contains both, once each. A control with no tube ready still schedules one warning. Compare [captions on](evidence/threat-captions/ready-on.jpg) and [off](evidence/threat-captions/ready-off.jpg). The caption clears after three seconds even while paused. Evade remains available.
+
+The existing Crew captions setting now covers [splash](evidence/threat-captions/chart-pointer-splash-splash.jpg), [near miss](evidence/threat-captions/exterior-keys-withdraw-outcome.jpg) and [hit](evidence/threat-captions/chart-pointer-continue-outcome.jpg). The captions use the time of the public event. Continue, changing camera and inspecting an unconfirmed contact cannot trigger them.
+
+Two fresh Astra readers saw one muted capture each. Both distinguished the incoming [pass](evidence/threat-captions/evade-outcome.jpg) or [impact](evidence/threat-captions/continue-outcome.jpg) from the outgoing torpedo bound for Petrel. The pass reader could not identify the visible torpedo near Sable’s stern with confidence. This remains a visual concern. No human listening test or native speaker mix assessment was performed.
+
+Run `npm run offline` and set a distinct OUT directory for each command. For the controls, add `--control` and set BUILD to the offline HTML at b5b0f58e.
+
+- `node tools/threat-tones.mjs` records selected Web Audio scheduling calls under mute for three cases.
+- `node tools/escort-choice.mjs --captions` compares [six original](evidence/threat-captions/escort-before.json) and [six revised](evidence/threat-captions/escort.json) cases using chart pointer at 1440×900/120% and exterior keyboard at 1920×1080/150%.
+- `node tools/incoming-overlap.mjs --captions` compares [two original](evidence/threat-captions/incoming-before.json) and [two revised](evidence/threat-captions/incoming.json) branches through the outgoing report at 03:03. All eight paired encounter saves matched byte for byte.

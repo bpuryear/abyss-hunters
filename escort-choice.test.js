@@ -1,3 +1,4 @@
+import {threatCue} from './crew-audio.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {warHint} from './captain-flow.js'
@@ -406,5 +407,22 @@ test('early withdrawal leaves West clear of Tern while late withdrawal allows a 
       assert.deepEqual(s.logTimes.filter((_,i)=>s.log[i].includes('off station · West exit.')),[2772])
     }
     reload()
+  }
+})
+
+test('splash and outcome captions follow public events exactly once',()=>{
+  for(const withdraw of [60,103,null]){
+    const {s,until,issue}=patrol()
+    const calls=[]
+    for(let t=17;t<=110;t++){
+      until(t)
+      if(t===withdraw)issue('breakOff')
+      const cue=threatCue(s)
+      if(cue)calls.push([t,...cue])
+    }
+    assert.deepEqual(calls,withdraw===60?[]:[
+      [88,'chargeSplash','Depth charges splashing'],
+      withdraw?[106,'chargeMiss','Depth charges missed Sable']:[106,'breach','Depth charges hit Sable']
+    ])
   }
 })

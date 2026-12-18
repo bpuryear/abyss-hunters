@@ -1,3 +1,4 @@
+import {threatCue} from './crew-audio.js'
 import test from 'node:test'
 import {incomingPass,incomingCall} from './incoming-watch.js'
 import {watchEntries} from './watch-history.js'
@@ -258,4 +259,26 @@ for(const refresh of [false,true])test('Petrel track during launch hold · '+(re
   else reject('fire')
   assert.equal(b.ammo,refresh?4:5)
   reload()
+})
+
+test('incoming alert survives a simultaneous ready tone without revealing the outcome',()=>{
+  for(const evade of [false,true]){
+    const {s,b,hit,until,issue,reload}=patrol()
+    assert.equal(threatCue(s),undefined)
+    until(hit+38)
+    issue('prepare','single')
+    until(hit+41)
+    assert.equal(threatCue(s),undefined)
+    until(hit+42)
+    assert.equal(b.cue,'tubeReady')
+    assert.deepEqual(threatCue(s),['incoming','Incoming torpedo confirmed'])
+    if(evade)issue('evade')
+    until(hit+43)
+    assert.equal(threatCue(s),undefined)
+    until(hit+66)
+    assert.deepEqual(threatCue(s),evade?['torpedoPass','Torpedo passed Sable']:['breach','Torpedo hit Sable'])
+    reload()
+    until(hit+67)
+    assert.equal(threatCue(s),undefined)
+  }
 })
