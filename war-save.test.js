@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {startCareerPatrol} from './captain-patrol.js'
+import {startWarPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
 import {record} from './single-check.js'
@@ -14,7 +14,7 @@ function command(){
   const storage={getItem:()=>raw,setItem:(_,data)=>raw=data}
   function patrol(mission,id,shots,prior={journal:[],reports:[],raw:null},kind='single'){
     const sunk=prior.reports.flatMap(r=>r.sunk)
-    const s=startCareerPatrol(mission,!!prior.reports.length,7,false,false,false,false,sunk,prior.reports.some(r=>r.heavySpent))
+    const s=startWarPatrol({career,reports:prior.reports},mission)
     const inputs=[[0,'ocean207-2',0,'manual']]
     function issue(key,value=null){
       record(inputs,s,key,value)

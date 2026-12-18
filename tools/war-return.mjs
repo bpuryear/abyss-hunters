@@ -101,7 +101,7 @@ async function play(browser,width,height,scale){
   for(const field of [/Clarke/i,/19 Jun/i,/UTC/,baseline?/Heavy round expended/i:/Heavy upgrade spent/i,/Kelda/i])assert.match(orders,field)
   assert.equal((await saved()).raw,port.raw)
   if(!baseline){
-    assert.match(orders,/6 torpedoes · 1 VLS · Heavy upgrade spent/)
+    assert.match(orders,/5 torpedoes · 1 VLS · Heavy upgrade spent/)
     assert.match(orders,/24 h available/)
     assert.ok(await p.locator('#panel').evaluate(el=>getComputedStyle(el).backgroundImage.startsWith('url(')))
     await p.click('[data-war=sweep]')

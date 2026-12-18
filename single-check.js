@@ -26,7 +26,7 @@ const maxInputs=16384,maxBytes=768*1024
 const automaticOffset=50
 // Same opening as 103. Only new wartime draws retire confirmed losses.
 // Earlier crews can have recorded selections of those renewed tracks.
-const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109
+const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -109,7 +109,7 @@ function checksum(text){
   return n>>>0
 }
 
-export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false,volunteerPier=false,sunk=[],heavySpent=false){
+export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,linden=false,freePier=false,volunteerPier=false,sunk=[],heavySpent=false,service){
   if(typeof raw!=='string'||raw.length>maxBytes)return null
   try{
     const packet=JSON.parse(raw)
@@ -117,7 +117,10 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     const [storedVersion,seed,time,inputs,check]=packet
     if(!Number.isInteger(storedVersion))return null
     const war=warMissions.includes(mission)
-    const flight=storedVersion===flightVersion||storedVersion===incomingVersion
+    const current=storedVersion===serviceVersion
+    if(service&&!current)return null
+    const incoming=current||storedVersion===incomingVersion
+    const flight=storedVersion===flightVersion||incoming
     const response=storedVersion===responseVersion||flight
     const passage=storedVersion===passageVersion||response
     const warOpening=storedVersion===warSurveyVersion||passage
@@ -127,7 +130,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     const version=automatic?openingVersion-automaticOffset:openingVersion
     if(version<1||(version>2&&!briefByVersion.has(version))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
        !Number.isInteger(time)||time<0||!Array.isArray(inputs)||inputs.length>maxInputs)return null
-    if(check!==checksum(JSON.stringify(packet.slice(0,4))))return null
+    if(check!==battleCheck(packet.slice(0,4),service))return null
     // An optional opening order precedes the first review frame.
     const first=inputs[0],key=first?.[1],brief=briefByVersion.get(version)
     if(version>=6&&key!==brief)return null
@@ -149,8 +152,9 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     }else if(patrol&&(!automatic||helm!=='manual'||time>=7200))return null
     const ordinary=version>=20
     if(ordinary&&isWatch(seed))return null
-    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
-    if(war&&storedVersion!==incomingVersion)delete state.battle.incoming
+    const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage,service):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
+    if(storedVersion===incomingVersion)state.battle.career.legacyStores=true
+    if(war&&!incoming)delete state.battle.incoming
     if(war&&!flight)delete state.battle.flight
     if(war&&!response)delete state.battle.response
     if(war&&storedVersion===103)state.battle.career.legacySurvey=true
@@ -201,15 +205,21 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
   }catch{return null}
 }
 
+// Bind the second journal to the service record reconstructed from the
+// first patrol. There is no editable stores or repairs object in the file.
+function battleCheck(packet,service){
+  return checksum(JSON.stringify(service?[packet,service]:packet))
+}
+
 function packetFor(s,time,inputs){
   const version=s.battle.survey164?(s.battle.convoy?.shuttle207?51:s.battle.patrol204?47:s.battle.convoy?.priority?43:s.battle.convoy?.port197?39:s.battle.footprint172===true?35:s.battle.reports166?31:s.battle.coast165?27:23)+s.battle.relief164:s.battle.convoy?.flow?22:s.battle.strain?21:s.battle.current&&s.battle.pressure?20:s.battle.cargo?.revisions?19:s.battle.cargo?.ferry?18:s.battle.cargo?17:s.battle.kelda145?16:s.battle.ocean112?15:s.battle.ocean111?14:s.battle.ocean110?13:s.battle.duty?departureVersion.get(s.battle.duty.mode):
     s.battle.civilianCrossing?(s.battle.convoy.front!==undefined?5:s.battle.variableConvoy?4:3):s.battle.bluewater&&!s.battle.legacyOcean?2:1
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
   const c=s.battle.career
   // A vacant station after a loss still belongs to the new schedule.
-  const warVersion=Object.hasOwn(s.battle,'incoming')?incomingVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
+  const warVersion=c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
   const packet=[c?.war&&!c.legacySurvey?warVersion:storedVersion,s.battle.c.seed,time,inputs]
-  packet.push(checksum(JSON.stringify(packet)))
+  packet.push(battleCheck(packet,c?.service))
   return JSON.stringify(packet)
 }
 
@@ -289,7 +299,7 @@ export function encodeBattle(s,inputs){
   if(!s.single||s.result&&!s.battle.career?.war)throw Error('No ongoing single battle')
   const raw=packetFor(s,s.time,inputs)
   const c=s.battle.career
-  const replay=c?decodeBattle(raw,c.mission,c.second??c.larkSailing,c.morrowWindow,c.linden,c.freePier,!!c.volunteerPier,c.sunk,c.initialHeavySpent):
+  const replay=c?decodeBattle(raw,c.mission,c.second??c.larkSailing,c.morrowWindow,c.linden,c.freePier,!!c.volunteerPier,c.sunk,c.initialHeavySpent,c.service):
     verified?.raw===raw?verified:decodeBattle(raw)
   // A cinematic banner expires on its own and is not part of the simulation.
   const live={...s}

@@ -1,7 +1,7 @@
 import {reportEvent} from './report-events.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {startCareerPatrol} from './captain-patrol.js'
+import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
 import {record} from './single-check.js'
@@ -10,6 +10,9 @@ import {availableOrders,displacement,tourOver,warReport} from './war-patrol.js'
 import {careerTask} from './captain-watch.js'
 
 const career={version:2,name:'Clarke',seed:7}
+function departure(slot,mission){
+  return {state:startWarPatrol(slot,mission),inputs:[[0,'ocean207-2',0,'manual']]}
+}
 function patrol(mission,second=false){
   return {state:startCareerPatrol(mission,second,7),inputs:[[0,'ocean207-2',0,'manual']]}
 }
@@ -90,7 +93,7 @@ test('pursuit opens with a live Fleet report but needs a fresh observation for t
   submit(p)
   const first=home(p)
   assert.deepEqual(first.reports[0].sighting,{time:17,id:'C05',observed:12})
-  const next=reload(patrol('pursuit',true),first.journal).replay
+  const next=reload(departure(first,'pursuit'),first.journal).replay
   const s=next.state
   assert.equal(careerTask(s).task,'Sink Kelda')
   assert.equal(s.battle.seen164.C05,true)
@@ -146,7 +149,7 @@ test('a notebook and a submitted report change only the available lead at the ne
       }
       const home=storage.home(checkpoint.replay)
       const task=availableOrders([],home.reports[0])[1]
-      const next=storage.reload(patrol(task,true),home.journal)
+      const next=storage.reload(departure(home,task),home.journal)
       departures.push(next)
     }
     const [kept,sent,retry]=departures

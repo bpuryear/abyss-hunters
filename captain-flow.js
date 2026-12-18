@@ -6,7 +6,7 @@ import {yardSummary,ferryCredit,firstDuty,portUpdate,retrospective,serviceRecord
 import {loseCommand,restoreEarlier,saveWar,loadCaptain,saveCaptain,settleCaptain,nextCaptain,endCaptain,stayCaptain,waitCaptain} from './captain-save.js'
 import {captainForm,secondBoard} from './captain-ui.js'
 import {careerTask,statementNotice} from './captain-watch.js'
-import {startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
+import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './captain-patrol.js'
 
 const assignment=c=>({ferry:'Ferry request',onward:'Island mail',replacement:'Pier supplies',recovery:'Recorder recovery',survey:'Weather survey'})[c.mission]??'Free patrol'
 const date=(c,elapsed)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',
@@ -111,9 +111,26 @@ export function captainFlow(show,launch,button,home){
     document.querySelector('.warOrders .warStamp').after(title)
   }
   function assignmentState(slot,mission){
-    const {reports,career}=slot
-    return startCareerPatrol(mission,!!reports.length,career.seed,false,false,false,false,
-      reports.flatMap(r=>r.sunk),!!reports[0]?.heavySpent)
+    return startWarPatrol(slot,mission)
+  }
+  function yard(service,departure=false){
+    if(!service)return ''
+    const work=['Inspection']
+    if(service.faults||service.points)work.push('repairs')
+    if(service.kits)work.push('replace '+service.kits+' repair kit'+(service.kits===1?'':'s'))
+    if(service.reload)work.push('reload VLS')
+    const absent=service.repairs.map(id=>targets[id].name).join(' and ')
+    const ship=absent?'<small>'+absent+' under repair · Unavailable on 19 Jun</small>':''
+    const traffic=service.arrived==null?'':'<small>Convoy · 18 Jun '+utc(service.arrived,true)+' UTC · Fjord reached the pilot station.</small>'
+    const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
+    const finish=service.returnAt+service.seconds
+    const stamp=t=>(18+Math.floor((21600+t)/86400))+' Jun '+utc(t,true)
+    const schedule='Ready '+stamp(finish)+' · Sail '+stamp(86400+service.delay)+' UTC'
+    return `<section class="warService">
+      <div class="warRow"><strong>${departure?'Faslane service complete':'Service · '+duration(service.seconds)}</strong><span>${departure?duration(service.seconds):stores}</span></div>
+      <small>${departure?'Hull 100% · 2 repair kits':work.join(' · ')}</small>
+      ${departure?'':'<small>'+schedule+'</small>'}
+    </section>${ship}${traffic}`
   }
   function orders(slot,sail,cancel){
     const sunk=slot.reports.flatMap(r=>r.sunk)
@@ -122,6 +139,7 @@ export function captainFlow(show,launch,button,home){
     show('War orders',`<div class="warOrders departure">
       ${letterhead(campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
+      ${yard(slot.reports[0]?.service,true)}
       <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
       <div class="warRow"><strong>Return via either exit</strong><span>${duration(preview.deadline)} available</span></div>
@@ -134,7 +152,7 @@ export function captainFlow(show,launch,button,home){
     function choose(key){
       for(const el of buttons)el.setAttribute('aria-pressed',String(el.dataset.war===key))
       document.getElementById('warBrief').textContent=warOrders[key].brief
-      document.getElementById('verticalOrder').textContent=key==='wolf'||sunk.includes('C05')?
+      document.getElementById('verticalOrder').textContent=key==='wolf'||!preview.contacts.some(v=>v.id==='C05')?
         'VLS unavailable against submarines.':'VLS can damage Kelda. W tracks the launch.'
       document.getElementById('sailWar').onclick=()=>sail(key)
     }
@@ -160,16 +178,17 @@ export function captainFlow(show,launch,button,home){
     const total=displacement(sunk).toLocaleString('en-GB')
     const record=reports.map((r,i)=>`<section>
       <div class="warRow"><strong>${18+i} Jun · ${warOrders[r.mission].title}${warOrders[r.mission].id&&!r.sunk.includes(warOrders[r.mission].id)?' incomplete':''}</strong><span>${duration(r.time)}</span></div>
-      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time,true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
+      <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
       <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`).join('')
-    const next=!last.exit?'No further orders.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. Surviving enemy vessels remain at sea.':
+    const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
       'New orders await at Faslane. Heavy upgrade '+(last.heavySpent?'spent.':'available.')
     show(!last.exit?'Command lost':done?'Operation report':'Patrol report',`<div class="warOrders return">
       <canvas id="returnChart" aria-hidden="true" width="1600" height="1000"></canvas>
       ${letterhead((last.exit?'Faslane':'At sea')+' · '+last.stamp,captain.name)}
       ${record}
       <div class="warRow total"><strong>${done?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
+      ${!done?yard(last.service):''}
       <p>${next}</p>
       ${done?'<button id="newCampaignWar" class="sail">New campaign</button>':'<button id="nextWar" class="sail">Review next orders</button>'}
       ${button('home','Title screen')}</div>`,'',false,'captain')

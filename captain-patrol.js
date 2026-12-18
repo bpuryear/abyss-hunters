@@ -2,7 +2,7 @@ import {appendReport} from './ledger166.js'
 import {assignFlight} from './flight-watch.js'
 import {assignPassage} from './escort-passage.js'
 import {placeFleet} from './coast-motion.js'
-import {warOrders,targets} from './war-patrol.js'
+import {warOrders,targets,availableOrders,tourOver} from './war-patrol.js'
 import {warMissions,warTarget} from './captain-watch.js'
 import {mailSite,recorderSite,ferryDue,campaignSeeds,patrolArea,pierSite,reliefScheduled,surveySite} from './captain-calendar.js'
 import {startEncounter} from './planner.js'
@@ -18,7 +18,13 @@ export const approachCourses={
 
 export const freeHeading=linden=>linden?22:338
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true){
+export function startWarPatrol({reports,career},mission){
+  const first=reports[0],sunk=first?.sunk??[]
+  if(tourOver(reports)||!availableOrders(sunk,first).includes(mission))throw Error('Orders unavailable')
+  return startCareerPatrol(mission,!!first,career.seed,false,false,false,false,sunk,!!first?.heavySpent,true,first?.service)
+}
+
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true,service){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!warMissions.includes(mission)&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -31,8 +37,17 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     if(typeof heavySpent!=='boolean')throw Error('Unknown heavy inventory')
     const target=warOrders[mission].id
     if(sunk.includes(target))throw Error('Target already sunk')
+    if(service){
+      if(!larkSailing||service.repairs.includes(target)||service.delay>=s.deadline)throw Error('Unavailable after service')
+      s.contacts=s.contacts.filter(v=>!service.repairs.includes(v.id))
+      b.ammo=service.ammo
+      b.wake.stock=[...service.stock]
+      b.wake.card=service.card
+      s.deadline-=service.delay
+    }
     s.contacts=s.contacts.filter(v=>!sunk.includes(v.id))
     b.career={mission,war:true,legacy:true,second:!!larkSailing,sunk:[...sunk],engagements:[],initialHeavySpent:heavySpent,heavySpent}
+    if(service)b.career.service=service
     if(escortClock){
       b.incoming=null
       b.response=null
@@ -55,7 +70,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   }
   if(linden&&!['free','explore'].includes(mission))throw Error('Area requires free patrol')
   if(!linden&&['free','replacement','explore','recovery'].includes(mission))switchRoute(s)
-  const service=morrowWindow?{morrowWindow:true}:{}
+  const morrowService=morrowWindow?{morrowWindow:true}:{}
   if(mission==='recovery'){
     if(seed!==10)throw Error('No recorder on this route')
     b.rival=recorderSite.name
@@ -66,12 +81,12 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   if(mission==='survey'){
     if(seed!==8)throw Error('No survey request')
     b.rival='Linden Roads'
-    b.career={mission,...service,survey:{...surveySite,seconds:0}}
+    b.career={mission,...morrowService,survey:{...surveySite,seconds:0}}
     b.assignmentDue=surveySite.due
     return s
   }
   if(mission==='explore'){
-    b.career={mission,...service,larkSailing}
+    b.career={mission,...morrowService,larkSailing}
     if(freePier&&!larkSailing&&seed===7)b.career.freePier=true
     if(volunteerPier&&seed===8&&morrowWindow&&!larkSailing)b.career.volunteerPier=true
     if(linden)b.career.linden=true
@@ -82,7 +97,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
   if(mission==='onward'||mission==='replacement'){
     const moving=mission==='onward'
     b.rival=moving?'Lark':'West Pier'
-    b.career={mission,...service,pickup:moving?mailSite(0):{...pierSite}}
+    b.career={mission,...morrowService,pickup:moving?mailSite(0):{...pierSite}}
     b.assignmentDue=b.career.pickup.due
     return s
   }

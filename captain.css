@@ -253,6 +253,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & .warRow.total{border-top:1px solid var(--line)}
   & section .warRow{border:0;padding-bottom:.3rem}
   & section+section{border-top:1px solid var(--line)}
+  & .warService{margin:.75rem 0;padding:.5rem .8rem .7rem;background:#07191fd9;border-left:2px solid var(--brass)}
+  & .warService .warRow{padding:.1rem 0 .25rem}
+  & .warService small+small{margin-top:.18rem}
   & small{display:block;font-size:.92rem;color:#c6d5d8}
   & p{margin:.88rem 0}
   & section p{margin:.3rem 0 .9rem}

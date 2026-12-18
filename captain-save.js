@@ -388,7 +388,7 @@ function readWar(career,journal,raw){
   let replay
   for(const [i,row] of journal.entries()){
     if(tourOver(reports)||!availableOrders(sunk,reports[0]).includes(row.mission))return
-    replay=decodeBattle(row.log,row.mission,i===1,false,false,false,false,sunk.slice(),!!reports[0]?.heavySpent)
+    replay=decodeBattle(row.log,row.mission,i===1,false,false,false,false,sunk.slice(),!!reports[0]?.heavySpent,reports[0]?.service)
     if(!replay||replay.state.battle.c.seed!==seed)return
     if(!replay.state.result){
       if(i!==journal.length-1)return

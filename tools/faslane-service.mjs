@@ -1,0 +1,165 @@
+// #397. Matched Kelda encounters and Faslane returns.
+import {warReport} from '../war-patrol.js'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+import {startCareerPatrol} from '../captain-patrol.js'
+import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
+import {record} from '../single-check.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {clock} from '../operations.js'
+
+const film=process.argv.includes('--film')
+const out=process.env.OUT||'results/faslane-service',url='http://localhost/play'
+await mkdir(out,{recursive:true})
+function fixture(branch,shots){
+  const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    record(inputs,s,key,value)
+    if(key==='select')s.battle.selected=value
+    else assert.notEqual(order(s,key,value),false,key)
+  }
+  function tick(){
+    step(s)
+    assert.ok(!s.result)
+    respond(s)
+  }
+  function checkpoint(){
+    const storage={raw:null,getItem(){return this.raw},setItem(_,v){this.raw=v}}
+    assert.ok(saveWar({name:'Reid',version:2,seed:7},[],s,inputs,null,storage).ok)
+    return storage.raw
+  }
+  issue('survey','Sonar')
+  while(s.time<12)tick()
+  assert.equal(s.battle.reportUntil.C05,192)
+  issue('select','C05')
+  for(let i=0;i<shots;i++){
+    while(s.time<12+40*i)tick()
+    issue('prepare','single')
+    while(s.time<16+40*i)tick()
+    issue('fire')
+  }
+  if(shots===1){
+    while(s.time<106)tick()
+    issue('patch')
+    respond(s)
+  }
+  while(s.time<150)tick()
+  issue('guide')
+  while(s.time<2000&&s.battle.plan.seconds!==s.goal.hold-1)tick()
+  assert.equal(s.battle.plan.seconds,s.goal.hold-1)
+  const returning=checkpoint(),time=s.time
+  const restored=loadCaptain({getItem:()=>returning}).replay.state
+  assert.equal(restored.time,time)
+  step(restored)
+  assert.equal(restored.result,'win')
+  const first=warReport(restored)
+  assert.deepEqual(first.sunk,shots===2?['C05']:[])
+  assert.deepEqual(first.damaged,shots===1?['C05']:[])
+  console.log(branch,first.stamp,first.exit)
+  return {branch,shots,inputs,time,returning,first}
+}
+
+const fixtures=['no-fire','damaged','sunk'].map(fixture)
+for(const f of fixtures)await writeFile(out+'/'+f.branch+'-returning.json',f.returning+'\n')
+if(process.argv.includes('--fixtures'))process.exit(0)
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
+const report={sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+
+async function play({branch,shots,inputs,time,returning,first},width,height,scale,method){
+  const run={branch,width,height,scale,method,inputs}
+  report.runs.push(run)
+  const prefix=out+'/'+width+'-'+branch+'-'
+  const recordVideo=film?{dir:out,size:{width,height}}:undefined
+  const p=await browser.newPage({offline:true,viewport:{width,height},recordVideo,storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:returning},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
+  ]}})
+  p.setDefaultTimeout(30000)
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const shot=name=>p.screenshot({path:prefix+name+'.jpg',quality:90})
+  function use(selector){
+    const button=p.locator(selector+':visible')
+    return method==='pointer'?button.click():button.press('Enter')
+  }
+  async function slot(stage){
+    const raw=await p.evaluate(key=>localStorage.getItem(key),captainKey)
+    await writeFile(prefix+stage+'.json',raw+'\n')
+    return loadCaptain({getItem:()=>raw})
+  }
+  async function resume(t){
+    await use('#continueCareer')
+    assert.equal(await p.innerText('#clock'),clock(t))
+    assert.ok(await p.isVisible('[data-act=pause].active'))
+  }
+  async function hunt(stage,port){
+    await p.waitForSelector('#map:visible')
+    assert.equal(await p.innerText('#clock'),'00:00')
+    const next=await slot(stage)
+    assert.deepEqual(next.reports,port.reports)
+    assert.deepEqual(next.journal[0],port.journal[0])
+    const {battle:b,contacts}=next.replay.state
+    run[stage]={mission:b.career.mission,second:b.career.second,ammo:b.ammo,contacts:contacts.map(v=>v.id)}
+    assert.equal(b.career.mission,'wolf')
+    assert.equal(b.career.second,true)
+    assert.equal(b.ammo,6-shots)
+    assert.equal(contacts.some(v=>v.id==='C05'),shots===0)
+    assert.ok(contacts.some(v=>v.id==='C04'&&!v.loss))
+    await shot(stage)
+    return next.raw
+  }
+  try{
+    await p.goto(url)
+    await resume(time)
+    await use('[data-act=pause]')
+    await p.waitForSelector('#nextWar')
+    run.port=await p.innerText('#panel')
+    assert.match(run.port,/Fjord reached the pilot station/)
+    assert.ok(run.port.includes((6-shots)+' torpedoes retained'))
+    assert.ok(run.port.includes('Ready 18 Jun '+(shots===1?'09':'08')+':15:15'))
+    await shot('port')
+    const port=await slot('port')
+    run.first=port.reports[0]
+    assert.deepEqual(run.first,first)
+    await use('#nextWar')
+    await use('[data-war=wolf]')
+    run.orders=await p.innerText('#panel')
+    if(shots===1)assert.match(run.orders,/Kelda under repair/)
+    assert.equal(await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight),0)
+    await shot('orders')
+    assert.match(run.orders,/Hunt Petrel/i)
+    assert.equal(await p.locator('[data-war=raider]').count(),shots?0:1)
+    assert.equal(await p.locator('[data-war=pursuit]').count(),0)
+    await use('#sailWar')
+    const saved=await hunt('sailed',port)
+    await p.reload()
+    await resume(0)
+    assert.equal(await hunt('reloaded',port),saved)
+    await use('#patrolTaskNow')
+    run.task=await p.innerText('#orderDetails')
+    await shot('task')
+  }catch(e){await shot('failure');throw e}
+  finally{
+    const video=p.video()
+    await p.close()
+    if(video){
+      await video.saveAs(prefix+'return.webm')
+      await video.delete()
+    }
+  }
+}
+try{
+  if(film)await play(fixtures[1],1440,900,120,'pointer')
+  else for(const f of fixtures){
+    await play(f,1440,900,120,'pointer')
+    await play(f,1920,1080,100,'keyboard')
+  }
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

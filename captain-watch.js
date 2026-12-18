@@ -100,7 +100,7 @@ export function careerTask(s,closureTime=clock){
     const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}
     if(c.mission!=='sweep')return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
-    const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)).map(id=>targets[id].name)
+    const hunt=Object.keys(targets).filter(id=>!c.sunk.includes(id)&&!c.service?.repairs.includes(id)).map(id=>targets[id].name)
     if(!hunt.length)return {task:'Patrol complete',routeOnly:true,deadline:home}
     return {task:'Free patrol · Return at will',routeOnly:true,deadline:home,
       optionalTargets:(hunt.length===1?'Optional target · ':'Optional targets · ')+hunt.join(' or ')}

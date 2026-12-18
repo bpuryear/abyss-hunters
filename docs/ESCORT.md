@@ -120,3 +120,29 @@ Run `node tools/incoming-film.mjs` with Playwright FFmpeg installed for [a later
 [Pass clip](evidence/incoming-watch/pass.mp4) · [Damage clip](evidence/incoming-watch/hit.mp4) · [Miss in Watch](evidence/incoming-watch/pass-watch.jpg) · [Impact in Watch](evidence/incoming-watch/hit-watch.jpg). Clips are excerpts transcoded to H.264 at 12 fps, without changing playback speed. The pass can be hard to see against dark water. The effect and damage sites are separate, so exact contact with the damaged compartment remains unverified.
 
 A fresh Astra reader understood both clocks, the manual helm and the missed attack. They questioned whether the order was accepted when comparing the decision and outcome frames. The [immediate acknowledgement](evidence/incoming-watch/chart-pointer-evade-ordered.jpg) replaces the action. They also wanted a direction on the chart. The crew currently has no public bearing. Roadmap review, audible listening, native timing, human comprehension, and the wider service and second departure comparison remain open.
+
+## Service and the next sailing
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#223](https://github.com/bpuryear/abyss-hunters/issues/223) · [#5](https://github.com/bpuryear/abyss-hunters/issues/5) · [#6](https://github.com/bpuryear/abyss-hunters/issues/6)
+
+Reid, Intercept Kelda, seed 7. Request Sonar at departure and select Kelda at 00:12. In each branch order the return at 02:30. All three return through East on 18 June at 06:15:15 UTC. Fjord independently reaches the pilot station at 06:09:19 UTC. The next departure is scheduled for 19 June at 06:00 UTC.
+
+| First patrol | Confirmed | Service | Stores and second patrol |
+| --- | ---: | --- | --- |
+| [No launch](evidence/faslane-service/1440-no-fire-port.jpg) | 0 t | 2 h | [Six torpedoes. Intercept remains open.](evidence/faslane-service/1440-no-fire-orders.jpg) |
+| [Single at 00:16, drive patch at 01:46](evidence/faslane-service/1440-damaged-port.jpg) | 0 t | 3 h | [Five torpedoes. Kelda survives in repair.](evidence/faslane-service/1440-damaged-orders.jpg) |
+| [Singles at 00:16 and 00:56](evidence/faslane-service/1440-sunk-port.jpg) | 8,400 t | 2 h | [Four torpedoes. Kelda is removed as a confirmed loss.](evidence/faslane-service/1440-sunk-orders.jpg) |
+
+Faslane inspects the boat for two hours. The existing yard rates are 30 minutes per hull point and one hour per replacement repair kit. This fictional schedule adds three hours per outstanding module damage level and two hours for a spent VLS reload. Ordinary torpedoes carry over and the single Heavy upgrade stays spent. Service finishing after the scheduled departure moves the sailing later and reduces the available patrol time. The operation closes at 06:00 UTC on 20 June. No replacement is created for an absent enemy. A damaged vessel misses the second patrol without receiving sinking credit.
+
+The new second journal includes the replay-derived service record in its checksum. The file still contains input journals only. A second patrol saved against a damaged return fails validation against the clean return even with the same captain, seed, departure time and list of confirmed losses. Older first patrols through journal 109 retain the previous stores rules.
+
+### Reproduce the comparison
+
+Run `node --test faslane-service.test.js war-save.test.js war-journal.test.js sighting.test.js` for reload, separate Free patrol credit and a launch against Petrel on the second patrol. The delayed sailing and operation cutoff are isolated calendar tests. The matched browser runs have ample overnight time. Free patrol is the optional-target control. A separate hostile outside a named assignment remains untested.
+
+Run `npm run offline` then `node tools/faslane-service.mjs` for the [desktop results](evidence/faslane-service/report.json). Each replay starts one second before docking. Pointer at 1440×900 120% and keyboard at 1920×1080 100% both reach Hunt Petrel and reload at 00:00. Earlier orders are simulated. For the [recording](evidence/faslane-service/return.mp4) run with `--film` and Playwright FFmpeg in a separate OUT directory. The recording covers the damaged branch on Linux Chromium, muted with reduced motion.
+
+An independent Astra reader correctly distinguished a damaged ship from a confirmed loss, but found “this patrol” ambiguous. The revised report names 19 June and separates the yard completion time from scheduled departure. A fresh reader identified both times, stores and available orders. They still questioned the reason for waiting overnight and whether Fjord affects orders. The sailing slot is fixed and the dated convoy report is independent. No human or native M2 conclusion.
+
+Separate controls on the same offline build used `node tools/war-return.mjs` for [Clarke](evidence/faslane-service/clarke.json) and `node tools/free-return.mjs` for [Park](evidence/faslane-service/park.json). Clarke retains five torpedoes with Heavy spent after Petrel sinks. Park retains both contacts. `node tools/operation-report.mjs` checks [all four terminal runs](evidence/faslane-service/operation.json) at both resolutions, including a [quiet operation](evidence/faslane-service/1920-quiet-report.jpg) and [11,600 t across two patrols](evidence/faslane-service/1920-victory-report.jpg). The second report survives reload and offers no third patrol.

@@ -76,7 +76,7 @@ test('a new sweep after an old return carries the loss and the spent Heavy round
   assert.equal(report.heavySpent,true)
   const sweep=startCareerPatrol('sweep',true,port.career.seed,false,false,false,false,report.sunk,report.heavySpent)
   const next=save(port,{state:sweep,inputs:[[0,'ocean207-2',0,'manual']]})
-  assert.deepEqual(next.journal.map(row=>JSON.parse(row.log)[0]),[103,109])
+  assert.deepEqual(next.journal.map(row=>JSON.parse(row.log)[0]),[103,110])
   assert.deepEqual(next.reports,[report])
   for(const s of [sweep,next.replay.state]){
     assert.ok(!s.contacts.some(v=>v.id==='C05'))

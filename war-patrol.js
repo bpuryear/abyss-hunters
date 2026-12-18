@@ -1,4 +1,4 @@
-import {campaignStamp} from './captain-calendar.js'
+import {campaignStamp,nextMorning,readyAt} from './captain-calendar.js'
 
 // Fictional displacement figures for these two naval contacts, in tonnes.
 // Reports are derived from the simulated engagement, never from saved totals.
@@ -14,8 +14,23 @@ export const warOrders={
 }
 export function availableOrders(sunk,first){
   const follow=first?.exit&&first.sighting?.id==='C05'
-  return ['wolf',follow?'pursuit':'raider','sweep'].filter(key=>!sunk.includes(warOrders[key].id))
+  const unavailable=sunk.concat(first?.service?.repairs??[])
+  return ['wolf',follow?'pursuit':'raider','sweep'].filter(key=>!unavailable.includes(warOrders[key].id))
 }
+// Fictional overnight service. Use the yard's existing hull and kit rates.
+// Ordinary torpedoes and Heavy are campaign stores. VLS has its own reload.
+function servicePlan(s,damaged,sunk){
+  const b=s.battle,c=b.career
+  if(c.second||c.legacyStores||!Object.hasOwn(b,'incoming')||s.result!=='win')return
+  const kits=2-s.repairs,points=100-s.hull
+  const faults=b.own.drive+b.own.helm+b.own.trim
+  const seconds=readyAt({time:7200,yard:{kits,points}})+faults*10800+(b.vlsSpent?7200:0)
+  const delay=Math.max(0,s.time+seconds-nextMorning)
+  return {ammo:b.ammo,stock:[...b.wake.stock],card:b.wake.card,kits,points,faults,
+    reload:!!b.vlsSpent,seconds,delay,repairs:[...damaged],sunk:[...sunk],heavy:c.heavySpent,
+    mission:c.mission,returnAt:s.time,arrived:b.convoy.arrivedAt??null}
+}
+
 export function warReport(s){
   const sunk=[],damaged=[]
   for(const v of s.contacts){
@@ -26,10 +41,11 @@ export function warReport(s){
   // The journal owns the return position. Never derive it from the next assignment.
   const chart={region:s.battle.relief164,index:s.battle.index,x:s.goal.x,y:s.goal.y}
   const sighting=s.battle.career.sighting
-  return {chart,...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
+  const service=servicePlan(s,damaged,sunk)
+  return {chart,...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
-export const tourOver=reports=>reports.length===2||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
+export const tourOver=reports=>reports.length===2||reports[0]?.service?.delay>=nextMorning||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
 
 export function warInventory(b){
   return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · Heavy upgrade ${b.career.heavySpent?'spent':'available'}`

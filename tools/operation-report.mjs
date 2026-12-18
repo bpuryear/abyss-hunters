@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {startCareerPatrol} from '../captain-patrol.js'
+import {startWarPatrol} from '../captain-patrol.js'
 import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
 import {tourOver,displacement} from '../war-patrol.js'
 import {order,step} from '../sim.js'
@@ -23,8 +23,7 @@ function checkpoint(quiet){
   let raw=null
   const storage={getItem:()=>raw,setItem:(_,value)=>raw=value}
   function sail(mission,prior){
-    const s=startCareerPatrol(mission,!!prior,career.seed,false,false,false,false,
-      prior?.reports[0].sunk||[],!!prior?.reports[0].heavySpent)
+    const s=startWarPatrol(prior??{career,reports:[]},mission)
     const inputs=[[0,'ocean207-2',0,'manual']]
     function issue(key,value=null){
       record(inputs,s,key,value)

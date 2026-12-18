@@ -1,0 +1,139 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
+import {saveWar,loadCaptain} from './captain-save.js'
+import {availableOrders,warReport} from './war-patrol.js'
+import {campaignStamp} from './captain-calendar.js'
+import {record} from './single-check.js'
+import {order,step} from './sim.js'
+import {respond} from './combat-watch.js'
+
+const career={version:2,name:'Clarke',seed:7}
+
+function patrol(s){
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    record(inputs,s,key,value)
+    if(key==='select')s.battle.selected=value
+    else assert.notEqual(order(s,key,value),false,key)
+  }
+  function wait(n){
+    while(n-- > 0&&!s.result){
+      step(s)
+      if(!s.result)respond(s)
+    }
+  }
+  function engage(id,shots){
+    for(let i=0;i<4&&!s.battle.seen164[id];i++){
+      issue('survey','Sonar')
+      wait(12)
+    }
+    assert.ok(s.battle.seen164[id])
+    issue('select',id)
+    for(let i=0;i<shots;i++){
+      issue('prepare','single')
+      wait(4)
+      issue('fire')
+      wait(36)
+    }
+  }
+  return {inputs,issue,wait,engage}
+}
+
+function returnToPort(shots,mission='raider'){
+  let raw=null
+  const storage={getItem:()=>raw,setItem:(_,data)=>raw=data}
+  const s=startCareerPatrol(mission,false,career.seed)
+  const {inputs,issue,wait,engage}=patrol(s)
+  engage('C05',shots)
+  if(shots===1){
+    wait(54)
+    issue('patch')
+    respond(s)
+  }
+  // Match the return order across runs to isolate the cost of service.
+  wait(150-s.time)
+  issue('guide')
+  wait(2000)
+  assert.equal(s.result,'win')
+  assert.equal(campaignStamp(s),'18 June · 06:15:15 UTC')
+  assert.equal(s.battle.convoy.arrivedAt,559)
+  assert.ok(saveWar(career,[],s,inputs,null,storage).ok)
+  const port=loadCaptain(storage)
+  assert.deepEqual(port.reports,[warReport(s)])
+  const [report]=port.reports
+  assert.deepEqual(report.damaged,shots===1?['C05']:[])
+  assert.deepEqual(report.sunk,shots===2?['C05']:[])
+  assert.equal(report.service.ammo,6-shots)
+  assert.equal(report.service.kits,shots===1?1:0)
+  assert.deepEqual(report.service.repairs,report.damaged)
+  assert.equal(report.service.seconds,shots===1?10800:7200)
+  assert.equal(report.service.arrived,559)
+  assert.deepEqual(availableOrders(report.sunk,report),shots?['wolf','sweep']:['wolf','raider','sweep'])
+  return {storage,port}
+}
+
+for(const [mission,shots] of [['raider',0],['raider',1],['raider',2],['sweep',2]]){
+  test(`Hunt Petrel resumes with the right stores and contacts after ${mission} (shots at Kelda: ${shots})`,()=>{
+    const {port,storage}=returnToPort(shots,mission)
+    if(shots)assert.throws(()=>startWarPatrol(port,'raider'),/Orders unavailable/)
+    const s=startWarPatrol(port,'wolf')
+    assert.equal(campaignStamp(s),'19 June · 06:00:00 UTC')
+    assert.deepEqual(s.battle.career.service,port.reports[0].service)
+    assert.equal(s.battle.ammo,6-shots)
+    assert.deepEqual(s.battle.wake.stock,port.reports[0].service.stock)
+    assert.equal(s.repairs,2)
+    assert.equal(s.contacts.some(v=>v.id==='C05'),shots===0)
+    const {inputs,engage}=patrol(s)
+    engage('C04',1)
+    assert.equal(s.battle.ammo,5-shots)
+    assert.ok(saveWar(career,port.journal,s,inputs,port.raw,storage).ok)
+    const next=loadCaptain(storage)
+    assert.deepEqual(next.reports,port.reports)
+    assert.deepEqual(next.replay.state,s)
+  })
+}
+
+test('a second journal from a damaged return cannot follow a clean return with the same sunk list',()=>{
+  const {port,storage}=returnToPort(0)
+  const damaged=returnToPort(1).port
+  const s=startWarPatrol(damaged,'wolf')
+  const {inputs,wait}=patrol(s)
+  wait(12)
+  assert.equal(saveWar(career,port.journal,s,inputs,port.raw,storage).reason,'invalid')
+  assert.equal(storage.getItem(),port.raw)
+})
+
+test('yard overrun reduces time at sea, preserving elapsed zero and the dated deadline',()=>{
+  // Isolate service arithmetic from the end-of-patrol simulation.
+  const s=startCareerPatrol('sweep')
+  s.result='win'
+  s.time=23*3600
+  s.hull=98
+  s.battle.own.drive=1
+  s.battle.vlsSpent=true
+  const first=warReport(s)
+  assert.equal(first.service.seconds,8*3600)
+  assert.equal(first.service.delay,7*3600)
+  const next=startWarPatrol({career,reports:[first]},'wolf')
+  assert.equal(next.time,0)
+  assert.equal(next.deadline,17*3600)
+  assert.equal(campaignStamp(next),'19 June · 13:00:00 UTC')
+  assert.ok(!next.battle.vlsSpent)
+  assert.equal(next.battle.own.drive,0)
+  next.time=next.deadline
+  assert.equal(campaignStamp(next),'20 June · 06:00:00 UTC')
+  s.hull=45
+  assert.throws(()=>startWarPatrol({career,reports:[warReport(s)]},'wolf'))
+})
+
+test('an archived 109 mid-hunt save remains byte identical before service',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  let raw=(await readFile(new URL('./docs/evidence/incoming-watch/evade-after.json',import.meta.url),'utf8')).trim()
+  const storage={getItem:()=>raw,setItem:(_,v)=>raw=v}
+  const slot=loadCaptain(storage)
+  assert.equal(slot.replay.state.battle.incoming.phase,'miss')
+  const prior=raw
+  assert.ok(saveWar(slot.career,[],slot.replay.state,slot.replay.inputs,raw,storage).ok)
+  assert.equal(raw,prior)
+})
