@@ -4,6 +4,7 @@
 // LIVE_BOFORS=1 MODEL=lst checks Keep angle in motion instead of save/reload.
 // LIVE_RAILS=1 MODEL=kidd follows both arms through a reversal.
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
+// LIVE_RAILS=1 MODEL=leahy or longbeach also accepts SECOND=1 for station two.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -84,8 +85,10 @@ if(escort){
 }else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?10:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
-const rails=cat||mk26||dart
-const launcher=dart?'seadart':cat?'seacat':'mk26'
+const ten=['leahy','belknap','longbeach'].includes(model)&&!parent
+const paired=ten&&model!=='belknap'
+const rails=cat||mk26||dart||ten
+const launcher=ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
 const live=process.env.LIVE_BOFORS==='1'||railRun
@@ -193,7 +196,7 @@ async function patrol(){
             window.ship.station=stations.indexOf(nearest)
             // A tall pedestal places the pivot above center. Measure the full
             // assembly whenever its pivot projects inside the view circle.
-            const radius=model==="bristol"?1:.25
+            const radius=['bristol','belknap','leahy','longbeach'].includes(model)?1:.25
             if(rails?offset(nearest)<radius:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
@@ -268,7 +271,7 @@ async function patrol(){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -304,12 +307,15 @@ async function patrol(){
   assert.equal(await p.locator('#orbit #mk26Angle[value=mk26]:not([hidden])').count(),Number(mk26))
   assert.equal(await p.locator('#orbit #seacatAngle[value=seacat]:not([hidden])').count(),Number(cat))
   assert.equal(await p.locator('#orbit #seadartAngle[value=seadart]:not([hidden])').count(),Number(dart))
+  assert.equal(await p.locator('#orbit #mk10Angle[value=mk10]:not([hidden])').count(),Number(ten))
+  assert.equal(await p.locator('#orbit #mk10bAngle[value=mk10b]:not([hidden])').count(),Number(paired))
   async function checkRails(name){
-    await p.selectOption('#orbit',launcher)
+    const second=name.startsWith('mk10b')
+    await p.selectOption('#orbit',second?'mk10b':launcher)
     const view=await frame(name)
     console.log(name,'station',view.station,'bounds',view.bounds)
     assert.deepEqual(view.mounts,moving.mounts)
-    assert.equal(view.station,model==='virginia'?0:1)
+    assert.equal(view.station,second?1:ten||model==='virginia'?0:1)
     const [left,right,bottom,top]=view.bounds
     assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,launcher+' framing')
     assert.ok(right-left>.25,launcher+' close-up')
@@ -333,7 +339,9 @@ async function patrol(){
     return view
   }
   if(railRun){
-    const first=await checkRails(launcher)
+    const second=process.env.SECOND==='1'
+    if(second)assert.ok(paired)
+    const first=await checkRails(second?'mk10b':launcher)
     await use('[data-act=keepPhoto]')
     await tick()
     await use('[data-act=pause]')
@@ -441,6 +449,7 @@ async function patrol(){
   }
   if(rails){
     await checkRails(launcher)
+    if(paired)await checkRails('mk10b')
     await use('[data-act=switchBoat]')
     assert.equal(await p.locator('#'+launcher+'Angle:not([hidden])').count(),0)
     assert.equal(await p.inputValue('#orbit'),'quarter')

@@ -91,6 +91,7 @@ def finish_ship(draw,z):
     back=base.name=='belknap'
     # Different dwell times keep the two ends from sweeping in lockstep.
     paths=[
+        [(0,0,0),(3,23,14),(4,23,14),(8,-14,19),(9,-14,19),(12,0,0)] if back else
         [(0,0,0),(3,23,14),(5,23,14),(9,-18,7),(12,0,0)],
         [(0,0,0),(1,0,0),(4,-19,11),(7,-19,11),(10,17,5),(12,0,0)] if back else
         [(0,0,0),(2,-12,6),(4,-12,6),(8,24,21),(9,24,21),(12,0,0)],

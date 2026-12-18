@@ -2239,6 +2239,10 @@ function photoSubject(){
   $('boforsAngle').hidden=!bofors
   const available=local&&(waveTwo.includes(unit)||lamp||bofors)
   $('detailAngle').hidden=!available
+  const mk10=available&&render.hasMk10(unit)
+  $('mk10Angle').hidden=!mk10
+  const mk10b=available&&render.hasMk10b(unit)
+  $('mk10bAngle').hidden=!mk10b
   const rails=available&&render.hasMk26(unit)
   $('mk26Angle').hidden=!rails
   const launcher=available&&render.hasSparrow(unit)
@@ -2252,6 +2256,7 @@ function photoSubject(){
   const twin=available&&render.hasAK725(unit)
   $('twinAngle').hidden=!twin
   if((!available&&$('orbit').value==='detail')||
+     (!mk10&&$('orbit').value==='mk10')||(!mk10b&&$('orbit').value==='mk10b')||
      (!rails&&$('orbit').value==='mk26')||
      (!seacat&&$('orbit').value==='seacat')||
      (!seadart&&$('orbit').value==='seadart')||
@@ -2309,7 +2314,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'||pose==='mk26'||pose==='sparrow'||pose==='seacat'||pose==='seadart'||pose==='ak630'||pose==='ak725'||pose==='lamp'||pose==='bofors'?vesselFor(s.battle?.c,focusId):null)
+    pose==='detail'||pose==='mk10'||pose==='mk10b'||pose==='mk26'||pose==='sparrow'||pose==='seacat'||pose==='seadart'||pose==='ak630'||pose==='ak725'||pose==='lamp'||pose==='bofors'?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){
