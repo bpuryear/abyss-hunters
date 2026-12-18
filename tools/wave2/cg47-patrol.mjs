@@ -6,7 +6,7 @@
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
 // LIVE_RAILS=1 MODEL=adams or knox accepts STATION=mk42 or (Adams only) mk42b.
-// LIVE_RAILS=1 accepts STATION=volna, volnab, ak726 or ak726b where fitted.
+// LIVE_RAILS=1 accepts STATION=shtorm, shtormb, volna, volnab, ak726 or ak726b where fitted.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -92,6 +92,8 @@ const single=['brooke','california'].includes(model)&&!parent
 const steam=['adams','knox'].includes(model)&&!parent
 const gunView=name=>steam&&name.startsWith('mk42')
 const eastern=!parent&&({
+  kresta2:{shtorm:0,shtormb:1},
+  kiev:{shtorm:1,shtormb:2,ak726:0,ak726b:3},
   kresta1:{volna:0,volnab:1},kynda:{volna:2,ak726:3,ak726b:4},
   kashin:{volna:1,volnab:2,ak726:0,ak726b:3},petya:{ak726:0,ak726b:1}
 })[model]
@@ -202,12 +204,14 @@ async function patrol(){
               point.applyMatrix4(m.matrixWorld).project(camera)
               return Math.abs(point.z)<1?Math.hypot(point.x,point.y):Infinity
             }
-            const metric=rails?offset:distance
+            // A distant mount on Kiev can project onto the centreline
+            // behind the selected one. Compare only local deck stations.
+            const metric=rails?part=>distance(part)<25?offset(part):Infinity:distance
             const nearest=stations.reduce((a,b)=>metric(a)<metric(b)?a:b)
             window.ship.station=stations.indexOf(nearest)
             // A tall pedestal places the pivot above center. Measure the full
             // assembly whenever its pivot projects inside the view circle.
-            const radius=['bristol','belknap','leahy','longbeach','brooke','california','adams','knox','kynda','kresta1','kashin','petya'].includes(model)?1:.25
+            const radius=['bristol','belknap','leahy','longbeach','brooke','california','adams','knox','kynda','kresta1','kresta2','kiev','kashin','petya'].includes(model)?1:.25
             if(rails?offset(nearest)<radius:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
@@ -326,7 +330,7 @@ async function patrol(){
     const option=p.locator('#orbit #'+key+'Angle[value='+key+']:not([hidden])')
     assert.equal(await option.count(),Number(steam&&(key!=='mk42b'||model==='adams')))
   }
-  for(const view of ['volna','volnab','ak726','ak726b']){
+  for(const view of ['shtorm','shtormb','volna','volnab','ak726','ak726b']){
     const option=p.locator('#orbit #'+view+'Angle[value='+view+']:not([hidden])')
     assert.equal(await option.count(),Number(easternPose(view)))
   }

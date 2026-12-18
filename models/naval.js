@@ -19,6 +19,8 @@ export function mk10bMount(unit){
 // Use the packed train and elevation groups directly. Both Kynda twins
 // face aft on separate decks, the other two ships have opposing pairs.
 const sovietViews={
+  kresta2:{shtorm:0,shtormb:1},
+  kiev:{shtorm:1,shtormb:2,ak726:0,ak726b:3},
   kresta1:{volna:0,volnab:1},
   kynda:{volna:2,ak726:3,ak726b:4},
   kashin:{volna:1,volnab:2,ak726:0,ak726b:3},
@@ -195,7 +197,7 @@ export function navalModel(unit){
   const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
   // These six hulls end with the mount groups and their pedestals.
-  // On Groznyy the moving scanner follows the last battery. It uses
+  // On Groznyy and Kiev the moving scanner follows the last battery. It uses
   // the same finish so paint stays attached as the aerial turns.
   const enamel=!!steamMount(unit)||Object.hasOwn(sovietViews,unit.model)
   if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]

@@ -239,6 +239,5 @@ base.empty_volna='--empty-volna' in selected
 if base.empty_volna:selected.remove('--empty-volna')
 for draw,length in [(leander,113.4),(type21,117),(bristol,154.5),(kashin,144),(grisha,71.2),(petya,81.8)]:
     if selected and draw.__name__ not in selected:continue
-    base.escort_726=draw.__name__ in ('kashin','petya')
     begin(draw.__name__,length)
     draw()
