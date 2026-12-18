@@ -16,10 +16,11 @@ const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const origin='http://localhost',url=origin+'/play'
 const baseline=process.argv.includes('--baseline')
+const flightControl=process.argv.includes('--flight-control')
 const desktop=process.argv.includes('--desktop')
 const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
 const options={scale:desktop?100:120,muted:true,reduceMotion:true,quality:'high'}
-const report={sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
+const report={flightControl,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 async function play(browser,choice){
   const run={choice,views:[]}
@@ -101,6 +102,8 @@ async function play(browser,choice){
     const outward=await sample('outward','event')
     assert.match(outward.crew,/Incoming torpedo · Sable/i)
     assert.ok(await p.isVisible(escape))
+    const flightButton='#crewCall [data-act=viewFlight]'
+    assert.ok(!await p.isVisible(flightButton))
     await p.keyboard.press('Home')
     if(evade){
       await use(escape)
@@ -124,6 +127,14 @@ async function play(browser,choice){
     const outcome=await sample('outcome','own')
     assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
     assert.equal(await p.isVisible('#crewCall [data-act=patch]'),!evade)
+    run.canObserve=await p.isVisible(flightButton)
+    if(!baseline){
+      assert.equal(run.canObserve,evade&&!flightControl)
+      if(run.canObserve){
+        assert.match(outcome.crew,/Routine helicopter passage/)
+        assert.match(outcome.crew,/40s left/)
+      }
+    }
     await p.keyboard.press('Escape')
     if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
@@ -180,8 +191,61 @@ async function play(browser,choice){
       assert.match(run.hint,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
       if(evade)assert.match(run.hint,/Evade blocks Sable’s launches · 40s left/)
     }
+    if(run.canObserve){
+      run.panels=[]
+      for(const [button,close] of [['#ownWeapons','#ownWeapons'],['#contactToggle','#deskClose']]){
+        await use(button)
+        const reachable=await p.locator(flightButton).evaluate(el=>{
+          const r=el.getBoundingClientRect()
+          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })
+        await shot(button.slice(1))
+        assert.ok(reachable,button)
+        run.panels.push(button)
+        await use(close)
+      }
+    }
+    if(run.canObserve&&process.argv.includes('--switches')){
+      await use(flightButton)
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await p.clock.fastForward(100)
+      run.flight=await p.innerText('#watch')
+      assert.match(run.flight,/Observing · Helicopter/i)
+      assert.match(await p.innerText('#helm .helmIdentity'),/Sable · Manual/i)
+      assert.equal(await p.innerText('#clock'),'02:34')
+      assert.equal(await p.innerText('#wakeTitle'),'Your torpedo · Petrel')
+      await shot('flight')
+      await p.keyboard.press('Home')
+      assert.match(await p.innerText('#watch'),/Your boat · Sable/i)
+      await p.keyboard.press('v')
+      await p.waitForSelector('#map:visible')
+      assert.equal(await journal(),saved)
+    }
     // Run the long interval on chart, then rejoin the same round just before impact.
+    if(run.canObserve){
+      await advance(179)
+      assert.ok(await p.isVisible(flightButton))
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.locator(flightButton).focus()
+      await p.clock.fastForward(1000)
+      step(s)
+      respond(s)
+      assert.equal(await p.innerText('#clock'),'03:00')
+      run.beforeDeparture=await p.evaluate(()=>document.activeElement.dataset.act)
+      assert.equal(run.beforeDeparture,'viewFlight')
+      await p.clock.fastForward(1000)
+      step(s)
+      respond(s)
+      run.afterDeparture=await p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act||document.activeElement.tagName)
+      assert.equal(run.afterDeparture,'ownSystems')
+    }
     await advance(182)
+    assert.ok(!await p.isVisible(flightButton))
+    if(run.canObserve){
+      run.departure=await p.innerText('#crewCall')
+      assert.match(run.departure,/Helicopter departed/)
+      assert.match(run.departure,/12s left/)
+    }
     await p.keyboard.press('w')
     await p.waitForSelector('#game.exterior #sea:visible')
     await sample('resumed','event')

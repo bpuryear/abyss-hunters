@@ -90,3 +90,59 @@ for(const choice of [null,'declinePatch','patch']){
     }
   })
 }
+
+test('Evade keeps the helm and flight separate until the miss, then exposes the flight through departure',()=>{
+  const s=startCareerPatrol('wolf',false,7)
+  const ui={},get=id=>ui[id]??={}
+  function until(time,notice){
+    while(s.time<time&&!s.result){
+      step(s)
+      respond(s)
+    }
+    assert.equal(s.time,time)
+    const before=structuredClone(s)
+    updateCrew(s,forecast(s),get,get,notice)
+    assert.deepEqual(s,before)
+  }
+  while(!s.battle.seen164.C04){
+    assert.ok(s.time<48)
+    assert.ok(order(s,'survey','Sonar'))
+    until(s.time+12)
+  }
+  s.battle.selected='C04'
+  assert.ok(order(s,'prepare','single'))
+  until(s.time+4)
+  assert.ok(order(s,'fire'))
+  until(149)
+  assert.equal(ui.evade.hidden,false)
+  assert.ok(ui.viewFlight.hidden)
+  assert.ok(order(s,'evade'))
+  until(153)
+  assert.ok(ui.viewFlight.hidden)
+  assert.doesNotMatch(ui.crewTask.textContent,/missed/)
+  until(154,'Patch notice')
+  assert.match(ui.crewTask.textContent,/Torpedo missed Sable/)
+  assert.match(ui.crewCost.textContent,/40s left/)
+  assert.match(ui.crewReceipt.textContent,/Routine helicopter passage.*Patch notice/)
+  assert.equal(ui.viewFlight.hidden,false)
+  assert.ok(ui.evade.hidden&&ui.breakOff.hidden)
+  // Presentation-only variant. This seed's actual flight is routine.
+  const hunt=structuredClone(s)
+  hunt.battle.flight.phase='hunt'
+  updateCrew(hunt,forecast(hunt),get,get)
+  assert.match(ui.crewTask.textContent,/Helicopter hunting/)
+  assert.equal(ui.breakOff.hidden,false)
+  assert.ok(ui.evade.hidden)
+  assert.match(ui.crewReceipt.textContent,/Torpedo missed Sable.*40s left/)
+  until(180)
+  assert.equal(ui.viewFlight.hidden,false)
+  assert.doesNotMatch(ui.crewReceipt.textContent,/departed|Patch notice/)
+  until(181)
+  assert.ok(ui.viewFlight.hidden)
+  assert.match(ui.crewReceipt.textContent,/Helicopter departed/)
+  until(189)
+  assert.ok(ui.crewReceipt.hidden)
+  assert.match(ui.crewCost.textContent,/5s left/)
+  until(194)
+  assert.ok(ui.crewCall.hidden)
+})

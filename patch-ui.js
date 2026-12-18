@@ -25,11 +25,20 @@ export function updateCrew(s,projection,$,act,notice){
   const p=s.battle.patch,offer=patchOffer(s)
   const flight=flightCall(s)
   const incoming=incomingCall(s)
-  const call=incoming?.[2]?incoming:escortCall(s)??incoming??flight
+  let call=incoming?.[2]?incoming:escortCall(s)??incoming??flight
+  let secondary
+  // After a miss, the launch hold can outlast the entire flight.
+  // Keep both reports visible and give a live decision first place.
+  if(incoming&&flight&&call===incoming&&s.battle.incoming.phase==='miss'){
+    secondary=flight
+    if(flight[2]){
+      call=flight
+      secondary=incoming
+    }
+  }
   const evade=act('evade')
   const view=act('viewIncoming')
   const observe=act('viewFlight')
-  observe.hidden=view.hidden=evade.hidden=true
   const leave=act('breakOff')
   const receipt=$('crewReceipt')
   receipt.hidden=true
@@ -41,16 +50,17 @@ export function updateCrew(s,projection,$,act,notice){
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
     $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
-    if(notice){
+    if(notice||secondary){
       receipt.hidden=false
-      receipt.textContent=notice
+      receipt.textContent=[secondary&&secondary.slice(0,2).join(' · '),notice].filter(Boolean).join(' · ')
     }
-    observe.hidden=call!==flight||!canViewFlight(s)
+    observe.hidden=(call!==flight&&secondary!==flight)||!canViewFlight(s)
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
     evade.hidden=call!==incoming||!call[2]
     leave.hidden=call===incoming||!call[2]
     return
   }
+  observe.hidden=view.hidden=evade.hidden=true
   leave.hidden=true
   const show=offer||p?.remaining||s.time-p?.finished<6||notice
   $('crewCall').hidden=!show
