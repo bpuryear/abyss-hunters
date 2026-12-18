@@ -43,3 +43,32 @@ do
   MODEL=$ship node tools/wave2/cg47-patrol.mjs dist/Abyss.html "results/$ship"
 done
 ```
+
+## Follow-up after the Mk 26 refit
+
+The denser rails in #453 increased CPU work on every moving frame. This pass changes how the animator packs rotated normals. Twice a finite Int16 rotation component fits comfortably in a signed 32-bit integer. Flooring in half units, adding one and shifting right gives the nearest integer with ties toward positive infinity. For instance, −1.5 becomes −1. A final comparison saturates the value before storage. Adding 0.5 directly to the original value loses precision just below a half step. The regression test includes that case.
+
+In an initial six-ship trial, using Math.round cost over twice the original CPU time. Keeping Math.min and Math.max with the new rounding helped Node but was slightly slower in Chromium on Virginia and Ticonderoga. Explicit bounds checks helped in both runtimes. [Final paired results](evidence/deck-motion/cycles.json) show median elapsed milliseconds per 720 pose calls, separately warmed and run without other build jobs. Each pair uses the same packed ship, two warm-up loops each, then four loops each in ABBA and BAAB order.
+
+| Ship | Chromium 156 ms | Saved | Node 24 ms | Saved |
+| --- | ---: | ---: | ---: | ---: |
+| kidd | 74.80 → 60.30 | 19.4% | 69.19 → 56.59 | 18.2% |
+| kirov | 87.05 → 72.30 | 16.9% | 88.25 → 71.86 | 18.6% |
+| essex | 545.90 → 424.75 | 22.2% | 539.41 → 413.50 | 23.3% |
+| virginia | 86.10 → 70.05 | 18.6% | 79.20 → 61.48 | 22.4% |
+| ticonderoga | 42.80 → 35.85 | 16.2% | 61.17 → 42.96 | 29.8% |
+| forrestal | 47.70 → 39.75 | 16.7% | 49.11 → 39.13 | 20.3% |
+
+In Chromium the largest saving was on Essex, about 0.17 ms per sampled call. These short CPU trials exclude drawing and uploads. They cannot predict patrol FPS or native GPU time. The run with concurrent build jobs had substantially wider timing variation.
+
+The original and revised attributes agreed byte for byte on 39 ships through 28,080 regular updates and 3,276 additional stress samples. Both requested 11,351,776,320 bytes across 53,724 regular upload ranges. Kidd's 00:03 Mk 26 and Quarter captures and the patrol log matched the parent exactly on SwiftShader. The build and 383 focused checks passed. The art suite passed 2,192 of 2,193 with the existing Moss East hold estimate failure.
+
+Run in a clean worktree. For the browser pass use the console from the bundled page.
+
+```bash
+git show b1e5c0cb:models/deck-batteries.js > models/control.mjs
+node tools/wave2/deck-traffic.mjs models/control.mjs
+node tools/wave2/deck-cycles.mjs
+npx --no-install esbuild tools/wave2/deck-cycles.mjs --bundle --minify --outfile=cycles.js
+echo '<script src="cycles.js"></script>' > cycles.html
+```
