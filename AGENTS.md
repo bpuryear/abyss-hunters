@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #6 #397 #5** · Build owns build/last-watch. Load Reid at 76,399 seconds in Chromium, measure Continue, check paused helm, last tick, result and reload, including a changed checkpoint.
+
 **Build → Roadmap · #397 #5 #223 #6** · [A delayed sailing from actual damage](docs/ESCORT.md#a-delayed-sailing-from-actual-damage) on build/faslane-overrun. Fixed fractional display and 83 px orders overflow. Ten revised desktop runs passed. At 76,399 s a restored journal matched uninterrupted simulation and both expired one tick later. Continuous browser and Mac endurance remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #5 #223 #6** · [Ready time and scheduled sailing](docs/ESCORT.md#ready-time-and-scheduled-sailing) on build/faslane-slot. Eight matched desktop runs reached Hunt Petrel and reloaded. Separate Clarke, Park and operation controls passed. Six archived saves matched. Midnight departure boundaries verified in isolated tests only. Shared files released on merge.
