@@ -49,21 +49,22 @@ function orderTrack(s,prep,target,hold,canLaunch){
 }
 
 // Continue and Weapons must agree even while inspecting a different report.
-function launchState(s,v){
+function launchState(s,v,scoping){
   const prep=s.battle.prepared,hold=launchHold(s)
   const ready=prep&&prep.readyAt<=s.time
   const same=prep&&prep.id===v?.id
-  return {hold,ready,same,canLaunch:!!(ready&&same&&!hold&&available(s,v,prep.kind))}
+  const restricted=scoping&&prep?.kind==='vls'
+  return {hold,ready,same,restricted,canLaunch:!!(ready&&same&&!hold&&!restricted&&available(s,v,prep.kind))}
 }
 
-export function preparedSummary(s,horizon=0){
+export function preparedSummary(s,horizon=0,scoping=false){
   const b=s.battle,prep=b.prepared
   if(!prep||!b.seen164?.[prep.id])return ''
-  const {hold,ready,same,canLaunch}=launchState(s,s.contacts.find(v=>v.id===b.selected))
+  const {hold,ready,same,canLaunch,restricted}=launchState(s,s.contacts.find(v=>v.id===b.selected),scoping)
   const target=targets[prep.id].name
   const round=weaponName(prep.kind)
   const state=!ready?'Preparing · '+(prep.readyAt-s.time)+' s left':
-    canLaunch?'Ready to launch':!same&&!hold?'Loaded · Reselect to launch':'Loaded · Launch suspended'
+    restricted&&!hold?'Loaded · Review only':canLaunch?'Ready to launch':!same&&!hold?'Loaded · Reselect to launch':'Loaded · Launch suspended'
   const left=b.reportUntil?.[prep.id]-s.time
   const expiry=left>0&&left<=Math.max(hold,horizon,2*updateSeconds)?' · Track expires in '+left+' s':''
   return round+' · Target '+target+' · '+state+expiry
@@ -86,7 +87,7 @@ function lastImpact(s){
 
 // Use the crew's published warning and the order's own report, even when
 // the captain has another contact selected. Evade never fires a loaded tube.
-export function battleAdvice(s){
+export function battleAdvice(s,scoping=false,scopeKey='F'){
   const b=s.battle
   const {call,secondary,incoming,flight,escort}=crewCalls(s)
   const lines=[]
@@ -131,7 +132,7 @@ export function battleAdvice(s){
     return {alert,lines}
   }
   const horizon=!offer&&incoming?.[2]?evadeSeconds:launchHold(s)
-  const summary=preparedSummary(s,horizon)
+  const summary=preparedSummary(s,horizon,scoping)
   if(summary){
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
     const updating=b.observation?.id===id&&b.observation.until<b.reportUntil?.[id]
@@ -139,7 +140,11 @@ export function battleAdvice(s){
     lines.push(summary)
     if(limit)lines.push(updating?'Track update in progress.':
       'Under Evade the track expires before you can launch. Without an update the order cancels.')
-    else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
+    else if(scoping&&b.prepared.kind==='vls'){
+      const select=b.selected===id?'then ':'reselect '+targets[id].name+' in Contacts, then '
+      const hold=launchHold(s)?' Wait for evasion to end.':''
+      lines.push('Close Orders, '+select+'leave lens ['+scopeKey+'].'+hold+' Launch manually in Weapons. Stand down keeps the round.')
+    }else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
       'Launch is manual in Weapons. Stand down keeps the round.')
   }
   const released=releasedOrder(s)
@@ -172,13 +177,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const prep=b.prepared,flight=b.committed
   const subjectId=flight??prep?.id??v?.id
   const target=targets[subjectId]
-  const {hold,ready,same,canLaunch}=launchState(s,v)
+  const {hold,ready,same,canLaunch,restricted}=launchState(s,v,scoping)
   const fire=act('fire'),back=act('preparedContact'),track=act('updateContact')
   // The tracking bar already shows the report countdown during a chase.
   fire.hidden=flight?following:!same
-  const restricted=scoping&&prep?.kind==='vls'
   const leaveLens='Leave lens ['+scopeKey+']'
-  fire.disabled=!canLaunch||restricted
+  fire.disabled=!canLaunch
   if(flight)fire.textContent='Report in '+clock(b.pending-s.time)
   else if(restricted)fire.textContent='VLS · Review only'
   else if(prep&&hold)fire.textContent='Launch suspended · '+hold+'s'

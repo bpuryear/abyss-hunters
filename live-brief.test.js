@@ -212,3 +212,31 @@ test('expiry and stand-down describe the released round separately from a fresh 
   until(372)
   assert.doesNotMatch(read(),/Track ·|Choose a round/)
 })
+
+for(const kind of ['single','heavy','vls'])test('lens permissions follow Sable’s '+kind+' order through inspection and evasion',()=>{
+  const s=startCareerPatrol('raider'),b=s.battle
+  function until(t){while(s.time<t){step(s);respond(s)}}
+  const read=()=>battleAdvice(s,true,'X').lines.join(' ')
+  assert.ok(order(s,'survey','Sonar'))
+  until(12)
+  b.selected='C05'
+  assert.ok(order(s,'prepare',kind))
+  assert.match(read(),/Preparing/)
+  until(b.prepared.readyAt)
+  assert.match(battleAdvice(s).lines.join(' '),/Ready to launch/)
+  if(kind==='vls'){
+    assert.match(read(),/Loaded · Review only Close Orders, then leave lens \[X\]/)
+    assert.doesNotMatch(read(),/Ready to launch/)
+  }else{
+    assert.match(read(),/Ready to launch/)
+    assert.doesNotMatch(read(),/leave lens/)
+  }
+  b.selected='P8'
+  assert.match(read(),kind==='vls'?/reselect Kelda in Contacts, then leave lens \[X\]/:/Reselect to launch/)
+  b.incoming={phase:'confirmed',evaded:s.time,resume:s.time+11}
+  assert.match(read(),/Launch suspended/)
+  assert.doesNotMatch(read(),/Ready to launch|Review only/)
+  b.reportUntil.C05=s.time+11
+  assert.match(read(),/order cancels/)
+  assert.doesNotMatch(read(),/leave lens/)
+})

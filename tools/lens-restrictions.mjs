@@ -11,6 +11,7 @@ import {defaultKeys,keyLabels} from '../shortcuts.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/lens-restrictions'
+const prior=process.argv.includes('--prior-orders')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play',hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -33,7 +34,7 @@ record(inputs,s,'mast',true)
 until(40)
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
-const report={sha256:hash(body),runs:[],errors:[],passed:false}
+const report={prior,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
   const keys=width===1920?{...defaultKeys,scope:'KeyX'}:defaultKeys
@@ -45,7 +46,7 @@ async function play(width,height,scale){
   p.setDefaultTimeout(90000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
-  const use=q=>p.locator(q+':visible').click()
+  const use=q=>width===1920?p.locator(q+':visible').press('Enter'):p.locator(q+':visible').click()
   const shot=stage=>p.screenshot({path:out+'/'+width+'-'+stage+'.jpg',quality:90})
   const paused='[data-act=pause].active'
   const action=name=>'[data-act='+name+']'
@@ -65,6 +66,28 @@ async function play(width,height,scale){
       optics:await p.innerText('#scopeReading'),
       helm:await p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))
     }
+  }
+  async function brief(stage){
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const text=row[stage]=await p.innerText('#panel')
+    if(stage==='singleBrief'){
+      assert.match(text,/Single torpedo · Target Kelda · Preparing · 4 s left/)
+      assert.doesNotMatch(text,/leave lens|Review only/i)
+    }else if(prior){
+      assert.match(text,stage==='loadedBrief'?/Ready to launch/:/Reselect to launch/)
+    }else{
+      assert.match(text,/VLS · Target Kelda · Loaded · Review only/)
+      assert.doesNotMatch(text,/Ready to launch|Reselect to launch/)
+      const select=stage==='neutralBrief'?'reselect Kelda in Contacts, then ':'then '
+      assert.ok(text.includes('Close Orders, '+select+'leave lens ['+row.scope+']'),text)
+    }
+    await shot(stage)
+    await p.keyboard.press('Escape')
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
+    await use('#deskClose')
+    assert.deepEqual(await view(),row.aim)
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),store.raw)
   }
   async function check(stage,id){
     assert.deepEqual(await view(),row.aim)
@@ -96,6 +119,7 @@ async function play(width,height,scale){
     row.aim=await view()
     assert.match(row.aim.optics,/2×/)
     assert.notEqual(row.aim.optics.split('°')[0],row.initial.optics.split('°')[0])
+    await brief('loadedBrief')
     await use('#ownWeapons')
     await use('#contactToggle')
     await restricted('fire')
@@ -122,6 +146,9 @@ async function play(width,height,scale){
     await use(unit('P8'))
     await check('neutral','P8')
     assert.ok(!await p.isVisible(action('fire')))
+    await brief('neutralBrief')
+    if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+    if(!await p.isVisible(unit('P8')))await use('#contactToggle')
     await use(action('preparedContact'))
     await check('reselected','C05')
     await restricted('fire')
@@ -136,6 +163,7 @@ async function play(width,height,scale){
     await shot('single')
     if(await p.isVisible('#deskClose'))await use('#deskClose')
     await use('#closeWeapons')
+    await brief('singleBrief')
     await use('#scopeExit')
     await p.keyboard.press('Escape')
     await use(action('leaveCareer'))
@@ -149,6 +177,7 @@ async function play(width,height,scale){
     assert.equal(state.battle.ammo,6)
     assert.ok(!state.battle.vlsSpent)
     assert.deepEqual(state.battle.prepared,{id:'C05',kind:'single',readyAt:44})
+    row.journal=hash(raw)
     row.commands=commands.slice(inputs.length)
     console.log(row)
   }catch(e){row.error=e.message;await shot('failure');throw e}
@@ -156,7 +185,7 @@ async function play(width,height,scale){
 }
 try{
   await play(1440,900,120)
-  await play(1920,1080,100)
+  await play(1920,1080,150)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

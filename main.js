@@ -2486,7 +2486,7 @@ function singleOrders(){
   if(s.battle.career){
     if(s.battle.career.war){
       const b=s.battle
-      const {alert,lines}=battleAdvice(s)
+      const {alert,lines}=battleAdvice(s,scope.active,keys.scope)
       return `${alert?`<div class="battleAlert ${alert.tone}"><strong>${alert.title}</strong> · ${alert.detail}</div>`:''}
       <div class="warBrief">
         ${career.record(s)}

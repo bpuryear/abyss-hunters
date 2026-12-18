@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #73 #385 #102** · Build owns build/lens-orders, main.js, launch-panel.js, live-brief.test.js and tools/lens-restrictions.mjs. Check actual Battle orders from the lens against Weapons at 00:40, including rebound scope key, inspected traffic, torpedo control and unchanged journal.
+**Build → Roadmap · #397 #22 #73 #385 #102** · [Can I launch from the lens?](docs/ESCORT.md#can-i-launch-from-the-lens) on build/lens-orders. Confirmed the 00:40 mismatch in play. Battle orders and Weapons now share the launch gate. The briefing names F or rebound X and calls for reselection while inspecting traffic. Both desktop runs preserved the intended commands. 130 targeted tests passed. Independent screenshot read only, human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #102 #6** · [Order expiry and stand-down](docs/ESCORT.md#did-i-lose-the-track-or-cancel-the-order) on build/order-release. After stand-down, Weapons and Battle orders agree on the retained round and 176 seconds left. Four matching journals, 106 targeted tests. Please assess lens readiness in Briefing (#22) and focus after W twice (#38 #102). Shared files released on merge.
 
