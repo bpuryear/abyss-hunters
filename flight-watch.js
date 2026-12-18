@@ -1,0 +1,55 @@
+// The off-screen assignment uses the same whole seconds as the convoy.
+// The crew learns its purpose only from a later Fleet dispatch.
+export function assignFlight(group,seed){
+  return group?{id:group.assignment+'-flight',phase:'scheduled',recall:seed===10,
+    investigate:seed===7,history:[]}:null
+}
+
+export function advanceFlight(f,time,incident){
+  if(!f||f.phase==='departed')return
+  if(time===136&&f.phase==='scheduled'){
+    f.phase='overhead'
+    return 'Helicopter overhead · Intent unknown.'
+  }
+  if(time===144&&f.phase==='overhead'){
+    if(f.recall){
+      f.phase='departed'
+      return 'Helicopter departed · Fleet reports recall to another group.'
+    }
+    if(f.investigate&&incident==='hit'){
+      f.phase='hunt'
+      return 'Fleet · Helicopter hunting submarines.'
+    }
+    f.phase='routine'
+    return 'Fleet · Routine helicopter passage.'
+  }
+  if(time===181){
+    f.phase='departed'
+    return 'Helicopter departed.'
+  }
+}
+
+export function flightTick(s,report){
+  const b=s.battle,f=b.flight
+  const line=advanceFlight(f,s.time,b.response?.outcome)
+  if(!line)return
+  // Retain the original wording when the rolling log overflows.
+  f.history.push({time:s.time,line})
+  report(s,line)
+}
+
+export function flightCall(s){
+  const f=s.battle.flight
+  if(!f||f.phase==='scheduled')return
+  const last=f.history.at(-1)
+  if(f.phase==='hunt'){
+    if(f.withdrawn)return ['Sable · Breaking off','Helicopter still hunting. Hold fire until port.']
+    const b=s.battle
+    const cost=b.pending?' Launched weapons continue.':b.prepared?' Break off cancels preparation.':''
+    return ['Fleet · Helicopter hunting submarines','Patrol continues unless you break off for port. Hunt continues either way.'+cost,true]
+  }
+  if(s.time-last.time>=8)return
+  if(f.phase==='overhead')return ['Helicopter overhead','Intent unknown.']
+  if(f.phase==='routine')return ['Fleet · Routine helicopter passage','No change to orders.']
+  return ['Helicopter departed',f.recall?'Fleet reports recall to another group.':'No change to orders.']
+}

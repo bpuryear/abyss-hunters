@@ -17,6 +17,16 @@ export function watchEntries(state,last,frames){
     const time=state.logTimes[i]
     return {line:warWatch?impactLine(career,line,time):line,time}
   })
+  if(warWatch&&state.battle.flight){
+    // The rolling log can age out both notices at the same second.
+    // Flight follows repair in simulation, so it appears first in Watch.
+    const {flight,patch}=state.battle
+    const archive=[...flight.history]
+    if(patch?.notice)archive.push({time:patch.finished,line:patch.notice})
+    for(const event of archive){
+      if(!entries.some(e=>e.time===event.time&&e.line===event.line))entries.push(event)
+    }
+  }
   frames?.forEach((frame,i)=>{
     if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
     // Record the public approach once, regardless of time compression.

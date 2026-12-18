@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],107)
+    assert.equal(JSON.parse(raw)[0],108)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)

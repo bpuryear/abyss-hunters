@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 import {warOrders,targets} from './war-patrol.js'
 import {utc,optionalSupplies,canTakeSupplies,mailSite,canTakeMail,reliefResponder,patrolArea,diversionAt,reopenAt,morningTime,ceasefireAt,canVolunteer,surveyWindowOpen,volunteerFrom,eastReserved,surveySeconds,morrowSchedule,westReserved,westEnd} from './captain-calendar.js'
 import {clock} from './operations.js'
@@ -91,7 +92,7 @@ export function careerTask(s,closureTime=clock){
     // Launch warnings and confirmed losses remain public after the live report expires.
     const danger=counterstrikeTask(s)
     const home=s.goal.name+' · Hold '+s.goal.hold+' s'
-    if(b.response?.withdrawn){
+    if(holdingFire(b)){
       const other=c.engagements.find(e=>e.id!=='C05'&&e.enemyAt>s.time)
       return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
     }

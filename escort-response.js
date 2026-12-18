@@ -22,9 +22,21 @@ function resolve(r,time,outcome){
   r.at=time
 }
 
+export function holdingFire(b){
+  return !!(b.response?.withdrawn||b.flight?.withdrawn)
+}
+
 export function breakOff(s,report){
   const b=s.battle,r=b?.response
-  if(s.result||!r||r.outcome||r.withdrawn||s.time>=r.due)return false
+  if(s.result||!b||holdingFire(b))return false
+  if(b.flight?.phase==='hunt'){
+    b.flight.withdrawn=s.time
+    delete b.prepared
+    delete b.choice
+    report(s,'Sable broke off during the hunt. Holding fire until port.')
+    return true
+  }
+  if(!r||r.outcome||s.time>=r.due)return false
   r.withdrawn=s.time
   delete b.prepared
   delete b.choice

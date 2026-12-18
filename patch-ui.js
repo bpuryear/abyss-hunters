@@ -1,3 +1,4 @@
+import {flightCall} from './flight-watch.js'
 import {escortCall} from './escort-response.js'
 import {patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
@@ -20,14 +21,15 @@ function entryEstimate(s,projection,offer){
 
 export function updateCrew(s,projection,$,act,expiry){
   const p=s.battle.patch,offer=patchOffer(s)
-  const call=escortCall(s)
+  const flight=flightCall(s)
+  const call=escortCall(s)??flight
   const leave=act('breakOff')
-  if(call&&!offer&&!expiry&&(!p?.remaining||call[2])){
+  if(call&&!offer&&!expiry&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
     act('patch').hidden=act('declinePatch').hidden=true
     $('crewTask').textContent=call[0]
     $('crewCost').textContent=call[1]
-    $('crewETA').textContent=p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
+    $('crewETA').textContent=flight&&s.time-p?.finished<6?p.result:p?.remaining?'Patch ongoing · '+p.remaining+'s':call[2]&&projection?.arrival!=null?entryEstimate(s,projection):''
     leave.hidden=!call[2]
     return
   }

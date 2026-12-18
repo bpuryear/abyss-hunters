@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 // The report watch can revisit one public contact or search for another.
 // Camera and inspection changes never redirect the assigned crew.
 export const updateSeconds=12
@@ -30,7 +31,7 @@ export function reportCovers(s,v,seconds){
 }
 
 export function stocked(b,kind){
-  if(b.response?.withdrawn)return false
+  if(holdingFire(b))return false
   if(kind==='vls')return !b.vlsSpent
   return b.ammo>0&&(kind==='single'||kind==='heavy'&&!b.career.heavySpent)
 }

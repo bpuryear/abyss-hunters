@@ -1,4 +1,5 @@
 import {appendReport} from './ledger166.js'
+import {assignFlight} from './flight-watch.js'
 import {assignPassage} from './escort-passage.js'
 import {placeFleet} from './coast-motion.js'
 import {warOrders,targets} from './war-patrol.js'
@@ -35,6 +36,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     if(escortClock){
       b.response=null
       b.passage=assignPassage(s.contacts,seed,!!larkSailing)
+      b.flight=assignFlight(b.passage,seed)
       if(b.passage)placeFleet(s)
     }
     if(mission==='pursuit'){

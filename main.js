@@ -3920,7 +3920,8 @@ function tick(){
       acc=0
     }
     const supportEvent=priorJob>=0&&(s.battle.support.active<0||held!==suspended(s))
-    if(prefs.assist&&rate>1&&s.battle.response?.warning===s.time&&!s.battle.response.outcome){
+    const hunt=s.battle.flight?.phase==='hunt'&&s.battle.flight.history.at(-1).time===s.time
+    if(prefs.assist&&rate>1&&(hunt||s.battle.response?.warning===s.time&&!s.battle.response.outcome)){
       cancelSeek();rate=1;paused=true;acc=0
     }
     if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing||supportEvent)){

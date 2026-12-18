@@ -94,7 +94,9 @@ export function contest(s,report,finish,random,working){
       b.patch.finished=s.time
       b.patch.result=result
       const leaking=condition(b.own).flooding
-      message(s,report,'Emergency crew clear. '+(leaking?result:afterSeal(s,result)),leaking?'crewAck':'clear')
+      const line='Emergency crew clear. '+(leaking?result:afterSeal(s,result))
+      if(b.flight)b.patch.notice=line
+      message(s,report,line,leaking?'crewAck':'clear')
     }
   }
   if(s.single&&b.support?.active>=0){

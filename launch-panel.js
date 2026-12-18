@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
 import {targets} from './war-patrol.js'
 import {available,prepSeconds} from './breakwater.js'
@@ -53,7 +54,7 @@ export function updateLaunch(s,$,act,paused,following){
   text($('weaponTarget'),flight?'Launched at '+label:prep?'Order · '+label:label?'Selected · '+label:'No contact selected')
   text($('ownWeapons').lastElementChild,flight?'In flight':prep?ready?'Ready · '+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
   $('ownWeapons').classList.toggle('ready',!!ready)
-  const inventory=!v&&!prep&&!flight&&!b.response?.withdrawn
+  const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
@@ -83,7 +84,7 @@ export function updateLaunch(s,$,act,paused,following){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
   }
-  else if(b.response?.withdrawn)note='Attack abandoned · Hold fire until port'
+  else if(holdingFire(b))note='Attack abandoned · Hold fire until port'
   else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note=contactStatus(s,v)

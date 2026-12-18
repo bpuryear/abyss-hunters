@@ -72,3 +72,26 @@ In the recorded journal the hit at 00:52 stops assisted 4× play. The response u
 Run `node --test escort-choice.test.js audio154.test.js`, then `npm run offline`, `node tools/escort-choice.mjs` and `node tools/escort-film.mjs` with Chromium and Playwright FFmpeg installed. The films show the [previous journal rules](evidence/escort-choice/previous.mp4) and [late withdrawal](evidence/escort-choice/withdraw.mp4) on the same current renderer. Both are muted Linux recordings transcoded to H.264. Web Audio tests check scheduling only.
 
 An independent Astra reader understood the deadline and attack restriction but questioned whether East mattered. Removed the empty arrival line from the warning. Kelda near the helm and the competing report countdown still need uncoached review. No human readability result, listening verdict or M2 performance claim. Flight, incoming torpedo, further damage and port consequences remain open under #397, #60 and #37.
+
+## A flight during repairs
+
+[#60](https://github.com/bpuryear/abyss-hunters/issues/60) and [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · first crew and journal comparison. The flight runs off-screen. The existing rescue model is parked on Invincible. Art has a request for an independent airborne rig. No flight silhouette, rotor, wash or aircraft audio is claimed here.
+
+In a new Intercept Kelda journal, continue through the drive breach, patch at 01:46 and send Sonar at 02:10. Keep steering Sable.
+
+| Elapsed | Crew evidence |
+| --- | --- |
+| 02:16 | [The drive breach is sealed and a helicopter arrives](evidence/flight-watch/chart-pointer-arrival.jpg). Intent is unknown. Sonar still has six seconds to work. |
+| 02:22 | [Sonar reports Tern](evidence/flight-watch/exterior-keys-delivery.jpg). The aircraft gives no targeting information. |
+| 02:24 | [Fleet reports a hunt](evidence/flight-watch/chart-pointer-hunt.jpg). Detection of Sable remains uncertain. Continuing needs no input. Breaking off cancels preparation and ends new attacks for this patrol. [Helm orders stay in force](evidence/flight-watch/exterior-keys-ordered.jpg). |
+| 03:01 | [Watch after reload](evidence/flight-watch/chart-pointer-watch.jpg) records one departure. The original uncertain observation survives alongside the assessment. Departure awards nothing. |
+
+The fictional schedule uses seed 10 for an early recall to another group and seed 8 for routine passage. Seed 7 changes to a hunt after a reported escort hit. The recall is scripted. No dynamic allocation of an aircraft between two active formations, new damage event or guaranteed safety from withdrawal is implied. There is no flight without the Kelda group. Journal 107 retains the earlier no-flight comparison. Journal 108 replays the aircraft from the patrol orders.
+
+### Interface review
+
+The [Cold Waters manual](https://store.steampowered.com/manual/541210) distinguishes evidence and age on the plot. [Silent Hunter III help](https://github.com/Kernal77/Lili_Marlene/blob/cf059c3415c2e95d60c13e7f22cbcb32af89b505/SH_III/data/Menu/en_help.txt#L83-L109) describes a dismissible event view. [Xbox guideline 114](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114) covers context. Applying those references here keeps the action in Sable's crew area, avoids a forced camera cut, and withholds the private departure countdown. The urgent repair offer takes precedence. A pending repair shares its progress with the flight caption.
+
+An independent Astra 6.3 reader correctly identified the revised assessment and manual orders but could not tell whether withdrawal would stop the hunt. The revised caption says the hunt continues either way. The reader also flagged Kelda near the gauges. Human comprehension, benefit of breaking off, competitive comparisons and M2 timing remain unverified.
+
+Run `node --test flight-watch.test.js escort-choice.test.js` for the absent-player clock, different assignments, overlapping work, launch continuity, log rollover and save boundaries. Run `npm run offline` then `node tools/flight-watch.mjs` for the [desktop replay](evidence/flight-watch/report.json) with [02:15](evidence/flight-watch/before.json) and [02:24](evidence/flight-watch/after.json) journals. Muted Linux Chromium with reduced motion, chart and pointer at 1440×900 120%, exterior and keyboard at 1920×1080 100%. The browser reloads the page during the hunt and plays to departure. Run `node tools/flight-cold.mjs` afterward for the [separate Chromium process check](evidence/flight-watch/cold.json) at 02:24. It verifies manual control, the crew message, the original log and the absence of a premature departure. Native performance remains untested.
