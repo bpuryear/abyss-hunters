@@ -1,0 +1,25 @@
+# Run in a disposable checkout of the art branch with dependencies installed. Select an available CPU in the final command.
+p=$PWD
+z=$PWD
+git show 0360ceba:models/naval.json > "$p/models/old.json"
+cd "$p"
+cp models/naval.js models/old.js
+sed -i "s@'./naval.json'@'./old.json'@" models/old.js
+grep 'old.json' models/old.js
+cat > pair.mjs <<'JS'
+import {navalModel as old} from './models/old.js'
+import {navalModel as current} from './models/naval.js'
+import assert from 'node:assert/strict'
+const roots=[old,current].map(f=>f({model:process.argv[2]}))
+assert.notEqual(...roots.map(r=>r.children[0].geometry.attributes.position.count))
+const rows=[[],[]]
+for(const k of [0,1,1,0,...Array(5).fill([0,1,1,0,1,0,0,1]).flat()]){
+  const {animateDeck}=roots[k].userData
+  const start=process.threadCpuUsage()
+  for(let i=1;i<=720;i++)animateDeck(i/60,8,0,true,0)
+  const {user,system}=process.threadCpuUsage(start)
+  rows[k].push((user+system)/1000)
+}
+console.log(JSON.stringify({node:process.version,rows,medianMs:rows.map(r=>r.slice(2).sort((a,b)=>a-b).slice(9,11).reduce((a,b)=>a+b)/2)}))
+JS
+for k in kresta1 kresta2;do taskset -c 4 node pair.mjs $k|tee "$z/repeat-$k.json";done

@@ -375,6 +375,13 @@ function krestaViews(){
   poses.Bridge=yumashev?[[0,16,-20],[-29,6,-31]]:[[0,14,-20],[-22,9,-25]]
   poses.Foremast=[[0,27,yumashev?-1:-6],[51,10,-31]]
   poses['After mast']=[[0,22,yumashev?10:7],[-37,12,24]]
+  if(!comparison){
+    for(const side of [-1,1]){
+      const name=side<0?'Port':'Starboard'
+      poses[name+' AK-630']=yumashev?[[7.16*side,10,-4.18],[11*side,4,-2.1]]:
+        [[6.21*side,11.68,-10.21],[5.1*side,2.1,-3.2]]
+    }
+  }
   const height=yumashev?10.1:9.65,aft=yumashev?23:20
   poses['Port AK-725']=[[-6,height,aft],[-9,4,6]]
   poses['Starboard AK-725']=[[6,height,aft],[9,4,-6]]
@@ -409,7 +416,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${gallery}?'Aft pair':comparison?'Bridge wing':'Bow quarter'
+let selected=${gallery}?'Aft pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){

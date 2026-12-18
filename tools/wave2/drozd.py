@@ -164,9 +164,24 @@ def waist(s,z):
     box(x,10.21,z+2.36,3.65,5.65,.19,pale,.57,oxide)
     for y in (8.46,10.21,11.96):
         rod((s*7.19,y,z-1.57),(s*7.83,y,z+.06),.16,shade,4)
-    k=z+2.55
-    from coastal import stowed_ak630
-    stowed_ak630(x,10.21,k,s)
+    # Projecting lip above the braces, open aft to the inboard ladder.
+    h=z+2.55
+    circle(x,10.21,h+.008,1.23,.115,'733f32')
+    circle(x,10.21,h+.009,1.38,.036,'b38365')
+    edge=[(6.34,7.48),(7.42,7.48),(7.944,8.01),(7.944,9.46),
+          (7.944,10.96),(7.944,12.41),(7.42,12.94),(6.34,12.94)]
+    points=[V((s*u,v,h)) for u,v in edge]
+    for a in points:
+        post(*a,.055,.1,shade,5)
+        post(*a,.029,.72,ash,5)
+    for a,b in zip(points,points[1:]):
+        for height,r,color in [(.055,.059,steel),(.36,.016,ash),(.71,.024,pale)]:
+            up=V((0,0,height))
+            rod(a+up,b+up,r,color,4)
+    # Deck edge web and scuppers beneath the projecting cap.
+    box(s*7.96,10.21,h-.26,.075,4.36,.074,shade)
+    for y in (8.46,9.32,10.21,11.1,11.96):
+        box(s*8.036,y,h-.15,.016,.204,.067,deck,.006)
     # Open 45 mm mounting.
     post(x,15,z,.56,.17,deck)
     post(x,15,z+.17,.31,1,steel,7,.62)
@@ -216,4 +231,5 @@ def draw(z):
         post(0,y,h,2.55,.22,shade,20)
     pin=pair('kresta1',(6,k),(-7,k))
     return pin,[('volna',0,46,h+.22,0,1),('volna',0,-38,h+.22,0,-1),
-                ('ak725',-6,-20,h+.22,-1,0),('ak725',6,-20,h+.22,1,0)]
+                ('ak725',-6,-20,h+.22,-1,0),('ak725',6,-20,h+.22,1,0)]+[
+                ('CloseIn',s*6.21,10.21,k,s,0) for s in sides]

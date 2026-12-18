@@ -10,6 +10,8 @@
 // WASH=parent takes the same views on the prior short-wake build.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
 // LIVE_GALLERY=1 MODEL=kiev follows both aft guns through a subject switch.
+// LIVE_KRESTA=1 MODEL=kresta1 or kresta2 keeps the AK-630 angle for six seconds.
+// LIVE_KRESTA=parent captures the same times on the prior four-battery build.
 // LIVE_BRIDGE=1 MODEL=kresta2 follows the starboard bridge wing through a subject switch.
 // LIVE_RAILS=1 accepts STATION=shtorm, shtormb, volna, volnab, ak726 or ak726b where fitted.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
@@ -35,6 +37,10 @@ const nuclear=['longbeach','california','virginia'].includes(model)
 const longEscort=nuclear||model==='kirov'||kiev||jets||model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
 const royal=wartime&&!german&&!pacific&&!carrier&&!support||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2','kiev','kirov','kynda'].includes(model)
+const kresta=model==='kresta1'||model==='kresta2'
+const krestaParent=process.env.LIVE_KRESTA==='parent'
+const krestaRun=krestaParent||process.env.LIVE_KRESTA==='1'
+if(krestaRun)assert.ok(kresta)
 const escort={
   longbeach:['Long Beach',219.8,22.3,6],california:['California',181.7,18.6,6],virginia:['Virginia',178,19.2,6],
   kynda:['Kynda',142.7,15.8,9],
@@ -48,7 +54,7 @@ const escort={
   flower:['Flower corvette',62.5,10.1,6],z36:['Type 1936A',127,12,7],
   tribal:['Tribal',115,11.13,7],river:['River',91.8,11.2,5],
   emory:['Emory S. Land',196.3,25.9,0],yellowstone:['Yellowstone',196.3,25.9,0],
-  kresta1:['Kresta I',156.5,17,4],kresta2:['Kresta II',158.5,16.9,4],
+  kresta1:['Kresta I',156.5,17,krestaParent?4:6],kresta2:['Kresta II',158.5,16.9,krestaParent?4:8],
   belknap:['Belknap',166.7,16.8,4],leahy:['Leahy',162.5,16.2,4],
   leander:['Leander',113.4,13.1,4],kashin:['Kashin',144,15.8,4],
   grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
@@ -115,8 +121,8 @@ if(bridgeRun)assert.ok(model==='kresta2'&&!before&&!railRun)
 const galleryRun=process.env.LIVE_GALLERY==='1'
 if(galleryRun)assert.ok(kiev&&!before&&!railRun)
 const platformRun=bridgeRun||galleryRun
-const live=process.env.LIVE_BOFORS==='1'||railRun||platformRun
-if(live&&!railRun&&!platformRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
+const live=krestaRun||process.env.LIVE_BOFORS==='1'||railRun||platformRun
+if(live&&!krestaRun&&!railRun&&!platformRun)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -161,7 +167,7 @@ async function patrol(){
     landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
   }
   const twinRange=!before&&['grisha','kresta1','kresta2'].includes(model)
-    ?asset.batteries.at(model==='grisha'?1:-1).range:null
+    ?asset.batteries.at(model==='grisha'?1:3).range:null
   // Find the closest mount independently of the preset's choice of station.
   const stations=bofors||rails?asset.batteries.map(({base,joint,range})=>({base,joint,range})):null
   const wash=process.env.WASH
@@ -292,7 +298,8 @@ async function patrol(){
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
     const battery=easternPose(name)||gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
-    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge'||name==='gallery')
+    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery||name==='bridge'||name==='gallery'||
+      name==='ak630'&&kresta&&!krestaParent)
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
     console.log(name,'depth draws',count,'hull casts',s.hullCasts,'receives',s.receives)
@@ -348,6 +355,45 @@ async function patrol(){
       assert.deepEqual(errors,[])
       await p.screenshot({path:out+'/'+name+'.jpg',timeout:120000,quality:91})
     }
+    return
+  }
+  if(krestaRun){
+    const option=p.locator('#orbit #akAngle[value=ak630]:not([hidden])')
+    assert.equal(await option.count(),1)
+    await p.selectOption('#orbit','ak630')
+    const first=await frame('ak630')
+    assert.deepEqual(first.mounts,moving.mounts)
+    if(!krestaParent)assert.ok(first.samePose)
+    await use('[data-act=keepPhoto]')
+    const changed=new Set()
+    for(let i=0;i<=6;i++){
+      if(i===1)await use('[data-act=pause]')
+      await tick(1000)
+      const s=await p.evaluate(()=>window.ship)
+      const clock=await p.textContent('#clock')
+      assert.match(clock,new RegExp('^00:0'+(3+i)+'( |$)'))
+      assert.deepEqual(errors,[])
+      assert.equal(s.id,first.id)
+      assert.equal(s.depthDraws,first.depthDraws+(krestaParent?0:i))
+      assert.equal(s.hullCasts,!krestaParent)
+      assert.equal(s.receives,!krestaParent)
+      if(!krestaParent)assert.ok(s.samePose)
+      if(!i)assert.deepEqual(s.mounts,first.mounts)
+      for(let j=8;j<ranges.length;j++)if(s.mounts[j]!==first.mounts[j])changed.add(j)
+      console.log('ak630',clock,s.depthDraws,s.samePose,s.mounts.slice(8))
+      if(i===3||i===6)await p.screenshot({path:out+'/ak630-'+(3+i)+'.jpg',quality:91,timeout:120000})
+    }
+    for(let j=8;j<ranges.length;j++)
+      assert.ok(changed.has(j),'AK-630 battery '+Math.floor(j/2)+(j%2?' barrel':' train')+' moved')
+    await use('[data-act=pause]')
+    await key('p')
+    assert.equal(await p.inputValue('#orbit'),'ak630')
+    const subject=await p.innerText('#subject')
+    await use('[data-act=switchBoat]')
+    assert.notEqual(await p.innerText('#subject'),subject)
+    assert.equal(await option.count(),0)
+    assert.equal(await p.inputValue('#orbit'),'quarter')
+    await frame('switched')
     return
   }
   if(wash==='1'||wash==='parent'){

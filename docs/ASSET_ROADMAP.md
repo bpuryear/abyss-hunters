@@ -10,6 +10,10 @@ The [Mk 26](RAIL_WATCH.md), [Sea Cat](SEA_CAT.md) and [Bristol Sea Dart](SEA_DAR
 
 The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm launchers](SINGLE_ARM.md) and five [gun and launcher views on Adams and Knox](STEAM_WATCH.md). Keep the CPU cost and the blind review loss at distance visible. Verify native GPU frame time on the same patrol before widening the close shadow pass.
 
+### West German destroyer candidate
+
+Compare the 1986 Lütjens-class **Rommel D187** with the existing Adams model before selecting reusable pieces. The 1 September 1986 National Archives photographs of Northern Wedding ’86 show a [starboard silhouette](https://catalog.archives.gov/id/6423042) with two separate funnels, an open mast, a low stern mount and a box between the funnels. The [bow view from Iowa](https://catalog.archives.gov/id/6423053) resolves the projecting wing, pale forward gunhouse, white D187 and small shield forward of the number. Check the identity at broadside with the number hidden. Find a dated port view before mirroring boats or bridge fittings. Keep later RAM installations out of this study. Verify ownership with Build before adding a transit slot.
+
 ### Soviet escorts and cruisers
 
 [Volna and AK-726](VOLNA.md) covers the eleven positions on [Vice-Admiral Drozd](KRESTA.md), [Groznyy](KYNDA.md), [Smetlivy](SONAR_ESCORTS.md) and [SKR-87](COASTAL_PAIR.md). Both mesh levels keep the paired tips. The blind comparison favored loaded Volna silhouettes, so the game retains the display rounds. Blender can also export the empty guides. Test localized wear around handles, access seams and rotating joints without bringing back the large moving paint flecks.
@@ -22,7 +26,9 @@ The [surface wake comparison](CARRIER_WASH.md) addresses the lack of displacemen
 
 [Kiev’s starboard gallery](KIEV_GALLERY.md) now has two stepped gun platforms, stacked launches and raft banks beneath the deck rail. Compare **AK-630 aft pair** in Photo and **Boat bays** under studio light. The [1980 quarter view](https://catalog.archives.gov/id/6406991) predates the modeled fit. Verify the bay order against a dated starboard photo of 051 before moving any gun pivots. Taper the bay corners and make the lifting gear easier to read.
 
-**Next comparison** · Animate the two fixed close-in mounts on Drozd and four on Yumashev. A preliminary Blender clearance check found room for a short inspection sweep on each. The director obstructs wider swings on Yumashev. Preserve the existing Shtorm, Volna and AK-726 tracks, test all 289 frames, and compare the near and distant silhouettes. On Yumashev, check the angular radar domes, repetitive glass, sparse foredeck and the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
+The [Kresta gallery pass](KRESTA_WATCH.md) brings all 27 AK-630s in the six-ship study into motion. The first blind review preferred the older paint and silhouette. A second trial improved both installations at inspection distance. Measure the cost of transferring intervening fixed geometry before extending the technique. Check low-sun lighting at the scale of the whole ship.
+
+**Next comparison** · On Yumashev, check the angular radar domes, repetitive glass, sparse foredeck and the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
 
 ### Register groups
 

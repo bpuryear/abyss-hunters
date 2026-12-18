@@ -60,7 +60,7 @@ def shafts(half_length, beam, draft, twin=False):
         box(s*beam*.24,-half_length*.93,-draft*1.04,.23,1.84,draft*.99,red,.074,dy=.41)
 
 
-def compact_painter(fixed=False):
+def compact_painter():
     # The AK-630 source from the destroyer yard uses a colour per course
     # and separate flat and curved faces. Keep those calls local to it.
     def curved(points,c):
@@ -85,43 +85,12 @@ def compact_painter(fixed=False):
                for p in (a,b)],c,caps=cap)
 
     painter=SimpleNamespace(v=base.v,face=add,curved=curved,loft=rings,rod=strut)
-    if fixed:
-        painter.train=lambda: None
-        painter.elevate=lambda pivot: None
-    else:
-        painter.limits,painter.mounts,painter.pivots=base.limits,base.mounts,base.pivots
-        painter.train,painter.elevate=base.train,base.elevate
+    painter.limits,painter.mounts,painter.pivots=base.limits,base.mounts,base.pivots
+    painter.train,painter.elevate=base.train,base.elevate
     return painter
 
 
-def stowed_ak630(x,y,z,side):
-    # Share the Grisha miniature, with no joint cuts in the static hull.
-    first=len(base.v)
-    start=len(base.f)
-    ak630.draw(compact_painter(fixed=True))
-    base.stowed.append((start,len(base.f),z))
-    for i in range(first,len(base.v)):
-        a,b,c=base.v[i]
-        base.v[i]=(x+side*b,y-side*a,z+c)
-
-
-def check_stowed():
-    # These guns and their neighbours share the same fixed hull in
-    # the exported rig. Check their separate faces before joining.
-    from mathutils.bvhtree import BVHTree
-    for start,end,z in base.stowed:
-        gun=[f for f in base.f[start:end] if min(base.v[i][2] for i in f)>z+.001]
-        rest=base.f[:start]+base.f[end:]
-        a=BVHTree.FromPolygons(base.v,gun)
-        b=BVHTree.FromPolygons(base.v,rest)
-        hits=a.overlap(b)
-        assert not hits,(base.name,'stowed gun',start,hits[:2])
-    if base.stowed:
-        print(base.name,len(base.stowed),'stowed guns clear')
-
-
 def equip(key,z):
-    base.stowed=[]
     base.smooth=set()
     if key=='grisha':
         import grisha, osa
@@ -156,6 +125,22 @@ def equip(key,z):
             lead=s if key=='kresta1' else -s
             clips.append([(0,0,0),(4+lead,18*lead,13),(6,18*lead,13),
                           (9-lead,-22*lead,8),(12,0,0)])
+        # Use Kiev's outboard AK-630 trunnion at the root of the sleeve.
+        class CloseIn:
+            @staticmethod
+            def draw(b):
+                ak630.draw(compact_painter(),pivot_y=.48,worn=True)
+        if key=='kresta1':
+            sweeps=[[(0,0,0),(2,-23,16),(4,-23,16),(7,20,6),(9,20,6),(12,0,0)],
+                    [(0,0,0),(1,0,0),(4,-21,10),(6,-21,10),(9,25,18),(12,0,0)]]
+        else:
+            # After then forward on each beam, with a pause over the director.
+            sweeps=[[(0,0,0),(3,22,8),(5,22,8),(8,-19,17),(10,-19,17),(12,0,0)],
+                    [(0,0,0),(2,0,0),(4,-24,18),(6,-24,18),(9,23,7),(12,0,0)],
+                    [(0,0,0),(1,0,0),(3,-25,13),(4,-25,13),(7,21,19),(9,21,19),(12,0,0)],
+                    [(0,0,0),(2,-24,17),(5,-24,17),(8,18,9),(9,18,9),(12,0,0)]]
+        artists.extend([CloseIn]*len(sweeps))
+        clips.extend(sweeps)
     elif key=='kashin':
         import kashin, ak726, volna
         pin,stations=kashin.draw(z)
@@ -180,7 +165,6 @@ def equip(key,z):
     for (kind,*station),artist,keys in zip(stations,artists,clips,strict=True):
         assert kind==artist.__name__.split('.')[-1]
         place(compact_painter() if artist is ak630 else base,artist,*station,keys)
-    check_stowed()
     smooth.extend(sorted(base.smooth))
     if key in ('kashin','leander','kresta1','kresta2'):
         bake_recesses(strength=.91,reach=2.85,deck_height=z,freeboard=True)
