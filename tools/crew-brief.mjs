@@ -190,7 +190,7 @@ async function check(name,width,height,scale){
     if(direct)assert.equal(row.receipt,row.after.text)
     await use('#ownWeapons')
     row.weapons=await p.innerText('#weaponDrawer')
-    assert.match(row.weapons,/Hold fire until port/i)
+    assert.match(row.weapons,/Launches locked until port/i)
     await use('#closeWeapons')
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')

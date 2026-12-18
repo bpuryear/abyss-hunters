@@ -3402,3 +3402,26 @@ node --test --test-concurrency=3 order-causes.test.js launch-panel.test.js live-
 For the control, use the b719c0e9 offline file as BUILD, add --short-round to the chart run and use a separate OUT directory.
 
 [Eight launch and stand-down runs](evidence/retained-round/launch.json) verified Single, Heavy and VLS launches and Heavy cancellation at both sizes. 325 focused tests passed, including six four-hour version 114 journal replays with original checksums. These are simulated patrols. Real-time endurance, audio and M2 performance remain open.
+
+### Can I launch when Evade ends?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#60](https://github.com/bpuryear/abyss-hunters/issues/60) · [#385](https://github.com/bpuryear/abyss-hunters/issues/385)
+
+On Wolf seed 7, take damage from the escort after hitting Kelda, then evade the torpedo from Petrel at 02:14. It misses at 02:38. At 02:40 choose whether to break off during the helicopter hunt.
+
+* [Stay](evidence/evade-withdraw/stay.jpg) and the crew can still prepare a weapon. A separate simulation prepared a Single at 02:54. It rejected a manual launch at 02:58 and accepted it at 02:59.
+* Break off and the [original](evidence/evade-withdraw/control.jpg) says “Launches suspended for 1s” at 02:58. The next second Watch claimed the hold lifted. Both preparation and launch remained blocked.
+* The [revised chart](evidence/evade-withdraw/after.jpg) keeps the hunt, exit comparison and helicopter view available. The miss report counts down Evade. Weapons and [Watch after reload](evidence/evade-withdraw/watch.jpg) state that launches stay locked until port. A [torpedo already away](evidence/evade-withdraw/away.jpg) continues with its own track and report clock.
+
+Two independent Astra readers each saw one unlabeled laptop frame at 02:58. Both recognized the hunt, flooding and drive restriction. Only the revised reader was sure the game prevented a new launch. That reader wondered whether the helm would change and misread Petrel’s damage timestamp as a timer. Helm orders were unchanged in both simulations. This was a still comparison. Human play, audio and M2 performance remain open.
+
+Four [revised runs](evidence/evade-withdraw/after.json) matched [control](evidence/evade-withdraw/control.json) journal hashes before and after play. Both stay runs matched every recorded field. For withdrawal, Watch differed only in the release message. [Six further runs](evidence/evade-withdraw/sable.json) covered a running torpedo, damage and a confirmed sinking, including a switch to Tern after the report. The tests used 1440×900/120% and 1920×1080/150%, muted. 341 focused tests passed.
+
+```sh
+npm run build && npm run offline
+OUT=results/ew-after node tools/evade-withdraw.mjs
+OUT=results/ew-sable node tools/sable-hold.mjs
+node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js launch-panel.test.js live-brief.test.js incoming-*.test.js escort-*.test.js flight-*.test.js combat-history.test.js *watch*.test.js war-*.test.js
+```
+
+For control, use the offline file from 6311d51f as BUILD and add --baseline to the first browser command with a separate OUT directory.

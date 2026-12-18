@@ -12,7 +12,7 @@ export function crewCalls(s){
   // A passive flight report accompanies whichever threat owns the controls.
   // A hunt can take priority once the torpedo passes.
   let secondary=flight&&flight!==call&&!flight[2]?flight:undefined
-  if(flight?.[2]&&incoming&&call===incoming&&s.battle.incoming.phase==='miss'){
+  if(flight&&s.battle.flight.phase==='hunt'&&incoming&&call===incoming&&s.battle.incoming.phase==='miss'){
     call=flight
     secondary=incoming
   }

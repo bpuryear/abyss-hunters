@@ -58,7 +58,7 @@ async function check(name,width,height,scale){
     if(['abort','hold'].includes(name))assert.doesNotMatch(row.brief,/still hunting|still incoming/)
     assert.equal(row.overflow,0)
     if(['hold','withdraw','abort'].includes(name)){
-      assert.match(row.weapons,/Hold fire until port/i)
+      assert.match(row.weapons,/Launches locked until port/i)
       assert.match(row.brief,/Hold fire until port/i)
     }
     if(['hold','withdraw','empty','abort','clear'].includes(name))assert.doesNotMatch(row.brief,/Prepare a round|VLS can damage|Request a report/)

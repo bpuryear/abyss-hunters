@@ -709,19 +709,20 @@ test('Withdrawal preserves the selected ship’s reported damage and a later sin
   assert.ok(panel(s).ownWeapons.classList.ordering)
   assert.equal(panel(s).ownWeapons.lastElementChild.textContent,'Hold fire')
   assert.equal(panel(s).ownWeapons.lastElementChild.getAttribute('data-round'),undefined)
-  assert.match(panel(s).tubeNote.textContent,/in water/)
+  assert.match(panel(s).tubeNote.textContent,/in water.*Launches locked until port/)
+  assert.equal(panel(s).ownWeapons.getAttribute('aria-label'),'Weapons · Hold fire · Launches locked until port')
   until(173)
   const note=()=>panel(s).tubeNote.textContent
-  assert.equal(note(),'Confirmed sunk · 02:53 · Hold fire until port')
+  assert.equal(note(),'Confirmed sunk · 02:53 · Launches locked until port')
   assert.equal(b.patch.finished,173)
   for(const id of ['P8','C06',null]){
     b.selected=id
     assert.equal(panel(s).ownWeapons.lastElementChild.textContent,'Hold fire')
-    assert.equal(note(),'Sable · Hold fire until port')
+    assert.equal(note(),'Sable · Launches locked until port')
   }
   b.selected='C05'
   delete b.seen164.C05
-  assert.equal(note(),'Sable · Hold fire until port')
+  assert.equal(note(),'Sable · Launches locked until port')
 })
 
 test('Withdrawal shows damage only after a public hit and keeps launch disabled',()=>{
@@ -731,7 +732,7 @@ test('Withdrawal shows damage only after a public hit and keeps launch disabled'
   until(52)
   issue('breakOff')
   const ui=panel(s)
-  assert.equal(ui.tubeNote.textContent,'Damaged · 00:52 · Hold fire until port')
+  assert.equal(ui.tubeNote.textContent,'Damaged · 00:52 · Launches locked until port')
   assert.ok(ui.fire.disabled)
 })
 

@@ -34,7 +34,7 @@ async function run(width,height,scale,name){
     if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
     assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
     assert.equal(await p.locator('#weaponDrawer [data-act^=prepare]:visible:enabled').count(),0)
-    if(!baseline)assert.equal((await p.innerText('#weaponDrawer')).match(/Hold fire/g)?.length,1)
+    if(!baseline)assert.equal((await p.innerText('#weaponDrawer')).match(/Launches locked until port/g)?.length,1)
     const objective=await p.innerText('#weaponObjective')
     if(name==='raider-out-end')assert.match(objective,baseline?/Target sunk/:/Kelda sunk/)
     return {bank:await bank.innerText(),objective,target:await p.innerText('#weaponTarget'),note:await p.innerText('#tubeNote')}
@@ -51,7 +51,7 @@ async function run(width,height,scale,name){
     await use('#unitList [data-unit=C06]')
     row.other=await inspect()
     assert.doesNotMatch(row.other.target,/Kelda/)
-    assert.equal(row.other.note,baseline?'Attack abandoned · Hold fire until port':'Sable · Hold fire until port')
+    assert.equal(row.other.note,baseline?'Attack abandoned · Hold fire until port':'Sable · Launches locked until port')
     await shot('other')
     await use('#closeWeapons')
     if(await p.isVisible('#deskClose'))await use('#deskClose')

@@ -527,7 +527,7 @@ try{
     assert.equal(await packet(),saved)
     await use('#ownWeapons')
     row.weapons=await p.innerText('#weaponDrawer')
-    assert.match(row.weapons,deliberate?/Hold fire until port/i:/Launch · Kelda/i)
+    assert.match(row.weapons,deliberate?/Launches locked until port/i:/Launch · Kelda/i)
   }
   if(commit)await commitment()
   else if(focusCheck)await cameraFocus()

@@ -1,3 +1,4 @@
+import {holdingFire} from './escort-response.js'
 import {reportCovers,updateSeconds} from './contact-watch.js'
 
 // Fictional crew decisions on the patrol clock. The only inputs are
@@ -34,7 +35,9 @@ export function evade(s,report){
 export function incomingTick(s,report,random){
   const b=s.battle,r=b.incoming
   if(!r)return
-  if(s.time===r.resume)announce(s,report,'Sable · Launch hold lifted.')
+  // Break off outlasts the temporary Evade restriction.
+  if(s.time===r.resume)announce(s,report,holdingFire(b)?
+    'Sable · Evade ended. Launches locked until port.':'Sable · Launch hold lifted.')
   if(r.phase==='possible'){
     const elapsed=s.time-r.warning
     const stopped=b.career.engagements.some(e=>e.orderId===r.orderId&&e.sunkAt===s.time)
@@ -94,9 +97,10 @@ export function incomingCall(s){
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
   const hold=launchHold(s)
   if(hold){
+    const title=r.phase==='miss'?'Torpedo missed Sable · No second pass':'Sable evading · Torpedo incoming'
+    if(holdingFire(s.battle))return [title,'Evade ends in '+hold+'s.']
     const note=evadeOrder(s,hold)
-    return [r.phase==='miss'?'Torpedo missed Sable · No second pass':'Sable evading · Torpedo incoming',
-      'Evade blocks Sable’s launches · '+hold+'s left'+(note?'.'+note:'')]
+    return [title,'Evade blocks Sable’s launches · '+hold+'s left'+(note?'.'+note:'')]
   }
 }
 

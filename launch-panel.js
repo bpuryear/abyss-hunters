@@ -400,7 +400,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const withdrawn=holdingFire(b)
   // The restriction applies to the whole boat. Show it once in this drawer.
   text($('vlsLimit'),withdrawn?'':vlsLimit(b,remainingTargets))
-  text($('weaponObjective'),'Objective · '+battleObjective(s,!!flight))
+  text($('weaponObjective'),'Objective · '+battleObjective(s,false))
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+vlsStock(b))
   const optional=secondaryTarget(b,subjectId)
   const launched=flight&&trackedTarget(s)
@@ -444,7 +444,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const instruction=selectionNeeded?' · Reselect ship in Contacts':
     reviewOnly?' · Review only · Leave lens ['+scopeKey+'] to launch in Weapons':''
   const state=loaded?'Loaded':reading
-  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+state+' · '+spoken+instruction),round)
+  stationReading(weapons,reading,detail,withdrawn?'Weapons · Hold fire · Launches locked until port':round&&('Weapons · '+round+' · '+state+' · '+spoken+instruction),round)
   weapons.classList.toggle('ordering',withdrawn||!!(round||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
@@ -502,7 +502,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const updateAdvice=v&&updateWindow(s,v)
   let note
   if(flight)note=weaponName(b.committedKind)+(b.committedKind==='vls'?' in flight':' in water')+(paused?' · Resume time for report':'')
-  else if(hold){
+  else if(hold&&!withdrawn){
     const round=prep&&weaponName(prep.kind)
     const tube=prep?round+(ready?' loaded':' preparing'):'No weapon prepared'
     const reason=b.incoming.phase==='miss'?'Evade launch hold':'Sable evading'
@@ -533,7 +533,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(withdrawn){
     // Withdrawal blocks another launch. A shot already away can still hit.
     const outcome=target&&b.seen164?.[v.id]===true&&recordedOutcome(s,v.id,s.time)
-    note=(outcome||'Sable')+' · Hold fire until port'
+    note=outcome||'Sable'
   }
   else if(noTargets)note='No eligible targets · No weapon prepared.'
   else if(inventory&&noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
@@ -551,5 +551,6 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
   else if(b.choice)note='Prepare '+names[b.choice]+' · '+roundCost(b.choice,b,hitEffect(s,v,b.choice))
   else note=roundAdvice(s,v,paused)
+  if(withdrawn)note+=' · Launches locked until port'
   text($('tubeNote'),note)
 }
