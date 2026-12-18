@@ -30,6 +30,7 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     load.hidden=result.hidden=true
     box.hidden=false
     box.style.setProperty('--signal',vertical?'#ffb16b':'#74e7ff')
+    // Losing the public contact cuts the camera, not the committed shot.
     const target=track.visible?track.targetName:'Track expired'
     // Keep the same wording after the incoming threat resolves, including
     // when the captain restores midway through the outgoing shot.
@@ -37,7 +38,9 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     // The Fleet receipt and the player's pending weapon can share the chart.
     const weapon=vertical?'VLS':'Torpedo'
     const outgoing=vertical?'Your VLS':'Your torpedo'
-    const title=(!track.impact||overlap?outgoing:weapon)+' · '+target
+    const running=!track.visible&&!track.impact
+    const owner=running?outgoing+(vertical?' in flight':' running'):!track.impact||overlap?outgoing:weapon
+    const title=owner+' · '+target
     if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
     const stamp=clock(track.end)

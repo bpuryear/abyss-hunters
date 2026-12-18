@@ -10,7 +10,8 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 
-const expiry=process.argv.includes('--expiry'),oldTimer=process.argv.includes('--old-timer')
+const outcome=process.argv.includes('--outcome'),oldLoss=process.argv.includes('--old-loss')
+const expiry=outcome||process.argv.includes('--expiry'),oldTimer=process.argv.includes('--old-timer')
 const shortChart=expiry&&process.argv.includes('--chart')
 const launchTime=expiry?179:136
 function fixture(kind){
@@ -32,6 +33,11 @@ function fixture(kind){
   until(launchTime)
   assert.equal(s.battle.flight.phase,expiry?'routine':'overhead')
   assert.ok(s.battle.prepared.readyAt<=s.time)
+  if(outcome){
+    record(inputs,s,'fire')
+    assert.ok(order(s,'fire'))
+    until(190)
+  }
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Lynn',seed:7},[],s,inputs,null,storage).ok)
   return storage.value
@@ -39,11 +45,11 @@ function fixture(kind){
 
 const prior=process.argv.includes('--prior'),out=process.env.OUT||'results/flight-launch'
 const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={outcome,oldLoss,prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-async function run(width,height,scale,kind,renew=false){
-  const id=[width,kind].join('-')+(renew?'-renew':''),row={id,scale}
+async function run(width,height,scale,kind,renew=false,chase=false){
+  const id=[width,kind].join('-')+(renew?'-renew':chase?'-chase':''),row={id,scale}
   report.runs.push(row)
   const options={scale,muted:true,followHits:true,reduceMotion:false}
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -61,11 +67,69 @@ async function run(width,height,scale,kind,renew=false){
       helm:['heading','speed','depth'].map(id=>q(id).value),time:q('clock').innerText,
       paused:!!document.querySelector('[data-act=pause].active'),stock:q('tubeStatus').textContent}
   })
+  const pause='[data-act=pause]',track='[data-act=trackWeapon]'
+  const end=launchTime+(kind==='vls'?24:36)
+  async function advance(seconds){
+    for(let i=0;i<seconds;i++){
+      if(await p.isVisible(pause+'.active'))await use(pause)
+      await p.clock.fastForward(1000)
+    }
+    if(!await p.isVisible(pause+'.active'))await use(pause)
+  }
+  async function save(){
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const raw=await p.evaluate(k=>localStorage.getItem(k),captainKey)
+    if(outcome)await writeFile(out+'/'+id+(row.reported?'-report':'-expired')+'.json',raw)
+    return createHash('sha256').update(raw).digest('hex')
+  }
   try{
     await p.clock.install({time:new Date('2026-01-01')})
     await p.goto(url)
     await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await use('#continueCareer')
+    if(outcome){
+      const weapon=kind==='vls'?'Your VLS':'Your torpedo'
+      const running=kind==='vls'?' in flight':' running'
+      const initial=await read()
+      assert.equal(initial.time,'03:10')
+      assert.equal(initial.mode,'chart')
+      if(chase){
+        await p.keyboard.press('w')
+        await p.clock.fastForward(100)
+        assert.equal((await read()).mode,'event')
+      }
+      async function sample(stage,time,mode){
+        const state=await read()
+        const title=await p.innerText('#wakeTitle'),plan=await p.innerText('#wakePlan')
+        const gap=await p.evaluate(()=>document.querySelector('#wakeRun').getBoundingClientRect().left-
+          document.querySelector('#patrolTaskNow').getBoundingClientRect().right)
+        row[stage]={state,title,plan,gap}
+        console.log(id,stage,state.time,state.mode,title,plan,gap)
+        await shot(stage)
+        assert.equal(state.time,clock(time))
+        assert.equal(state.mode,mode)
+        assert.deepEqual(state.helm,initial.helm)
+        assert.ok(gap>0)
+        assert.ok(!await p.isVisible(track))
+        assert.equal(title,(time===end?(kind==='vls'?'VLS':'Torpedo'):weapon+(oldLoss?'':running))+' · Track expired')
+        assert.equal(plan,time===end?'Report logged':clock(end-time)+' to report')
+      }
+      await advance(2)
+      await sample('expired',192,chase?'own':'chart')
+      if(chase){
+        row.mid=await save()
+        await p.reload()
+        await use('#continueCareer')
+        await sample('reload',192,'chart')
+      }
+      await advance(end-192)
+      await sample('reported',end,'chart')
+      row.save=await save()
+      return
+    }
     await use('#crewCall [data-act=viewFlight]')
     await p.waitForSelector('#game.exterior #watch[data-mode=observer]')
     await p.clock.fastForward(100)
@@ -99,15 +163,6 @@ async function run(width,height,scale,kind,renew=false){
     assert.match(row.after.stock,kind==='vls'?/6 torpedoes · 0 VLS/:/5 torpedoes · 1 VLS/)
     assert.ok(!await p.isVisible(fire+':enabled'))
     if(expiry){
-      const pause='[data-act=pause]',track='[data-act=trackWeapon]'
-      const end=launchTime+(kind==='vls'?24:36)
-      async function advance(seconds){
-        for(let i=0;i<seconds;i++){
-          if(await p.isVisible(pause+'.active'))await use(pause)
-          await p.clock.fastForward(1000)
-        }
-        if(!await p.isVisible(pause+'.active'))await use(pause)
-      }
       async function sample(stage,time,mode){
         const state=await read()
         const plan=await p.innerText('#wakePlan')
@@ -160,12 +215,7 @@ async function run(width,height,scale,kind,renew=false){
       await p.keyboard.press('v')
       await p.waitForSelector('#game:not(.exterior) #map:visible')
       await sample('chart',192,'chart')
-      await p.keyboard.press('Escape')
-      await use('[data-act=leaveCareer]')
-      await use('[data-act=saveCaptainExit]')
-      await p.waitForSelector('#continueCareer:visible')
-      const raw=await p.evaluate(k=>localStorage.getItem(k),captainKey)
-      row.save=createHash('sha256').update(raw).digest('hex')
+      row.save=await save()
       await p.reload()
       await use('#continueCareer')
       await sample('reload',192,'chart')
@@ -185,7 +235,16 @@ async function run(width,height,scale,kind,renew=false){
   finally{await p.close()}
 }
 try{
-  for(const renew of expiry&&!shortChart?[false,true]:[false]){
+  if(outcome){
+    for(const [width,height,scale,kind] of [[1440,900,120,'single'],[1920,1080,150,'vls']]){
+      await run(width,height,scale,kind)
+      await run(width,height,scale,kind,false,true)
+      const [a,b]=report.runs.slice(-2)
+      assert.deepEqual(b.reload,a.expired)
+      assert.deepEqual(b.reported,a.reported)
+      assert.equal(b.save,a.save)
+    }
+  }else for(const renew of expiry&&!shortChart?[false,true]:[false]){
     await run(1440,900,120,'single',renew)
     await run(1920,1080,150,'vls',renew)
   }

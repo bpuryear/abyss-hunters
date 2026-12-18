@@ -136,7 +136,7 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   assert.equal(draw(182,true).wakeTitle.textContent,'Your torpedo · Petrel')
   b.seen164.A=false
   const expired=draw(182)
-  assert.equal(expired.wakeTitle.textContent,'Your torpedo · Track expired')
+  assert.equal(expired.wakeTitle.textContent,'Your torpedo running · Track expired')
   assert.equal(expired.trackWeapon.hidden,true)
   b.seen164.A=true
   b.weapon.start=155
@@ -194,8 +194,12 @@ for(const [type,end] of [['torpedo',215],['vls',203]]){
     b.seen164.A=false
     assert.equal(draw(192).wakeView.textContent,'')
     assert.equal(ui.trackWeapon.hidden,true)
-    assert.doesNotMatch(ui.wakeTitle.textContent,/Petrel/)
-    b.seen164.A=b.weapon.hit=true
+    const running=type==='vls'?'Your VLS in flight':'Your torpedo running'
+    assert.equal(ui.wakeTitle.textContent,running+' · Track expired')
+    b.weapon.hit=true
+    assert.equal(draw(end).wakePlan.textContent,'Report logged')
+    assert.doesNotMatch(ui.wakeTitle.textContent,/running|in flight|Petrel/)
+    b.seen164.A=true
     assert.equal(draw(end).wakeView.textContent,'')
     assert.equal(ui.trackWeapon.hidden,false)
   })

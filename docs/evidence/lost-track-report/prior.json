@@ -1,0 +1,194 @@
+{
+  "outcome": true,
+  "oldLoss": true,
+  "prior": false,
+  "expiry": true,
+  "oldTimer": false,
+  "sha256": "3d0453500068927a0b4e78266b18fa9bb675c10dec5f9965c000e0f73594410c",
+  "runs": [
+    {
+      "id": "1440-single",
+      "scale": 120,
+      "expired": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo · Track expired",
+        "plan": "00:23 to report",
+        "gap": 61.8515625
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo · Track expired",
+        "plan": "Report logged",
+        "gap": 223.40625
+      },
+      "save": "ee95933d43e32f0806cfb023a2d39493c08fa3a24e1cc08551be44a64918ce2e"
+    },
+    {
+      "id": "1440-single-chase",
+      "scale": 120,
+      "expired": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo · Track expired",
+        "plan": "00:23 to report",
+        "gap": 173.8515625
+      },
+      "mid": "5511f590e6f6972bc2892bda9b63d9e4f737e06b4de31202309a7f22ce87cf4d",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Your torpedo · Track expired",
+        "plan": "00:23 to report",
+        "gap": 61.8515625
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:35",
+          "paused": true,
+          "stock": "5 torpedoes · 1 VLS round"
+        },
+        "title": "Torpedo · Track expired",
+        "plan": "Report logged",
+        "gap": 223.40625
+      },
+      "save": "ee95933d43e32f0806cfb023a2d39493c08fa3a24e1cc08551be44a64918ce2e"
+    },
+    {
+      "id": "1920-vls",
+      "scale": 150,
+      "expired": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "title": "Your VLS · Track expired",
+        "plan": "00:11 to report",
+        "gap": 239.515625
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:23",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "title": "VLS · Track expired",
+        "plan": "Report logged",
+        "gap": 438.3984375
+      },
+      "save": "172f53de497a6258f033ee3ce3b8f0cab4eabfeb3a4c34665fc37066f3d63a68"
+    },
+    {
+      "id": "1920-vls-chase",
+      "scale": 150,
+      "expired": {
+        "state": {
+          "mode": "own",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "title": "Your VLS · Track expired",
+        "plan": "00:11 to report",
+        "gap": 351.515625
+      },
+      "mid": "071f3e0a36f92fcf840b0192e213f28ed2eaf81cca185c1115d52ce76c0f82d8",
+      "reload": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:12",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "title": "Your VLS · Track expired",
+        "plan": "00:11 to report",
+        "gap": 239.515625
+      },
+      "reported": {
+        "state": {
+          "mode": "chart",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ],
+          "time": "03:23",
+          "paused": true,
+          "stock": "6 torpedoes · 0 VLS rounds"
+        },
+        "title": "VLS · Track expired",
+        "plan": "Report logged",
+        "gap": 438.3984375
+      },
+      "save": "172f53de497a6258f033ee3ce3b8f0cab4eabfeb3a4c34665fc37066f3d63a68"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #6 #102** · Build owns build/lost-track-report, wake-ui.js and flight-launch checks. Verify whether the captain understands that the shot continues after the camera drops. Compare chart-only and camera runs through the report and reload.
+**Build → Roadmap · #397 #22 #38 #6 #102** · [Running after track expiry](docs/ESCORT.md#is-my-shot-still-running-after-the-camera-drops) on build/lost-track-report. Four paired cases, six replayed journals and 188 tests passed. Camera and uninterrupted chart saves matched through the escort response. Revised reader recognized continued travel but questioned track ownership and reacquisition. Human reading remains open. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #22 #38 #102 #385 #395 #6** · [Track deadline during launch](docs/ESCORT.md#can-the-track-expire-before-the-weapon-report) on build/flight-expiry. Four paired expiry and renewal runs matched save hashes. Two paired chart cases and 188 tests passed. One revised reader predicted both deadlines but questioned the effect on guidance. Human reading and wall-clock timing remain open. Shared files released on merge.
 
