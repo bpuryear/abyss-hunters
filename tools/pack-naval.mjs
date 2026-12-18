@@ -54,10 +54,11 @@ for(const unit of navalRegister){
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
-  const wartime=['tribal','river','z36','flower'].includes(unit.model)
+  const boat=unit.model==='viic'||unit.model==='tclass'
+  const wartime=boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
-  const cutoff=carrier?2.4:tender?2:unit.model==='flower'?1.04:wartime?1.38:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
+  const cutoff=boat ? 1.17 : carrier?2.4:tender?2:unit.model==='flower'?1.04:wartime?1.38:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the guided cruisers and escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
@@ -77,7 +78,9 @@ for(const unit of navalRegister){
   }
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
-  const marks=unit.model==='flower'?[
+  const marks=unit.model==='tclass'?[
+    new Box3(new Vector3(-1.5,2.4,.85),new Vector3(1.5,4.56,5.62))
+  ]:unit.model==='flower'?[
     new Box3(new Vector3(-5.2,1,-20),new Vector3(5.2,3.5,-13)),
     new Box3(new Vector3(-2.5,.32,28),new Vector3(2.5,1.95,32))
   ]:unit.model==='river'?[

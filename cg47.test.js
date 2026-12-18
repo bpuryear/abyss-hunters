@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -88,6 +88,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['viic',[0,0,0]],['tclass',[0]],
   ['flower',[0,-1,1,0,-1,1]],['z36',[0,0,0,0,-1,1,0]],
   ['tribal',[0,0,0,0,-1,1,0]],['river',[0,0,-1,1,0]],
   ['kidd',[0,0,0,0,1,-1]],['type21',[0,0,-1,1]],['bristol',[0,0,-1,1,-1,1]],

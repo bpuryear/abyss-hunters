@@ -109,7 +109,7 @@ def body():
                 join(a,b,[dim if j>10 else wet for j in range(20)])
             add(rings[-1],wet)
 
-def stern():
+def stern(rudder=True,screw=None):
     # Swept fins with narrow leading and trailing edges.
     for s in sides:
         for u,h,span in [(-.86,-D*.41,.96),(.773,-D*.19,.99)]:
@@ -126,6 +126,9 @@ def stern():
         h=-D*.57
         rod((s*B*.3,-.61*L,h+.21),(x,y,h),.061*B,wet,10)
         rod((0,y+B*.52,h+.7),(x,y+B*.16,h),.038*B,dim)
+        if screw:
+            screw(x,y,h,s,B)
+            continue
         rod((x,y+.21,h),(x,y-.37,h),B*.096,brass,10,.44)
         for j in range(4):
             def blade(t,b,q):
@@ -134,7 +137,7 @@ def stern():
             pts=[blade(t,b,q) for t,b,q in ((.04,0,0),(.21,-.24,.08),(.27,.03,.065),
                  (.28,.32,0),(.24,.54,-.06),(.18,.49,-.09),(.04,.39,-.05))]
             loft([pts[::s],[(xx,yy-.066,zz) for xx,yy,zz in pts[::s]]],brass,'886944')
-    box(0,-.91*L,-D*.87,.105*B,B*.82,D*.7,wet,.081,t=.88,dy=.31)
+    if rudder:box(0,-.91*L,-D*.87,.105*B,B*.82,D*.7,wet,.081,t=.88,dy=.31)
 
 def ellipse(y,z,w,l,n=24):
     return [(w*cos(tau*i/n),y+l*sin(tau*i/n),z) for i in range(n)]
@@ -253,12 +256,21 @@ def fittings():
             x=s*B*walk*.86
             rail((x,a*L,Z-.01),(x,b*L,Z-.01),.78)
 
-for key,(length,beam,D,Z,walk,rise,edge,plate,dim,boards,wet) in boats.items():
-    begin(key,length)
+def hull(model,rudder=True,screw=None,paint=None):
+    global key,length,beam,D,Z,walk,rise,edge,plate,dim,boards,wet,L,B,early
+    key=model
+    length,beam,D,Z,walk,rise,edge,plate,dim,boards,wet=boats[key]
+    if paint:edge,plate,dim,boards,wet=paint
     L,B=length/2,beam/2
     early=key in ('u27','eclass')
     body()
-    stern()
-    tower()
-    fittings()
-    save()
+    stern(rudder,screw)
+
+
+if __name__=='__main__':
+    for model,(length,*_) in boats.items():
+        begin(model,length)
+        hull(model)
+        tower()
+        fittings()
+        save()

@@ -24,7 +24,7 @@ test('White Ensign has a white field, St George cross and counterchanged Union c
   }
 })
 
-for(const model of ['type21','bristol','leander','tribal','river','flower']){
+for(const model of ['type21','bristol','leander','tribal','river','flower','tclass']){
   test(model+' flies a two-to-one White Ensign with fixed hoist and looping folds',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName('White Ensign')
@@ -49,8 +49,8 @@ for(const model of ['type21','bristol','leander','tribal','river','flower']){
   })
 }
 
-test('Type 1936A carries an offset naval cross on a 5:3 fly',()=>{
-  const root=navalModel({model:'z36'})
+for(const model of ['z36','viic'])test(model+' carries an offset naval cross on a 5:3 fly',()=>{
+  const root=navalModel({model})
   const flag=root.getObjectByName('Naval cross')
   const {width,height,data}=flag.material.map.image
   assert.equal(width/height,5/3)
