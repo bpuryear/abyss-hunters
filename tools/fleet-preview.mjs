@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='245e909122c3017893df302a364a4669a4cf60ad'
+const base='f4e2b9db1f500770c5e185a8899c73383987ce78'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
 const wave='2968f495458663ed6a889898c736ecf285c07c69' // #406 → #410 → #412 → #414 → #415 → #417 → #418
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
@@ -73,7 +73,7 @@ archive(base,...[
   'core85/checkpoint85*.txt','core86/hold.txt','core97/wait.txt','core99/*99.txt',
   'captain-credit/report.json','core122/queue/queue.json','core197/trips.json',
   'core199/journeys.json','incoming-watch/evade-after.json','incoming-watch/close.json','morrow-history/report.json',
-  'faslane-stand-down/empty*.json',
+  'faslane-stand-down/empty*.json','faslane-service/*.json',
   'sable-next-hunt/empty.json','sable-next-hunt/empty-reverse.json',
   'morrow-passage/comparison.json','morrow-survey/report.json','port-relief/legacy.json',
   'recorder-recovery/legacy.json','recorder-recovery/reid.json','second-patrol/m.json',

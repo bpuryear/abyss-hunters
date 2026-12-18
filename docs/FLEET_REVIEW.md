@@ -28,7 +28,7 @@ Choose New patrol → Custom → Coastal drill. Select Leander, Kashin, Grisha I
 
 | Source | Contents and limits |
 |---|---|
-| Main `245e9091` | Includes Kite flight watching and the overlapping torpedo camera checks. Preserve the helicopter photo label, subject switch, preset, aim and camera cache key alongside Deck detail. |
+| Main `f4e2b9db` | Includes Kite flight watching and the overlapping torpedo camera checks. Preserve the helicopter photo label, subject switch, preset, aim and camera cache key alongside Deck detail. |
 | [#218](https://github.com/bpuryear/abyss-hunters/pull/218) `e9da9d3b` | Adds 25 ships, each with one pinned pennant. This is the starting point for the cruiser refit below. After the refits, 14 have cloth motion only. |
 | [#393](https://github.com/bpuryear/abyss-hunters/pull/393) `0e43e600` | Replaces four original entries. Alfa, Kilo and Resolution have one shaft each. Typhoon has two with opposite signs. Retain the northern reflection shader. |
 | [#394](https://github.com/bpuryear/abyss-hunters/pull/394) `1a5e9f3b` | Udaloy I has two AK-100s, Sovremenny two AK-130s. Each adds four outboard AK-630s. |
@@ -91,7 +91,7 @@ The first side views hid one guide on Adams and aligned the missiles on Kidd. Th
 
 On the preceding review build Kite passed chart, High, Economy, routine passage and recall in the same offline build. The [Ticonderoga detail photo](evidence/fleet-review/detail.jpg) checks the other side of the shared camera change.
 
-The isolated preview on `245e9091` passed all 2,165 tests, production and offline builds. The review branch passed 1,967 tests and its production build. The offline preview grew from 28,379,843 to 29,504,325 bytes (+1,124,482 including changes on main). The compressed ocean chunk is 16.72 MB. The 63 hulls together use 63,739,016 bytes of mesh buffers. A patrol loads only the selected crossing.
+The isolated preview on `f4e2b9db` passed all 2,176 tests, production and offline builds. The review branch passed 1,967 tests and its production build. The offline preview grew from 29,504,325 to 29,505,431 bytes (+1,106 including changes on main). The compressed ocean chunk is 16.72 MB. The 63 hulls together use 63,739,016 bytes of mesh buffers. A patrol loads only the selected crossing.
 
 [Earlier comparison and current sweep](evidence/fleet-review/bearings.txt) · Blender sampled each hull-to-mount, mount-to-barrel and hull-to-scanner interface at 24 fps through a twelve-second loop. The previous correction at `22a73d57` eliminated 8,761 lost intersections across 11 ships. At that revision Perry had 333 inconclusive samples. Nearest-surface tests found both seats flush in the combined pack. The separate #408 pack lacked the scanner pedestal at reduced detail.
 
@@ -108,6 +108,8 @@ With #416 and #418, 46,398 of 46,529 samples had triangle intersections at full 
 | Static | — | 0 | 1 / 1 |
 
 Ranges span ship medians from 11 batches of 16 samples after two warmups in Node 24.22.3. Quiet repeats check attribute versions. Draw estimates count single-material visible meshes, including the flag. Upload estimates count affected position and normal ranges. Mesh bytes count unique attribute and index buffers, excluding animation rest copies and renderer allocations.
+
+[Two main revisions and 1,152 motion samples](evidence/fleet-review/sonar-check.md) · The first build on f4e2b9db omitted the archived Faslane port and departure journals required by the new Petrel tests. All five failures cleared after including the journals. The standalone build hash was identical before and after the fixture correction. The model register and all ten patrol images matched the earlier build on 245e9091 byte for byte. The Blender rebuild, Type 21 control, studio and audit used that earlier build.
 
 [Leander, Kashin and independent Type 21 replay](evidence/fleet-review/sonar.txt) · At three seconds both new ships showed eight moving groups and one ensign. Pause, Photo, return and High reload retained their poses. After reload the displayed centre shifted 6.95 m on Leander and 6.51 m on Kashin as playback interpolation reset. The saved journal stayed unchanged. The 650 m transition hid cloth and simplified the hull. The 900 m transition stowed the mounts. Reducing range restored them. Economy returned the same positions as restored High with the rigs at rest. Photo restored the active pose. A separate Type 21 patrol passed the same checks.
 
