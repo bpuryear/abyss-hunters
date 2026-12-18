@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,sparrowMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,mk26Mount,sparrowMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1027,9 +1027,9 @@ export function createOcean(canvas){
  const snow=marineSnow(uniforms)
  scene.add(snow)
  const detailPoint=new T.Vector3()
- const closeUps={bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount}
+ const closeUps={mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount}
  let deckDetail=false
- const poses={bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={mk26:[1.04,.62,69],bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1648,6 +1648,7 @@ export function createOcean(canvas){
    }
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.hasMk26=unit=>!!mk26Mount(unit)
  render.hasBofors=unit=>!!boforsMount(unit)
  render.hasLamp=unit=>!!lampMount(unit)
  render.hasAK725=unit=>!!twinMount(unit)
@@ -1681,7 +1682,7 @@ export function createOcean(canvas){
      a=2.31;e=.31;r=141
    }else if(deckDetail&&unit?.model==='california'){
      a=1.19;e=.17;r=97
-   }else if(deckDetail&&unit?.model==='virginia'){
+   }else if(deckDetail==='detail'&&unit?.model==='virginia'){
      a=.91;e=.32;r=143
    }else if(deckDetail==='detail'&&unit?.model==='kynda'){
      // Look down the forward bank from the starboard bow.

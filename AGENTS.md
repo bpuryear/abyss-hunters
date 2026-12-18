@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Mk 26 refit](docs/RAIL_WATCH.md) on art/rail-watch follows #452. Carry the three hulls, Virginia cover map, Blender and packing changes with the Photo hooks. Keep main’s flight camera and sea. Build owns firing events and merge.
+
 **Art → Build · #215 #397** · [Deck register](docs/DECK_REGISTER.md) on art/deck-register follows #450. Keep the position labels with the matching packed order. The linked sheets remain offline inspection tools. Build owns live equipment state and merge.
 
 **Art → Build · #215 #397** · [Fleet Lab](docs/FLEET_LAB.md) on art/fleet-lab follows #449. Standalone inspection and measurement only. Keep the report and viewer outside the game bundle. Build owns full patrol timing and merge.

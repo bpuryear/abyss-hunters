@@ -107,28 +107,63 @@ def gun(y, z, sign, limits):
 def launcher(y, z, sign, limits, light_rounds=False):
     start = len(base.v)
     axis = 2.82
-    post(0,0,-.04,1.87,.22,shade,16,.94)
-    post(0,0,.18,1.61,.18,black,16)
+    # The low deck plate and narrow neck leave daylight under the arms.
+    box(0,0,-.045,4.68,2.92,.29,deck,.42,shade)
+    box(0,0,.245,4.53,2.81,.049,shade,.39,steel)
+    post(0,0,.29,1.04,.052,black,20)
     limits.append(len(base.v))
-    post(0,0,.35,1.68,.17,steel,16)
-    box(0,0,.52,1.74,2.05,2.5,ash,.24,pale,t=.71)
+    post(0,0,.34,.96,.019,shade,20)
+    post(0,0,.359,.94,.101,steel,20)
+    post(0,0,.46,.81,1.37,steel,20)
+    for h in (.51,1.68):
+        post(0,0,h,.84,.07,shade,20)
+    box(0,0,1.78,1.62,1.91,1.97,ash,.075,pale)
+    box(0,0,3.75,1.65,1.94,.057,steel,.075,pale)
+    box(-.28,0,3.81,.72,.97,.042,pale,.07)
     for s in sides:
-        box(0,s*.914,.68,.94,.13,1.19,shade,dy=-s*.17)
-        box(0,s*.946,.72,.86,.12,1.11,steel,dy=-s*.16)
-    rod((-.92,0,axis),(.92,0,axis),.42,shade,12)
+        # Layered circular cheeks. The outer disc belongs to the moving arm.
+        for a,b,r,c in ((.80,.86,.75,steel),(.86,.92,.69,shade),(.92,.98,.61,pale)):
+            rod((s*a,0,axis),(s*b,0,axis),r,c,20)
+        for a in (-.73,.73):
+            box(.79*s,a,1.87,.08,.08,1.8,steel)
+        box(s*.58,.955,2.12,.28,.039,1.28,steel)
+    # Offset aft ladder with curved returns, shadow gap and rungs.
+    for x in (-.03,.41):
+        rod((x,-1.13,.5),(x,-1.13,3.73),.032,deck,6)
+        rod((x,-1.13,3.73),(x,-1.03,3.87),.032,deck,6)
+        rod((x,-1.03,3.87),(x,-.76,3.8),.032,deck,6)
+        for h in (.65,1.57,2.19,3.41):
+            rod((x,-1.13,h),(x,-.65 if h<1.7 else -.94,h),.027,shade,5)
+    for i in range(11):
+        h=.63+.285*i
+        rod((-.03,-1.13,h),(.41,-1.13,h),.024,shade,5)
+    box(-.49,-1.04,2.22,.29,.1,.45,shade,.025)
+    box(-.49,-1.06,2.255,.23,.05,.38,steel)
+    rod((-.49,-1.07,2.48),(-.49,-1.12,2.48),.055,gold,8)
     limits.append(len(base.v))
     for s in sides:
-        # Open twin rails flank the pedestal. The rounds sit outboard.
-        x = s*1.18
-        box(x,-.47,axis-.21,.41,3.88,.42,steel,.075,pale)
-        box(x,-.5,axis-.25,.49,3.83,.08,shade)
-        box(x,-1.89,axis-.28,.54,.86,.56,ash,.09)
-        rod((s*.89,0,axis),(s*1.44,0,axis),.48,ash,10)
-        rod((s*1.44,0,axis),(s*1.48,0,axis),.32,deck,10)
-        for a in (-1.36,.75):
-            box(s*1.49,a,axis-.11,.37,.25,.22,shade)
-
-        x = s*1.76
+        x=s*1.46
+        rod((s*.96,0,axis),(s*1.32,0,axis),.47,deck,16)
+        rod((s*1.06,0,axis),(s*1.19,0,axis),.53,steel,16)
+        # One long blade, a square heel and a stepped shoulder. The dark
+        # strip runs below the blade. The round hangs below both.
+        profile=[(-2.25,-.44),(.19,-.44),(2.98,-.44),(2.98,-.33),(.19,.43),
+                 (-1.88,.43),(-1.88,.29),(-2.25,.29)]
+        def slab(u):
+            return [(x+(u*.64 if a>2 else u),a,axis+h) for a,h in profile]
+        loft([slab(-.18),slab(.18)],ash)
+        box(x,.19,axis-.435,.367,.026,.86,shade)
+        box(x,-.81,axis-.51,.41,2.97,.078,deck)
+        box(x,1.51,axis-.50,.31,1.73,.07,shade)
+        box(x,-2.08,axis-.52,.47,.4,.95,steel,.046,pale)
+        for a,l,h in ((-1.53,.61,.61),(-.65,.47,.39),(-1.09,.17,.25)):
+            box(x+s*.189,a,axis-.33,.042,l,h,shade)
+            box(x+s*.216,a,axis-.29,.024,l-.06,h-.067,steel)
+        for c,b,r,color in ((.18,.24,.108,shade),(.24,.28,.07,pale)):
+            rod((x+s*c,0,axis),(x+s*b,0,axis),r,color,10)
+        for a in (-1.32,.79):
+            box(x,a,axis-.72,.14,.22,.23,black)
+        h=axis-.87
         profile=[(-2.13,.145,None),(-2.05,.18,shade),(-1.89,.18,black)]
         if light_rounds:
             profile.extend([(-1.43,.18,steel),(-1.32,.18,'826352'),
@@ -136,10 +171,13 @@ def launcher(y, z, sign, limits, light_rounds=False):
                             (1.57,.18,shade),(1.96,.159,pale),
                             (2.34,.102,white),(2.6,.021,white)])
         else:
-            profile.extend([(1.49,.18,'364957'),(1.57,.18,shade),(1.96,.159,deck),
+            # Cool blue-grey paint reads separately from the shadow strip.
+            profile.extend([(-1.46,.18,'597080'),(-1.39,.18,pale),
+                            (1.36,.18,'647e90'),(1.43,.18,'ddd9bf'),
+                            (1.57,.18,shade),(1.96,.159,'415164'),
                             (2.34,.102,black),(2.6,.021,ink)])
-        _turned(x,axis,profile,8)
-        rod((x,-2.15,axis),(x,-2.12,axis),.126,ink,8)
+        _turned(x,h,profile,12)
+        rod((x,-2.15,h),(x,-2.12,h),.126,ink,12)
         for i in range(4):
             t = (i+.5)*pi/2
             for outline, color in [
@@ -147,7 +185,7 @@ def launcher(y, z, sign, limits, light_rounds=False):
                 ([(-1.33,.15),(-1.33,.32),(.27,.32),(1.16,.15)],deck)
             ]:
                 def fin(offset):
-                    return [(x+r*cos(t)-offset*sin(t), a, axis+r*sin(t)+offset*cos(t))
+                    return [(x+r*cos(t)-offset*sin(t), a, h+r*sin(t)+offset*cos(t))
                             for a,r in outline]
                 loft([fin(-.018),fin(.018)],steel if light_rounds else color)
     return _pose(start,limits[-1],y,z,sign,axis,43)

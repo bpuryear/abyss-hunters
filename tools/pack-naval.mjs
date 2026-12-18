@@ -130,6 +130,9 @@ for(const unit of navalRegister){
   // continuous shells and jackets and omit thin attachments as a unit.
   const gunCount=orlan||unit.model==='kiev'?8:kynda?4:0
   const lastGun=gunCount?seats.length*2:0
+  // Keep the Mk 26 pedestal, cheeks, arms and stores together. A hull
+  // cutoff would remove the visible gap-spanning discs on CG-47 and Kidd.
+  const railGroup=unit.model==='virginia'?1:['kidd','ticonderoga'].includes(unit.model)?3:0
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
@@ -138,6 +141,14 @@ for(const unit of navalRegister){
     // Groznyy's first four groups are the two twin-axis launcher banks.
     // Keep the scanner lattice beyond the last pair of gun groups.
     const group=bearing?.getX(idx[i])
+    if(railGroup&&group>=railGroup&&group<railGroup+4){
+      // Drop ladder runs, small hatches and fasteners at distance.
+      const length=Math.max(size.x,size.y,size.z),width=Math.min(size.x,size.y,size.z)
+      const keep=length>.84&&width>(length>2.9 ? .07 : .035)
+      const railBucket=keep?large:small
+      railBucket.push(idx[i],idx[i+1],idx[i+2])
+      continue
+    }
     // Keep the continuous cheek conduit on the AK-725 but drop
     // the fine lines beside each barrel, regardless of their length.
     const twin=kresta&&group>=5||unit.model==='grisha'&&(group===3||group===4)

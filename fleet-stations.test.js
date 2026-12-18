@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {stationList} from './tools/wave2/fleet-stations.js'
-import {akStations,twinStations,boforsStations,lampMount} from './models/naval.js'
+import {mk26Mount,akStations,twinStations,boforsStations,lampMount} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
 const entries=Object.entries(hulls).sort(([a],[b])=>a.localeCompare(b,'en'))
@@ -22,6 +22,7 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
 test('the game presets agree with the catalogue and omit stowed Kresta groups',()=>{
   for(const [id,stations] of catalogue){
     const byName=name=>stations.filter(item=>item.name===name).map(item=>item.part)
+    assert.equal(byName('Mk 26').find(m=>m.base[2]<0),mk26Mount({model:id}),id)
     assert.deepEqual(byName('AK-630'),akStations(id)?.filter(m=>m.range)??[],id)
     assert.deepEqual(byName('AK-725'),twinStations(id)??[],id)
     assert.deepEqual(byName('40 mm Bofors'),boforsStations(id)??[],id)
