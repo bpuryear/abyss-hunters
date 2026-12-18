@@ -174,6 +174,8 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   if(launchHold(s)&&incoming!==call&&incoming!==secondary)lines.push(incoming.slice(0,2).join(' · '))
   const impact=lastImpact(s)
   if(impact)lines.push(impact)
+  // Keep routine Fleet traffic behind crew decisions and impact reports.
+  const quiet=!alert&&!lines.length
   if(b.committed&&b.pending>s.time){
     const {work}=patrolWork(s)
     const report=work.find(job=>job.shown)
@@ -183,6 +185,10 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
         'Camera unavailable until the track returns. The weapon continues. Await the crew’s report.')
     }else lines.push(weaponName(b.committedKind)+' launched · Report due after the patrol deadline.')
     for(const job of work)if(!job.shown)lines.push(job.text)
+    if(quiet&&report&&!holdingFire(b)){
+      const sighting=sightingStatus(s)
+      if(sighting)lines.push(sighting)
+    }
   }
   if(holdingFire(b)){
     // A launched follow-up can end the threat without reversing Break off.
@@ -194,8 +200,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   const horizon=!offer&&incoming?.[2]?evadeSeconds:launchHold(s)
   const summary=preparedSummary(s,horizon,scoping)
   if(summary){
-    // Crew decisions and impact reports take priority over routine paperwork.
-    const sighting=!alert&&!lines.length?sightingStatus(s):''
+    const sighting=quiet?sightingStatus(s):''
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
     const updating=b.observation?.id===id&&b.observation.until<b.reportUntil?.[id]
     const limit=left>0&&left<=horizon

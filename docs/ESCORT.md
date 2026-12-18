@@ -1794,3 +1794,13 @@ do
   COMMIT_CASE=$mode WIDTH=1920 HEIGHT=1080 SCALE=150 OUT=results/v-$mode node tools/impact-status.mjs --space-after-return --vls
 done
 ```
+
+## Did Fleet receive the sighting after launch?
+
+#397 #352 #22 #6 #102 · On 9f6f0e20, Battle orders showed the same [VLS countdown](evidence/outgoing-receipt/before.jpg) before and after Fleet accepted the sighting. Contacts recorded the receipt. A captain checking the attack could lose track of the separate choice to submit intelligence.
+
+Compare [Single before submission](evidence/outgoing-receipt/1440-local.jpg) and [after](evidence/outgoing-receipt/1440-sent.jpg) at 00:16, then [VLS before submission](evidence/outgoing-receipt/1920-local.jpg) and [after Continue](evidence/outgoing-receipt/1920-sentReload.jpg) at 00:20. The observation remains dated 00:12. The weapon outcome is pending. An independent Astra reader correctly distinguished both states and could not determine the receipt from the old screen. They found “report” briefly ambiguous on Free patrol. The deadline still wraps at 150%. Human play and native speech remain open.
+
+Run `npm run build && npm run offline && OUT=results/receipt-live node tools/sighting.mjs --outgoing`. For the [control](evidence/outgoing-receipt/control.json), set BUILD to the previous offline HTML, change OUT and append --old-orders. The [new run](evidence/outgoing-receipt/report.json) starts with a prepared round, launches manually, submits once, saves and continues. Both journal hashes match. Sweep uses keyboard at 1440×900 120% and Raider uses pointer at 1920×1080 150%. Escape restores briefing focus. The [preparation replay](evidence/outgoing-receipt/preparing.json) also passed with --preparing.
+
+Three regression cases failed before the change. All 168 targeted tests passed afterward. Single, Heavy and VLS retain the outgoing countdown ahead of the sighting. Depth-charge and helicopter warnings suppress both unsent and accepted reminders, including after launch. Browser coverage here is Single and VLS.

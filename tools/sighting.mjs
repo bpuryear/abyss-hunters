@@ -18,7 +18,8 @@ const oldBrief=process.argv.includes('--old-brief')
 const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
-const late=process.argv.includes('--late'),submitAt=late?17:12
+const outgoing=process.argv.includes('--outgoing')
+const late=process.argv.includes('--late')
 const preparing=process.argv.includes('--preparing')
 const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -43,24 +44,29 @@ function checkpoints(mission){
   while(s.time<12)tick()
   assert.equal(s.battle.reportUntil.C05,192)
   issue('select','C05')
-  while(s.time<submitAt)tick()
+  if(outgoing){
+    issue('prepare',mission==='sweep'?'single':'vls')
+    while(s.time<s.battle.prepared.readyAt)tick()
+  }else if(late)while(s.time<17)tick()
+  const submitAt=s.time
   const initial=checkpoint()
-  if(preparing)issue('prepare','single')
+  if(outgoing)issue('fire')
+  else if(preparing)issue('prepare','single')
   issue('submitSighting','C05')
   const accepted=checkpoint()
-  if(preparing)return {initial,accepted,inputs}
+  if(preparing||outgoing)return {initial,accepted,inputs,submitAt}
   issue('guide')
   while(s.time<2000&&s.battle.plan.seconds!==s.goal.hold-1)tick()
   assert.equal(s.battle.plan.seconds,s.goal.hold-1)
   const returning=checkpoint()
-  return {initial,accepted,returning,inputs,time:s.time}
+  return {initial,accepted,returning,inputs,time:s.time,submitAt}
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
-  const {initial,accepted,returning,inputs,time}=checkSources
+  const {initial,accepted,returning,inputs,time,submitAt}=checkSources
     ?{initial:(await readFile('docs/evidence/sighting/'+mission+'-pursuit.json','utf8')).trim()}
     :checkpoints(mission)
   const run={width,height,scale,method,mission,inputs}
@@ -109,6 +115,17 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),before)
     assert.equal(await p.innerText('#clock'),time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(outgoing){
+      assert.match(text,mission==='sweep'?/Your torpedo · Kelda · Report in 36 s/:/VLS in flight · Kelda · Report in 24 s/)
+      assert.match(text,/Track weapon/)
+      if(oldOrders)assert.doesNotMatch(text,/unsent|Fleet accepted/)
+      else if(stage==='local')assert.match(text,/unsent.*Send Kelda sighting to Fleet/)
+      else{
+        assert.ok(text.includes('Fleet accepted Kelda sighting from 00:12 · Accepted at '+clock(submitAt)))
+        assert.doesNotMatch(text,/unsent|Send Kelda/)
+      }
+      return
+    }
     if(preparing){
       assert.match(text,/Single torpedo · Target Kelda · Preparing · 4 s left/)
       assert.match(text,/Launch is manual in Weapons/)
@@ -376,9 +393,9 @@ async function play(width,height,scale,method){
     if(checkSources)return await sources()
     await p.goto(url)
     await resume(submitAt)
-    if(preparing){
+    if(preparing||outgoing){
       await use('#ownWeapons')
-      await use('[data-act=prepareSingle]')
+      await use(outgoing?'[data-act=fire]':'[data-act=prepareSingle]')
       await use('#closeWeapons')
     }
     await brief('local')
@@ -405,7 +422,7 @@ async function play(width,height,scale,method){
     await use('#contactToggle')
     await checkAccepted()
     await shot('restored')
-    if(preparing){
+    if(preparing||outgoing){
       assert.equal(await raw(),accepted)
       run.journal=createHash('sha256').update(accepted).digest('hex')
       return

@@ -356,8 +356,18 @@ for(const file of ['escort-choice/early-before','watch-hunt/before'])test('urgen
   const warning=battleAdvice(s)
   assert.equal(warning.alert.tone,'danger')
   assert.doesNotMatch(warning.lines.join(' '),/unsent|Send Kelda/)
+  const unsent=structuredClone(s)
   assert.ok(order(s,'submitSighting','C05'))
   assert.deepEqual(battleAdvice(s),warning)
+  for(const state of [unsent,s]){
+    while(state.time<state.battle.prepared.readyAt){step(state);respond(state)}
+    assert.ok(order(state,'fire'))
+    const launched=battleAdvice(state)
+    assert.equal(launched.alert.tone,'danger')
+    assert.match(launched.lines[0],/Your torpedo · Kelda · Report in/)
+    assert.doesNotMatch(launched.lines.join(' '),/unsent|Send Kelda|Fleet accepted/)
+  }
+  assert.deepEqual(battleAdvice(s),battleAdvice(unsent))
 })
 
 test('Fleet preparation follows stock, report expiry and the remapped lens control',()=>{
@@ -382,4 +392,28 @@ test('Fleet preparation follows stock, report expiry and the remapped lens contr
   assert.match(briefing(s),/Available now · Single or VLS/)
   b.observation={id:'C05',until:12}
   assert.match(briefing(s),/Available now · Single, Heavy or VLS/)
+})
+
+for(const kind of ['single','heavy','vls'])test(kind+' launch keeps Fleet submission separate from the pending weapon report',()=>{
+  const s=savedBattle('sighting/sweep-initial'),b=s.battle
+  assert.ok(order(s,'prepare',kind))
+  while(s.time<b.prepared.readyAt){step(s);respond(s)}
+  assert.ok(order(s,'fire'))
+  const before=structuredClone(s)
+  const pending=battleAdvice(s).lines
+  assert.match(pending[0],/Kelda · Report in/)
+  assert.match(pending[1],/Track weapon/)
+  assert.match(pending.at(-1),/unsent.*Send Kelda sighting to Fleet/)
+  assert.deepEqual(s,before)
+  b.selected='P8'
+  assert.match(briefing(s),/unsent.*Select Kelda in Contacts/)
+  assert.ok(!order(s,'submitSighting','C05'))
+  b.selected='C05'
+  assert.ok(order(s,'submitSighting','C05'))
+  assert.ok(!order(s,'submitSighting','C05'))
+  const accepted=battleAdvice(s).lines
+  assert.deepEqual(accepted.slice(0,-1),pending.slice(0,-1))
+  assert.match(accepted.at(-1),/Fleet accepted Kelda sighting from 00:12 · Accepted at/)
+  assert.doesNotMatch(briefing(s),/unsent|Send Kelda/)
+  assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
 })
