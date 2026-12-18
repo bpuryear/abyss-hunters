@@ -1,5 +1,6 @@
 import {flightPass} from './flight-pass.js'
 import {kiteScene} from './kite-scene.js'
+import {incomingContact} from './models/incoming-contact.js'
 import {incomingPass} from './incoming-watch.js'
 import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
@@ -689,6 +690,13 @@ function damagePlume(scene,burstOnly=false){
      opacity*=(1.-smoothstep(120.,420.,dist))*smoothstep(0.,1.,level-center.y);
      float pixels=size*resolution/max(1.,-eye.z);
      if(kind<.5)opacity*=min(1.,pixels*pixels);
+     // Small air pockets otherwise snap to bright single pixels at low
+     // resolution. Spread the same coverage over a soft footprint.
+     if(kind==1.&&radius>0.&&pixels<3.){
+       mist=2.;
+       opacity*=pixels*pixels/9.;
+       pixels=3.;
+     }
      gl_PointSize=clamp(pixels,1.,152.);
      gl_Position=opacity<.001?vec4(2.,2.,2.,1.):projectionMatrix*eye;
    }`,
@@ -704,7 +712,7 @@ function damagePlume(scene,burstOnly=false){
      }else{
        if(mist>.5){
          float soft=1.-d;
-         gl_FragColor=vec4(.49,.8,.84,opacity*.105*soft*soft);
+         gl_FragColor=vec4(.49,.8,.84,opacity*(mist>1.5?.86:.105)*soft*soft);
        }else{
          float edge=smoothstep(.16,.84,d);
          float glint=1.-smoothstep(.02,.21,dot(p+vec2(.23,.5),p+vec2(.23,.5)));
@@ -747,7 +755,10 @@ function damagePlume(scene,burstOnly=false){
    const put=(v,x,y,z)=>v.set(x,y,z).applyEuler(model.rotation).add(model.position)
    if(!strike&&when>=0&&s.time>=when&&s.time-when<7){
      const pose=history?.atImpact(when)??s
-     const p=put(new T.Vector3(),0,history?top+.5:6.4,z).applyAxisAngle(up,-pose.heading*Math.PI/180)
+     const incoming=unit===s&&s.battle?.incoming
+     const point=incoming?.phase==='hit'&&incoming.at===when&&model.userData.incomingContact
+     const p=point?put(new T.Vector3(),point.x,point.y,point.z):put(new T.Vector3(),0,history?top+.5:6.4,z)
+     p.applyAxisAngle(up,-pose.heading*Math.PI/180)
      strike={stamp:when,t:t-(s.time-when),x:pose.x+p.x,y:pose.y-p.z,depth:water-p.y+pose.depth-s.depth}
    }
    // Own leaks use the same time as the recorded positions. A camera
@@ -1044,7 +1055,10 @@ export function createOcean(canvas){
      const unit=vesselFor(c,id)
      const year=regions[c.region].year,player=id==='Sable'
      const m=unit.model?navalModel(unit):player?historical(unit,year,true,true):patrolContact(unit,year)
-     if(id==='Sable')m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
+     if(id==='Sable'){
+       m.userData.bottom=new T.Box3().setFromObject(m,true).min.y
+       m.userData.incomingContact=incomingContact(m,unit.beam)
+     }
      if(m.userData.sailBase)for(const {material} of m.children)
        material.defines={...material.defines,ABYSS_SABLE_FINISH:1}
      if(unit.kind==='sub'){
@@ -1113,6 +1127,7 @@ export function createOcean(canvas){
  scene.add(insert)
  const drawTrail=createCurrentTrail(insert)
  const drawRound=chaseRounds(insert,filteredLight)
+ const shoulder=new T.Vector3()
  const bubbles=insert.getObjectByProperty('isPoints',true)
  const updateWeaponEffects=weaponEffects(scene)
  let pass
@@ -1286,14 +1301,6 @@ export function createOcean(canvas){
      }
    }else drawTrail(null,0)
    updateWeaponEffects(track,insert.position,depth,height,insert.rotation)
-   const flyby=incomingPass(s,fraction)
-   if(flyby)pass??=incomingRig()
-   if(pass){
-     pass.root.visible=!!flyby
-     if(flyby)locate(pass.root.position,flyby)
-     pass.draw(flyby)
-     pass.wake(flyby,pass.root.position,depth,height,pass.root.rotation)
-   }
    if(watchingFlight){
      locate(origin,path)
      // Keep the rotor disc above the horizon and the wash below the fuselage.
@@ -1354,6 +1361,22 @@ export function createOcean(canvas){
    boat.rotation.z=float.roll*buoyancy
    boat.rotation.x=float.pitch*buoyancy
    boat.position.y=lift+float.heave*buoyancy
+   const contact=boat.userData.incomingContact
+   if(contact){
+     shoulder.copy(contact).applyEuler(boat.rotation).add(boat.position)
+     shoulder.y-=surfaceLine
+   }
+   const flyby=incomingPass(s,fraction,contact?shoulder:undefined)
+   if(flyby)pass??=incomingRig()
+   if(pass){
+     pass.root.visible=!!flyby&&!flyby.wakeOnly
+     if(flyby){
+       locate(pass.root.position,flyby)
+       pass.root.rotation.set(T.MathUtils.degToRad(flyby.pitch),T.MathUtils.degToRad(s.heading-flyby.heading),0,'YXZ')
+     }
+     pass.draw(pass.root.visible?flyby:null)
+     pass.wake(flyby,pass.root.position,depth,height,pass.root.rotation)
+   }
    contacts.forEach(m=>m.visible=false)
    for(const update of fires.values())update(null,null,t,height,depth,s.time)
    uniforms.hullCount.value=0

@@ -17,6 +17,8 @@ The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-
 
 **Build → Roadmap and Art · #60 #397 #8** · [First flight watch](docs/ESCORT.md#a-flight-during-repairs) on build/flight-watch. Two muted desktop runs and separate process restore. Scripted recall, routine passage and hunt. Please review the cost of withdrawal and Kelda near the helm. Art please supply an era-cleared independent airborne helicopter rig and integration notes. Keep Invincible deck work separate. Airborne rendering, sound and dynamic reassignment remain open. Shared files released on merge.
 
+**Art → Build · #397 #22 #37** · [Incoming round and impact](docs/INCOMING_TRACE.md) on art/incoming-trace from 8401ca85. The nose and burst meet on the aft shoulder. Evade clears the keel. Both High and Economy filmed or captured at 02:32–02:35. Four restored run records match main. Build retains public bearings and decision timing. No journal change.
+
 **Build → Roadmap and Art · #397 #37 #389 #8** · [Break off or continue](docs/ESCORT.md#break-off-or-continue) on build/escort-choice. Six desktop replays restored. Early withdrawal, near miss and drive damage share one crew action area. Check the competing report timer and Kelda near the helm in uncoached play. Keep #397 open for #60, incoming torpedo and port consequences. Art retains hulls and rigs. Shared files released on merge.
 
 **Art → Build · #60 #215 #397** · [Independent 1984 helicopter and integration notes](docs/KITE.md) on art/twin-rotor. Compared a staged pass, recall, quiet patrol and reload in both tiers against 0d66d0dd. The low angle clears the waves but overlaps the rigging unless the flight passes clear of the stern. Build retains event placement, sound, journal and renderer. Keep #60 open.

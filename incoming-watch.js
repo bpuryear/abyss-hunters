@@ -70,19 +70,37 @@ export function incomingCall(s){
 
 // A short, boat-relative exterior insert. No opponent pose or simulation
 // result is read from the artwork. The public decision determines the ending.
-export function incomingPass(s,fraction=0){
+// The render anchor is measured from the boat datum, positive Y up and
+// positive Z aft. The default is the submerged 1984 exterior in calm water.
+export function incomingPass(s,fraction=0,anchor={x:4,y:3.6,z:24}){
   const r=s.battle?.incoming
-  if(r?.phase!=='confirmed'&&r?.phase!=='miss')return null
+  const wakeOnly=r?.phase==='hit'
+  if(!wakeOnly&&r?.phase!=='confirmed'&&r?.phase!=='miss')return null
   const age=s.time+fraction-r.confirmed-24
-  if(age< -7||age>=6)return null
+  const fade=wakeOnly?1-age/.7:1
+  if(age< -7||age>=6||fade<=0)return null
   const elapsed=age+7
   const heading=s.heading*Math.PI/180
   const dx=Math.sin(heading),dy=Math.cos(heading)
-  function sample(t){
-    const along=(t-7)*22
-    const slip=r.evaded?Math.min(1,Math.max(0,r.confirmed+17+t-r.evaded)):0
-    const across=6+Math.max(0,7-t)*5+slip*12
-    return {x:s.x+along*dx+across*dy,y:s.y+along*dy-across*dx,depth:s.depth+2+slip*9}
+  // Keep the model origin behind its nose along the incoming tangent.
+  const lead=3.65/Math.hypot(3.5,2.5,8)
+  const duration=r.evaded?Math.min(6,r.confirmed+24-r.evaded):0
+  function sample(t,offset=0){
+    const dt=t-7-lead
+    const u=duration?Math.max(0,Math.min(1,1+(t-7)/duration)):0
+    const slip=u*u*(3-2*u)
+    const turn=duration?6*u*(1-u)/duration:0
+    // Cast a longer exit after the close pass. Keep the crew clock untouched.
+    const exit=Math.max(0,t-7)
+    const vx=-3.5+12*turn,vy=2.5-16*turn-exit,vz=-8-5*exit
+    const back=offset/Math.hypot(vx,vy,vz)
+    const aft=anchor.z-8*dt-2.5*exit*exit-back*vz
+    const across=anchor.x-3.5*dt+12*slip-back*vx
+    const rise=anchor.y+2.5*dt-16*slip-.5*exit*exit-back*vy
+    return {x:s.x-aft*dx+across*dy,y:s.y-aft*dy-across*dx,depth:s.depth-rise,
+      heading:s.heading+Math.atan2(vx,-vz)*180/Math.PI,
+      pitch:Math.atan2(vy,Math.hypot(vx,vz))*180/Math.PI}
   }
-  return {...sample(elapsed),type:'torpedo',visible:true,elapsed,heading:s.heading,sample}
+  return {...sample(wakeOnly?7:elapsed),type:'torpedo',
+    incoming:true,visible:true,elapsed,sample,wakeOnly,fade,emissionEnd:wakeOnly?7:elapsed}
 }

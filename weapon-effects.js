@@ -123,20 +123,28 @@ export function weaponEffects(scene){
       if(vls)splash(elapsed-track.breach,level,.33,n,track.from.x-track.x,track.y-track.from.y)
       tail.set(0,0,3.42).applyEuler(rotation).applyAxisAngle(T.Object3D.DEFAULT_UP,-particles.rotation.y)
       // Fixed emission intervals keep individual bubbles attached to the wake.
-      const dt=(air?.54:2.2)/n
+      // Concentrate the same budget behind the incoming screw. At broadside
+      // the first few metres should overlap before breaking into bubbles.
+      const incoming=!vls&&track.incoming===true
+      const dt=(air?.54:incoming?1.8:2.2)/n
+      const fade=track.fade??1
       for(let i=n-1;i>=0;i--){
         const tick=Math.floor(elapsed/dt)-i
         if(tick<0)continue
-        const p=track.sample(tick*dt), u=(elapsed/dt-tick)/n
-        const a=tick*2.4, spread=.11+u*(air?2:.98)
-        const x=p.x-track.x+tail.x+Math.cos(a)*spread
-        const z=track.y-p.y+tail.z+Math.sin(a)*spread
-        const y=depth-p.depth+tail.y+u*(air?.8:1.9)
+        // Stop emitting on contact, leaving a short remnant. Use the screw
+        // orientation at emission so older bubbles don't swing through a turn.
+        if(track.wakeOnly&&tick*dt>track.emissionEnd)continue
+        const p=track.sample(tick*dt,incoming?3.42:0), u=(elapsed/dt-tick)/n
+        const a=tick*2.4, spread=incoming?.055+u*u*(1.1+.45*Math.sin(tick*5)):.11+u*(air?2:.98)
+        const x=p.x-track.x+(incoming?0:tail.x)+Math.cos(a)*spread
+        const z=track.y-p.y+(incoming?0:tail.z)+Math.sin(a)*spread
+        const y=depth-p.depth+(incoming?0:tail.y)+u*(air?.8:1.9)
         if(air&&p.depth<0){
           puff(x,y,z,1.2+u*7,mist,.37*(1-u))
         }else{
-          puff(x,y,z,1+u*2,ice,.18*(1-u))
-          puff(x,y,z,-(.07+tick%7*.041),foam,.9*(1-u))
+          if(incoming)puff(x,y,z,1.02+u*1.65,mist,(.09+.14*(1-u)**3)*(1-u)*fade)
+          else puff(x,y,z,1+u*2,ice,.18*(1-u))
+          puff(x,y,z,-(.07+tick%7*.041),foam,.9*(1-u)*fade)
         }
       }
       if(air){
