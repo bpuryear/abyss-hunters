@@ -22,10 +22,21 @@ function sightingLabel(receipt){
   return receipt?'Fleet accepted Kelda sighting from '+clock(receipt.observed):'Send Kelda sighting to Fleet'
 }
 
+function sightingStatus(s){
+  const b=s.battle,receipt=b.career.sighting
+  if(receipt){
+    const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
+    return sightingLabel(receipt)+delay+'.'
+  }
+  if(!localKeldaReport(s))return ''
+  return b.selected==='C05'?'Sable’s report is unsent. In Contacts, choose '+sightingLabel()+'.':
+    'Sable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.'
+}
+
 // The opening Fleet report is usable without a survey. It cannot be sent
 // back as Sable's observation, even after the captain selects Kelda.
 function idleOrders(s,released){
-  const b=s.battle,receipt=b.career.sighting
+  const b=s.battle
   const lines=[]
   const current=id=>b.seen164?.[id]===true&&b.reportUntil?.[id]>s.time
   const selected=s.contacts.find(v=>v.id===b.selected)
@@ -46,11 +57,8 @@ function idleOrders(s,released){
     const resume=fits?' Resume time once preparation starts.':''
     lines.push((fleet&&v===kelda?'Fleet · ':'')+v.name+' · Track · '+left+' s left · '+next+resume)
   }else if(!released)lines.push(...weaponBrief(s))
-  if(receipt){
-    const delay=receipt.time===receipt.observed?'':' · Accepted at '+clock(receipt.time)
-    lines.push(sightingLabel(receipt)+delay+'.')
-  }else if(localSighting(s,b.selected))lines.push('Sable’s report is unsent. In Contacts, choose '+sightingLabel()+'.')
-  else if(localKeldaReport(s))lines.push('Sable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.')
+  const report=sightingStatus(s)
+  if(report)lines.push(report)
   else if(fleet&&v===kelda){
     const update=b.observation?.id==='C05'?'Sable is updating the track.':
       !b.observation&&b.reportUntil.C05-s.time>updateSeconds?'Update the track in Contacts to send Sable’s own sighting.':''
@@ -175,6 +183,8 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
   const horizon=!offer&&incoming?.[2]?evadeSeconds:launchHold(s)
   const summary=preparedSummary(s,horizon,scoping)
   if(summary){
+    // Crew decisions and impact reports take priority over routine paperwork.
+    const sighting=!alert&&!lines.length?sightingStatus(s):''
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
     const updating=b.observation?.id===id&&b.observation.until<b.reportUntil?.[id]
     const limit=left>0&&left<=horizon
@@ -187,6 +197,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
       lines.push('Close Orders, '+select+'leave lens ['+scopeKey+'].'+hold+' Launch manually in Weapons. Stand down keeps the round.')
     }else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
       'Launch is manual in Weapons. Stand down keeps the round.')
+    if(sighting)lines.push(sighting)
   }
   const released=releasedOrder(s)
   const idle=!alert&&!lines.length

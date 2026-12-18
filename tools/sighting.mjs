@@ -14,6 +14,7 @@ const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
 const oldRows=process.argv.includes('--old-rows'),checkSources=inspect||process.argv.includes('--sources')
+const preparing=process.argv.includes('--preparing')
 const prior=process.argv.includes('--prior-brief')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 function checkpoints(mission){
@@ -38,8 +39,10 @@ function checkpoints(mission){
   assert.equal(s.battle.reportUntil.C05,192)
   issue('select','C05')
   const initial=checkpoint()
+  if(preparing)issue('prepare','single')
   issue('submitSighting','C05')
   const accepted=checkpoint()
+  if(preparing)return {initial,accepted,inputs}
   issue('guide')
   while(s.time<2000&&s.battle.plan.seconds!==s.goal.hold-1)tick()
   assert.equal(s.battle.plan.seconds,s.goal.hold-1)
@@ -48,7 +51,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -59,7 +62,7 @@ async function play(width,height,scale,method){
   if(!checkSources){
     await store('initial',initial)
     await store('accepted',accepted)
-    await store('returning',returning)
+    if(returning)await store('returning',returning)
   }
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -99,6 +102,17 @@ async function play(width,height,scale,method){
     assert.equal(await raw(),before)
     assert.equal(await p.innerText('#clock'),time)
     assert.ok(await p.isVisible('[data-act=pause].active'))
+    if(preparing){
+      assert.match(text,/Single torpedo · Target Kelda · Preparing · 4 s left/)
+      assert.match(text,/Launch is manual in Weapons/)
+      if(oldOrders)assert.doesNotMatch(text,/unsent|Fleet accepted/)
+      else if(stage==='local')assert.match(text,/unsent.*Send Kelda sighting to Fleet/)
+      else{
+        assert.match(text,/Fleet accepted Kelda sighting from 00:12/)
+        assert.doesNotMatch(text,/unsent|Send Kelda/)
+      }
+      return
+    }
     if(stage==='inspection'){
       assert.equal(text.includes('unsent'),!oldOrders)
       if(!oldOrders){
@@ -214,6 +228,11 @@ async function play(width,height,scale,method){
     if(checkSources)return await sources()
     await p.goto(url)
     await resume(12)
+    if(preparing){
+      await use('#ownWeapons')
+      await use('[data-act=prepareSingle]')
+      await use('#closeWeapons')
+    }
     await brief('local')
     await use('#contactToggle')
     assert.match(await button.innerText(),/Send Kelda sighting/i)
@@ -238,6 +257,11 @@ async function play(width,height,scale,method){
     await use('#contactToggle')
     await checkAccepted()
     await shot('restored')
+    if(preparing){
+      assert.equal(await raw(),accepted)
+      run.journal=createHash('sha256').update(accepted).digest('hex')
+      return
+    }
     await p.evaluate(([key,value])=>localStorage.setItem(key,value),[captainKey,returning])
     await p.reload()
     await resume(time)

@@ -1,0 +1,94 @@
+{
+  "preparing": true,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": false,
+  "inspect": false,
+  "oldOrders": true,
+  "sha256": "32d45ef867f515f2405b4d4c57ff1cd50e45f64e08908425b5da0c66e0c13502",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Free patrol\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nFree patrol · Return at will · Optional targets · Petrel or Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "5d6d7d0640bda9a5f7c74b93278ac4845aeed1a7321e18475444742d414a9a09"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ]
+      ],
+      "local": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "accepted": "Fleet accepted Kelda sighting from 00:12",
+      "sent": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "sentReload": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:00:12 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min 48 s remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "journal": "71b86217153ab318136a03fdd756ff2c5e427419144a5d4e03b538fe0a883aa9"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

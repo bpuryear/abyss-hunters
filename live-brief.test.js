@@ -320,3 +320,42 @@ for(const mission of ['sweep','raider'])test(mission+' inspection keeps a local 
   advance(204)
   assert.doesNotMatch(briefing(s),/unsent|send it to Fleet/)
 })
+
+for(const kind of ['single','heavy','vls'])test(kind+' preparation keeps the report decision separate from manual launch',()=>{
+  const s=savedBattle('sighting/sweep-initial'),b=s.battle
+  const advance=t=>{while(s.time<t){step(s);respond(s)}}
+  assert.ok(order(s,'prepare',kind))
+  const before=structuredClone(s)
+  assert.match(briefing(s),/Preparing.*Launch is manual.*unsent.*Send Kelda sighting/)
+  assert.doesNotMatch(briefing(s),/Choose a round/)
+  assert.deepEqual(s,before)
+  b.selected='P8'
+  assert.match(briefing(s),/unsent.*Select Kelda in Contacts/)
+  assert.ok(!order(s,'submitSighting','C05'))
+  b.selected='C05'
+  advance(b.prepared.readyAt)
+  assert.match(briefing(s),/Ready to launch.*unsent/)
+  assert.ok(order(s,'submitSighting','C05'))
+  const receipt='Fleet accepted Kelda sighting from 00:12 · Accepted at 00:'+s.time
+  assert.ok(briefing(s).includes(receipt))
+  assert.ok(order(s,'updateContact','C05'))
+  advance(s.time+12)
+  assert.ok(briefing(s).includes(receipt))
+  assert.ok(!order(s,'submitSighting','C05'))
+  assert.deepEqual(battleAdvice(s),battleAdvice(watchView(s)))
+  assert.ok(order(s,'prepare','cancel'))
+  assert.equal(briefing(s).split(receipt).length,2)
+  assert.ok(order(s,'prepare',kind))
+  assert.match(briefing(s),/Preparing.*Fleet accepted/)
+  assert.doesNotMatch(briefing(s),/unsent|Send Kelda/)
+})
+
+for(const file of ['escort-choice/early-before','watch-hunt/before'])test('urgent crew decisions keep priority over receipts · '+file,()=>{
+  const s=savedBattle(file)
+  assert.ok(order(s,'prepare','single'))
+  const warning=battleAdvice(s)
+  assert.equal(warning.alert.tone,'danger')
+  assert.doesNotMatch(warning.lines.join(' '),/unsent|Send Kelda/)
+  assert.ok(order(s,'submitSighting','C05'))
+  assert.deepEqual(battleAdvice(s),warning)
+})
