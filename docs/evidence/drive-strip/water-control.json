@@ -1,0 +1,25 @@
+{
+  "baseline": false,
+  "sha256": "ee02a98de538c8813441e1bae404eb0a7ccba88132e8fe9c419f897e5d899fa4",
+  "runs": [],
+  "errors": [],
+  "passed": true,
+  "water": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "strip": "Water 7% · Draining",
+      "helm": "N\n45\nE\nHEADING\n036°\n7\n14\n21\nSPEED\n4 kn\nOrder 9 kn\nWater max 25 kn\n0\n55\n110\n165\n220\nDEPTH\n38 m\nSABLE · MANUAL",
+      "systems": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling\nDRIVE\nSealed · 23% water\nHELM\nSound\nTRIM\nSound\nDrive\nSealed · strain 0%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nWater limits speed to 25 kn. Draining automatically · Dry ~03:05\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued\nEast exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used."
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "strip": "Water 7% · Draining",
+      "helm": "N\n45\nE\nHEADING\n036°\n7\n14\n21\nSPEED\n4 kn\nOrder 9 kn\nWater max 25 kn\n0\n55\n110\n165\n220\nDEPTH\n38 m\nSABLE · MANUAL",
+      "systems": "Sable · 02:53\nCrew ready\n1 kit left\nHull 100% · Boat water 7% · falling\nDRIVE\nSealed · 23% water\nHELM\nSound\nTRIM\nSound\nDrive\nSealed · strain 0%\nHelm\nSealed · strain 0%\nTrim\nSealed · strain 0%\nWater limits speed to 25 kn. Draining automatically · Dry ~03:05\nMain deck\nSupport deck\nFull cutaway\nClick a room · Drag to turn\nRun 1×\nNEXT BREACH\nManual\nPumps\nPatch\nPatch used · No order queued\nEast exit hold · outside circle\n210 s needed · Return deadline · 23 h 57 min 7 s remaining\n23 h 53 min 37 s for travel and delays\nRepairs count while inside a clear circle.\nCREW ORDERS\nCOST\nFORECAST AT 03:53\nCurrent orders\nMain · Crew ready\n0% water · sealed · Max 28 kn\n\nPaused. Forecasts exclude external incidents. Emergency patch used."
+    }
+  ]
+}

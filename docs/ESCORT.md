@@ -3486,3 +3486,19 @@ node --test --test-concurrency=3 evade-withdraw.test.js crew-handoff.test.js lau
 ```
 
 For the withdrawal control set BUILD to the offline file from 8b41ca39 and use a separate OUT.
+
+### What limits Sable to five knots?
+
+Wolf seed 7 at 02:37, one second before the pass. Two readers of the [previous strip](evidence/drive-strip/before.jpg) found the drive cap but were unsure of its cause. Both readers of the [revised laptop](evidence/drive-strip/after.jpg) and [desktop](evidence/drive-strip/desktop.jpg) layouts attributed it to drive damage. All four found 8% rising water and Evade in the last second. Systems confirmed the distinction between the 5 kn drive limit and the 24 kn water limit. Only the strip in patrol-task.js changes. Orders and the helm keep their short labels.
+
+In the [Raider recovery control](evidence/drive-strip/water.jpg) at 02:53 two further readers recognized the sealed breach, 7% draining and the water limit of 25 kn. Both distinguished the cap from actual 4 kn and ordered 9 kn. Neither could infer recovery time from the chart. Six independent Astra still readings, one image each. Human reaction time remains untested.
+
+Compare [Wolf control](evidence/drive-strip/control.json) and [Raider control](evidence/drive-strip/water-control.json) with [combined candidate](evidence/drive-strip/final.json). Muted offline Chromium at 1440×900/120% and 1920×1080/150%. Wolf evades at 02:14 or 02:37, saves and restores at 02:37 before the pass and checks Watch afterwards. The last-second route also inspects Systems and records the Evade button bounds before and after Continue. Raider opens the saved patrol after the patch and checks the strip, helm and Systems.
+
+```sh
+npm run build && npm run offline
+OUT=results/dl-final node tools/hunt-pass.mjs
+node --test --test-concurrency=3 patrol-task.test.js speed-limit.test.js patch*.test.js drive-targets.test.js integrity.test.js damage*.test.js evade-withdraw.test.js crew-handoff.test.js live-brief.test.js incoming-*.test.js escort-*.test.js flight-*.test.js combat-history.test.js *watch*.test.js war-*.test.js
+```
+
+For both controls together run the same script with BUILD pointing to the 64bd3b7f offline file and a separate OUT.

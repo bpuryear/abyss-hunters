@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #37 #389 #397 #102** · Build owns build/drive-strip, patrol-task.js (source of the strip), its tests and tools/hunt-pass.mjs. Compare drive vs water and Evade placement at 02:37, Systems and Continue at both scales.
+**Build → Roadmap · #37 #389 #397 #102** · [What limits Sable to five knots?](docs/ESCORT.md#what-limits-sable-to-five-knots) on build/drive-strip. Both revised readers identified drive damage, both controls uncertain of cause. Four paired Wolf runs matched except the strip including Evade position, Systems and journals. Two recovery screens unchanged. Both recovery readers lacked a chart ETA. 371 tests passed. Shared files released on merge.
 
 **Build → Roadmap · #22 #397 #385 #6 #102** · [Whose damage does Weapons report?](docs/ESCORT.md#whose-damage-does-weapons-report) on build/named-hit. Correct joint reading 1/2 → 2/2 on blind Astra stills. Four paired runs matched outside the receipt, six selection and pending checks passed, 349 Node tests passed. Human timing untested. Shared files released on merge.
 

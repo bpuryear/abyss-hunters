@@ -51,6 +51,18 @@ async function play(evadeAt,width,height,scale){
     assert.equal(await p.isVisible(evade),evadeAt===157)
     assert.ok(!await p.isVisible(leave)&&!await p.isVisible('#crewCall [data-act=viewFlight]'))
     await shot(time)
+    if(time===157&&evadeAt===157){
+      run.strip=await p.innerText('#hintText')
+      run.action=await p.locator(evade).boundingBox()
+      run.helm=await p.innerText('#helm')
+      await p.keyboard.press('d')
+      await p.waitForSelector('#damageSheet:visible')
+      run.systems=await p.innerText('#damageSheet')
+      assert.match(run.systems,/Drive/)
+      await shot('systems')
+      await p.keyboard.press('Escape')
+      assert.ok(await p.isVisible(evade))
+    }
     await use('#patrolTaskNow')
     await use('#patrolDesk [data-act=brief]')
     const brief=await p.innerText('#panel')
@@ -82,7 +94,11 @@ async function play(evadeAt,width,height,scale){
   await shot('hint')
   await use('#continueCareer')
   assert.equal(await p.innerText('#crewCall'),run.frames.at(-1).crew)
-  if(evadeAt===157)await use(evade)
+  if(evadeAt===157){
+    assert.equal(await p.innerText('#hintText'),run.strip)
+    assert.deepEqual(await p.locator(evade).boundingBox(),run.action)
+    await use(evade)
+  }
   await advance(158)
   run.pass=await p.innerText('#crewCall')
   assert.match(run.pass,/Helicopter hunting.*Torpedo missed Sable/s)
@@ -95,7 +111,30 @@ async function play(evadeAt,width,height,scale){
   await p.close()
   console.log(width,evadeAt,run.saved)
 }
+async function water(width,height,scale){
+  const raw=await readFile('docs/evidence/withdrawal-credit/raider-ready-end.json','utf8')
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
+  ]}})
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  await p.goto(url)
+  await p.locator('#continueCareer').press('Enter')
+  await p.waitForSelector('#helm:visible')
+  const strip=await p.innerText('#hintText'),helm=await p.innerText('#helm')
+  await p.screenshot({path:OUT+'/'+width+'-water.jpg',quality:90})
+  await p.keyboard.press('d')
+  await p.waitForSelector('#damageSheet:visible')
+  const systems=await p.innerText('#damageSheet')
+  report.water.push({width,height,scale,strip,helm,systems})
+  assert.equal(strip,'Water 7% · Draining')
+  assert.match(helm,/Water max 25 kn/)
+  assert.match(systems,/Water limits speed to 25 kn/)
+  await p.close()
+}
 try{
+  report.water=[]
+  for(const size of [[1440,900,120],[1920,1080,150]])await water(...size)
   for(const size of [[1440,900,120],[1920,1080,150]])
     for(const evadeAt of [157,134])await play(evadeAt,...size)
   assert.deepEqual(report.errors,[])

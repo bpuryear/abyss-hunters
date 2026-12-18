@@ -243,6 +243,9 @@ export function patrolTask(s,objective='',command,projection){
     if(draining&&limit.cause==='Water'&&line===limitLine)return false
     return water.urgent||line!==progress||!convoy?.waiting
   })
+  const strip=alerts.slice(0,2)
+  const driveIndex=limit.cause==='Drive'?strip.indexOf(limitLine):-1
+  if(driveIndex>=0)strip[driveIndex]='Damaged drive · '+limit.max+' kn max'
   const floodDanger=critical||!!fatal||water.trend==='Rising'
-  return {task,deadline,next,floodDanger,floodWarning:join([flood,fatal]),exception:join(alerts.slice(0,2))||convoy?.waiting||'',orders}
+  return {task,deadline,next,floodDanger,floodWarning:join([flood,fatal]),exception:join(strip)||convoy?.waiting||'',orders}
 }

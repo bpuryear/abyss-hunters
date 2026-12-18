@@ -188,7 +188,7 @@ test('Crew drill keeps blocked work and both route states across a journal resto
     assert.equal(waypointControls(s),true)
     assert.equal(manualOrders(s),false)
     const view=patrolTask(s,'',undefined,forecast(s))
-    assert.equal(view.exception,'Water 17% rising · Drive max 5 kn')
+    assert.equal(view.exception,'Water 17% rising · Damaged drive · 5 kn max')
     assert.equal(view.next,'East exit · ETA 05:10')
     assert.match(view.orders,/East exit · Hold 12 s · Closed · Crossing traffic · 01:00 left/)
     assert.match(view.orders,/West exit · Hold 12 s · Open/)
@@ -464,4 +464,12 @@ test('a pending Sonar report survives the critical threshold and a drained leak 
   assert.equal(s.battle.own.water,0)
   assert.equal(patrolTask(s).exception,'Leak contained · Pumps limit speed to 4 kn')
   assert.deepEqual(decodeBattle(encodeBattle(s,inputs),'raider').state,s)
+})
+
+test('The strip names drive damage only while it sets the speed limit',()=>{
+  const {state:s}=crewDrill()
+  assert.match(patrolTask(s).exception,/Damaged drive · 5 kn max/)
+  assert.match(patrolTask(s).orders,/Drive max 5 kn/)
+  assert.ok(order(s,'patch'))
+  assert.equal(patrolTask(s).exception,'Water 17% rising · Patch max 4 kn · 30 s')
 })
