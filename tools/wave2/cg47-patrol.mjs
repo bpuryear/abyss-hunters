@@ -1,6 +1,7 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
 // MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
 // BEFORE_BOFORS=1 checks the four 1944 refits before the Photo preset.
+// LIVE_BOFORS=1 MODEL=lst checks Keep angle in motion instead of save/reload.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -78,9 +79,17 @@ if(escort){
 }else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?10:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
+const live=process.env.LIVE_BOFORS==='1'
+if(live)assert.ok(model==='lst'&&bofors&&process.env.SHADOWS!=='0')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
+  await patrol()
+}finally{
+  await browser.close()
+}
+
+async function patrol(){
   const p=await browser.newPage({offline:true,viewport:{width:1440,height:900},storageState:{cookies:[],
     origins:[{origin:new URL(url).origin,localStorage:[{name:'options',value:'{"quality":"high"}'}]}]}})
   p.on('pageerror',e=>errors.push(e.message))
@@ -109,12 +118,12 @@ try{
     ?asset.batteries.at(model==='grisha'?1:-1).range:null
   // Find the closest mount independently of the preset's choice of station.
   const stations=bofors?asset.batteries.map(({base,range})=>({base,range})):null
-  await p.addInitScript(({ranges,model,landmarks,twinRange,stations})=>{
+  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,live})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
       const draw=r.renderBufferDirect
-      let depthDraws=0,caster
+      let depthDraws=0,caster,snapshot
       r.renderBufferDirect=function(camera,scene,g,material,m){
         const {frame,triangles,calls}=r.info.render
         const result=draw.apply(this,arguments)
@@ -124,6 +133,7 @@ try{
           if(r.info.render.calls>calls){
             depthDraws++
             caster=g.attributes.position.array
+            if(live)snapshot=new Uint32Array(caster.slice().buffer)
           }
           return result
         }
@@ -153,6 +163,7 @@ try{
           window.ship.depthDraws=depthDraws
           window.ship.hullCasts=m.castShadow&&caster===a
           window.ship.receives=m.receiveShadow
+          if(live&&caster===a)window.ship.samePose=bits.every((v,i)=>v===snapshot[i])
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
           let subjectRange=twinRange
@@ -180,7 +191,7 @@ try{
         return result
       }
     })
-  },{ranges,model,landmarks,twinRange,stations})
+  },{ranges,model,landmarks,twinRange,stations,live})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -283,6 +294,28 @@ try{
     assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,'Bofors framing')
     assert.ok(right-left>.25,'Bofors close-up')
     return view
+  }
+  if(live){
+    const first=await checkBofors('bofors')
+    assert.equal(first.station,0)
+    await use('[data-act=keepPhoto]')
+    await tick()
+    // LST-340's bow mount dwells from 2.12 to 3.82 s. Its shadow still
+    // follows hull motion. The next sample after the dwell changes both axes.
+    for(let step=0;step<=5;step++){
+      if(step===1)await use('[data-act=pause]')
+      if(step)await tick(200)
+      const s=await p.evaluate(()=>window.ship)
+      assert.equal(s.station,first.station)
+      assert.ok(s.hullCasts&&s.receives&&s.samePose)
+      assert.equal(s.depthDraws,first.depthDraws+step)
+      console.log('live',step,s.depthDraws,s.samePose,s.mounts.slice(0,2))
+      for(const j of [0,1])assert.equal(s.mounts[j]===first.mounts[j],step<5)
+      if(!step||step===5)await p.screenshot({path:out+'/live'+step+'.jpg',quality:91})
+    }
+    assert.match(await p.textContent('#clock'),/^00:04( |$)/)
+    assert.deepEqual(errors,[])
+    return
   }
   let detailEye,boforsView
   for(const angle of ['beam','quarter','detail']){
@@ -407,6 +440,4 @@ try{
     assert.equal(await p.textContent('#clock'),'00:03')
   }
   assert.equal(await journal(),saved)
-}finally{
-  await browser.close()
 }
