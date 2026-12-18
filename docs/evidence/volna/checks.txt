@@ -1,0 +1,270 @@
+Art ee6295aa on af4c5176   /   joint fleet on main 82593e32
+02178bcd251aa981d74deeeeba5fadd58ff807024d95bf4d1a6fdc15b5083e35  dist/Abyss.html
+kresta1 [ '21.10', '43.71', '156.86' ] -6.8 96070 55192
+kynda [ '18.55', '39.80', '143.06' ] -6.0 129517 72202
+kashin [ '15.90', '36.20', '144.05' ] -6.2 85444 48802
+petya [ '10.35', '23.68', '81.88' ] -3.6 50099 29024
+kresta1 289 frames clear {'House1': 0.35200023651123047, 'House2': 0.35200023651123047, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.17599984458488407, 'Barrel2': 0.17599984458488407, 'Barrel3': 1.5793057335079823, 'Barrel4': 1.5793057335079823}
+kynda 289 frames clear {'House1': 0.679999828338623, 'House2': 0.679999828338623, 'House3': 0.35200023651123047, 'House4': 0.3900003433227539, 'House5': 0.3899998664855957, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.8000001907348633, 'Scanner1': 0.5400009155273438, 'Barrel1': 0.5833460914261155, 'Barrel2': 0.5833460914261155, 'Barrel3': 0.17599984458488407, 'Barrel4': 0.5660025473348209, 'Barrel5': 0.5660027283330643, 'Barrel6': 0.37546308554457547, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546308554457547, 'Barrel9': 0.37546308554457547}
+kashin 289 frames clear {'House1': 0.3899998664855957, 'House2': 0.35200023651123047, 'House3': 0.35200023651123047, 'House4': 0.3899998664855957, 'Barrel1': 0.5660027283330643, 'Barrel2': 0.1760006952091698, 'Barrel3': 0.1760006952091698, 'Barrel4': 0.5660027283330643}
+petya 289 frames clear {'House1': 0.3900001049041748, 'House2': 0.3899998664855957, 'Barrel1': 0.5660009644204439, 'Barrel2': 0.5660009644204439}
+{"model":"kresta1","samples":5470770,"maxPosition":0.000002444130585738379,"maxNormal":0.0001679773328109458,"maxRest":0.00014699834322553032,"maxRotation":0.00002609519507271679}
+{"model":"kynda","samples":14868761,"maxPosition":0.000002864925183134816,"maxNormal":0.0003105581350840766,"maxRest":0.0003085381020373655,"maxRotation":0.00002618221977678287}
+{"model":"kashin","samples":5896467,"maxPosition":0.000002859579582869645,"maxNormal":0.00021554744144803287,"maxRest":0.00021229527082362553,"maxRotation":0.000026254290079496844}
+{"model":"petya","samples":2686255,"maxPosition":0.0000016450956026543495,"maxNormal":0.000159038136452466,"maxRest":0.0001362411856706513,"maxRotation":0.000025887495252494005}
+Alternative unladen rigs
+kresta1 [ '21.10', '43.71', '156.86' ] -6.8 92671 53288
+kynda [ '18.55', '39.80', '143.06' ] -6.0 127788 71250
+kashin [ '15.90', '36.20', '144.05' ] -6.2 82077 46898
+kresta1 289 frames clear {'House1': 0.35200023651123047, 'House2': 0.35200023651123047, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.17599984458488407, 'Barrel2': 0.17599984458488407, 'Barrel3': 1.5793057335079823, 'Barrel4': 1.5793057335079823}
+kynda 289 frames clear {'House1': 0.679999828338623, 'House2': 0.679999828338623, 'House3': 0.35200023651123047, 'House4': 0.3900003433227539, 'House5': 0.3899998664855957, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.8000001907348633, 'Scanner1': 0.5400009155273438, 'Barrel1': 0.5833460914261155, 'Barrel2': 0.5833460914261155, 'Barrel3': 0.17599984458488407, 'Barrel4': 0.5660025473348209, 'Barrel5': 0.5660027283330643, 'Barrel6': 0.37546308554457547, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546308554457547, 'Barrel9': 0.37546308554457547}
+kashin 289 frames clear {'House1': 0.3899998664855957, 'House2': 0.35200023651123047, 'House3': 0.35200023651123047, 'House4': 0.3899998664855957, 'Barrel1': 0.5660027283330643, 'Barrel2': 0.1760006952091698, 'Barrel3': 0.1760006952091698, 'Barrel4': 0.5660027283330643}
+{"model":"kresta1","samples":4488459,"maxPosition":0.000002436083279988658,"maxNormal":0.0001679773328109458,"maxRest":0.00014699834322553032,"maxRotation":0.00002609519507271679}
+{"model":"kynda","samples":14369080,"maxPosition":0.000002864925183134816,"maxNormal":0.0003105581350840766,"maxRest":0.0003085381020373655,"maxRotation":0.00002618221977678287}
+{"model":"kashin","samples":4923404,"maxPosition":0.000002639327800263544,"maxNormal":0.00021554744144803287,"maxRest":0.00021229527082362553,"maxRotation":0.00002610726848541995}
+Kiev control rebuild
+models/naval.json: OK
+models/deck-cover.json: OK
+Packed register and deck cover on rebuild
+identical
+Reduced silhouette at 2.4 pixels per m
+      "id": "kresta1",
+      "triangles": 55192,
+      "distant": 30748,
+      "reductionPct": 44.2890274,
+      "side": 0.9881801,
+      "top": 0.9997753
+--
+      "id": "kynda",
+      "triangles": 72202,
+      "distant": 36986,
+      "reductionPct": 48.7742722,
+      "side": 0.980462,
+      "top": 1
+--
+      "id": "kashin",
+      "triangles": 48802,
+      "distant": 25574,
+      "reductionPct": 47.59641,
+      "side": 0.979357,
+      "top": 0.9998271
+--
+      "id": "petya",
+      "triangles": 29024,
+      "distant": 15148,
+      "reductionPct": 47.80871,
+      "side": 0.9897222,
+      "top": 1
+kresta1, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[104.063,53.985,52.449,54.686,52.734,52.818,56.792,52.54,52.662,54.047,64.087,54.571,50.46,67.403,53.735,53.154,59.827,56.164,68.98,76.219,68.636,68.106],[101.06,57.219,65.525,57.183,55.614,60.208,57.829,54.911,57.572,63.228,64.881,59.785,57.884,57.709,66.429,78.411,69.118,66.116,93.606,66.73,79.964,59.584]],"medianMs":[54.6285,61.718]}
+{"node":"v24.22.3","rows":[[65.923,52,47.937,59.975,52.008,51.815,55.999,62.868,69.98,62.488,55.733,52.005,51.849,52,47.999,51.993,47.989,51.855,51.633,51.804,51.999,51.999],[65.716,56.002,55.857,60.026,58.588,56.001,55.999,54.244,91.045,78.359,55.998,55.999,55.995,59.999,55.86,55.51,56,56,51.999,55.999,56,55.857]],"medianMs":[51.999,55.999]}
+kresta1 / before
+initial 00:00 54240
+volna depth draws 1 hull casts true receives true
+volna station 0 bounds
+volnab depth draws 1 hull casts true receives true
+volnab station 1 bounds
+journal 47365756d1d99227b6db86aa90014197913cde5486f7fd57f0a724c6ea493504
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 0 bounds
+distant 00:03 29892
+kresta1 / release
+initial 00:00 55192
+volna depth draws 1 hull casts true receives true
+volna station 0 bounds
+volnab depth draws 1 hull casts true receives true
+volnab station 1 bounds
+journal 47365756d1d99227b6db86aa90014197913cde5486f7fd57f0a724c6ea493504
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 0 bounds
+distant 00:03 30748
+kynda, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[198.662,158.982,178.263,163.341,185.706,194.638,172.195,170.856,195.715,167.868,163.099,203.466,161.652,177.688,170.558,171.409,166.517,216.013,246.261,188.14,162.289,186.452],[241.933,169.567,179.495,179.086,226.848,212.682,190.068,164.096,174.867,187.204,197.954,175.173,214.669,194.13,165.572,170.785,169.117,215.953,227.842,190.301,192.73,227.332]],"medianMs":[174.9415,190.1845]}
+{"node":"v24.22.3","rows":[[161.269,147.833,143.991,147.848,143.999,139.845,183.848,158.564,157.574,147.845,147.849,143.999,143.781,183.999,159.829,179.153,151.998,147.843,151.845,151.848,147.98,147.855],[210.278,208.042,151.832,147.992,143.856,143.993,151.826,194.13,217.876,147.998,147.999,147.845,151.294,187.836,184.177,180.88,151.633,152,147.824,151.998,151.855,168.415]],"medianMs":[147.9175,151.829]}
+kynda / before
+initial 00:00 71366
+volna depth draws 1 hull casts true receives true
+volna station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 3 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 4 bounds
+journal c677a6ef03639fcf9449671e354b39087310eac61cef0169b309b140ac15f290
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 2 bounds
+distant 00:03 36150
+kynda / release
+initial 00:00 72202
+volna depth draws 1 hull casts true receives true
+volna station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 3 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 4 bounds
+journal c677a6ef03639fcf9449671e354b39087310eac61cef0169b309b140ac15f290
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 2 bounds
+distant 00:03 36986
+kashin, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[96.064,67.294,67.895,76.06,95.829,92.803,56.911,54.816,66.779,69.966,55.572,52.434,65.18,94.147,57.615,55.451,58.271,53.32,57.044,50.849,56.729,94.112],[81.499,63.335,78.538,68.315,108.578,103.82,88.254,71.419,59.377,78.317,60.945,57.061,59.376,56.071,64.675,74.915,57.688,78.228,58.641,56.571,56.131,61.36]],"medianMs":[57.943,63.0175]}
+{"node":"v24.22.3","rows":[[57.906,52,51.847,51.998,55.824,52,51.998,52.005,48.381,51.847,51.999,50.768,52,51.998,62.054,52,52,52,51.993,48.177,52.001,48.002],[81.764,51.995,55.999,52.004,60.001,56,55.846,51.663,63.995,56,52.001,55.862,52,55.841,54.439,55.858,51.998,55.843,51.999,56.007,55.666,55.997]],"medianMs":[51.9985,55.8445]}
+kashin / before
+initial 00:00 47490
+volna depth draws 1 hull casts true receives true
+volna station 1 bounds
+volnab depth draws 1 hull casts true receives true
+volnab station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 35cd4b5d59919ffd950d712b5b2889f78ded4976bbca5d73edb2567b3e0eb71b
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 1 bounds
+distant 00:03 24550
+kashin / release
+initial 00:00 48802
+volna depth draws 1 hull casts true receives true
+volna station 1 bounds
+volnab depth draws 1 hull casts true receives true
+volnab station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 35cd4b5d59919ffd950d712b5b2889f78ded4976bbca5d73edb2567b3e0eb71b
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 1 bounds
+distant 00:03 25574
+kashin / assembly
+initial 00:00 48802
+volna depth draws 1 hull casts true receives true
+volna station 1 bounds
+volnab depth draws 1 hull casts true receives true
+volnab station 2 bounds
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 3 bounds
+journal 35cd4b5d59919ffd950d712b5b2889f78ded4976bbca5d73edb2567b3e0eb71b
+volnaReload depth draws 1 hull casts true receives true
+volnaReload station 1 bounds
+distant 00:03 25574
+petya, parent and refit CPU ms per 720 poses
+{"node":"v24.22.3","rows":[[37.356,20.372,23.77,37.127,36.128,25.829,33.741,20.432,22.274,22.117,21.448,23.951,31.471,30.295,37.898,38.977,23.96,25.834,32.715,23.436,22.266,32.002],[33.362,33.441,30.794,48.428,38.555,33.127,45.127,25.396,24.051,23.862,24.451,24.092,39.065,38.779,37.47,24.007,25.17,26.718,31.957,20.287,23.207,34.378]],"medianMs":[25.8315,28.756]}
+{"node":"v24.22.3","rows":[[36.234,20,24,24.001,27.978,24.002,24,19.994,21.909,20.021,24,24.022,35.998,19.999,23.973,19.981,23.998,20.015,24.001,29.125,23.861,24],[33.562,27.999,28,24,19.856,19.998,23.998,22.419,23.966,23.833,24,20,31.979,24.026,23.855,24.018,23.994,23.985,24.013,20.011,25.919,23.999]],"medianMs":[24,23.996000000000002]}
+petya / before
+initial 00:00 28098
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 1 bounds
+journal 0d02ac34b222691dc9f0d1f85f6be8449a76aa156d9fe111978e87e1cd11395b
+ak726Reload depth draws 1 hull casts true receives true
+ak726Reload station 0 bounds
+distant 00:03 14878
+petya / release
+initial 00:00 29024
+ak726 depth draws 1 hull casts true receives true
+ak726 station 0 bounds
+ak726b depth draws 1 hull casts true receives true
+ak726b station 1 bounds
+journal 0d02ac34b222691dc9f0d1f85f6be8449a76aa156d9fe111978e87e1cd11395b
+ak726Reload depth draws 1 hull casts true receives true
+ak726Reload station 0 bounds
+distant 00:03 15148
+watch-kashin-ak726.log
+underway 4 2 true [ '-0.432', '0.336', '-0.471', '0.328' ]
+underway 5 3 true [ '-0.424', '0.346', '-0.401', '0.385' ]
+underway 6 4 true [ '-0.501', '0.361', '-0.391', '0.392' ]
+underway 7 5 true [ '-0.611', '0.385', '-0.333', '0.430' ]
+underway 8 6 true [ '-0.661', '0.393', '-0.358', '0.406' ]
+underway 9 7 true [ '-0.664', '0.389', '-0.427', '0.349' ]
+watch-kashin-ak726b.log
+underway 4 2 true [ '-0.661', '0.379', '-0.366', '0.418' ]
+underway 5 3 true [ '-0.673', '0.372', '-0.407', '0.382' ]
+underway 6 4 true [ '-0.639', '0.360', '-0.419', '0.379' ]
+underway 7 5 true [ '-0.438', '0.320', '-0.479', '0.341' ]
+underway 8 6 true [ '-0.244', '0.314', '-0.392', '0.410' ]
+underway 9 7 true [ '-0.237', '0.317', '-0.333', '0.454' ]
+watch-kashin-volna.log
+underway 4 2 true [ '-0.576', '0.617', '-0.494', '0.483' ]
+underway 5 3 true [ '-0.567', '0.636', '-0.445', '0.541' ]
+underway 6 4 true [ '-0.566', '0.637', '-0.438', '0.547' ]
+underway 7 5 true [ '-0.625', '0.607', '-0.402', '0.580' ]
+underway 8 6 true [ '-0.657', '0.527', '-0.414', '0.558' ]
+underway 9 7 true [ '-0.664', '0.521', '-0.465', '0.483' ]
+watch-kashin-volnab.log
+underway 4 2 true [ '-0.645', '0.533', '-0.428', '0.498' ]
+underway 5 3 true [ '-0.653', '0.510', '-0.453', '0.532' ]
+underway 6 4 true [ '-0.650', '0.554', '-0.458', '0.529' ]
+underway 7 5 true [ '-0.605', '0.602', '-0.500', '0.497' ]
+underway 8 6 true [ '-0.573', '0.626', '-0.433', '0.573' ]
+underway 9 7 true [ '-0.563', '0.634', '-0.392', '0.612' ]
+watch-kresta1-volna.log
+underway 4 2 true [ '-0.642', '0.524', '-0.410', '0.511' ]
+underway 5 3 true [ '-0.647', '0.517', '-0.432', '0.481' ]
+underway 6 4 true [ '-0.652', '0.512', '-0.421', '0.537' ]
+underway 7 5 true [ '-0.662', '0.545', '-0.429', '0.522' ]
+underway 8 6 true [ '-0.625', '0.606', '-0.484', '0.477' ]
+underway 9 7 true [ '-0.585', '0.635', '-0.488', '0.485' ]
+watch-kresta1-volnab.log
+underway 4 2 true [ '-0.587', '0.623', '-0.480', '0.478' ]
+underway 5 3 true [ '-0.582', '0.632', '-0.472', '0.490' ]
+underway 6 4 true [ '-0.582', '0.635', '-0.428', '0.533' ]
+underway 7 5 true [ '-0.613', '0.634', '-0.410', '0.557' ]
+underway 8 6 true [ '-0.648', '0.568', '-0.424', '0.531' ]
+underway 9 7 true [ '-0.651', '0.512', '-0.437', '0.505' ]
+watch-kynda-ak726.log
+underway 4 2 true [ '-0.379', '0.663', '-0.378', '0.425' ]
+underway 5 3 true [ '-0.384', '0.661', '-0.420', '0.397' ]
+underway 6 4 true [ '-0.369', '0.628', '-0.434', '0.393' ]
+underway 7 5 true [ '-0.326', '0.436', '-0.483', '0.363' ]
+underway 8 6 true [ '-0.311', '0.262', '-0.394', '0.428' ]
+underway 9 7 true [ '-0.315', '0.259', '-0.345', '0.465' ]
+watch-kynda-ak726b.log
+underway 4 2 true [ '-0.283', '0.317', '-0.372', '0.423' ]
+underway 5 3 true [ '-0.289', '0.310', '-0.413', '0.388' ]
+underway 6 4 true [ '-0.337', '0.312', '-0.427', '0.378' ]
+underway 7 5 true [ '-0.549', '0.339', '-0.479', '0.338' ]
+underway 8 6 true [ '-0.654', '0.372', '-0.384', '0.408' ]
+underway 9 7 true [ '-0.662', '0.379', '-0.326', '0.452' ]
+watch-kynda-volna.log
+underway 4 2 true [ '-0.597', '0.627', '-0.504', '0.451' ]
+underway 5 3 true [ '-0.588', '0.652', '-0.445', '0.511' ]
+underway 6 4 true [ '-0.570', '0.665', '-0.433', '0.479' ]
+underway 7 5 true [ '-0.640', '0.590', '-0.388', '0.509' ]
+underway 8 6 true [ '-0.645', '0.504', '-0.410', '0.473' ]
+underway 9 7 true [ '-0.650', '0.497', '-0.477', '0.396' ]
+watch-petya-ak726.log
+underway 4 2 true [ '-0.387', '0.346', '-0.357', '0.418' ]
+underway 5 3 true [ '-0.404', '0.342', '-0.300', '0.464' ]
+underway 6 4 true [ '-0.420', '0.327', '-0.397', '0.383' ]
+underway 7 5 true [ '-0.407', '0.333', '-0.476', '0.323' ]
+underway 8 6 true [ '-0.590', '0.374', '-0.400', '0.374' ]
+underway 9 7 true [ '-0.653', '0.399', '-0.409', '0.364' ]
+watch-petya-ak726b.log
+underway 4 2 true [ '-0.672', '0.367', '-0.423', '0.374' ]
+underway 5 3 true [ '-0.672', '0.378', '-0.301', '0.474' ]
+underway 6 4 true [ '-0.655', '0.391', '-0.320', '0.456' ]
+underway 7 5 true [ '-0.642', '0.372', '-0.435', '0.361' ]
+underway 8 6 true [ '-0.568', '0.346', '-0.476', '0.341' ]
+underway 9 7 true [ '-0.408', '0.313', '-0.468', '0.347' ]
+ship-focus
+ℹ tests 416
+ℹ pass 416
+ℹ fail 0
+ship-suite
+ℹ tests 2226
+ℹ pass 2225
+ℹ fail 1
+test at moss-hold.test.js:72:1
+moss-base
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+seated-tests
+ℹ tests 431
+ℹ pass 431
+ℹ fail 0

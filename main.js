@@ -2239,6 +2239,17 @@ function photoSubject(){
   $('boforsAngle').hidden=!bofors
   const available=local&&(waveTwo.includes(unit)||lamp||bofors)
   $('detailAngle').hidden=!available
+  for(const view of ['volna','volnab','ak726','ak726b']){
+    const option=$(view+'Angle')
+    option.hidden=!available||!render.hasSovietMount(unit,view)
+    if(option.hidden&&$('orbit').value===view)$('orbit').value='quarter'
+  }
+  if(available){
+    const stepped=unit.model==='kynda'
+    $('volnaAngle').textContent=stepped?'M-1 Volna':'M-1 Volna forward'
+    $('ak726Angle').textContent=stepped?'AK-726 upper':'AK-726 forward'
+    $('ak726bAngle').textContent=stepped?'AK-726 lower':'AK-726 aft'
+  }
   const steam=available&&render.hasSteam(unit)
   const aftGun=steam&&render.hasMk42b(unit)
   $('mk42Angle').hidden=$('steamAngle').hidden=!steam
@@ -2326,7 +2337,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'||pose==='steam'||pose==='mk42'||pose==='mk42b'||pose==='mk10'||pose==='mk10b'||pose==='single'||pose==='singleb'||pose==='mk26'||pose==='sparrow'||pose==='seacat'||pose==='seadart'||pose==='ak630'||pose==='ak725'||pose==='lamp'||pose==='bofors'?vesselFor(s.battle?.c,focusId):null)
+    render.isDeckPose(pose)?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){

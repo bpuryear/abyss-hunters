@@ -18,6 +18,48 @@ def markings(rows):
                 _stroke(line,.81,project,white)
 
 
+def warping_head(x,y,z):
+    # Flared iron drum and rolled lip, kept dull against the red deck.
+    rings=[[(x+r*cos(i*tau/10),y+r*sin(i*tau/10),z+h) for i in range(10)]
+           for h,r in ((0,.36),(.14,.26),(.41,.24),(.51,.36),(.59,.36))]
+    loft(rings,tar,deck)
+    post(x,y,z+.59,.15,.065,shade)
+
+
+def moorings(s,sheer):
+    # Approximate from 928. Separate the chain leads from the outboard bitts.
+    def height(y):
+        return sheer(y/base.L)
+    for x,y in ((3.02,-36.4),(3.44,-25),(3.29,18),(2.39,31.2)):
+        h=height(y)
+        box(s*x,y,h-.14,.62,1.38,.28,deck,top=shade)
+        for d in sides:
+            post(s*x,y+.37*d,h+.14,.165,.42,tar,7)
+            post(s*x,y+.37*d,h+.56,.207,.068,deck,7)
+    x=s*.89
+    h=height(31.7)
+    box(x,31.7,h-.15,.98,1.14,.39,shade,.12,deck)
+    warping_head(x,31.7,h+.24)
+    a=(x,32.02,h+.31)
+    for y,w in ((34,.81),(36.4,.69)):
+        b=(s*w,y,height(y)+.15)
+        rod(a,b,.084,tar,6)
+        box(s*w,y,height(y)-.08,.45,.62,.2,shade,.08,tar)
+        a=b
+    # Swept breakwater ahead of the forward twin, with knees on its aft face.
+    def edge(t):
+        y=28.4-1.56*t
+        return V((s*3.12*t,y,height(y)-.06))
+    a,b=edge(0),edge(1)
+    c,d=b+V((0,.34,.86)),a+V((0,.34,1.1))
+    lip=V((0,.087,0))
+    loft([[a,b,b+lip,a+lip][::s],[d,c,c+lip,d+lip][::s]],steel)
+    rod(d,c,.06,shade,5)
+    for t in (.21,.56,.91):
+        foot=edge(t)
+        rod(foot+V((0,-.58,.045)),d.lerp(c,t),.067,shade,4)
+
+
 def PTA(y,z):
     post(0,y,z,1.21,.47,shade,14)
     post(0,y,z+.47,1.32,.13,tar,14)
@@ -231,19 +273,20 @@ def draw(z):
         post(0,y,z+h-.05,1.76,.05,ash,24)
         stations.append(('ak726',0,y,z+h,0,d))
     for s in sides:
-        # Quarterdeck mine rails and stern fairleads
+        # Quarterdeck mine rails and stern capstans
         for x in (2.21,2.63):
-            rod((s*x,-38.7,z+.18),(s*x,-26.81,z+.18),.058,pale,4)
+            rod((s*x,-38.7,z+.18),(s*x,-26.81,z+.18),.058,steel,4)
         for i in range(9):
             box(s*2.42,-38.6+i*1.45,z,.62,.135,.17,shade)
         box(s*1.16,-38.2,z,.96,1.03,.22,steel,.13)
-        post(s*1.16,-38.2,z+.22,.28,.41,tar)
-        post(s*1.16,-38.2,z+.63,.36,.095,pale)
+        warping_head(s*1.16,-38.2,z+.22)
         for y in (-36.44,-33.9,-9.31,-24.06):
-            box(s*1.68,y,z,1.03,1.21,.41,steel,.12)
-            box(s*1.68,y,z+.41,1.13,1.32,.12,pale,.13,shade)
+            box(s*1.48,y,z,.94,1.21,.41,steel,.12)
+            box(s*1.48,y,z+.41,1.04,1.32,.12,shade,.13,deck)
+            for d in sides:
+                box(s*1.96,y+d*.34,z+.29,.09,.13,.21,deck)
         rail((s*2.38,-39.6,z),(s*.33,-39.6,z))
-        rod((s*1.16,-38.54,z),(0,-39.68,z+1.63),.048,ash)
+        rod((s*1.16,-38.92,z),(0,-39.68,z+1.63),.048,ash)
     post(0,-39.68,z,.089,3.94,white,7,.57)
     post(0,39.21,z+1.54,.071,2.74,ash,6,.61)
     return (0,-39.68,z+3.85),stations

@@ -178,16 +178,19 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
 })
 
 test('Moving gun fittings keep their paint boundary across both index ranges',()=>{
-  for(const model of ['essex','casablanca','cimarron','lst','adams','knox']){
+  const enamel=['adams','knox','kynda','kashin','kresta1','petya']
+  for(const model of ['essex','casablanca','cimarron','lst',...enamel]){
     const {root,shader,material}=transitHull(model)
     const {batteries,vertices,distant}=assets[model]
     const first=shader.uniforms.mountStart.value
-    const escort=model==='adams'||model==='knox'
+    const escort=enamel.includes(model)
     assert.equal(material.defines.ABYSS_MOUNTS,1)
     assert.equal(material.defines.ABYSS_PACIFIC,escort?undefined:1)
     assert.equal(material.defines.ABYSS_ENAMEL,escort?1:undefined)
     assert.equal(first,batteries[0].range[0])
-    assert.equal(vertices,batteries.at(-1).range[2])
+    const end=batteries.at(-1).range[2]
+    if(model==='kynda')assert.deepEqual(assets[model].scanners[0].range,[end,vertices])
+    else assert.equal(vertices,end)
     const geometry=root.children[0].geometry
     const ix=geometry.index.array
     // Flat interpolation requires every vertex of a face to have the
