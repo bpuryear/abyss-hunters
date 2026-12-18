@@ -1085,7 +1085,7 @@ export function createOcean(canvas){
  const rommelWing={base:[4.4,10.8,-31.8]}
  const bowGallery={base:[11.32,21.21,-40.7]}
  const portGallery={base:[-20.1,12.58,-52.5]}
- const pairGallery={base:[7.35,10.18,-16.08]}
+ const pairGallery={base:[7.35,10.18,-15.85]}
  const aftGallery={base:[18.65,12.6,82.5]}
  const closeUps={
    phalanxPort:unit=>phalanxMount(unit,-1),
@@ -1099,7 +1099,7 @@ export function createOcean(canvas){
  let deckDetail=false
  const poses={
    phalanxPort:[-.88,.267,65],phalanxStarboard:[1.01,.25,65],
-   pairGallery:[1.94,.56,99],
+   pairGallery:[1.57,.42,102],
    portGallery:[-2.15,.29,118],bowGallery:[2.27,.29,119],gallery:[2.05,.185,130],bridge:[2.33,.185,158],shtorm:[-2.66,.225,70],shtormb:[.39,.25,70],
    volna:[-2.26,.26,66],volnab:[.87,.26,66],
    ak726:[-2.37,.21,68],ak726b:[.57,.25,68],
