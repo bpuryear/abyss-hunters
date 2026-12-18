@@ -24,8 +24,10 @@ try{
     await ship.selectOption(id)
     await draw()
     const labels=await buttons.allTextContents()
-    assert.equal(new Set(labels).size,models[id].parts+2,id)
-    assert.equal(labels.length,models[id].parts+2,id)
+    const expected=models[id].parts+(id==='b1'?3:2)
+    assert.equal(new Set(labels).size,expected,id)
+    assert.equal(labels.length,expected,id)
+    if(id==='b1')assert.equal(labels[2],'Catapult')
     assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
     assert.equal(labels[0],'Profile')
     if(profiles){
@@ -62,6 +64,8 @@ try{
   const stations={
     viic:['8.8 cm · Bow','20 mm · Upper','20 mm · Lower','Naval cross'],
     tclass:['4 in · Bow','White Ensign'],
+    gato:['4 in/50 · Bow','20 mm · Forward','20 mm · Aft','48-star ensign'],
+    b1:['14 cm · Aft','Twin 25 mm','Japanese naval ensign'],
     flower:['4 in · Bow','20 mm · Port','20 mm · Stbd','Pom-pom · Aft',
       'Searchlight · Port','Searchlight · Stbd','White Ensign'],
     z36:['Twin 15 cm · Bow','15 cm · Aft 1','15 cm · Aft 2','15 cm · Aft 3',
@@ -95,9 +99,30 @@ try{
   // Compare the centre of the inspection view, excluding the clock and control overlays.
   const {x,y,width,height}=await p.locator('canvas').boundingBox()
   const centre=()=>p.screenshot({clip:{x:x+width/2-160,y:y+height/2-120,width:320,height:240}})
+  // A moving flag made the old starboard view pass the motion check even
+  // when it hid the carriage. Only the ensign has saturated red here.
+  async function clearCarriage(frame){
+    const fraction=await p.evaluate(async png=>{
+      const img=new Image()
+      img.src='data:image/png;base64,'+png
+      await img.decode()
+      const ctx=new OffscreenCanvas(img.width,img.height).getContext('2d')
+      ctx.drawImage(img,0,0)
+      const {data}=ctx.getImageData(0,0,img.width,img.height)
+      let red=0
+      for(let i=0;i<data.length;i+=4)
+        if(data[i]>70&&data[i]>2*data[i+1]&&data[i]>1.6*data[i+2])red++
+      return red/(img.width*img.height)
+    },frame.toString('base64'))
+    assert.ok(fraction<.01,'I-36 ensign obscures the twin 25 mm view')
+  }
   async function inspect(narrow){
     for(const [id,labels] of Object.entries(stations)){
       await ship.selectOption(id)
+      if(id==='b1'){
+        await buttons.nth(2).click()
+        await shot('b1-catapult'+(narrow?'-narrow':''))
+      }
       const views=await buttons.allTextContents()
       assert.deepEqual(views.slice(-labels.length),labels,id)
       for(const label of labels){
@@ -117,6 +142,10 @@ try{
         await shot(id+index)
         const moved=await centre()
         assert.ok(!rest.equals(moved),id+' '+label+' unchanged at 8.40 s')
+        if(id==='b1'&&label==='Twin 25 mm'){
+          await clearCarriage(rest)
+          await clearCarriage(moved)
+        }
         if(label==='Air search'||label==='Radar'){
           await button.click()
           await shot(id+index+'-facing')
@@ -129,7 +158,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','viic','tclass','typhoon','u27']){
+    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','flower','z36','viic','tclass','gato','b1','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

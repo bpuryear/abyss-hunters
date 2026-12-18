@@ -50,6 +50,19 @@ try{
       assert.ok(label.includes([mounts,lights,'Flag'].filter(Boolean).join(' · ')),term)
     }
     await p.fill('#q','')
+    await p.selectOption('#era','1944')
+    assert.equal(await cards.count(),6)
+    for(const [term,id,count] of [
+      ['US Gato USS Pargo SS-264 4-inch/50 20 mm 48-star','gato',3],
+      ['Japan Type B1 IJN I-36 empty catapult rail closed hangar twin 25 mm 14 cm','b1',2]
+    ]){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),1,term)
+      const label=await cards.first().getAttribute('aria-label')
+      assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
+      assert.ok(label.includes(count+' mounts · Flag'),term)
+    }
+    await p.fill('#q','')
     await p.selectOption('#era','1987')
     assert.equal(await cards.count(),45)
     for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',5],['US tender crane',2],['AS39',1],['AD41',1],['AK-725',4],['Kresta',2],['Volna',2],['Shtorm',1],['AK-726',2],['144.8',1]]){

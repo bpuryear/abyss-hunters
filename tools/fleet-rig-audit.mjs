@@ -16,9 +16,10 @@ const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1],emory:[-2],yellowstone:[-
 const tenders=['emory','yellowstone']
 // Searchlights occupy the last stations in the wartime surface batteries.
 const lamps={tribal:1,river:1,flower:2,z36:1}
-const boats=['viic','tclass']
+const pacific={gato:'48-star ensign',b1:'Japanese naval ensign'}
+const boats=['viic','tclass',...Object.keys(pacific)]
 const wartime=[...Object.keys(lamps),...boats]
-const sides={viic:[0,0,0],tclass:[0],tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
+const sides={viic:[0,0,0],tclass:[0],gato:[0,0,0],b1:[0,0],tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
   flower:[0,-1,1,0,-1,1],z36:[0,0,0,0,-1,1,0],
   ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
@@ -29,7 +30,7 @@ const sides={viic:[0,0,0],tclass:[0],tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
 const whiteEnsign=['type21','bristol','leander','tribal','river','flower','tclass']
 const navalCross=['z36','viic']
 const soviet=['grisha','petya','kashin','kresta1','kresta2']
-const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet]
+const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet,...Object.keys(pacific)]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
 
@@ -108,7 +109,7 @@ function audit(unit){
   assert.equal(geometry.groups.length,0)
   assert.equal(material.defines.ABYSS_NORTHERN,screws?1:undefined)
   assert.equal(material.defines.ABYSS_GALLERY,pin?1:undefined)
-  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet].includes(id)?1:undefined)
+  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox','belknap','leahy',...tenders,...whiteEnsign,...navalCross,...soviet,...Object.keys(pacific)].includes(id)?1:undefined)
   assert.equal(material.defines.SUB_FINISH,unit.kind==='sub'?1:undefined)
   const shader={...ShaderLib.standard,uniforms:{}}
   material.onBeforeCompile(shader)
@@ -129,9 +130,9 @@ function audit(unit){
   assert.equal(yardLoss.value,0)
   assert.deepEqual([...yardScars.value],[0,0,0])
   if(pin){
-    if(boats.includes(id))assert.equal(pin[3],1.3)
+    if(boats.includes(id))assert.equal(pin[3],pacific[id]?1.55:1.3)
     const ensign=ensigns.includes(id)
-    assert.equal(cloth.name,soviet.includes(id)?'Soviet ensign':whiteEnsign.includes(id)?'White Ensign':navalCross.includes(id)?'Naval cross':ensign?'U.S. ensign':'Yard pennant')
+    assert.equal(cloth.name,pacific[id]??(soviet.includes(id)?'Soviet ensign':whiteEnsign.includes(id)?'White Ensign':navalCross.includes(id)?'Naval cross':ensign?'U.S. ensign':'Yard pennant'))
     assert.equal(!!cloth.material.map,ensign)
     assert.equal(cloth.geometry.hasAttribute('uv'),ensign)
     const fabric={...ShaderLib.standard,uniforms:{}}
@@ -149,7 +150,30 @@ function audit(unit){
   detail(false)
   assert.equal(geometry.drawRange.count,3*asset.distant)
   if(pin)assert.ok(!cloth.visible)
-  if(boats.includes(id))assert.ok(batteries[0].base[2]<0,'forward gun must be ahead of midships')
+  if(pacific[id]){
+    // Packed axes are starboard, up and aft. Check the actual seats, including
+    // the reversed main battery on I-36 and Pargo's stepped AA platforms.
+    const seats=id==='gato'?[[0,1.98,-10.4],[0,4.14,-5.6],[0,4.61,5.6]]:
+      [[0,2.29,18.65],[0,5.28,6.65]]
+    for(const [i,seat] of seats.entries()){
+      assert.ok(new Vector3(...seat).distanceTo(new Vector3(...batteries[i].base))<.001,'station '+i)
+    }
+    const visible=new Set(geometry.index.array.subarray(0,geometry.drawRange.count))
+    const p=geometry.attributes.position
+    const fixed=[...visible].filter(i=>i<batteries[0].range[0]).map(i=>vector(p,i))
+    if(id==='gato'){
+      assert.ok(fixed.some(v=>v.y>11.4&&Math.abs(v.z+1.63)<.7&&Math.abs(v.x)>.25),'missing SJ dish')
+      assert.ok(fixed.some(v=>v.y>15&&Math.abs(v.z-1.95)<.7),'missing SD antenna')
+      assert.ok(!fixed.some(v=>v.z>12&&v.z<35&&v.y>3),'obstructed afterdeck')
+    }else{
+      assert.ok(fixed.some(v=>Math.abs(v.z+14.36)<.25&&v.y>3.7&&Math.abs(v.x)<1),'missing hangar door')
+      for(const side of [-1,1]){
+        const rail=fixed.filter(v=>Math.abs(v.x-side*.52)<.12&&Math.abs(v.y-2.77+.025*(v.z+16))<.15)
+        assert.ok(rail.some(v=>v.z<-42)&&rail.some(v=>v.z>-16&&v.z<-13),'missing catapult rail')
+      }
+      assert.ok(!fixed.some(v=>v.z<-18&&v.z>-40&&v.y>4),'occupied catapult')
+    }
+  }else if(boats.includes(id))assert.ok(batteries[0].base[2]<0,'forward gun must be ahead of midships')
   if(id==='viic'){
     const [,upper,lower]=batteries.map(b=>b.base)
     assert.ok(upper[2]>0&&lower[2]>upper[2])
@@ -348,7 +372,7 @@ function audit(unit){
 
 assert.equal(navalRegister.length,63)
 assert.equal(waveTwo.length,25)
-assert.equal(flaggedHulls.length,33)
+assert.equal(flaggedHulls.length,35)
 assert.deepEqual(new Set(flaggedHulls.map(u=>u.model)),new Set([...waveTwo.map(u=>u.model),...tenders,...wartime]))
 const models={}
 for(const unit of navalRegister){
@@ -364,5 +388,5 @@ const result={choices:Object.keys(models).length,animated:navalRegister.length-c
   batteries,mounts,armament:mounts-searchlights,searchlights,mixed,sweep,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:44,cloth:33,screws:4,shafts:5,batteries:30,mounts:123,armament:118,searchlights:5,mixed:23,sweep:2,radar:5,scanners:7})
+assert.deepEqual(result,{choices:63,animated:46,cloth:35,screws:4,shafts:5,batteries:32,mounts:128,armament:123,searchlights:5,mixed:25,sweep:2,radar:5,scanners:7})
 console.log(JSON.stringify({...result,models},null,1))

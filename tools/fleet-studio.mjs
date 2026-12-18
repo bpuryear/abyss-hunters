@@ -54,6 +54,8 @@ const searchlight=['Searchlight',3.6,1.6,3.2]
 const closeViews={
   viic:[['8.8 cm · Bow',7,3,5,1],['20 mm · Upper',3.4,4.7,3.2,.36],['20 mm · Lower',4.8,.55,3.5,.4]],
   tclass:[['4 in · Bow',7,5.1,6,1.2]],
+  gato:[['4 in/50 · Bow',7,4.2,6,1.25],['20 mm · Forward',4.8,2.3,3.6,.4],['20 mm · Aft',4.8,2.3,3.6,.4]],
+  b1:[['14 cm · Aft',10,5.5,8,1.8],['Twin 25 mm',-5,4,5,.55]],
   flower:[['4 in · Bow',7,5.1,6,1.2],...singleAA,['Pom-pom · Aft',5.6,3,4.6,.5],
     ['Searchlight · Port',3.6,1.6,3.2],['Searchlight · Stbd',3.6,1.6,3.2]],
   // The first after gun points toward the bow, so reverse its camera and lead.
@@ -144,6 +146,7 @@ function change(){
   const l=u.length,y=u.kind==='sub'?0:l*.05
   preset('Profile',[0,y,0],[l*1.22,l*.15,-l*.14],l*.6)
   preset('Quarter',[0,y,0],[-l*.76,l*.47,l*.92],l*.6)
+  if(id==='b1')preset('Catapult',[0,3,-31],[16,16,-32],23)
   for(const [i,m] of (asset.batteries??[]).entries()){
     const [x,h,z]=m.base,sign=m.side||1,d=m.side?7:14
     if(closeViews[id]){
@@ -176,7 +179,9 @@ function change(){
   }
   if(asset.pin){
     const [x,h,z,s]=asset.pin
-    preset(root.children[1].name,[x+s*.05,h-s*.29,z+s*.46],[-s*1.72,s*.16,s*.36],s*3)
+    // Leave room below the hoist for the deep fly of I-36's 3:2 ensign.
+    const [drop,across]=id==='b1'?[.36,1.86]:[.29,1.72]
+    preset(root.children[1].name,[x+s*.05,h-s*drop,z+s*.46],[-s*across,s*.16,s*.36],s*3)
   }
   for(const {base:[x,h,z],turns,range:[start,end]} of asset.scanners??[]){
     // A full turn stays inside the sphere centred on the bearing at mid-height.

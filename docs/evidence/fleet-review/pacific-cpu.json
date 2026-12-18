@@ -1,0 +1,186 @@
+{
+  "perry": {
+    "concurrentUs": 321.405,
+    "sequentialUs": 143.161
+  },
+  "spruance": {
+    "concurrentUs": 225.552,
+    "sequentialUs": 172.177
+  },
+  "type42": {
+    "concurrentUs": 248.24,
+    "sequentialUs": 211.315
+  },
+  "type22": {
+    "concurrentUs": 272.991,
+    "sequentialUs": 186.223
+  },
+  "udaloy": {
+    "concurrentUs": 227.876,
+    "sequentialUs": 139.67
+  },
+  "sovremenny": {
+    "concurrentUs": 522.09,
+    "sequentialUs": 132.732
+  },
+  "alfa": {
+    "concurrentUs": 33.194,
+    "sequentialUs": 28.512
+  },
+  "kilo": {
+    "concurrentUs": 10.622,
+    "sequentialUs": 8.997
+  },
+  "typhoon": {
+    "concurrentUs": 56.016,
+    "sequentialUs": 33.145
+  },
+  "resolution": {
+    "concurrentUs": 23.347,
+    "sequentialUs": 12.492
+  },
+  "emory": {
+    "concurrentUs": 22.516,
+    "sequentialUs": 26.969
+  },
+  "yellowstone": {
+    "concurrentUs": 12.881,
+    "sequentialUs": 13.058
+  },
+  "ugra": {
+    "concurrentUs": 435.488,
+    "sequentialUs": 242.311
+  },
+  "nimitz": {
+    "concurrentUs": 206.141,
+    "sequentialUs": 117.703
+  },
+  "forrestal": {
+    "concurrentUs": 15.842,
+    "sequentialUs": 17.075
+  },
+  "kittyhawk": {
+    "concurrentUs": 11.722,
+    "sequentialUs": 9.559
+  },
+  "kiev": {
+    "concurrentUs": 10.316,
+    "sequentialUs": 9.73
+  },
+  "kirov": {
+    "concurrentUs": 10.387,
+    "sequentialUs": 10.318
+  },
+  "kresta1": {
+    "concurrentUs": 713.125,
+    "sequentialUs": 270.901
+  },
+  "kresta2": {
+    "concurrentUs": 551.933,
+    "sequentialUs": 275.005
+  },
+  "kynda": {
+    "concurrentUs": 11.5,
+    "sequentialUs": 10.07
+  },
+  "ticonderoga": {
+    "concurrentUs": 283.639,
+    "sequentialUs": 103.27
+  },
+  "longbeach": {
+    "concurrentUs": 10.627,
+    "sequentialUs": 9.593
+  },
+  "belknap": {
+    "concurrentUs": 1000.142,
+    "sequentialUs": 273.765
+  },
+  "leahy": {
+    "concurrentUs": 673.887,
+    "sequentialUs": 295.605
+  },
+  "virginia": {
+    "concurrentUs": 17.089,
+    "sequentialUs": 10.812
+  },
+  "california": {
+    "concurrentUs": 10.15,
+    "sequentialUs": 10.427
+  },
+  "leander": {
+    "concurrentUs": 475.17,
+    "sequentialUs": 330.084
+  },
+  "type21": {
+    "concurrentUs": 606.484,
+    "sequentialUs": 287.411
+  },
+  "bristol": {
+    "concurrentUs": 731.273,
+    "sequentialUs": 364.059
+  },
+  "kashin": {
+    "concurrentUs": 1081.665,
+    "sequentialUs": 324.19
+  },
+  "grisha": {
+    "concurrentUs": 494.81,
+    "sequentialUs": 138.353
+  },
+  "petya": {
+    "concurrentUs": 675.991,
+    "sequentialUs": 164.491
+  },
+  "kidd": {
+    "concurrentUs": 613.675,
+    "sequentialUs": 205.167
+  },
+  "knox": {
+    "concurrentUs": 404.088,
+    "sequentialUs": 139.535
+  },
+  "garcia": {
+    "concurrentUs": 143.56,
+    "sequentialUs": 101.319
+  },
+  "brooke": {
+    "concurrentUs": 152.083,
+    "sequentialUs": 128.987
+  },
+  "adams": {
+    "concurrentUs": 320.399,
+    "sequentialUs": 217.875
+  },
+  "viic": {
+    "concurrentUs": 336.067,
+    "sequentialUs": 217.388
+  },
+  "tclass": {
+    "concurrentUs": 214.016,
+    "sequentialUs": 181.421
+  },
+  "z36": {
+    "concurrentUs": 2133.497,
+    "sequentialUs": 649.287
+  },
+  "flower": {
+    "concurrentUs": 1316.058,
+    "sequentialUs": 463.928
+  },
+  "river": {
+    "concurrentUs": 1254.59,
+    "sequentialUs": 424.026
+  },
+  "tribal": {
+    "concurrentUs": 2019.778,
+    "sequentialUs": 674.178
+  },
+  "b1": {
+    "concurrentUs": 989.548,
+    "sequentialUs": 292.288
+  },
+  "gato": {
+    "concurrentUs": 1123.451,
+    "sequentialUs": 355.61
+  }
+}
