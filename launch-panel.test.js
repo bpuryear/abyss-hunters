@@ -416,3 +416,45 @@ test('Petrel cannot take VLS and the final alternative disappears at four second
   assert.ok(order(s,'survey','Sonar'))
   assert.equal(panel(s).tubeNote.textContent,'Track too short · Watch busy · 12 s')
 })
+
+test('magazine follows the public roster, including a saved VLS preference from older builds',()=>{
+  const s=startCareerPatrol('wolf',true,7,false,false,false,false,['C05'])
+  assert.ok(order(s,'chooseRound','vls'))
+  const ui=panel(s,true)
+  assert.equal(ui.prepareVls.textContent,'VLS · No surface target')
+  assert.ok(ui.prepareVls.disabled)
+  assert.equal(ui.ownWeapons.lastElementChild.textContent,'Standby')
+  assert.match(ui.tubeNote.textContent,/Petrel · Torpedoes only/)
+  assert.equal(s.battle.choice,'vls')
+  assert.ok(!ui.prepareHeavy.disabled&&!ui.prepareSingle.disabled)
+  s.battle.vlsSpent=true
+  assert.equal(panel(s).prepareVls.textContent,'VLS spent')
+})
+
+test('absence from sensors is not a confirmed sinking',()=>{
+  const s=startCareerPatrol('wolf')
+  s.contacts=[]
+  assert.ok(order(s,'chooseRound','vls'))
+  s.battle.career.engagements.push({id:'C05',sunkAt:42})
+  s.time=41
+  assert.equal(panel(s).prepareVls.disabled,false)
+  s.time=42
+  assert.equal(panel(s).prepareVls.disabled,true)
+  s.battle.career.engagements.push({id:'C04',sunkAt:42})
+  const ui=panel(s)
+  assert.ok(ui.prepareVls.disabled&&ui.prepareSingle.disabled&&ui.prepareHeavy.disabled)
+  assert.match(ui.tubeNote.textContent,/No eligible targets/)
+})
+
+test('after a confirmed Heavy hit on Kelda, VLS stays aboard without a surface target',()=>{
+  const {s,b,issue,until}=preparedPatrol('heavy')
+  until(b.prepared.readyAt)
+  issue('fire')
+  until(b.pending)
+  assert.ok(b.career.engagements.some(e=>e.id==='C05'&&e.sunkAt===s.time))
+  issue('select',null)
+  const ui=panel(s)
+  assert.equal(ui.prepareVls.textContent,'VLS · No surface target')
+  assert.match(ui.tubeStatus.textContent,/5 torpedoes · 1 VLS/)
+  assert.ok(ui.prepareVls.disabled&&ui.prepareHeavy.disabled&&!ui.prepareSingle.disabled)
+})

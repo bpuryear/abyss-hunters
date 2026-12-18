@@ -2,7 +2,8 @@ import {launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
 import {secondaryTarget} from './captain-watch.js'
-import {targets} from './war-patrol.js'
+import {confirmedSunk} from './report-events.js'
+import {targets,patrolTargets} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -116,29 +117,41 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   // The tube stays loaded while Contacts inspects another ship. Only
   // advertise launch readiness when the visible action is enabled.
   const loaded=ready&&!hold&&fire.disabled
+  const inventory=!v&&!prep&&!flight&&!holdingFire(b)
+  // Only the public orders and confirmed losses can rule out a round here.
+  // A saved preference remains in the journal even if it no longer applies.
+  const remainingTargets=inventory?patrolTargets(b.career).filter(id=>!confirmedSunk(s,id)):null
+  const noSurface=inventory&&!remainingTargets.includes('C05')
+  const noTargets=inventory&&!remainingTargets.length
+  const choice=(noTargets||noSurface&&b.choice==='vls')?null:b.choice
   const weapons=$('ownWeapons')
-  text(weapons.lastElementChild,flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[b.choice]||'Standby')
+  text(weapons.lastElementChild,flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[choice]||'Standby')
   weapons.classList.toggle('ordering',!flight&&!!(prep||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)
-  const inventory=!v&&!prep&&!flight&&!holdingFire(b)
   const eligible=available(s,v)||available(s,v,'vls')
   let choiceTooShort=false,trackFits=false
   for(const kind of Object.keys(names)){
     const button=act('prepare'+(kind==='vls'?'Vls':names[kind]))
     const enough=inventory||!v||reportCovers(s,v,prepSeconds[kind])
-    const offered=inventory?stocked(b,kind):available(s,v,kind)
+    const offered=inventory?stocked(b,kind)&&!noTargets&&!(kind==='vls'&&noSurface):available(s,v,kind)
     if(offered&&enough)trackFits=true
     button.hidden=!!prep||!!flight||!inventory&&!eligible
     button.disabled=!offered||!enough||scoping&&kind==='vls'
-    const chosen=kind===b.choice
+    const chosen=kind===choice
     if(chosen)choiceTooShort=offered&&!enough
     button.classList.toggle('magazineChoice',chosen)
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
-    button.title=costs[kind]
-    const caption=kind==='vls'?(b.vlsSpent?'VLS spent':!offered?v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire':'VLS · 8 s prep · 1 left'):
-      kind==='heavy'&&b.career.heavySpent?'Heavy spent':names[kind]+' · '+prepSeconds[kind]+' s prep'
+    button.title=noSurface&&kind==='vls'&&!b.vlsSpent?'No eligible surface target':costs[kind]
+    let caption=names[kind]+' · '+prepSeconds[kind]+' s prep'
+    if(kind==='heavy'&&b.career.heavySpent)caption='Heavy spent'
+    if(kind==='vls'){
+      if(b.vlsSpent)caption='VLS spent'
+      else if(noSurface)caption='VLS · No surface target'
+      else if(!offered)caption=v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire'
+      else caption+=' · 1 left'
+    }
     const action=scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':
       offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+'\u00a0s':caption
     text(button,(chosen?'◆ ':'')+action)
@@ -171,7 +184,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
   }
   else if(holdingFire(b))note='Attack abandoned · Hold fire until port'
-  else if(inventory)note=b.choice?costs[b.choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
+  else if(noTargets)note='No eligible targets · No weapon prepared.'
+  else if(noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
+  else if(inventory)note=choice?costs[choice]+' · Select a live contact':'Choose a round or inspect a report. No weapon prepared.'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'

@@ -1407,3 +1407,20 @@ Run `npm run build && npm run offline`, then use separate OUT directories for ea
 | `node tools/war-return.mjs` | [Spent upgrade](evidence/heavy-orders/spent.json) at 1440×900/120% and 1920×1080/100%. Simulation fires Heavy on the first patrol. Chromium takes over one second before docking and checks the report, second orders, task and briefing. |
 
 An independent Astra reader of the revised screens identified the station, the two-patrol limit and the uncommitted selection. They flagged a possible misreading of the neighboring VLS restriction as applying to Heavy. The first orders received a line-wrap adjustment after this reading. Human comprehension, speech and M2 performance remain open.
+
+## Why is there a VLS round aboard if Petrel is the only target?
+
+[Previously](evidence/petrel-magazine/1440-damaged-weapons.jpg), Sable offered the round for selection on every departure with stock. An independent Astra reader saw the contradiction with the submarine restriction in orders. The [earlier manual comparison](#why-keep-the-selection-visible) informed the split between ammunition, selection and launch. The roster restriction comes from ABYSS’s campaign rules.
+
+| Public roster at departure | What Sable’s Weapons allows before selecting a contact |
+| --- | --- |
+| [Petrel only](evidence/petrel-magazine/petrel.jpg) | Torpedoes. VLS shows why it is disabled. |
+| [Kelda only](evidence/petrel-magazine/kelda.jpg) | Single and VLS. Heavy was spent on the last patrol. |
+| [Both ships](evidence/petrel-magazine/both.jpg) | All stocked choices. A live report is still required to prepare. |
+| [Neither](evidence/petrel-magazine/empty.jpg) | No selection. Ammunition remains visible. |
+
+The panel consults departure orders and confirmed losses. A missing track, a hidden contact and a future event cannot remove a choice. Old saves may contain a VLS preference with no surface target. The panel suppresses that selection without rewriting the journal. The next uncoached Astra reader distinguished the torpedo choices from VLS and identified the empty roster. They also read “either exit” as contradicting the active East hold. The final panel leaves navigation to the helm. These were screenshot readings, with no human or speech trial.
+
+Reproduce with `npm run build && npm run offline`, then `OUT=results/roster-final node tools/next-hunt.mjs`. For the [control](evidence/petrel-magazine/report.json) set BUILD to the offline artifact from 23d29045 and add --baseline. Compare against the [new run](evidence/petrel-magazine/final.json) after Free patrol, reload and opening Weapons. The six saved returns include both orders of sinking and repair, plus separate returns with Kelda damaged or sunk. Inputs use pointer at 1440×900/120% and keyboard at 1920×1080/150%. Run `node --test launch-panel.test.js` for a confirmed Heavy sinking, the historical preference and synthetic time boundaries.
+
+VLS was selectable in 12 of 12 controls and 4 of 12 revised runs, exactly those with Kelda listed. All 12 paired departure save hashes matched. Task, orders and briefing text stayed identical. There was no measured vertical overflow in the revised drawer.

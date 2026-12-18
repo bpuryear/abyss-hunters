@@ -50,6 +50,24 @@ async function run(name,expected,width,height,scale){
     assert.deepEqual(s.contacts.filter(v=>['C04','C05'].includes(v.id)).map(v=>v.name).sort(),[...expected].sort())
     await p.reload()
     await use('#continueCareer')
+    await use('#ownWeapons')
+    const round=kind=>p.locator('[data-act=prepare'+kind+']')
+    row.weapons=await p.innerText('#weaponDrawer')
+    row.vlsEnabled=await round('Vls').isEnabled()
+    row.singleEnabled=await round('Single').isEnabled()
+    row.heavyEnabled=await round('Heavy').isEnabled()
+    await shot('weapons')
+    assert.equal(await save(),saved)
+    if(!baseline){
+      assert.equal(row.vlsEnabled,expected.includes('Kelda'))
+      assert.equal(row.singleEnabled,expected.length>0)
+      assert.equal(row.heavyEnabled,expected.length>0&&!first.reports[0].heavySpent)
+      assert.match(row.weapons,/1 VLS/)
+      if(!row.vlsEnabled)assert.match(row.weapons,/VLS · No surface target/)
+      if(!expected.length)assert.match(row.weapons,/No eligible targets/)
+      assert.equal(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight-el.clientHeight),0)
+    }
+    await use('#ownWeapons')
     await use('#patrolTaskNow')
     row.task=await p.innerText('#patrolTaskNow')
     row.orders=await p.innerText('#orderDetails')
@@ -70,7 +88,7 @@ async function run(name,expected,width,height,scale){
   }finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,100]]){
+  for(const size of [[1440,900,120],[1920,1080,150]]){
     for(const [name,targets] of [['empty',[]],['damaged',['Petrel']],['sunk',['Petrel']],['petrel',['Kelda']],['no-fire',['Petrel','Kelda']],['empty-reverse',[]]])await run(name,targets,...size)
   }
   assert.deepEqual(report.errors,[])
