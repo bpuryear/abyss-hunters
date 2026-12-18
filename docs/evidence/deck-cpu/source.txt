@@ -1,0 +1,38 @@
+v24.22.3 29 ships
+emory passed 289 + 8
+emory parent 2160 wall median, p95 ms 0.0026540000000068176 0.003294999999980064 thread CPU mean ms 0.001851388888888889
+emory revised 2160 wall median, p95 ms 0.0018730000000459768 0.0024939999999560314 thread CPU mean ms 0.003596759259259259
+yellowstone passed 289 + 8
+nimitz passed 289 + 8
+kresta1 passed 289 + 8
+kresta2 passed 289 + 8
+ticonderoga passed 289 + 8
+ticonderoga parent 2160 wall median, p95 ms 0.09418099999993501 0.14458700000022873 thread CPU mean ms 0.09317407407407408
+ticonderoga revised 2160 wall median, p95 ms 0.03259799999977986 0.04747099999985949 thread CPU mean ms 0.030594444444444445
+belknap passed 289 + 8
+leahy passed 289 + 8
+leander passed 289 + 8
+type21 passed 289 + 8
+bristol passed 289 + 8
+kashin passed 289 + 8
+grisha passed 289 + 8
+petya passed 289 + 8
+kidd passed 289 + 8
+knox passed 289 + 8
+garcia passed 289 + 8
+brooke passed 289 + 8
+adams passed 289 + 8
+viic passed 289 + 8
+tclass passed 289 + 8
+z36 passed 289 + 8
+flower passed 289 + 8
+river passed 289 + 8
+tribal passed 289 + 8
+b1 passed 289 + 8
+gato passed 289 + 8
+essex passed 289 + 8
+essex parent 2160 wall median, p95 ms 1.6393760000028124 7.206363000001147 thread CPU mean ms 1.4743796296296283
+essex revised 2160 wall median, p95 ms 0.5296529999995983 4.428842999999688 thread CPU mean ms 0.5606199074074072
+casablanca passed 289 + 8
+casablanca parent 2160 wall median, p95 ms 0.36971400000038557 4.31080700000166 thread CPU mean ms 0.3257249999999998
+casablanca revised 2160 wall median, p95 ms 0.1183469999996305 0.2575749999996333 thread CPU mean ms 0.1278435185185186
