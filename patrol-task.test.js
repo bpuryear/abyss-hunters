@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {setWater,systemsStatus,waterReadout} from './integrity.js'
+import {respond} from './combat-watch.js'
 import {commandWatch} from './command-watch.js'
 import {manualOrders,waypointControls} from './helm-action.js'
 import {startEncounter} from './planner.js'
@@ -400,4 +402,66 @@ test('weapon countdown keeps Orders complete without displacing another job at t
   const view=patrolTask(s)
   assert.equal(view.next,'Report in 12 s')
   assert.match(view.orders,/Impact in 5 s/)
+})
+
+const heldWater='[117,7,251,[[0,"ocean207-2",0,"manual"],[0,"depth",220],[103,"depth",38],[103,"speed",0],[246,"pump",null]],3075992328]'
+const fallingWater='[117,7,541,[[0,"ocean207-2",0,"manual"],[0,"depth",220],[87,"depth",38],[87,"speed",0],[536,"pump",null]],1051557750]'
+
+test('a stopped leak can leave Sable critical with the pump restriction still in force',()=>{
+  const {state:s,inputs}=decodeBattle(heldWater,'raider')
+  const view=patrolTask(s)
+  assert.equal(view.floodWarning,'Critical · Water 75% holding')
+  assert.equal(view.exception,view.floodWarning+' · Pumps limit speed to 4 kn')
+  assert.ok(view.floodDanger&&view.orders.includes(view.floodWarning))
+  assert.equal(encodeBattle(s,inputs),heldWater)
+  // Boundary cases on this same damage pattern.
+  for(const [units,warning,danger] of [
+    [420,'Critical · Water 70% holding',true],
+    [419,'Water 69% holding',false],
+    [240,'Water 40% holding',false],
+    [239,'Leak contained',false]
+  ]){
+    setWater(s.battle.own,units)
+    const task=patrolTask(s)
+    assert.equal(task.floodWarning,warning)
+    assert.equal(task.floodDanger,danger)
+    assert.equal(systemsStatus(s,waterReadout(s.battle.own,false,true))==='Critical',danger)
+  }
+})
+
+test('pumping through 70% clears critical emphasis only below the threshold, including Continue',()=>{
+  const {state:s,inputs}=decodeBattle(fallingWater,'raider')
+  for(let t=541;t<=552;t++){
+    const task=patrolTask(s),critical=t<=551
+    assert.equal(s.time,t)
+    assert.equal(task.floodDanger,critical)
+    assert.ok(task.exception.endsWith('falling · Pumps limit speed to 4 kn'))
+    if(t===541)assert.equal(task.floodWarning,'Critical · Water 73% falling')
+    if(t>=551){
+      assert.equal(task.floodWarning,critical?'Critical · Water 70% falling':'Water 69% falling')
+      const replay=decodeBattle(encodeBattle(s,inputs),'raider')
+      assert.deepEqual(patrolTask(replay.state),task)
+    }
+    step(s)
+    respond(s)
+  }
+})
+
+test('a pending Sonar report survives the critical threshold and a drained leak still limits speed',()=>{
+  const {state:s,inputs}=decodeBattle(fallingWater,'raider')
+  assert.ok(order(s,'survey','Sonar'))
+  record(inputs,s,'survey','Sonar')
+  while(s.time<761&&!s.result){
+    if(s.time===551||s.time===552){
+      const task=patrolTask(s)
+      assert.equal(task.next,'Sonar report in '+(553-s.time)+' s')
+      assert.equal(task.floodDanger,s.time===551)
+    }
+    step(s)
+    respond(s)
+  }
+  assert.equal(s.battle.reports166.filter(report=>report.time===553&&report.station==='Sonar').length,1)
+  assert.equal(s.battle.own.water,0)
+  assert.equal(patrolTask(s).exception,'Leak contained · Pumps limit speed to 4 kn')
+  assert.deepEqual(decodeBattle(encodeBattle(s,inputs),'raider').state,s)
 })

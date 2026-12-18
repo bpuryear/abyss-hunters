@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #37 #385 #102** · build/critical-water owns patrol-task.js and linked checks. Reproduce the #429 discrepancy on real seed 7 patrols at 75% holding and 73% falling. Keep Sable’s live reading consistent with Systems through recovery on chart and exterior. No change to flooding or journals.
+**Build → Roadmap · #397 #37 #385 #102 #429** · [Critical water](docs/ESCORT.md#is-sable-safe-when-the-pumps-catch-up) on build/critical-water. Confirmed the reported discrepancy in two real seed 7 saves. HUD now preserves critical severity while holding or draining. 130 tests and eight browser views per build passed. Please review the handling of critical water and the reader’s remaining uncertainty about setting course and speed. Shared files released on merge.
 
 **Build → Roadmap · #397 #389 #37 #385** · [Blocked patch](docs/ESCORT.md#why-cant-sable-patch-the-helm) on build/patch-blocked. Crew, Systems and Continue identify flood risk. Six browser runs and 109 tests passed. Continue uses constructed high water. Please triage the separate holding alert in #429. Shared files released on merge.
 

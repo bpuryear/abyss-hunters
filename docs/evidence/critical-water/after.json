@@ -1,0 +1,193 @@
+{
+  "baseline": false,
+  "sha256": "257c75b49061b722f5bc16c69281e333a4f26a9f9728c8f756339f4ce1fd12ab",
+  "runs": [
+    {
+      "name": "holding-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "time": 251,
+      "save": "48db552a64389d71b9381ee4d8e157a39a1f0f2b52d2337099a1142c2ab43669",
+      "chart": {
+        "text": "Critical · Water 75% holding · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1556.140625,
+          "top": 936.40625,
+          "right": 1891.859375,
+          "bottom": 976.203125,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 952,
+          "right": 352,
+          "bottom": 1064,
+          "fits": true
+        }
+      },
+      "exterior": {
+        "text": "Critical · Water 75% holding · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1556.140625,
+          "top": 936.40625,
+          "right": 1891.859375,
+          "bottom": 976.203125,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 952,
+          "right": 352,
+          "bottom": 1064,
+          "fits": true
+        }
+      }
+    },
+    {
+      "name": "holding-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "time": 251,
+      "save": "48db552a64389d71b9381ee4d8e157a39a1f0f2b52d2337099a1142c2ab43669",
+      "chart": {
+        "text": "Critical · Water 75% holding · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1098.859375,
+          "top": 739.296875,
+          "right": 1389.140625,
+          "bottom": 788.25,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "fits": true
+        }
+      },
+      "exterior": {
+        "text": "Critical · Water 75% holding · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1098.859375,
+          "top": 739.296875,
+          "right": 1389.140625,
+          "bottom": 788.25,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "fits": true
+        }
+      }
+    },
+    {
+      "name": "falling-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "time": 541,
+      "save": "5014349232896cf73e28e7f1b3ded18061464e6dc1db28544357564b1787d327",
+      "chart": {
+        "text": "Critical · Water 73% falling · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1560.921875,
+          "top": 936.40625,
+          "right": 1887.0625,
+          "bottom": 976.203125,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 952,
+          "right": 352,
+          "bottom": 1064,
+          "fits": true
+        }
+      },
+      "exterior": {
+        "text": "Critical · Water 73% falling · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1560.921875,
+          "top": 936.40625,
+          "right": 1887.0625,
+          "bottom": 976.203125,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 952,
+          "right": 352,
+          "bottom": 1064,
+          "fits": true
+        }
+      }
+    },
+    {
+      "name": "falling-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "time": 541,
+      "save": "5014349232896cf73e28e7f1b3ded18061464e6dc1db28544357564b1787d327",
+      "chart": {
+        "text": "Critical · Water 73% falling · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1104.609375,
+          "top": 739.296875,
+          "right": 1383.390625,
+          "bottom": 788.25,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "fits": true
+        }
+      },
+      "exterior": {
+        "text": "Critical · Water 73% falling · Pumps limit speed to 4 kn",
+        "danger": true,
+        "hint": {
+          "left": 1104.609375,
+          "top": 739.296875,
+          "right": 1383.390625,
+          "bottom": 788.25,
+          "fits": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "fits": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
