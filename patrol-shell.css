@@ -135,6 +135,14 @@
   &:not(.exterior):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
     top:calc(var(--tools-top) + max(48px,20px + 1.5rem))
   }
+  /* Once the player moves compact Watch, keep the read-only crew call
+     on the free side. Closing the dialog restores the live button positions. */
+  &:has(+ #panel[open] #watchHistory[data-decision][data-manual][data-side=right]) #watchLine:has(#crewCall:not([hidden])){
+    left:16px;right:auto;top:calc(var(--tools-top) + max(48px,20px + 1.5rem))
+  }
+  &:has(+ #panel[open] #watchHistory[data-decision][data-manual][data-side=left]) #watchLine:has(#crewCall:not([hidden])){
+    left:auto;right:16px
+  }
   & #watchLine #crewCall{min-height:48px;height:auto;flex-wrap:wrap;padding:10px;gap:8px}
   & #crewCall #crewTask{text-wrap:balance}
   /* Reserve the paused line so resuming cannot move Patch or Skip. */

@@ -1302,3 +1302,14 @@ Build with `npm run build && npm run offline`. Give each run a separate OUT. For
 - `node tools/paused-order.mjs --accelerated` covers [eight controls](evidence/damage-rate/rate-old.json) and [eight revised runs](evidence/damage-rate/rate-new.json).
 - `node tools/paused-order.mjs --seek` checks [two controls](evidence/damage-rate/seek-old.json) and [two revised runs](evidence/damage-rate/seek-new.json). All ten pairs matched on return state, helm orders and saved bytes.
 - `node tools/header84.mjs` found the return button reachable in [60 layouts](evidence/damage-rate/header.json). The same 53 damage tests passed.
+
+## Can I review the last second of the hunt?
+
+Sable has just sealed Drive. At 02:53 the [automatic placement](evidence/reid-review/open.jpg) left the decision visible. Moving compact Watch right [covered the entire crew call](evidence/reid-review/before.jpg) in eight of eight cases. The crew reminder now moves to the free side during manual review. [Chart](evidence/reid-review/after.jpg) and [exterior](evidence/reid-review/exterior.jpg) kept Sable’s helm and the choice visible in all eight. Escape returns the live controls to their regular positions.
+
+Two fresh Astra readers saw one paused chart each. Both identified Sable and distinguished 02:52 from 02:53. The original reader could only guess what Break off meant and proposed selecting West Exit. The revised reader knew attacks would end, the helicopter would keep hunting and they could close Watch while paused to Compare exits. They were unsure who steers home. Steering remains with the player. Please include that question in human trials.
+
+Run `npm run build && npm run offline`, then use separate OUT paths.
+
+- `node tools/watch-decision.mjs --reid` compares [16 original](evidence/reid-review/before.json) and [16 revised](evidence/reid-review/after.json) runs. For the original use BUILD pointing to c041bf6f and add `--baseline`. Each build paired no review with two reviews in sequence, automatic then manual. Both keyboard and pointer were used at 1440×900/120% and 1920×1080/150%, chart and exterior, paused and running. After three held seconds per review, Escape restored Watch focus at 02:53. One second later paused boats stayed at 02:53 and running boats reached 02:54. All saved journals matched their controls. No withdrawal was issued.
+- `node tools/watch-decision.mjs --hunt` separately [issued Break off and continued](evidence/reid-review/withdraw.json) at 02:24 in four cases. `node --test *watch*.test.js *incoming*.test.js crew-handoff.test.js` passed 106 tests. Other chart positions, expanded Watch, speech and human response remain outside this comparison.

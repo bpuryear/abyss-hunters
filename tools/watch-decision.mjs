@@ -11,23 +11,34 @@ import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
 const {BUILD='dist/Abyss.html',OUT='results/watch-decision'}=process.env
 const body=await readFile(BUILD),baseline=process.argv.includes('--baseline')
 const hash=data=>createHash('sha256').update(data).digest('hex')
+const reid=process.argv.includes('--reid')
 const report={baseline,build:hash(body),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 // Advance the archived flight through patch completion and the Sonar report.
 async function huntJournals(){
-  const storage={raw:(await readFile('docs/evidence/flight-watch/before.json','utf8')).trim(),
+  const storage={raw:(await readFile('docs/evidence/'+(reid?'patch-water':'flight-watch')+'/before.json','utf8')).trim(),
     getItem(){return this.raw},setItem(_,value){this.raw=value}}
   const {career,replay:{state,inputs}}=loadCaptain(storage)
   function save(){
     assert.ok(saveWar(career,[],state,inputs,storage.raw,storage).ok)
     return storage.raw
   }
-  while(state.time<144){
+  if(reid){
+    assert.equal(state.time,143)
+    assert.ok(order(state,'patch'))
+    inputs.push([143,'patch',null])
+    respond(state)
+  }
+  while(state.time<(reid?173:144)){
     assert.ok(!state.result)
     step(state)
     respond(state)
   }
   const before=save()
+  if(reid){
+    await writeFile(OUT+'/before.json',before+'\n')
+    return {before}
+  }
   record(inputs,state,'breakOff',null)
   assert.ok(order(state,'breakOff'))
   const expected=save()
@@ -35,7 +46,7 @@ async function huntJournals(){
   await writeFile(OUT+'/after.json',expected+'\n')
   return {before,expected}
 }
-const hunt=process.argv.includes('--hunt')?await huntJournals():null
+const hunt=reid||process.argv.includes('--hunt')?await huntJournals():null
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
 report.browser=browser.version()
@@ -59,7 +70,92 @@ function measure(){
     buttons:[...document.querySelectorAll('#crewCall button')].filter(b=>b.checkVisibility({visibilityProperty:true}))
       .map(b=>({label:b.innerText,...box(b)}))}
 }
-async function run(width,height,scale,fixture,views=['chart','sea']){
+async function reviewHunt(p,state,row,paused,review){
+  const {width,view}=row
+  const name=[width,view,paused?'paused':'running'].join('-')
+  const journal=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  const pause='#top [data-act=pause]',watch='#top [data-act=watchHistory]'
+  async function use(selector,pointer){
+    const control=p.locator(selector+':visible')
+    if(!pointer)return control.press('Enter')
+    const {x,y,width,height}=await control.boundingBox()
+    await p.mouse.click(x+width/2,y+height/2)
+  }
+  if(!paused)await use(pause)
+  await p.focus(watch)
+  row.before=await state()
+  assert.equal(row.before.exterior,view==='sea')
+  assert.equal(row.before.paused,paused)
+  assert.equal(row.before.clock,'02:53')
+  assert.match(row.before.crew,/Hunt continues either way/)
+  row.reviews=[]
+  if(review)for(const manual of [false,true]){
+    const pointer=manual===paused
+    const check={manual,pointer}
+    row.reviews.push(check)
+    await use(watch,pointer)
+    assert.equal((await state()).focus,'logClock')
+    check.open=await p.evaluate(measure)
+    assert.equal(check.open.time,173)
+    if(manual)await use('[data-log-edge]',pointer)
+    if(pointer){
+      const point=await p.locator('#depthRecord svg').evaluate(svg=>{
+        const {left,right}=svg.dataset
+        const {x,y}=new DOMPoint(+left+(right-left)*172/173,svg.viewBox.baseVal.height/2).matrixTransform(svg.getScreenCTM())
+        return {x,y}
+      })
+      await p.mouse.click(point.x,point.y)
+    }else await p.locator('#logClock').press('ArrowLeft')
+    await p.clock.fastForward(3000)
+    const held=check.held=await p.evaluate(measure)
+    console.log(name,manual,held.side,held.time,held.crew.overlap,held.helm.overlap)
+    await p.screenshot({path:OUT+'/'+name+'-'+held.side+'.jpg',quality:90})
+    assert.equal(held.time,172)
+    assert.equal(held.side,manual?'right':'left')
+    assert.equal(await p.innerText('#watchReading b'),'Review 02:52')
+    assert.match(await p.innerText('#watchHistory header'),/SABLE.*02:53/s)
+    assert.match(await p.innerText('#helm .helmIdentity span'),/Sable/i)
+    assert.ok(await p.isVisible('#helm .helmIdentity span'))
+    assert.match(await p.textContent('#watchDecision'),/End attacks this patrol/)
+    assert.equal((await state()).clock,row.before.clock)
+    assert.equal((await state()).crew,row.before.crew)
+    for(const layout of [check.open,held]){
+      assert.ok(layout.buttons.some(b=>/Break off · End attacks this patrol/i.test(b.label)))
+      assert.ok(layout.buttons.some(b=>/Compare exits/i.test(b.label)))
+      assert.ok(layout.helm.visible)
+      assert.equal(layout.helm.overlap,0)
+      for(const area of [layout.crew,...layout.buttons]){
+        assert.ok(area.visible)
+        if(!baseline||layout.side!=='right')assert.equal(area.overlap,0)
+      }
+    }
+    await p.keyboard.press('Escape')
+    check.after=await state()
+    assert.deepEqual(check.after,row.before)
+    assert.equal(await journal(),hunt.before)
+  }
+  await p.clock.fastForward(1000)
+  row.returned=await state()
+  assert.equal(row.returned.clock,paused?'02:53':'02:54')
+  assert.equal(row.returned.paused,paused)
+  assert.match(row.returned.crew,/End attacks this patrol/)
+  assert.equal(await journal(),hunt.before)
+  await p.keyboard.press('Escape')
+  await use('[data-act=leaveCareer]')
+  await use('[data-act=saveCaptainExit]')
+  await p.waitForSelector('#continueCareer:visible')
+  const saved=await journal()
+  row.saved=hash(saved)
+  const {state:restored,inputs}=loadCaptain({getItem:()=>saved}).replay
+  assert.equal(restored.time,paused?173:174)
+  assert.deepEqual(inputs,loadCaptain({getItem:()=>hunt.before}).replay.inputs)
+  if(review){
+    const control=report.runs.at(-2)
+    assert.deepEqual(row.returned,control.returned)
+    assert.equal(row.saved,control.saved)
+  }
+}
+async function run(width,height,scale,fixture,views=['chart','sea'],paused,review){
   const raw=hunt?.before??(await readFile('docs/evidence/incoming-watch/'+fixture+'.json','utf8')).trim()
   const origin='http://localhost',url=origin+'/play',options={scale,muted:true,reduceMotion:true}
   const p=await browser.newPage({viewport:{width,height},offline:true,storageState:{cookies:[],origins:[
@@ -89,6 +185,7 @@ async function run(width,height,scale,fixture,views=['chart','sea']){
       await watch.focus()
       const row={width,height,options,fixture,save:hash(raw),view,before:await state()}
       report.runs.push(row)
+      if(reid)return await reviewHunt(p,state,row,paused,review)
       assert.ok(row.before.paused)
       await watch.press('Enter')
       await p.waitForSelector('#panel[open] #watchHistory')
@@ -160,7 +257,10 @@ async function run(width,height,scale,fixture,views=['chart','sea']){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]])
-    if(hunt)for(const view of ['chart','sea'])await run(...size,'hunt',[view])
+    if(reid){
+      for(const view of ['chart','sea'])for(const paused of [true,false])
+        for(const review of [false,true])await run(...size,'reid',[view],paused,review)
+    }else if(hunt)for(const view of ['chart','sea'])await run(...size,'hunt',[view])
     else for(const fixture of ['close','continue-after'])await run(...size,fixture)
   assert.deepEqual(report.errors,[])
   report.passed=true

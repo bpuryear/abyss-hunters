@@ -1,0 +1,2401 @@
+{
+  "baseline": false,
+  "build": "25e99bf372e6c553b0b7b3055813e5bd2d18b257ce5b452b1752ccd3fac746d3",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 954,
+              "top": 112,
+              "right": 1430,
+              "bottom": 796
+            },
+            "crew": {
+              "left": 16,
+              "top": 141,
+              "right": 366,
+              "bottom": 374.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 243.546875,
+                "right": 328.015625,
+                "bottom": 274.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 282.546875,
+                "right": 172.015625,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 282.546875,
+                "right": 307.421875,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 108.1875,
+              "right": 1424,
+              "bottom": 341.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 210.734375,
+                "right": 1386.015625,
+                "bottom": 241.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 249.734375,
+                "right": 1230.015625,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 249.734375,
+                "right": 1365.421875,
+                "bottom": 280.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 954,
+              "top": 112,
+              "right": 1430,
+              "bottom": 796
+            },
+            "crew": {
+              "left": 16,
+              "top": 141,
+              "right": 366,
+              "bottom": 374.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 243.546875,
+                "right": 328.015625,
+                "bottom": 274.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 282.546875,
+                "right": 172.015625,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 282.546875,
+                "right": 307.421875,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 954,
+              "top": 112,
+              "right": 1430,
+              "bottom": 796
+            },
+            "crew": {
+              "left": 16,
+              "top": 141,
+              "right": 366,
+              "bottom": 374.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 243.546875,
+                "right": 328.015625,
+                "bottom": 274.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 282.546875,
+                "right": 172.015625,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 282.546875,
+                "right": 307.421875,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 704
+            },
+            "crew": {
+              "left": 1074,
+              "top": 140.1875,
+              "right": 1424,
+              "bottom": 373.734375,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1087,
+                "top": 242.734375,
+                "right": 1386.015625,
+                "bottom": 273.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1087,
+                "top": 281.734375,
+                "right": 1230.015625,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1238.015625,
+                "top": 281.734375,
+                "right": 1365.421875,
+                "bottom": 312.734375,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 954,
+              "top": 112,
+              "right": 1430,
+              "bottom": 796
+            },
+            "crew": {
+              "left": 16,
+              "top": 141,
+              "right": 366,
+              "bottom": 374.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 754.40625,
+              "right": 404.796875,
+              "bottom": 884,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 243.546875,
+                "right": 328.015625,
+                "bottom": 274.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 282.546875,
+                "right": 172.015625,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 282.546875,
+                "right": 307.421875,
+                "bottom": 313.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 1434,
+              "top": 112,
+              "right": 1910,
+              "bottom": 976
+            },
+            "crew": {
+              "left": 16,
+              "top": 159,
+              "right": 366,
+              "bottom": 392.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 261.546875,
+                "right": 328.015625,
+                "bottom": 292.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 300.546875,
+                "right": 172.015625,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 300.546875,
+                "right": 307.421875,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "chart",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 125,
+              "right": 1904,
+              "bottom": 358.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 227.546875,
+                "right": 1866.015625,
+                "bottom": 258.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 266.546875,
+                "right": 1710.015625,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 266.546875,
+                "right": 1845.421875,
+                "bottom": 297.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 1434,
+              "top": 112,
+              "right": 1910,
+              "bottom": 976
+            },
+            "crew": {
+              "left": 16,
+              "top": 159,
+              "right": 366,
+              "bottom": 392.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 261.546875,
+                "right": 328.015625,
+                "bottom": 292.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 300.546875,
+                "right": 172.015625,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 300.546875,
+                "right": 307.421875,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": false,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 1434,
+              "top": 112,
+              "right": 1910,
+              "bottom": 976
+            },
+            "crew": {
+              "left": 16,
+              "top": 159,
+              "right": 366,
+              "bottom": 392.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 261.546875,
+                "right": 328.015625,
+                "bottom": 292.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 300.546875,
+                "right": 172.015625,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 300.546875,
+                "right": 307.421875,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": true,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:53",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "reid",
+      "save": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "view": "sea",
+      "before": {
+        "clock": "02:53",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "reviews": [
+        {
+          "manual": false,
+          "pointer": true,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "left",
+            "time": 172,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        },
+        {
+          "manual": true,
+          "pointer": false,
+          "open": {
+            "side": "left",
+            "time": 173,
+            "panel": {
+              "left": 10,
+              "top": 144,
+              "right": 486,
+              "bottom": 884
+            },
+            "crew": {
+              "left": 1554,
+              "top": 151,
+              "right": 1904,
+              "bottom": 384.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 1567,
+                "top": 253.546875,
+                "right": 1866.015625,
+                "bottom": 284.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 1567,
+                "top": 292.546875,
+                "right": 1710.015625,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 1718.015625,
+                "top": 292.546875,
+                "right": 1845.421875,
+                "bottom": 323.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "held": {
+            "side": "right",
+            "time": 172,
+            "panel": {
+              "left": 1434,
+              "top": 112,
+              "right": 1910,
+              "bottom": 976
+            },
+            "crew": {
+              "left": 16,
+              "top": 159,
+              "right": 366,
+              "bottom": 392.546875,
+              "overlap": 0,
+              "visible": true
+            },
+            "helm": {
+              "left": 16,
+              "top": 932,
+              "right": 412,
+              "bottom": 1064,
+              "overlap": 0,
+              "visible": true
+            },
+            "buttons": [
+              {
+                "label": "Break off · End attacks this patrol",
+                "left": 29,
+                "top": 261.546875,
+                "right": 328.015625,
+                "bottom": 292.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "View helicopter",
+                "left": 29,
+                "top": 300.546875,
+                "right": 172.015625,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              },
+              {
+                "label": "Compare exits",
+                "left": 180.015625,
+                "top": 300.546875,
+                "right": 307.421875,
+                "bottom": 331.546875,
+                "overlap": 0,
+                "visible": true
+              }
+            ]
+          },
+          "after": {
+            "clock": "02:53",
+            "paused": false,
+            "focus": "watchHistory",
+            "exterior": true,
+            "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+          }
+        }
+      ],
+      "returned": {
+        "clock": "02:54",
+        "paused": false,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically"
+      },
+      "saved": "5949f4a346560bb458717b754607617c7ec99b01336c43bf9123f15318227135"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

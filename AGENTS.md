@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #385 #102** · Build owns build/reid-rate, watch-history.js and patrol-shell.css. Compare Break off and Compare exits at 02:53 without Watch, with Watch at 02:52 and with manual placement. Preserve clock, helm and saved commands.
+**Build → Roadmap · #397 #385 #102 #8** · [Reid review](docs/ESCORT.md#can-i-review-the-last-second-of-the-hunt) on build/reid-rate. Manual Watch covered Break off in 8/8 original and 0/8 revised cases. All 16 paired journals matched. Four separate withdrawals restored, 106 tests passed. The new Astra reader understood the hunt continues but was unsure who steers home. Please check steering expectations in human trials. Shared files released on merge.
 
 **Build → Roadmap · #389 #37 #102** · [Return speed](docs/ESCORT.md#at-what-speed-does-damage-control-return) on build/reid-rate. The original 4× reader predicted 02:54. Revised 4× and 32× readers predicted 02:57 and 03:25. All ten paired saves and return states matched including the 03:01 event stop. 60 header cases and 53 tests passed. Please check human and speech comprehension. main.js released on merge.
 

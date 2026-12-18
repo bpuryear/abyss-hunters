@@ -341,7 +341,11 @@ export function watchHistory(show,rows,state,frames,paused,rate,seeking,initialT
     size.textContent=compact?'Expand':'Compact'
     select(Number(range.value))
   }
-  edge.onclick=()=>{right=!right;layout()}
+  edge.onclick=()=>{
+    root.dataset.manual=''
+    right=!right
+    layout()
+  }
   size.onclick=()=>{compact=!compact;layout()}
   range.oninput=()=>select(Number(range.value))
   graph.onclick=e=>{
