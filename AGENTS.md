@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #389 #397 #385 #102** · Build owns build/reid-rate and main.js. Check the Damage control return rate at 02:53. Then compare Break off and Compare exits at the same tick without Watch, with Watch at 02:52, and with manual placement. Preserve clock, helm and saved commands.
+
 **Build → Roadmap · #389 #37 #102 #397** · [Damage control return](docs/ESCORT.md#what-happens-when-i-return-to-the-helm) on build/damage-return. Confirmed 0% water, held clock, unchanged estimate and first tick after closing. 12 paired saves matched, both comparison paths passed, 53 tests passed. Four Astra readers predicted the first tick correctly, with some uncertainty. Please check human confidence. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #385 #102** · [Watch during the hunt](docs/ESCORT.md#does-watch-leave-break-off-available). Four checks on f37ab403 preserved Break off and the helm. Continue matched the existing hold-fire journal.
