@@ -1,0 +1,170 @@
+Blender 4.3.2   Chromium SwiftShader   Node v24.22.3
+Art code f9ae53c694e6f1a7d19772724fe994f571e01c3c
+Fleet review 4065d755f23f28f75b60165710b7c6576369ae5e /dev/shm/latest
+Regenerated artifacts, SHA-256
+85b9791cc9d0a2687b8fd370200a580583153cefb479379fbc138af12da84883  models/naval.json
+a8eb9105df39b7d802a6dfa5c5bc07d4da8194e7012c8fbc151ce568aa471632  models/deck-cover.json
+Offline game, bytes
+49633364
+Initial cabinet test and corrected pack
+✖ nimitz keeps the Phalanx cabinets and training rings at reduced detail (119.705213ms)
+✖ failing tests:
+✖ nimitz keeps the Phalanx cabinets and training rings at reduced detail (119.705213ms)
+  AssertionError [ERR_ASSERTION]: nimitz missing cabinet vertex at height 0.09
+✔ nimitz keeps the Phalanx cabinets and training rings at reduced detail (192.851394ms)
+✔ forrestal keeps the Phalanx cabinets and training rings at reduced detail (56.388693ms)
+✔ kittyhawk keeps the Phalanx cabinets and training rings at reduced detail (28.180047ms)
+✔ kidd keeps the Phalanx cabinets and training rings at reduced detail (20.127072ms)
+✔ belknap keeps the Phalanx cabinets and training rings at reduced detail (25.22689ms)
+✔ leahy keeps the Phalanx cabinets and training rings at reduced detail (24.508554ms)
+✔ longbeach keeps the Phalanx cabinets and training rings at reduced detail (31.113756ms)
+✔ california keeps the Phalanx cabinets and training rings at reduced detail (21.980509ms)
+✔ virginia keeps the Phalanx cabinets and training rings at reduced detail (21.012028ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 758.282721
+Rig clearance
+california 289 frames clear {'House1': 0.679999828338623, 'House2': 0.6800003051757812, 'House3': 0.3399996757507324, 'House4': 0.3399996757507324, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.3120033920612372, 'Barrel2': 0.3120046116313488, 'Barrel3': 1.1530316469640938, 'Barrel4': 1.153029648268122, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+kidd 289 frames clear {'House1': 0.3399996757507324, 'House2': 0.34999990463256836, 'House3': 0.35000038146972656, 'House4': 0.3400001525878906, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 1.153030643376026, 'Barrel2': 0.4800011018216382, 'Barrel3': 0.48000136375543956, 'Barrel4': 1.1530293381044436, 'Barrel5': 0.4490846682593747, 'Barrel6': 0.4490846682593747}
+belknap 289 frames clear {'House1': 2.295999526977539, 'House2': 0.22099971771240234, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 1.990710732127471, 'Barrel3': 0.44908438621921865, 'Barrel4': 0.44908438621921865}
+leahy 289 frames clear {'House1': 2.295999526977539, 'House2': 2.295999526977539, 'House3': 1.0, 'House4': 1.0, 'Barrel1': 0.6080009545841064, 'Barrel2': 0.6080009545841064, 'Barrel3': 0.44908392168210487, 'Barrel4': 0.44908392168210487}
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+virginia 289 frames clear {'House1': 0.34999990463256836, 'House2': 0.34999990463256836, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.48000129584668993, 'Barrel2': 0.48000129584668993, 'Barrel3': 1.1530298049653651, 'Barrel4': 1.153029648268122, 'Barrel5': 0.4490842037225527, 'Barrel6': 0.4490842037225527}
+nimitz 289 frames clear {'House1': 1.0, 'House2': 0.3000001907348633, 'House3': 1.0, 'House4': 0.3000001907348633, 'House5': 0.3000001907348633, 'House6': 1.0, 'Barrel1': 0.449085580741019, 'Barrel2': 0.33000093889373816, 'Barrel3': 0.449085580741019, 'Barrel4': 0.33000093889373816, 'Barrel5': 0.33000093889373816, 'Barrel6': 0.449085580741019}
+forrestal 289 frames clear {'House1': 0.3000001907348633, 'House2': 0.3000001907348633, 'House3': 0.3000001907348633, 'House4': 1.0, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.33000093889373816, 'Barrel2': 0.33000086833919084, 'Barrel3': 0.33000093889373816, 'Barrel4': 0.449085580741019, 'Barrel5': 0.449085580741019, 'Barrel6': 0.449085580741019}
+kittyhawk 289 frames clear {'House1': 0.3000001907348633, 'House2': 0.3000001907348633, 'House3': 0.3000001907348633, 'House4': 1.0, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.33000093889373816, 'Barrel2': 0.33000086833919084, 'Barrel3': 0.33000093889373816, 'Barrel4': 0.44908375577587634, 'Barrel5': 0.449085580741019, 'Barrel6': 0.449085580741019}
+GLB check
+nimitz 0.000007192280204593289
+forrestal 0.000007192280204593289
+kittyhawk 0.000007192280204593289
+longbeach 0.000006969551449253597
+belknap 0.000005285165882341927
+leahy 0.000005152147422560841
+virginia 0.000005644006327039494
+california 0.000005761557532631348
+kidd 0.000005441385039022648
+Exported rig vs runtime and CPU samples
+{"model":"california","samples":5723356,"maxPosition":0.0000043160345348821145,"maxNormal":0.000255671726588153,"maxRest":0.00023797856122369915,"maxRotation":0.000026119721995552142}
+{"model":"kidd","samples":3986466,"maxPosition":0.0000048833698323938,"maxNormal":0.0002303703673444645,"maxRest":0.0002139768003932793,"maxRotation":0.000026166602804380332}
+{"model":"belknap","samples":5036692,"maxPosition":0.000004753912655670428,"maxNormal":0.000299023882096745,"maxRest":0.00028357513761633163,"maxRotation":0.000026192433618848015}
+{"model":"leahy","samples":5398231,"maxPosition":0.00000283146683497846,"maxNormal":0.0001714650847077983,"maxRest":0.00015731288635838857,"maxRotation":0.000025747163514528506}
+{"model":"longbeach","samples":7269217,"maxPosition":0.000004436116929253881,"maxNormal":0.00023426342858467815,"maxRest":0.00022847267820029713,"maxRotation":0.000026169043829434073}
+{"model":"virginia","samples":4260149,"maxPosition":0.0000026040756077644065,"maxNormal":0.00018034056287392103,"maxRest":0.00016382026411964688,"maxRotation":0.00002612186900686314}
+{"model":"nimitz","samples":3878958,"maxPosition":0.00000805973078587806,"maxNormal":0.00042637443219620844,"maxRest":0.00042263234368677656,"maxRotation":0.000026214346582457754}
+{"model":"forrestal","samples":4809538,"maxPosition":0.000008171488247263547,"maxNormal":0.0004060133334513643,"maxRest":0.00040330711753315773,"maxRotation":0.000025786410014359826}
+{"model":"kittyhawk","samples":4817052,"maxPosition":0.000008248278667222352,"maxNormal":0.00031924605650650247,"maxRest":0.000314185374558588,"maxRotation":0.000026157381679051077}
+{"model":"california","node":"v24.22.3","frames":2160,"medianMs":0.08899300000121002,"p95Ms":0.1592689999997674}
+{"model":"kidd","node":"v24.22.3","frames":2160,"medianMs":0.07633400000122492,"p95Ms":0.14400600000044506}
+{"model":"belknap","node":"v24.22.3","frames":2160,"medianMs":0.10243400000035763,"p95Ms":0.20808199999919452}
+{"model":"leahy","node":"v24.22.3","frames":2160,"medianMs":0.17943899999954738,"p95Ms":0.23447099999975762}
+{"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.21339999999690917,"p95Ms":0.3157630000023346}
+{"model":"virginia","node":"v24.22.3","frames":2160,"medianMs":0.13821699999971315,"p95Ms":0.18450599999778206}
+{"model":"nimitz","node":"v24.22.3","frames":2160,"medianMs":0.07156699999904959,"p95Ms":0.15171700000064448}
+{"model":"forrestal","node":"v24.22.3","frames":2160,"medianMs":0.06916400000045542,"p95Ms":0.14898300000277231}
+{"model":"kittyhawk","node":"v24.22.3","frames":2160,"medianMs":0.07682500000009895,"p95Ms":0.15887799999836716}
+Focused art suite
+ℹ tests 338
+ℹ suites 0
+ℹ pass 338
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7088.711043
+Full art suite
+✖ Moss · without launching, the clear East estimate matches the completed hold (486.573018ms)
+ℹ tests 2150
+ℹ pass 2149
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (486.573018ms)
+Parent control #440
+✔ Moss · only the public hold blocks East, through save, switching and arrival (3028.213318ms)
+✖ Moss · without launching, the clear East estimate matches the completed hold (246.44256ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+Combined checks
+ℹ tests 355
+ℹ suites 0
+ℹ pass 355
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13076.085861
+Inspector
+california 2
+longbeach 2
+virginia 2
+belknap 2
+leahy 2
+kidd 2
+nimitz 3
+forrestal 3
+kittyhawk 3
+21 stations, play, pause, seek, recenter, mobile width, zero errors
+fit-california
+detail 00:03 / 05:30 45566 [
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+economy 00:03 28300 [
+distant depth draws 0 hull casts false receives false
+fit-kidd
+detail 00:03 / 05:30 36518 [
+journal 521c497f0551cead53f14a29181a9a5d8b94962349426d48220313a024e185d8
+economy 00:03 21354 [
+distant depth draws 0 hull casts false receives false
+fit-belknap
+detail 00:03 / 05:30 48152 [
+journal a1a416841355412081ae17e2ce2fc09692687b2ca8dfcae69163dbad422bb96f
+economy 00:03 25300 [
+distant depth draws 0 hull casts false receives false
+fit-leahy
+detail 00:03 / 05:30 46838 [
+journal b7713344e0c92d45f5237b6f8535714743694c61641cb9c3b7b136db28436e59
+economy 00:03 24726 [
+distant depth draws 0 hull casts false receives false
+fit-longbeach
+detail 00:03 / 05:30 68008 [
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+economy 00:03 36334 [
+distant depth draws 0 hull casts false receives false
+fit-virginia
+detail 00:03 / 05:30 44007 [
+journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+economy 00:03 24607 [
+distant depth draws 0 hull casts false receives false
+seat-nimitz
+detail 00:03 / 05:30 69560 [
+journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+economy 00:03 40562 [
+distant depth draws 0 hull casts false receives false
+fit-forrestal
+detail 00:03 / 05:30 77596 [
+journal 4181337ad39444b9f88e398f08c9a29b01b52d56125ea3e9322ed7f69e03e9d4
+economy 00:03 38460 [
+distant depth draws 0 hull casts false receives false
+fit-kittyhawk
+detail 00:03 / 05:30 74499 [
+journal 82cb764ddefbac11deed55c10f1d248051374926e6c6066644b8feda03be77d9
+economy 00:03 38403 [
+distant depth draws 0 hull casts false receives false
+combined-nimitz
+detail 00:03 / 05:30 69560 [
+journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+economy 00:03 40562 [
+distant depth draws 0 hull casts false receives false
+combined-california
+detail 00:03 / 05:30 45566 [
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+economy 00:03 28300 [
+distant depth draws 0 hull casts false receives false
