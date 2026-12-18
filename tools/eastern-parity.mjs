@@ -15,7 +15,8 @@ for(const model of models){
   assert.equal(animations.length,1)
   const [clip]=animations
   assert.equal(clip.duration,12)
-  assert.equal(clip.tracks.length,2*hulls[model].batteries.length)
+  const {batteries,lift}=hulls[model]
+  assert.equal(clip.tracks.length,2*batteries.length+Number(!!lift))
   const player=new AnimationMixer(scene)
   const action=player.clipAction(clip).setLoop(LoopOnce,1)
   action.clampWhenFinished=true
@@ -28,9 +29,11 @@ for(const model of models){
   scene.updateMatrixWorld(true)
   // Vertex splits can change after the pivots are recentered. A UV seam
   // may duplicate a point, so match on both position and surface normal.
-  for(const [k,{range}] of hulls[model].batteries.entries()){
-    for(const [j,name] of ['House','Barrel'].entries()){
-      const ob=scene.getObjectByName(name+(k+1))
+  const groups=batteries.map(({range},k)=>({range,names:['House'+(k+1),'Barrel'+(k+1)]}))
+  if(lift)groups.push({range:lift.range,names:['Elevator']})
+  for(const {range,names} of groups){
+    for(const [j,name] of names.entries()){
+      const ob=scene.getObjectByName(name)
       const {position,normal}=ob.geometry.attributes
       const rest=Array.from({length:position.count},(_,i)=>
         new Vector3().fromBufferAttribute(position,i).applyMatrix4(ob.matrixWorld))

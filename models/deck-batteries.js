@@ -11,7 +11,7 @@ function pose(keys,t,out){
   out.pitch=(a[2]+(b[2]-a[2])*s)*Math.PI/180
 }
 
-export function deckBatteries(root,geometry,mounts,scanners=[]){
+export function deckBatteries(root,geometry,mounts,scanners=[],lift){
   const {position,normal}=geometry.attributes
   const first=(mounts[0]??scanners[0]).range[0]*3
   const p=position.array.slice(first),n=normal.array.slice(first)
@@ -85,6 +85,17 @@ export function deckBatteries(root,geometry,mounts,scanners=[]){
         norm[i+1]=clamp(ny)
         norm[i+2]=clamp(-s*nx+c*nz)
       }
+    }
+    // The deck-edge platform and its load share a single translation.
+    // Always sample the rest positions, including after pause and LOD changes.
+    if(lift){
+      const {keys,range:[start,end]}=lift
+      let i=1
+      while(i<keys.length-1&&t>keys[i][0])i++
+      const [t0,h0]=keys[i-1],[t1,h1]=keys[i]
+      const f=(t-t0)/(t1-t0),dy=h0+(h1-h0)*f*f*(3-2*f)
+      for(let j=3*start+1;j<3*end;j+=3)pos[j]=p[j-first]+dy
+      changed=true
     }
     if(changed)for(let i=0;i<attrs.length;i++){
       const attr=attrs[i]

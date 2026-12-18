@@ -9,16 +9,18 @@ import {chromium} from 'playwright-core'
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
 const support={lst:{role:'Landing ship',shape:'cargo'},cimarron:{role:'Oiler',shape:'tanker'}}[model]
+const jets=model==='forrestal'||model==='kittyhawk'
 const carrier=model==='essex'||model==='casablanca'
 const pacific=model==='gato'||model==='b1'
 const boat=pacific||model==='viic'||model==='tclass'
 const german=model==='viic'||model==='z36'
 const wartime=!!support||carrier||boat||['tribal','river','z36','flower'].includes(model)
 const tender=['emory','yellowstone'].includes(model)
-const longEscort=model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
+const longEscort=jets||model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
 const royal=wartime&&!german&&!pacific&&!carrier&&!support||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(model)
 const escort={
+  forrestal:['Forrestal',325,39.4,6],kittyhawk:['Kitty Hawk',323.8,39.6,6],
   cimarron:['Cimarron',169,22.9,13],lst:['LST-1',100,15.2,10],
   essex:['Essex',266,28.4,16],casablanca:['Casablanca',156.1,19.9,5],
   gato:['Gato',95,8.3,3],b1:['Type B1',108.7,9.3,2],
@@ -42,16 +44,17 @@ if(escort){
     model,name:escort[0],nation:model==='b1'?'Japan':model==='flower'?'Canada':german?'Germany':soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
     kind:boat?'sub':'ship',year:support||pacific||carrier?1944:wartime?1943:1987,
-    role:support?.role??(carrier?'Carrier':boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':
+    role:support?.role??(jets||carrier?'Carrier':boat?'Submarine':wartime?model==='flower'?'Corvette':model!=='river'?'Destroyer':'Frigate':
       tender?'Tender':['belknap','leahy','kresta1','kresta2'].includes(model)?'Cruiser':'Escort'),
-    shape:support?.shape??(carrier?'carrier':boat?'sub':tender?'cargo':'escort')
+    shape:support?.shape??(jets||carrier?'carrier':boat?'sub':tender?'cargo':'escort')
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
 for(const scanner of asset.scanners??[])ranges.push(scanner.range)
+if(asset.lift)ranges.push(asset.lift.range)
 if(escort){
-  assert.equal(ranges.length,before?0:tender?1:escort[3]*2)
+  assert.equal(ranges.length,before?0:tender?1:escort[3]*2+Number(jets))
   let previous=0
   for(const [start,end] of ranges){
     assert.ok(start>=previous&&start<end&&end<=asset.vertices)
@@ -71,6 +74,11 @@ try{
   // Hash local vertices passed to the renderer, independent of heading or camera.
   // Both the upper hoist and the aftermost gun must clear the Photo toolbar.
   const landmarks=[]
+  if(jets&&!before){
+    // Keep the moving aircraft in frame at both ends of lift travel.
+    const y=model==='forrestal'?63:66
+    for(const h of [12,24])for(const end of [-7,7])landmarks.push([29.5,h,-y+end])
+  }
   if(support&&!before){
     const aft=asset.batteries.reduce((a,b)=>a.base[2]>b.base[2]?a:b)
     landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
@@ -138,12 +146,14 @@ try{
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     if(landmarks.length&&(name==='detail'||name==='recovered')){
-      console.log('hoist and after gun',s.landmarks)
+      console.log(jets?'lift limits':'hoist and after gun',s.landmarks)
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
-    assert.equal(s.cloth===null,far||((tender||wartime)&&before))
-    if(escort&&!far&&asset.pin){
+    // At the forward lift the island and masthead flag are outside the frustum.
+    const liftView=jets&&!before&&(name==='detail'||name==='recovered')
+    assert.equal(s.cloth===null,far||liftView||((tender||wartime)&&before))
+    if(escort&&!far&&!liftView&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
@@ -180,7 +190,7 @@ try{
       await tick()
       await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort&&!longEscort?-480:-360})
     }
-    assert.deepEqual((await frame(angle)).parts,moving.parts)
+    assert.deepEqual((await frame(angle)).parts,jets&&!before&&angle==='detail'?moving.mounts:moving.parts)
   }
   await key('Escape')
   const back=await frame('returned')
@@ -208,7 +218,7 @@ try{
   // Deck detail temporarily requests the close mesh even on Economy.
   await key('p')
   await p.selectOption('#orbit','detail')
-  assert.deepEqual((await frame('recovered')).parts,moving.parts)
+  assert.deepEqual((await frame('recovered')).parts,jets&&!before?moving.mounts:moving.parts)
   await key('Escape')
   assert.deepEqual((await frame('distant',1200,true)).mounts,initial.mounts)
   assert.equal(await p.textContent('#clock'),'00:03')

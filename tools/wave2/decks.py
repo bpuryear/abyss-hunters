@@ -25,7 +25,7 @@ def shell():
         z=H-1.3
         r=[(x,y,z),(x,y,z-4),(.6*x+.4*a,y-rake*.44,6),(a,y-rake,1),(a*.99,y-rake,-.9)]
         d=D*(1-.82*abs(u)**10)
-        if key=='nimitz' and u>0:
+        if key!='kiev' and u>0:
             # Keep the forward boot-topping level into the stem. The forefoot
             # retains enough depth to fair into the top of the sonar bulb.
             d=D*(1-.58*u**10)
@@ -35,9 +35,18 @@ def shell():
         if last:
             cs=[shade,steel,'82949c',black,'a24b3e',red,'793937','653638']
             start=len(base.f)
-            join(last,r,[deck]+cs+['543334']+cs[::-1])
-            if key=='nimitz':
-                smooth.extend(range(start+1,start+18))
+            palette=[deck]+cs+['543334']+cs[::-1]
+            if key in ('forrestal','kittyhawk'):
+                # The flared shell panels twist near the bow. Bake occlusion
+                # on the actual triangles so a sample cannot start inside.
+                for i,c in enumerate(palette):
+                    add([last[i-1],last[i],r[i]],c)
+                    add([last[i-1],r[i],r[i-1]],c)
+                smooth.extend(range(start+2,len(base.f)))
+            else:
+                join(last,r,palette)
+                if key=='nimitz':
+                    smooth.extend(range(start+1,start+18))
             for s in sides:
                 for i in range(5):
                     t=random.random()*.89
@@ -48,12 +57,13 @@ def shell():
                         add([stain(t,f),stain(t,g),stain(t+m,g),stain(t+m,f)][::s],c)
         else:add(r[::-1],steel)
         last=r
-    if key=='nimitz':
+    if key!='kiev':
         # End each strake separately. One non-planar cap over the raked stem
         # can otherwise bridge the waterline and cut through the boot stripe.
         for i,col in enumerate(cs):
             add([last[i],last[-i-1],last[-i-2],last[i+1]],col)
         rounded(0,L-13,-D*.53,3,9,D*.38,red)
+        start=len(base.v)
         # Recessed starboard and port anchor pockets, set into the flare.
         for s in sides:
             x=s*10.45
@@ -69,6 +79,10 @@ def shell():
         box(0,-164.1,10.1,20.23,2.91,.26,ash,.4,deck)
         rail((-9.6,-165.44,10.36),(9.6,-165.44,10.36))
         box(0,-163.92,13.71,20.16,2.59,.31,steel,.31,deck)
+        if key!='nimitz':
+            for i in range(start,len(base.v)):
+                x,y,z=base.v[i]
+                base.v[i]=(x,y*L/166.5,z)
     else:
         add(last,steel)
         oval(0,L-13,-D*.5,3,9,D*.39,red,14)
@@ -298,10 +312,15 @@ if __name__=='__main__':
         if selected and key not in selected:continue
         K=key=='kiev'
         plan=plans[key]
-        L=length/2
+        # Overall length includes the ends of the bow bridle catchers.
+        L=(length-(6.95 if key=='forrestal' else 0))/2
         B=beam/2
         begin(key,length)
         shell()
+        if key in ('forrestal','kittyhawk'):
+            import cv87
+            cv87.build(key,H,L,B,flight,plan)
+            continue
         gallery()
         if key=='nimitz':
             import cvn68_deck,cvn68_island,cvn68_mounts

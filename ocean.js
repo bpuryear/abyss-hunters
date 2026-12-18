@@ -1212,7 +1212,9 @@ export function createOcean(canvas){
    if(pin){
      // Frame the after mount as well as the flag. LST-340 flies hers
      // high on the mast, while the oiler flies hers from the stern.
-     if(unit.model==='lst')detailPoint.set(0,14.25,39.7)
+     if(unit.model==='forrestal')detailPoint.set(29.5,17.2,-63)
+     else if(unit.model==='kittyhawk')detailPoint.set(30,17.4,-66)
+     else if(unit.model==='lst')detailPoint.set(0,14.25,39.7)
      else if(unit.model==='cimarron')detailPoint.set(0,10.4,80.6)
      else detailPoint.set(pin[0],pin[1]-.2*pin[3],pin[2]+.45*pin[3])
      detailPoint.applyAxisAngle(up,focusAngle)
@@ -1626,6 +1628,10 @@ export function createOcean(canvas){
    ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
    // Mirror only the starting angle. Port and starboard then drag alike.
    if(deckDetail&&pennantPin(unit)?.[0]<0)a=-a
+   // Leave the entire forward elevator in frame throughout travel.
+   if(deckDetail&&(unit?.model==='forrestal'||unit?.model==='kittyhawk')){
+     a=1.98;e=.42;r=235
+   }
    // Keep the upper casing above foreground wave crests at broadside.
    if(pose==='beam'&&displayed.surfacedTransit&&!sharedOrbit)e=.123
    az=a;el=e;rad=r
