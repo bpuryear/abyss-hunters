@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],110)
+    assert.equal(JSON.parse(raw)[0],112)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -94,7 +94,9 @@ for(const id of ['C04','C05'])test(id+' hit releases Tern before the crossing ta
   issue('fire')
   while(!s.battle.sweep&&s.time<130)tick()
   assert.ok(s.battle.sweep)
-  assert.equal(s.battle.passage.interrupted,s.time)
+  assert.equal(s.battle.passage.interrupted,unit(s,id).hit)
+  if(id==='C05')assert.equal(s.time,s.battle.response.at)
+  else assert.equal(s.battle.passage.interrupted,s.time)
   assert.equal(s.battle.passage.cause,id==='C04'?'Tern reassigned':'C05 hit')
   reload()
   const expected={...unit(s,'C06')}

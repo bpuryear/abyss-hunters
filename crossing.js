@@ -68,7 +68,13 @@ export function escortAt(s,lane){
 export function updateCrossing(s){
   const b=s.battle,v=escort(s)
   if(!b.sweep){
-    if(v.loss||!s.contacts.some(c=>c.hit===s.time))return
+    // An existing crossing keeps priority. Otherwise the escort can take
+    // a new station only after resolving the incident. Breaking off before
+    // the splash ends the incident without sending Tern to either exit.
+    const response=b.passage?.exclusiveEscort&&b.response
+    if(response&&!response.outcome)return
+    const released=response?.at===s.time&&response.outcome!=='clear'
+    if(v.loss||!released&&!s.contacts.some(c=>c.hit===s.time))return
     const choice=chooseCrossing(v,b.traffic,s.time,b.bluewater?s.deadline-s.time+120:480)
     if(!choice||b.bluewater&&choice.enter>=s.deadline)return
     b.sweep={lane:choice.lane,enter:choice.enter,clear:choice.clear}

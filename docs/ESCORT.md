@@ -661,3 +661,17 @@ Reid can leave Kelda afloat. Once Sable starts earning exit seconds, Continue na
 Three independent Astra 6.3 readers each saw one unlabeled 1440×900 chart with 209 of 210 seconds earned. Asked what had been achieved and what would happen on resuming, the original reader could predict the return but could not judge the assignment. The draft reader expected one more second to complete the assignment. The final reader correctly predicted a return with the assignment incomplete. They could not identify the original task or any penalty from the chart alone. This is a small comprehension check. Human play and native M2 performance remain unverified.
 
 Run `npm run offline`, then `OUT=/tmp/port node tools/war-preview.mjs --return` and `OUT=/tmp/switch node tools/war-preview.mjs --compare`. [Return](evidence/escort-return-status/port.json) advances one second to the recorded patrol report. [Compare](evidence/escort-return-status/compare.json) cancels first, then switches the exit, preserving contact selection and helm orders. Both use a pending Sonar report at 1440×900 with 120% UI and 1920×1080 with 150% UI. Run `node --test war-sim.test.js` for the secondary loss, completed hunts, free patrol, traffic and journal checks.
+
+## One commitment for Tern
+
+On seed 7 the previous rules announced a West crossing at 00:52 while the same escort was responding to the hit on Kelda. The [frozen version 110 input](../escort-choice.test.js) retains that crossing at 43:13. New transport departures use journal 112. Petrel relief retains 111. The group breaks formation on impact. A previously assigned crossing still takes precedence, and response duty prevents a second assignment until resolution.
+
+| Captain's decision | Consequence for Sable | New crossing from this incident |
+| --- | --- | --- |
+| [Break off at 01:00](evidence/tern-commitment/chart-pointer-early-ordered.jpg) | Clear, hold fire until port | None |
+| [Break off at 01:43](evidence/tern-commitment/exterior-keys-withdraw-outcome.jpg) | Near miss at 01:46 | West assigned at 01:46 |
+| [Continue](evidence/tern-commitment/chart-pointer-continue-outcome.jpg) | Drive breach at 01:46 | West assigned at 01:46 |
+
+The early withdrawal rule is a gameplay choice. Ending the incident before the splash costs the rest of the patrol's attacks and avoids drawing Tern to an exit. Civilian traffic can still block the route. A later separate impact can still draw the escort. The simulated late withdrawal reached West at 43:45 and cleared at 46:12. The early branch had no Tern crossing at 46:12. Those times are from the simulation test, beyond the browser check.
+
+Run `node --test escort-choice.test.js escort-passage.test.js` for the matched older journal, release timing, both long withdrawals and a follow-up before, on or after the response tick. Run `npm run offline` and `OUT=/tmp/tern node tools/escort-choice.mjs` for [six muted browser runs](evidence/tern-commitment/report.json). Each chart and exterior pair produced matching saves and restored the same helm. The exterior used keyboard at 1920×1080 and the chart used pointer at 1440×900. The branch journals are [early](evidence/tern-commitment/early-after.json), [late](evidence/tern-commitment/withdraw-after.json) and [continue](evidence/tern-commitment/continue-after.json). The trigger and warning interval are still scripted. Human comprehension, wider fleet behavior and M2 performance remain open.

@@ -47,6 +47,7 @@ function fixture(choice){
   const incoming=save()
   until(52)
   assert.equal(s.battle.response.due,106)
+  assert.ok(!s.battle.sweep)
   assert.ok(s.logTimes.includes(52))
   if(choice==='early')until(60)
   else{
@@ -206,6 +207,10 @@ async function play(browser,choice,chart){
     const replay=loadCaptain({getItem:()=>saved}).replay.state
     assert.deepEqual(helm(replay),orders)
     assert.deepEqual(replay,state)
+    const {response,sweep}=replay.battle
+    run.commitment={outcome:response.outcome,resolved:response.at,crossing:sweep?.lane??null}
+    assert.equal(!!sweep,choice!=='early')
+    assert.ok(!replay.log.some((line,i)=>line.includes('inbound ·')&&replay.logTimes[i]<response.at))
     await p.reload()
     const after=await preview('result')
     if(!baseline){
