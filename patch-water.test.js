@@ -129,3 +129,54 @@ test('an unattended blocked Helm patch expires after 18 seconds with both kits i
   assert.ok(!s.battle.patch)
   assert.doesNotMatch(damageSheet(s),/Patch blocked/)
 })
+
+test('a sealed Drive drains without restarting pumps while the hunt stays actionable',()=>{
+  const s=driveHit(),ui={}
+  const get=id=>ui[id]??={}
+  const refresh=()=>{
+    const before=structuredClone(s)
+    updateCrew(s,{},get,get)
+    assert.deepEqual(s,before)
+    assert.ok(!ui.breakOff.hidden&&!ui.huntExits.hidden)
+    return ui.crewReceipt.hidden?'':ui.crewReceipt.textContent
+  }
+  assert.ok(order(s,'pump'))
+  assert.ok(order(s,'patch'))
+  respond(s)
+  advance(s,172)
+  assert.equal(refresh(),'')
+  for(let t=173;t<179;t++){
+    advance(s,t)
+    assert.equal(refresh(),'Pumps off · Draining automatically')
+    assert.equal(s.battle.own.water,47-4*(t-173))
+    assert.equal(s.speed,4+.5*(t-173))
+    assert.equal(s.targetSpeed,9)
+    assert.ok(!s.battle.pumping)
+    assert.equal(order(s,'pump'),false)
+  }
+  advance(s,179)
+  assert.equal(refresh(),'')
+  advance(s,185)
+  assert.equal(s.battle.own.water,0)
+  assert.equal(s.speed,9)
+})
+
+test('a remaining leak, new hit or dry boat cannot claim automatic drainage',()=>{
+  const s=driveHit(),ui={}
+  const get=id=>ui[id]??={}
+  assert.ok(order(s,'patch'))
+  respond(s)
+  advance(s,173)
+  for(const change of [
+    b=>{b.own.helm=1},
+    b=>{b.own.drive=1;b.pumping=true},
+    b=>{setWater(b.own,0)},
+    b=>{b.lastOwn=174}
+  ]){
+    const copy=structuredClone(s)
+    advance(copy,174)
+    change(copy.battle)
+    updateCrew(copy,{},get,get)
+    assert.ok(ui.crewReceipt.hidden)
+  }
+})

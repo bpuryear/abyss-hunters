@@ -1,5 +1,5 @@
 import {patchWater} from './damage-sheet.js'
-import {crewAssignment} from './integrity.js'
+import {crewAssignment,waterReadout} from './integrity.js'
 import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
@@ -57,6 +57,16 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
   compare.hidden=true
   const receipt=$('crewReceipt')
   receipt.hidden=true
+  // Keep the recovery note below the controls. Check the boat now, since
+  // a later hit can reopen a leak while the patch result is still visible.
+  const b=s.battle
+  if(b.career?.war&&s.time-p?.finished<6&&b.lastOwn<=p.finished&&!s.repairing&&!b.pumping){
+    const water=waterReadout(b.own)
+    if(!water.leak&&water.trend==='Falling'){
+      receipt.hidden=false
+      receipt.textContent='Pumps off · Draining automatically'
+    }
+  }
   // An open repair decision has priority. Its outcome is just a receipt
   // and must never displace a live threat or its response.
   if(call&&!offer&&(!p?.remaining||call[2]||flight)){

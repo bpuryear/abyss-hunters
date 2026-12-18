@@ -3,14 +3,37 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {captainKey,loadCaptain} from '../captain-save.js'
+import {waterReadout} from '../integrity.js'
+import {order,step} from '../sim.js'
+import {respond} from '../combat-watch.js'
+import {captainKey,loadCaptain,saveWar} from '../captain-save.js'
 import {clock} from '../operations.js'
 
 const out=process.env.OUT||'results/paused-order',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const before=(await readFile('docs/evidence/patch-water/before.json','utf8')).trim()
+const source=(await readFile('docs/evidence/patch-water/before.json','utf8')).trim()
 const replay=value=>loadCaptain({getItem:()=>value}).replay
+const recovery=process.argv.includes('--recovery')
+function advance(s,time){
+  while(s.time<time&&!s.result){
+    step(s)
+    respond(s)
+  }
+  assert.equal(s.time,time)
+}
+function lastSecond(){
+  const {career,replay:{state,inputs}}=loadCaptain({getItem:()=>source})
+  assert.ok(order(state,'patch'))
+  inputs.push([143,'patch',null])
+  respond(state)
+  advance(state,172)
+  let raw=source
+  const saved=saveWar(career,[],state,inputs,source,{getItem:()=>raw,setItem:(_,value)=>{raw=value}})
+  assert.ok(saved.ok)
+  return raw
+}
+const before=recovery?lastSecond():source
 const original=replay(before)
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
@@ -48,6 +71,19 @@ async function play(chart,view){
       })
       return {crew:crew.innerText,focus:focus.dataset.act||focus.id,mode:document.querySelector('#watch').dataset.mode,bounds}
     })
+    if(recovery){
+      data.speed=await p.textContent('#speedVal')
+      data.order=await p.textContent('#speedVal + .ordered .edgeOrder')
+      data.water=await p.textContent('#wet')
+      data.receipt=await p.isVisible('#crewReceipt')?await p.innerText('#crewReceipt'):''
+      assert.match(data.crew,/Helicopter hunting submarines/)
+      assert.match(data.crew,/Break off · End attacks this patrol/)
+      assert.match(data.crew,/Compare exits/)
+      if(phase!=='held'&&phase!=='expired'){
+        assert.match(data.crew,/Breach sealed in Drive/)
+        assert.equal(data.receipt,baseline?'':'Pumps off · Draining automatically')
+      }else assert.equal(data.receipt,'')
+    }
     data.clock=await p.innerText('#clock')
     data.paused=await p.isVisible(pause+'.active')
     console.log(name,phase,data.clock,data.paused,data.focus,data.crew)
@@ -56,6 +92,69 @@ async function play(chart,view){
       assert.ok(b.clear&&b.x>=0&&b.y>=0&&b.x+b.width<=viewport.width&&b.y+b.height<=viewport.height,b.id)
     }
     return data
+  }
+  async function saveExit(){
+    await p.keyboard.press('Escape')
+    if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    return journal()
+  }
+  async function watchLog(){
+    await p.keyboard.press('k')
+    const log=await p.innerText('#allLog')
+    await p.keyboard.press('Escape')
+    return log
+  }
+  async function recover(){
+    const held=await sample('held')
+    assert.ok(held.paused)
+    assert.equal(held.clock,clock(172))
+    await use(pause)
+    await p.clock.fastForward(1000)
+    const sealed=await sample('sealed')
+    assert.equal(sealed.clock,clock(173))
+    assert.equal(sealed.mode,view?'observer':'own')
+    run.watch=await watchLog()
+    assert.equal(run.watch.split('Emergency crew clear.').length-1,1)
+    const saved=await saveExit()
+    run.saved=hash(saved)
+    const {state,inputs}=replay(saved)
+    assert.deepEqual(inputs,original.inputs)
+    assert.deepEqual(helm(state),helm(original.state))
+    const stats=s=>({time:s.time,speed:s.speed,water:s.battle.own.water,level:waterReadout(s.battle.own,s.repairing,s.battle.pumping).level,orders:helm(s),kits:s.repairs})
+    run.save=stats(state)
+    assert.deepEqual([state.time,state.speed,state.battle.own.water,state.targetSpeed],[173,4,47,9])
+    await p.reload()
+    await use('#continueCareer')
+    await p.clock.fastForward(100)
+    const continued=await sample('continued')
+    assert.ok(continued.paused)
+    assert.equal(continued.clock,sealed.clock)
+    assert.equal(await journal(),saved)
+    for(const data of [sealed,continued]){
+      assert.equal(data.speed,'4 kn')
+      assert.equal(data.order,'Order 9 kn')
+      assert.equal(data.water,'Draining')
+    }
+    run.reloadedWatch=await watchLog()
+    assert.equal(run.watch,run.reloadedWatch)
+    await use(pause)
+    for(const [phase,time] of [['draining',174],['falling',175],['expired',179]]){
+      while(state.time<time){
+        await p.clock.fastForward(1000)
+        advance(state,state.time+1)
+      }
+      const data=await sample(phase)
+      data.replay=stats(state)
+      assert.equal(data.clock,clock(time))
+      assert.equal(data.speed,state.speed+' kn')
+      assert.equal(data.order,'Order 9 kn')
+      assert.equal(data.water,'Draining')
+    }
+    assert.doesNotMatch(run.expired.crew,/Breach sealed/)
+    return run
   }
   try{
     const start=new Date('2026-01-01')
@@ -67,6 +166,7 @@ async function play(chart,view){
     await p.clock.fastForward(100)
     if(view)await use('#crewCall [data-act=viewFlight]')
     await p.clock.fastForward(3000)
+    if(recovery)return await recover()
     const held=await sample('held')
     assert.equal(held.mode,view?'observer':'own')
     if(view)assert.equal(held.focus,'returnSable')
@@ -79,12 +179,7 @@ async function play(chart,view){
     const ordered=await sample('ordered')
     assert.equal(ordered.focus,'ownSystems')
     assert.equal(ordered.mode,held.mode)
-    await p.keyboard.press('Escape')
-    if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
-    await use('[data-act=leaveCareer]')
-    await use('[data-act=saveCaptainExit]')
-    await p.waitForSelector('#continueCareer:visible')
-    const saved=await journal()
+    const saved=await saveExit()
     run.saved=hash(saved)
     const {state,inputs}=replay(saved)
     run.save={time:state.time,kits:state.repairs,patch:state.battle.patch,orders:helm(state),input:inputs.at(-1)}
@@ -129,7 +224,11 @@ async function play(chart,view){
 }
 try{
   report.browser=browser.version()
-  for(const chart of [true,false]){
+  if(recovery){
+    const own=await play(true,false),flight=await play(false,true)
+    assert.equal(own.saved,flight.saved)
+    assert.equal(own.watch,flight.watch)
+  }else for(const chart of [true,false]){
     const own=await play(chart,false),flight=await play(chart,true)
     assert.equal(own.saved,flight.saved)
     assert.equal(own.saved,report.runs[0].saved)

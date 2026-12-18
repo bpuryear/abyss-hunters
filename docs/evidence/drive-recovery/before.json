@@ -1,0 +1,756 @@
+{
+  "baseline": true,
+  "sha256": "417d00a8a5f172e1cbcbbc547b682de2339717f546a4637b4fe9502c359f52fb",
+  "before": "2d0abe47960deceab34a11705a5c51ba6ccd5636a0759287428a7ffb1153a7cb",
+  "runs": [
+    {
+      "name": "chart-pointer-sable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "held": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 1 s\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1120.609375,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Leaking",
+        "receipt": "",
+        "clock": "02:52",
+        "paused": true
+      },
+      "sealed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:53",
+        "paused": false
+      },
+      "watch": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 25 kn.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nEmergency crew on drive. Pumps offline.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "save": {
+        "time": 173,
+        "speed": 4,
+        "water": 47,
+        "level": "7%",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "kits": 1
+      },
+      "continued": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1120.609375,
+            "y": 806.203125,
+            "width": 100.796875,
+            "height": 76.796875,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:53",
+        "paused": true
+      },
+      "reloadedWatch": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 25 kn.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nEmergency crew on drive. Pumps offline.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "draining": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "speed": "4.5 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:54",
+        "paused": false,
+        "replay": {
+          "time": 174,
+          "speed": 4.5,
+          "water": 43,
+          "level": "7%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      },
+      "falling": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1087,
+            "y": 210.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 249.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 249.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "speed": "5 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:55",
+        "paused": false,
+        "replay": {
+          "time": 175,
+          "speed": 5,
+          "water": 39,
+          "level": "6%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      },
+      "expired": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1074,
+            "y": 108.1875,
+            "width": 350,
+            "height": 158.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1114.984375,
+            "y": 185.734375,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1087,
+            "y": 224.734375,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1238.015625,
+            "y": 224.734375,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1150.8125,
+            "y": 23.625,
+            "width": 144,
+            "height": 40,
+            "clear": true
+          }
+        ],
+        "speed": "7 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:59",
+        "paused": false,
+        "replay": {
+          "time": 179,
+          "speed": 7,
+          "water": 23,
+          "level": "3%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      }
+    },
+    {
+      "name": "exterior-keys-flight",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "held": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nSable · Drive patch · 1 s\nBreak off · End attacks this patrol\nCompare exits",
+        "focus": "returnSable",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 253.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1567,
+            "y": 292.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "returnSable",
+            "x": 16,
+            "y": 156.15625,
+            "width": 165.140625,
+            "height": 30,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Leaking",
+        "receipt": "",
+        "clock": "02:52",
+        "paused": true
+      },
+      "sealed": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nCompare exits",
+        "focus": "pause",
+        "mode": "observer",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 151,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 253.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1567,
+            "y": 292.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:53",
+        "paused": false
+      },
+      "watch": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 25 kn.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nEmergency crew on drive. Pumps offline.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "save": {
+        "time": 173,
+        "speed": 4,
+        "water": 47,
+        "level": "7%",
+        "orders": [
+          36,
+          9,
+          38,
+          false
+        ],
+        "kits": 1
+      },
+      "continued": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "external",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 266.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 266.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "external",
+            "x": 1567,
+            "y": 975,
+            "width": 112,
+            "height": 88,
+            "clear": true
+          }
+        ],
+        "speed": "4 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:53",
+        "paused": true
+      },
+      "reloadedWatch": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 25 kn.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nFleet · Helicopter hunting submarines.\nEmergency crew on drive. Pumps offline.\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "draining": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 266.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 266.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "speed": "4.5 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:54",
+        "paused": false,
+        "replay": {
+          "time": 174,
+          "speed": 4.5,
+          "water": 43,
+          "level": "7%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      },
+      "falling": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 183.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1567,
+            "y": 227.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 266.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 266.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "speed": "5 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:55",
+        "paused": false,
+        "replay": {
+          "time": 175,
+          "speed": 5,
+          "water": 39,
+          "level": "6%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      },
+      "expired": {
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits",
+        "focus": "pause",
+        "mode": "own",
+        "bounds": [
+          {
+            "id": "crewCall",
+            "x": 1554,
+            "y": 125,
+            "width": 350,
+            "height": 158.546875,
+            "clear": true
+          },
+          {
+            "id": "breakOff",
+            "x": 1594.984375,
+            "y": 202.546875,
+            "width": 299.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "viewFlight",
+            "x": 1567,
+            "y": 241.546875,
+            "width": 143.015625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "huntExits",
+            "x": 1718.015625,
+            "y": 241.546875,
+            "width": 127.40625,
+            "height": 31,
+            "clear": true
+          },
+          {
+            "id": "pause",
+            "x": 1572,
+            "y": 27.28125,
+            "width": 180,
+            "height": 44,
+            "clear": true
+          }
+        ],
+        "speed": "7 kn",
+        "order": "Order 9 kn",
+        "water": "Draining",
+        "receipt": "",
+        "clock": "02:59",
+        "paused": false,
+        "replay": {
+          "time": 179,
+          "speed": 7,
+          "water": 23,
+          "level": "3%",
+          "orders": [
+            36,
+            9,
+            38,
+            false
+          ],
+          "kits": 1
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
