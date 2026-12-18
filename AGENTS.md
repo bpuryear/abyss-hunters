@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Volna and AK-726](docs/VOLNA.md) on art/volna-watch follow #460. Keep all four packed ships, paint boundary and Photo selectors together. The default rounds are display art. Build owns live stores, combat and merge.
+
 **Art → Build · #215 #397** · [Adams and Knox](docs/STEAM_WATCH.md) on art/steam-refit follow #459. Carry both ship records, the mount finish and three Photo selectors together. Build owns live stores, combat events and merge.
 
 **Art → Build · #215 #397** · [Single-arm launchers](docs/SINGLE_ARM.md) on art/single-arm follow #458. Brooke carries Mk 22, California carries two Mk 13s. Retain the corrected catalogue alongside the two Photo selectors, packed hulls and California cover. Build owns live stores and merge.
