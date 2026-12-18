@@ -1328,3 +1328,24 @@ Build with `npm run build && npm run offline`. Run `OUT=results/withdraw-final n
 - `node --test flight-watch.test.js escort-choice.test.js crew-handoff.test.js patch-water.test.js *passage*.test.js` passed 131 checks. Tests cover direct Auto and W1 with replay. The browser exercise uses Manual.
 
 Compare exits regained focus in 0/8 control reviews and [8/8 revised reviews](evidence/reid-helm/final.json). All 32 runs saved the same journal. [Continue](evidence/reid-helm/restored.jpg) opened on the paused chart at 02:53 with the hunt active, fire held and East selected. Manual orders remained 036°, 9 kn and 38 m. The original and revised readers both questioned West eligibility. This exercise kept East throughout and makes no claim about discovering how to switch.
+
+## Can I change exits after breaking off?
+
+At 02:53 Reid is manually steering Sable while the helicopter hunts. Break off removed Compare exits from the crew call. An independent Astra player found a pointer route through the objective and Orders, after first clicking West on the chart and inadvertently opening a heading review. The player kept course and successfully switched exits. Q also still worked. The [original comparison](evidence/reid-west/original.jpg) hid part of West behind the chart controls and dropped the warning about pursuit.
+
+The crew now keeps [Compare exits](evidence/reid-west/crew.jpg) during the hunt when review is available, including after Break off. The [comparison](evidence/reid-west/review.jpg) reserves space for the chart controls above the circles. Two fresh Astra readers saw one muted chart each. Both distinguished the current East exit from proposed West. The first reader was unsure about pursuit. The revised reader identified continued pursuit, manual steering, hold fire and the conditional swap of the two waits. Human discovery and speech remain unmeasured.
+
+| Decision | Selected exit and current wait | Attacks |
+| --- | --- | --- |
+| Keep East | East, 210 s | Still on patrol |
+| Select West | West, 12 s | Still on patrol |
+| Select West then Break off | West, 12 s | Hold fire until port |
+| Break off then select West | West, 12 s | Hold fire until port |
+
+The waits are specific to this unbooked patrol. Neither exit is reachable on the displayed course. The captain still needs to steer. The map marker continues to preview a heading. Choosing a return lane is a separate command.
+
+Use `npm run build && npm run offline` and a distinct OUT directory per run.
+
+- `node tools/reid-west.mjs` compared [eight controls](evidence/reid-west/old.json) on 510a65ad (BUILD and `--baseline`) with [eight revised cases](evidence/reid-west/new.json). Controls used Q after Break off. All paired journals matched. [Continue](evidence/reid-west/restored.jpg) restored 02:53 paused with manual orders 036°, 9 kn, 38 m and the correct exit. No booking or accrued hold was present.
+- `node tools/reid-west.mjs --swap` [repeated withdrawal then selection](evidence/reid-west/swap.json) with the exterior keyboard at 1440×900/120% and the [pointer chart at 1920×1080/150%](evidence/reid-west/large.jpg). Both matched the original order sequence.
+- `node tools/flight-watch.mjs` checked [two earlier withdrawals](evidence/reid-west/flight.json) at 02:24 through delivery, reload and departure. 79 automated checks passed across crew-handoff, flight-watch, patch-water, passage-frame, passage-review, captain-passage, captain-closures and scene-bounds.

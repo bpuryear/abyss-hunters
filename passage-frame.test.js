@@ -89,3 +89,18 @@ test('both visible route ends influence framing, without using later forecast po
   draft.proposed.points.push({x:50000,y:0,t:365})
   assert.deepEqual(passageFrame(s,draft,980,580),frame)
 })
+
+test('patrol comparison reserves the Chart tools row above both exit circles',()=>{
+  const s=startEncounter(118,true,0,true,'crossing')
+  const draft=proposal(s)
+  for(const [w,h,tools] of [[1080,900,130],[1560,1080,150]]){
+    const frame=passageFrame(s,draft,w,h,tools)
+    const y=p=>h/2-(p.y-frame.y)*frame.scale
+    for(const gate of [s.goal,draft.goal]){
+      const r=frame.scale*gate.radius
+      assert.ok(y(gate)-r>=tools+36-1e-7)
+      assert.ok(y(gate)+r<=h-100+1e-7)
+    }
+    assert.ok(y(s)<=h-100+1e-7)
+  }
+})

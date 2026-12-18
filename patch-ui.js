@@ -99,7 +99,8 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     view.hidden=call!==incoming||s.battle.incoming.phase!=='confirmed'
     evade.hidden=call!==incoming||!call[2]
     leave.hidden=call===incoming||!call[2]
-    compare.hidden=call!==flight||!call[2]
+    // A return lane is still a choice after the captain has ordered hold fire.
+    compare.hidden=call!==flight||b.flight.phase!=='hunt'
     return
   }
   observe.hidden=view.hidden=evade.hidden=true

@@ -421,7 +421,7 @@ async function play(browser,chart,running,camera){
     }
     await use(button)
     assert.ok(!await p.isVisible(button))
-    assert.ok(!await p.isVisible(compare))
+    assert.ok(await p.isVisible(compare))
     assert.match(await sample('ordered'),/port/i)
     if(decision&&!wait)await advance(145)
     if(!await p.isVisible('#openReports'))await use('#contactToggle')

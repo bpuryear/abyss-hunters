@@ -106,7 +106,8 @@ for(const choice of [null,'declinePatch','patch']){
     assert.ok(order(switched,'breakOff'))
     assert.equal(order(restored.state,'breakOff'),true)
     updateCrew(restored.state,forecast(restored.state),get,get)
-    assert.ok(ui.huntExits.hidden)
+    assert.ok(ui.breakOff.hidden&&!ui.huntExits.hidden)
+    assert.match(ui.crewCost.textContent,/Hold fire until port/)
     if(outcome){
       const replacement=structuredClone(s)
       replacement.battle.lastOwn=s.time

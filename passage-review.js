@@ -181,7 +181,10 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   const career=s.battle.career
   const provisional=career&&!career.ferry&&!career.legacy&&!statement
   const war=career?.war
-  const hunt=war&&s.battle.flight?.phase==='hunt'&&!s.battle.flight.withdrawn
+  const hunt=war&&s.battle.flight?.phase==='hunt'
+  const pursuit=hunt&&(s.battle.flight.withdrawn
+    ? 'Helicopter still hunting. Hold fire until port, whichever exit you select.'
+    : 'Helicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port.')
   const horizon=war?' · '+patrolRemaining(s):provisional?' · Current conditions':statement?'<br>'+statement+'<br>Forecast through '+clock(s.deadline)+' elapsed':' → Limit '+clock(s.deadline)
   const cutoff=war?' before the deadline':provisional?'':statement?' before the statement':' by '+clock(s.deadline)
   const exits=manualOrders(s)
@@ -326,7 +329,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>${reviewTime(s,provisional)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
-    ${hunt?'<p class="holdNote">Helicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off ends attacks until port.'+(incompleteAssignment(s.battle)?' Returning now leaves the assignment incomplete.':'')+'</p>':''}
+    ${hunt?'<p class="holdNote">'+pursuit+(incompleteAssignment(s.battle)?' Returning now leaves the assignment incomplete.':'')+'</p>':''}
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+(war?' elapsed':'')+' on current orders.</p>':''}
     ${outcome?'<p class="holdNote">'+outcome+'</p>':''}

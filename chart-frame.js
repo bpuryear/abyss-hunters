@@ -14,7 +14,7 @@ export function pairFrame(a,b,w,h){
   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,scale}
 }
 
-export function passageFrame(s,draft,w,h){
+export function passageFrame(s,draft,w,h,toolsBottom=0){
   w=Math.max(1,w)
   h=Math.max(1,h)
   let west=s.x,east=s.x,south=s.y,north=s.y
@@ -33,8 +33,11 @@ export function passageFrame(s,draft,w,h){
   for(const v of convoy?.members??[]){
     if(Math.hypot(v.x-alternate.x,v.y-alternate.y)<=3000)include(v)
   }
-  // Reserve 70 px above and 100 below. North plots upward, so a
-  // southward shift of the pivot puts the bounds 15 px above centre.
-  const scale=Math.min(.18,axisScale(w,130,east-west),axisScale(h,85,north-south))
-  return {x:(west+east)/2,y:(south+north)/2-(h>170?15/scale:0),scale}
+  // Leave room above each circle for the label and below for the helm.
+  // A small inset keeps the original symmetric fallback.
+  const top=Math.max(70,toolsBottom+36),bottom=100
+  const padding=(top+bottom)/2
+  const scale=Math.min(.18,axisScale(w,130,east-west),axisScale(h,padding,north-south))
+  const offset=h>2*padding?(top-bottom)/2:0
+  return {x:(west+east)/2,y:(south+north)/2+offset/scale,scale}
 }

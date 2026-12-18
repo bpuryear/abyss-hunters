@@ -362,10 +362,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     scale=(mini&&historical?1.62:zoom)*Math.min((w-(mini?14:36))/12400,(h-(mini?20:82))/10200)
     // Fit 40 × 26 km around the opening patrol, independent of the
     // portrait inset and widescreen chart aspect ratios.
+    const hud=readBlocks()
     if(bluewater){
       const fit=Math.min((w-(mini?30:80))/40000,(h-(mini?50:100))/26000)
       if(draft?.goal){
-        const frame=passageFrame(s,draft,w,h)
+        const frame=passageFrame(s,draft,w,h,hud.find(b=>b.panel==='chartTools')?.bottom)
         focus={x:frame.x,y:frame.y}
         scale=frame.scale
       }else if(follow==='duty'&&reliefShip&&fit>0){
@@ -436,7 +437,6 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     canvas.classList.toggle('overview',overview)
     const layout=s.single&&!mini&&!overview
     const edge=canvas.closest?.('.patrolShell:not(.exterior)')
-    const hud=readBlocks()
     // Expire caption detours when either drawer changes.
     const deskOpen=hud.some(b=>b.panel==='patrolDesk')
     const weaponsOpen=hud.some(b=>b.panel==='weaponDrawer')

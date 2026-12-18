@@ -1,0 +1,201 @@
+{
+  "build": "4cf2ec16efd0e7e91df6140a23602f19b71b78bd14ed9db18b4dfcd5b39395f1",
+  "baseline": false,
+  "runs": [
+    {
+      "name": "1440-leaveFirst",
+      "scale": 120,
+      "commands": [
+        "breakOff",
+        "selectExit"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter still hunting. Hold fire until port, whichever exit you select. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "912578ae90e692958f6230a0ed386c116b3ef951cd64b033572e3ded2605c615",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Return · Hold fire\nReturn · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1440-west",
+      "scale": 120,
+      "commands": [
+        "selectExit"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "302785ff2cdb64a02abe438f69d07b5f5b8147be21797db59c58c616ba8f3b45",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Sink Kelda\nOr return · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1440-westFirst",
+      "scale": 120,
+      "commands": [
+        "selectExit",
+        "breakOff"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "12b3063fa9abe3e668769f2488476f2dce4ad8dcc658f7ec255b1be6888c93b9",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Return · Hold fire\nReturn · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1440-keep",
+      "scale": 120,
+      "commands": [],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "East exit",
+        210,
+        0
+      ],
+      "restored": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s"
+    },
+    {
+      "name": "1920-leaveFirst",
+      "scale": 150,
+      "commands": [
+        "breakOff",
+        "selectExit"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter still hunting. Hold fire until port, whichever exit you select. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "912578ae90e692958f6230a0ed386c116b3ef951cd64b033572e3ded2605c615",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Return · Hold fire\nReturn · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1920-west",
+      "scale": 150,
+      "commands": [
+        "selectExit"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "302785ff2cdb64a02abe438f69d07b5f5b8147be21797db59c58c616ba8f3b45",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Sink Kelda\nOr return · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1920-westFirst",
+      "scale": 150,
+      "commands": [
+        "selectExit",
+        "breakOff"
+      ],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to West exit.\nBreach sealed in Drive.\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "12b3063fa9abe3e668769f2488476f2dce4ad8dcc658f7ec255b1be6888c93b9",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "West exit",
+        12,
+        0
+      ],
+      "restored": "Return · Hold fire\nReturn · Hold West exit circle · 0 / 12 s"
+    },
+    {
+      "name": "1920-keep",
+      "scale": 150,
+      "commands": [],
+      "shortcut": true,
+      "review": "Paused · 18 June · 06:02:53 UTC\nElapsed 02:53 · Return deadline · 23 h 57 min 7 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.64 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.39 km\n\nTern 06:43:57–06:46:24 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nAll choices stay paused · Esc keeps East exit\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "selected": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "ordered": "Fleet · Helicopter hunting submarines\nBreak off for port? You steer home. Hunt continues either way.\nBreach sealed in Drive.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nPumps off · Draining automatically",
+      "saved": "f7120540c3069dd020ad229693a747c2379d98cf59851c161f06dc8f8ed1b150",
+      "helm": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "exit": [
+        "East exit",
+        210,
+        0
+      ],
+      "restored": "Sink Kelda\nOr return · Hold East exit circle · 0 / 210 s"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
