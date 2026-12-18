@@ -1,0 +1,115 @@
+Groznyy 179   3adcbbfe to b54e00d5
+Blender 4.3.2   Node v24.22.3   Chromium + SwiftShader
+Untouched 63
+Groznyy near triangles, reduced triangles and encoded characters, prior then revised
+Groznyy 72202 36986 1406136
+Groznyy 76498 38666 1480928
+Station index and relative vertex boundaries for prior and revised
+0 [ 0, 511, 14130 ] [ 0, 511, 14130 ]
+1 [ 0, 510, 14153 ] [ 0, 510, 14153 ]
+2 [ 0, 2088, 5298 ] [ 0, 2088, 5298 ]
+3 [ 0, 3298, 4962 ] [ 0, 3298, 4962 ]
+4 [ 0, 3302, 4966 ] [ 0, 3302, 4966 ]
+5 [ 0, 1006, 1423 ] [ 0, 1015, 1428 ]
+6 [ 0, 1016, 1436 ] [ 0, 1028, 1442 ]
+7 [ 0, 1009, 1429 ] [ 0, 1018, 1436 ]
+8 [ 0, 1012, 1432 ] [ 0, 1028, 1448 ]
+Kynda mesh dimensions, bottom, vertices, triangles
+kynda [ '18.55', '39.80', '143.06' ] -6.0 137181 76498
+kynda scanner 2220 vertices, 289 frames, max error 0.000002801086394702981
+kynda 0.000004629962940471704
+{"model":"kynda","samples":14878587,"maxPosition":0.000002864925183134816,"maxNormal":0.0003105581350840766,"maxRest":0.0003085381020373655,"maxRotation":0.00002618221977678287}
+{"model":"kynda","node":"v24.22.3","frames":2160,"medianMs":0.26805100000001403,"p95Ms":0.3337600000004386}
+kynda 289 frames clear {'House1': 0.679999828338623, 'House2': 0.679999828338623, 'House3': 0.35200023651123047, 'House4': 0.3900003433227539, 'House5': 0.3899998664855957, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.8000001907348633, 'Scanner1': 0.5400009155273438, 'Barrel1': 0.5833460914261155, 'Barrel2': 0.5833460914261155, 'Barrel3': 0.17599984458488407, 'Barrel4': 0.5660025473348209, 'Barrel5': 0.5660027283330643, 'Barrel6': 0.37546308554457547, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546308554457547, 'Barrel9': 0.37546308554457547}
+GLB inspection, switch after drag and resume
+AA gallery
+resumed 3.14 / 12.00 s []
+Offline HTML SHA-256
+2f49ee2064c89d6601eda2b736239619a36ca8578a199355e79ad25eda681cf3  dist/Abyss.html
+final-focus
+ℹ tests 479
+ℹ pass 479
+ℹ fail 0
+ℹ skipped 0
+final-suite
+✖ Moss · without launching, the clear East estimate matches the completed hold (220.540427ms)
+ℹ tests 2258
+ℹ pass 2257
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (220.540427ms)
+moss-parent
+✖ Moss · without launching, the clear East estimate matches the completed hold (442.242714ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (442.242714ms)
+check/seated-tests
+ℹ tests 463
+ℹ pass 463
+ℹ fail 0
+ℹ skipped 0
+Photo and live
+initial 00:00 76498
+initial depth draws 0 hull casts false receives false
+moving 00:03 76498
+moving depth draws 0 hull casts false receives false
+paused 00:03 76498
+paused depth draws 0 hull casts false receives false
+pairGallery 00:03 / 05:30 76498
+pairGallery depth draws 1 hull casts true receives true
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true
+Patrol
+initial 00:00 76498
+initial depth draws 0 hull casts false receives false
+moving 00:03 76498
+moving depth draws 0 hull casts false receives false
+paused 00:03 76498
+paused depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 76498
+beam depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 76498
+quarter depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 76498
+detail depth draws 0 hull casts false receives false
+ak630 00:03 / 05:30 76498
+ak630 depth draws 0 hull casts false receives false
+volna 00:03 / 05:30 76498
+volna depth draws 1 hull casts true receives true
+ak726 00:03 / 05:30 76498
+ak726 depth draws 1 hull casts true receives true
+ak726b 00:03 / 05:30 76498
+ak726b depth draws 1 hull casts true receives true
+returned 00:03 76498
+returned depth draws 0 hull casts false receives false
+journal c677a6ef03639fcf9449671e354b39087310eac61cef0169b309b140ac15f290
+economy 00:03 38666
+economy depth draws 0 hull casts false receives false
+recovered 00:03 / 05:30 76498
+recovered depth draws 0 hull casts false receives false
+volnaReload 00:03 / 05:30 76498
+volnaReload depth draws 1 hull casts true receives true
+distant 00:03 38666
+distant depth draws 0 hull casts false receives false
+Temporary main integration
+Fleet review 9d94e6c8f3a7cf167df15c622d249d302af390a6
+initial 00:00 76498
+initial depth draws 0 hull casts false receives false
+moving 00:03 76498
+moving depth draws 0 hull casts false receives false
+paused 00:03 76498
+paused depth draws 0 hull casts false receives false
+pairGallery 00:03 / 05:30 76498
+pairGallery depth draws 1 hull casts true receives true
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true
