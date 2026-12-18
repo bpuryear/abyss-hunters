@@ -12,12 +12,13 @@ import {clock} from '../operations.js'
 const priorName=process.argv.includes('--prior-name')
 const brief=process.argv.includes('--brief')
 const control=process.argv.includes('--control')
+const shortRound=control||priorName||process.argv.includes('--short-round')
 const out=process.env.OUT||'results/withdraw-order'+(control?'-old':'')
 await mkdir(out,{recursive:true})
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html'),url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
-const report={priorName,brief,control,build:hash(body),runs:[],errors:[],passed:false}
+const report={shortRound,priorName,brief,control,build:hash(body),runs:[],errors:[],passed:false}
 
 async function play(width,height,scale,hunt){
   const file=hunt?'watch-hunt/before':'escort-choice/early-before'
@@ -39,7 +40,7 @@ async function play(width,height,scale,hunt){
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
   const shot=stage=>p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:88})
-  const receipt='Kelda · '+(hunt?'VLS':'Heavy')+' · Break off cancelled '+(hunt?'loaded order':'preparation')+'. Round retained.'
+  const receipt='Kelda · '+(hunt?'VLS':shortRound?'Heavy':'Heavy torpedo')+' · Break off cancelled '+(hunt?'loaded order':'preparation')+'. Round retained.'
   try{
     await p.goto(url)
     await use('#continueCareer')
@@ -108,6 +109,12 @@ async function play(width,height,scale,hunt){
       assert.equal(await p.locator('#allLog [data-stamp]:visible').getAttribute('data-stamp'),clock(s.time))
     }
     await shot('watch')
+    if(!control){
+      await p.fill('#reportSearch',hunt?'VLS':'heavy torpedo')
+      row.byWeapon=await p.locator('#allLog [data-stamp]:visible').allInnerTexts()
+      assert.equal(row.byWeapon.filter(line=>line.includes(receipt)).length,!hunt&&shortRound?0:1)
+      await shot('search')
+    }
   }catch(e){await shot('failure');throw e}
   finally{await p.close()}
 }

@@ -1,0 +1,69 @@
+{
+  "shortRound": false,
+  "priorName": false,
+  "brief": false,
+  "control": false,
+  "build": "36319349e685b670f768c41448c343f411846bcdb2dc39a37c9b5a68fa63c4c1",
+  "runs": [
+    {
+      "id": "1440-heavy",
+      "scale": 120,
+      "time": 60,
+      "before": "5076f84a13a600d73bb8630f722ba2fd8ad324f4d08acb16f5d2a5962e08a783",
+      "drawer": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nInspecting · Royal Viking Star\nSable · Hold fire until port\nPrevious target · Kelda · Heavy torpedo · Break off cancelled preparation. Round retained.",
+      "after": "87b256d271214d97df8fab8efac7988d3f720282fc11d825451a7a7b2718bae7",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nSable clear · Hold fire until port. Helm unchanged.\nKelda · Heavy torpedo · Break off cancelled preparation. Round retained.\nKelda · Damaged · 00:52 · No tonnage for damage\nIntercept Kelda incomplete.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 59 min remaining",
+      "log": "Sable clear of escort. Holding fire until port.\nKelda · Heavy torpedo · Break off cancelled preparation. Round retained.\nPreparing heavy torpedo · Kelda · 24 s.\nBergen · Berth closed. Slowing to a stop.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "byWeapon": [
+        "Kelda · Heavy torpedo · Break off cancelled preparation. Round retained.",
+        "Preparing heavy torpedo · Kelda · 24 s."
+      ]
+    },
+    {
+      "id": "1920-heavy",
+      "scale": 150,
+      "time": 60,
+      "before": "5076f84a13a600d73bb8630f722ba2fd8ad324f4d08acb16f5d2a5962e08a783",
+      "drawer": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nInspecting · Royal Viking Star\nSable · Hold fire until port\nPrevious target · Kelda · Heavy torpedo · Break off cancelled preparation. Round retained.",
+      "after": "87b256d271214d97df8fab8efac7988d3f720282fc11d825451a7a7b2718bae7",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nSable clear · Hold fire until port. Helm unchanged.\nKelda · Heavy torpedo · Break off cancelled preparation. Round retained.\nKelda · Damaged · 00:52 · No tonnage for damage\nIntercept Kelda incomplete.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 59 min remaining",
+      "log": "Sable clear of escort. Holding fire until port.\nKelda · Heavy torpedo · Break off cancelled preparation. Round retained.\nPreparing heavy torpedo · Kelda · 24 s.\nBergen · Berth closed. Slowing to a stop.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "byWeapon": [
+        "Kelda · Heavy torpedo · Break off cancelled preparation. Round retained.",
+        "Preparing heavy torpedo · Kelda · 24 s."
+      ]
+    },
+    {
+      "id": "1440-vls",
+      "scale": 120,
+      "time": 152,
+      "before": "141f6fb8491948e4b52bdb2ecb32b7f6ae6308d1b0e81b15c64ee876e0085f9e",
+      "drawer": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nInspecting · Royal Viking Star\nSable · Hold fire until port\nPrevious target · Kelda · VLS · Break off cancelled loaded order. Round retained.",
+      "after": "46e3b041e430f075ea6169fbc06bf13fc97b80aea5ccc1dfed0fbe53b1f695a2",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:32 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nKelda · VLS · Break off cancelled loaded order. Round retained.\nKelda · Damaged · 00:52 · No tonnage for damage\nIntercept Kelda incomplete.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 28 s remaining",
+      "log": "Sable broke off during the hunt. Holding fire until port.\nKelda · VLS · Break off cancelled loaded order. Round retained.\nKelda · VLS round ready. Awaiting launch order.\nPreparing VLS round · Kelda · 8 s.\nFleet · Helicopter hunting submarines.\nCompartments dry.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nHelicopter overhead · Intent unknown.\nEmergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn.\nFjord leaves for pilot · Puffin stays with Bergen.\nEmergency crew on drive. Pumps offline.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "byWeapon": [
+        "Kelda · VLS · Break off cancelled loaded order. Round retained.",
+        "Kelda · VLS round ready. Awaiting launch order.",
+        "Preparing VLS round · Kelda · 8 s."
+      ]
+    },
+    {
+      "id": "1920-vls",
+      "scale": 150,
+      "time": 152,
+      "before": "141f6fb8491948e4b52bdb2ecb32b7f6ae6308d1b0e81b15c64ee876e0085f9e",
+      "drawer": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nInspecting · Royal Viking Star\nSable · Hold fire until port\nPrevious target · Kelda · VLS · Break off cancelled loaded order. Round retained.",
+      "after": "46e3b041e430f075ea6169fbc06bf13fc97b80aea5ccc1dfed0fbe53b1f695a2",
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:32 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nKelda · VLS · Break off cancelled loaded order. Round retained.\nKelda · Damaged · 00:52 · No tonnage for damage\nIntercept Kelda incomplete.\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 28 s remaining",
+      "log": "Sable broke off during the hunt. Holding fire until port.\nKelda · VLS · Break off cancelled loaded order. Round retained.\nKelda · VLS round ready. Awaiting launch order.\nPreparing VLS round · Kelda · 8 s.\nFleet · Helicopter hunting submarines.\nCompartments dry.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nHelicopter overhead · Intent unknown.\nEmergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn.\nFjord leaves for pilot · Puffin stays with Bergen.\nEmergency crew on drive. Pumps offline.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nSplash · Depth charges in the water.\nBergen · Berth closed. Slowing to a stop.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "byWeapon": [
+        "Kelda · VLS · Break off cancelled loaded order. Round retained.",
+        "Kelda · VLS round ready. Awaiting launch order.",
+        "Preparing VLS round · Kelda · 8 s."
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

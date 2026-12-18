@@ -69,7 +69,7 @@ async function play(width,height,scale){
     assert.equal(await p.evaluate(key=>localStorage.getItem(key),captainKey),raw)
     if(prior)assert.match(text,/Request a report in Contacts/)
     else {
-      assert.ok(text.includes(stage==='expired'?'Kelda · VLS · Previous track expired · Order cancelled':'Kelda · Single stood down by captain'))
+      assert.ok(text.includes(stage==='expired'?'Kelda · VLS · Previous track expired · Order cancelled':'Kelda · Single torpedo stood down by captain'))
       assert.match(text,/Round retained/)
       if(stage!=='expired'){
         assert.match(text,/Kelda · Track · 176 s left/)
@@ -123,7 +123,7 @@ async function play(width,height,scale){
     console.log(width,row.watch)
     if(!baseline){
       assert.equal(row.watch.filter(x=>x.includes('Kelda · VLS cancelled · report expired')).length,1)
-      assert.equal(row.watch.filter(x=>x.includes('Kelda · Single stood down by captain')).length,1)
+      assert.equal(row.watch.filter(x=>x.includes('Kelda · Single torpedo stood down by captain')).length,1)
     }
     await shot('watch')
   }catch(e){await shot('failure');throw e}

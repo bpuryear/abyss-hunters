@@ -200,7 +200,7 @@ function preparedPatrol(kind,choose=false){
   return {s,b,inputs,issue,until}
 }
 
-for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']]){
+for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo'],['vls','VLS']]){
   test(label+' keeps the launched round but hides a stale target until Sonar reports',()=>{
     const {s,b,issue,until}=preparedPatrol(kind)
     until(191)
@@ -213,7 +213,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
       const ui=panel(s),slot=ui.ownWeapons.lastElementChild
       const expired=t>=192&&t<203
       assert.equal(slot.getAttribute('data-detail'),expired?'Track expired':'Target · Kelda')
-      assert.equal(slot.getAttribute('data-round'),kind==='vls'?'VLS':label+' torpedo')
+      assert.equal(slot.getAttribute('data-round'),label)
       assert.equal(ui.ownWeapons.getAttribute('aria-label').includes('Kelda'),!expired)
       assert.match(ui.contactToggle.getAttribute('aria-label'),/Royal Viking Star/)
       assert.ok(ui.fire.disabled&&!ui.ownWeapons.classList.ready)
@@ -249,7 +249,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
     assert.deepEqual(restored.inputs,inputs)
     const entries=watchEntries(s,196,restored.review)
     assert.deepEqual(entries.lines.slice(0,6),[
-      'Kelda · Single stood down by captain. Round retained.',
+      'Kelda · Single torpedo stood down by captain. Round retained.',
       'Kelda · single torpedo ready. Awaiting launch order.',
       'Preparing single torpedo · Kelda · 4 s.',
       'Sonar · Kelda reported',
@@ -259,7 +259,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
     for(const state of [s,restored.state]){
       for(let t=196;t<=200;t++){
         const fields=panel(state)
-        assert.equal(fields.orderTrack.textContent,'Previous target · Kelda · Single stood down by captain · Round retained')
+        assert.equal(fields.orderTrack.textContent,'Previous target · Kelda · Single torpedo stood down by captain · Round retained')
         assert.equal(fields.weaponWindow.textContent,'Track · '+(372-t)+' s left')
         assert.equal(fields.prepareSingle.disabled,false)
         assert.equal(state.battle.ammo,6)
@@ -273,7 +273,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
   })
 }
 
-for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']]){
+for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo'],['vls','VLS']]){
   test(label+' stand-down stays above readiness across both live log boundaries',()=>{
     const {s,b,inputs,issue,until}=preparedPatrol(kind)
     until(b.prepared.readyAt)
@@ -373,7 +373,7 @@ for(const [kind,label,at] of [['vls','VLS',184],['single','Single',188],['heavy'
     assert.equal(b.prepared,undefined)
     assert.equal(b.ammo,6)
     assert.ok(!b.vlsSpent&&!b.career.heavySpent)
-    assert.ok(watchEntries(s,at,restored.review).lines.includes('Kelda · '+label+' stood down by captain. Round retained.'))
+    assert.ok(watchEntries(s,at,restored.review).lines.includes('Kelda · '+(kind==='vls'?label:label+' torpedo')+' stood down by captain. Round retained.'))
     for(const state of [s,restored.state])for(const key of [null,'F','X']){
       const ui=panel(state,!!key,key)
       assert.equal(ui.orderTrack.textContent,update?'Updating Kelda · '+(191-at)+' s':'')

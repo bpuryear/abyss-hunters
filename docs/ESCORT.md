@@ -3379,3 +3379,26 @@ node --test launch-panel.test.js escort-*.test.js flight-*.test.js contact-*.tes
 ```
 
 The [chart](evidence/inspection-name/final.json) and [Battle orders](evidence/inspection-name/orders.json) paths covered Heavy in preparation and [loaded VLS](evidence/inspection-name/vls.jpg) with pointer at 1440×900/120% and keyboard at 1920×1080/150%. All eight matched the four control saves, Continue hints and Watch records. Weapons fit before and after reload, with the chart and helm visible and no enabled launch. [Two further runs](evidence/inspection-name/causes.json) covered expiry, a fresh order and standing down. 189 focused tests passed. Audio and M2 performance remain unverified.
+
+### Did the heavy torpedo leave Sable?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#385](https://github.com/bpuryear/abyss-hunters/issues/385)
+
+At 01:00, prepare a heavy torpedo against Kelda, inspect Royal Viking Star and break off. Save, reload and search Watch for “heavy torpedo”. [Before](evidence/retained-round/before.jpg), the only match was preparation. Watch had logged the cancellation as “Heavy”. [After](evidence/retained-round/after.jpg), the newest match confirms the round stayed aboard. Preparation is still visible underneath at the same second.
+
+[Battle orders](evidence/retained-round/confirmed.jpg) and [Weapons](evidence/retained-round/drawer.jpg) now name the retained weapon the same way as the active order. The short button names are unchanged. A fresh Astra reader of the laptop drawer identified Sable, the neutral, the original target, the heavy torpedo and the retained round. They could not tell whether hold fire was enforced. Simulation tests rejected a launch after withdrawal. Human comprehension remains open.
+
+Four [chart runs](evidence/retained-round/after.json) and four [Battle orders runs](evidence/retained-round/orders.json) matched [control](evidence/retained-round/before.json) journal hashes at entry and save. At 1440×900/120% pointer and 1920×1080/150% keyboard, Heavy search results went from one to two. Loaded VLS retained all three results. The drawer fit on both screens after reload. [Expiry and stand-down](evidence/retained-round/causes.json) stayed separate. Full Watch keeps the cancellation after the live log rolls over. Routine preparation messages still age out of the 32-line log.
+
+```sh
+npm run build && npm run offline
+OUT=results/rr-after node tools/withdraw-order.mjs
+OUT=results/rr-orders node tools/withdraw-order.mjs --brief
+OUT=results/rr-causes node tools/order-causes.mjs
+OUT=results/rr-launch node tools/launch-call.mjs
+node --test --test-concurrency=3 order-causes.test.js launch-panel.test.js live-brief.test.js escort-*.test.js combat-history.test.js *watch*.test.js war-*.test.js
+```
+
+For the control, use the b719c0e9 offline file as BUILD, add --short-round to the chart run and use a separate OUT directory.
+
+[Eight launch and stand-down runs](evidence/retained-round/launch.json) verified Single, Heavy and VLS launches and Heavy cancellation at both sizes. 325 focused tests passed, including six four-hour version 114 journal replays with original checksums. These are simulated patrols. Real-time endurance, audio and M2 performance remain open.

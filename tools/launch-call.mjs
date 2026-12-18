@@ -85,7 +85,7 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
     assert.ok(run.lines.some(line=>line.includes('ready. Awaiting launch order.')))
     const launches=run.lines.filter(line=>line.includes(' launched'))
     assert.equal(launches.length,cancel?0:1)
-    if(cancel)assert.ok(run.lines.includes('Kelda · Heavy stood down by captain. Round retained.'))
+    if(cancel)assert.ok(run.lines.includes('Kelda · Heavy torpedo stood down by captain. Round retained.'))
     else{
       assert.equal(run.lines[0],weapon+' launched · Kelda.')
       await p.keyboard.press('/')

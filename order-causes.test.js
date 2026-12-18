@@ -29,8 +29,8 @@ function continuePatrol(kind,standDown,checksum){
 }
 
 for(const [kind,name,expiry,manual] of [
-  ['single','Single',922508179,1207508951],
-  ['heavy','Heavy',156665676,4175937982],
+  ['single','Single torpedo',922508179,1207508951],
+  ['heavy','Heavy torpedo',156665676,4175937982],
   ['vls','VLS',2345607236,2750144806]
 ]){
   for(const standDown of [false,true]){

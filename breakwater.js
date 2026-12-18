@@ -1,4 +1,4 @@
-import {endPreparation} from './round-order.js'
+import {endPreparation,weaponName} from './round-order.js'
 import {launchHold,warnIncoming,incomingTick} from './incoming-watch.js'
 import {flightTick} from './flight-watch.js'
 import {holdingFire,escortTick,warnEscort} from './escort-response.js'
@@ -115,7 +115,7 @@ export function validSortie(s){
   })
 }
 export const prepSeconds={single:4,heavy:24,vls:8}
-export const weaponName=kind=>kind==='vls'?'VLS':kind==='heavy'?'Heavy torpedo':'Single torpedo'
+export {weaponName}
 const roundName=kind=>kind==='vls'?'VLS round':kind+' torpedo'
 export function available(s,v,kind='single'){
   const b=s.battle

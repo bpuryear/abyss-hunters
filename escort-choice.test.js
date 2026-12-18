@@ -1,4 +1,4 @@
-import {watchEntries} from './watch-history.js'
+import {reportFilter,watchEntries} from './watch-history.js'
 import {addReport} from './watch-stamps.js'
 import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
@@ -432,7 +432,7 @@ test('splash and outcome captions follow public events exactly once',()=>{
   }
 })
 
-for(const [kind,label,time,phase] of [['heavy','Heavy',53,'preparation'],['vls','VLS',88,'loaded order'],['single','Single',56,'loaded order']]){
+for(const [kind,label,time,phase] of [['heavy','Heavy torpedo',53,'preparation'],['vls','VLS',88,'loaded order'],['single','Single torpedo',56,'loaded order']]){
   test('Break off records the actual '+label+' order while inspecting traffic',()=>{
     const {s,b,until,issue,reload}=patrol()
     until(52)
@@ -452,10 +452,18 @@ for(const [kind,label,time,phase] of [['heavy','Heavy',53,'preparation'],['vls',
     until(time+8)
     assert.ok(!preview(s).includes(receipt))
     reload()
+    // Searching the name on the weapon station must include why it never fired.
+    const matches=reportFilter(label+' Kelda')
+    const recent=watchEntries(s,s.time,[])
+    const history=recent.lines.filter((line,i)=>recent.times[i]>=52&&matches(line))
+    assert.equal(history[0],receipt)
+    assert.equal(history.filter(line=>line.startsWith('Preparing ')).length,1)
+    assert.equal(history.filter(line=>line.includes('loaded. Select Kelda')).length,phase==='loaded order'?1:0)
     for(let i=0;i<40;i++)addReport(s,'Helm')
     assert.ok(!s.log.includes(receipt))
     const {times,lines}=watchEntries(s,s.time,[])
     assert.deepEqual(times.filter((_,i)=>lines[i]===receipt),[time])
+    assert.equal(lines.filter(matches)[0],receipt)
   })
 }
 test('Break off preserves a launched shot without a retained round report',()=>{

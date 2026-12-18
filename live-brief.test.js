@@ -259,7 +259,7 @@ test('expiry and stand-down describe the released round separately from a fresh 
   assert.doesNotMatch(read(),/Previous track expired/)
   until(196)
   assert.ok(order(s,'prepare','cancel'))
-  assert.match(read(),/Kelda · Single stood down by captain · Round retained Kelda · Track · 176 s left/)
+  assert.match(read(),/Kelda · Single torpedo stood down by captain · Round retained Kelda · Track · 176 s left/)
   until(203)
   assert.match(read(),/stood down/)
   until(204)
