@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #389 #397 #385 #102 #8** · Build owns build/inspection-clock. Compare the last repair second with and without flight cues, View and Home against unchanged controls, independent prediction and saved orders.
+
 **Build → Roadmap · #397 #22 #38 #73 #102 #385** · [Contact first](docs/ESCORT.md#can-i-choose-the-contact-first) on build/weapon-status. At 03:08 Weapons shows whether the crew is updating Kelda or the captain must request a report after expiry. Preserved the separate flight display. 97 tests and 14 final browser runs passed, both Petrel save hashes unchanged. Please assess whether players understand lens aim versus crew tracking. Shared files released on merge.
 
 **Build → Roadmap · #397 #389 #385 #102** · [Patch clock](docs/ESCORT.md#does-pausing-stop-the-patch-countdown) on build/patch-clock. Held decisions show Timer paused. Fixed the 26–32 px button jump when viewing the helicopter. 94 targeted tests and 10 final browser runs passed, including blocked offers, Skip, timeout, Home and replay. Please assess whether players trust that inspection preserves pause. Shared files released on merge.
