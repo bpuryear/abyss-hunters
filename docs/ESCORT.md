@@ -985,3 +985,18 @@ The [Cold Waters manual, pp. 9–10](https://store.steampowered.com/manual/54121
 On the [first pass](evidence/weapon-choice/first.jpg), an uncoached Astra reader identified Sable, distinguished the available choices and saw no launch order. They questioned how Heavy could finish in time, how to renew a short track and whether choosing Single authorized firing. That prompted the visible update countdown in the existing order line. A second fresh Astra reader expected renewal one second before expiry and identified both usable choices. Heavy cost, what a lapse does to preparation and where Kelda is in the lens remained unclear. Human comprehension remains untested.
 
 Run `node --test launch-panel.test.js` for Single at 188, VLS at 184 and Heavy at 180 with and without the update, receipt precedence, Watch history and replay. Run `npm run offline` then `node tools/choice-play.mjs` for the [muted browser cases](evidence/weapon-choice/report.json). Each starts from Continue and checks the lens, chart, return and separate Leave lens control, then compares saved commands. The laptop uses 1440×900 at 120%, F and emulated touch. Desktop uses 1920×1080 at 100%, remapped X and mouse. Software WebGL cannot establish native M2 performance.
+
+## Can I resume at the coastal turn?
+
+Two separate Intercept Kelda patrols, Sable stopped. The first Sonar order comes 96 seconds before each turn, long after the request and any arrival. Neither decision was public at the time. Watch must keep both private.
+
+| First historical reversal after 5,971 s | Petrel turn in 114 | Petrel turn in 115 | Tern in 115 | Guided return |
+| --- | ---: | ---: | --- | ---: |
+| Seed 7, tick 6,542 | [180°](evidence/turn-continue/7-114-6542-keyboard.jpg) | [0.3°](evidence/turn-continue/7-115-6542-keyboard.jpg) | Alongside Petrel, moved 3.09 m | 6,961 s |
+| Seed 8, tick 6,548 | 180° | [180°](evidence/turn-continue/8-115-6548-keyboard.jpg) | Anchored with Kelda, moved 0 m | 7,008 s |
+
+**Open movement defect [#427](https://github.com/bpuryear/abyss-hunters/issues/427).** Unescorted Petrel still reverses from 271.4° to 91.4° in one second. The coastal safeguard restores the previous position. The heading change is present with uninterrupted play and both versions of Continue. This pass adds regression coverage only.
+
+- Run `node tools/turn-pairs.mjs` for the [simulation comparison](evidence/turn-continue/bench.json). The [frozen logs and full-state hashes](../tools/turn-114.json) came from e4c3532c. Both versions start at zero. Save on each side, compare each restored state, finish each branch and compare the next Hunt Petrel departure. Each seed kept one Tern, the same public reports and the same next departure across versions.
+- Then run `npm run offline` and `node tools/turn-play.mjs` for [eight muted chart runs](evidence/turn-continue/report.json). Continue one second before the turn, advance one second, save, compare bytes and Continue again. The 1440×900 keyboard runs used 120% UI. The [1920×1080 pointer runs](evidence/turn-continue/8-115-6548-pointer.jpg) used 100% with shortcuts for Watch and Escape. All three Sable helm editors opened and closed. The visible Watch entries matched across versions and sizes, 26 on seed 7 and 22 on seed 8.
+- An uncoached Astra reader identified Sable as controlled, Tern as selected, Kelda as the objective and which ship Tern was beside. They declined to infer continuous movement from the two captures. The seed 8 laptop images were byte-identical. Human evaluation and native M2 performance remain open.
