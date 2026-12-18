@@ -53,6 +53,7 @@ for(const unit of navalRegister){
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=['nimitz','forrestal','kittyhawk','kiev'].includes(unit.model)
+  const nuclear=['longbeach','california','virginia'].includes(unit.model)
   const orlan=unit.model==='kirov',kynda=unit.model==='kynda'
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
   const boat=['viic','tclass','gato','b1'].includes(unit.model)
@@ -61,7 +62,7 @@ for(const unit of navalRegister){
   const wartime=support||flattop||boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'
-  const cutoff=flattop ? 2.1 : boat ? 1.17 : carrier||orlan?2.4:kynda?1.86:tender?2:unit.model==='flower'?1.04:wartime?1.38:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
+  const cutoff=flattop ? 2.1 : boat ? 1.17 : carrier||orlan?2.4:kynda?1.86:tender?2:unit.model==='flower'?1.04:wartime?1.38:nuclear?2.15:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the guided cruisers and escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
@@ -82,7 +83,8 @@ for(const unit of navalRegister){
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
   // AO-59 carries a small bow number. LST-340 carries two sizes side by side.
-  const marks=kynda?[new Box3(new Vector3(-9,1.1,-21),new Vector3(9,4.8,-13))
+  const marks=nuclear?[new Box3(new Vector3(-12,3.7,-unit.length*.399-3),new Vector3(12,7.95,-unit.length*.399+3))
+    .applyMatrix4(mesh.matrixWorld.clone().invert())]:kynda?[new Box3(new Vector3(-9,1.1,-21),new Vector3(9,4.8,-13))
     .applyMatrix4(mesh.matrixWorld.clone().invert())]:orlan?[new Box3(new Vector3(-15,2.6,-82),new Vector3(15,8.1,-68))
     .applyMatrix4(mesh.matrixWorld.clone().invert())]:unit.model==='kiev'?[-1,1].map(side=>
     new Box3(new Vector3(side*14-3,3,-69),new Vector3(side*14+3,9,-57))
@@ -108,9 +110,12 @@ for(const unit of navalRegister){
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
-  const seats=orlan||kynda||mesh.userData.lift||unit.model==='kiev'?JSON.parse(mesh.userData.batteries).map(({base})=>{
+  const seats=nuclear||orlan||kynda||mesh.userData.lift||unit.model==='kiev'?JSON.parse(mesh.userData.batteries).map(({base})=>{
     const bottom=new Vector3(...base)
-    return new Box3(bottom,bottom.clone().add(new Vector3(0,1.1,0)))
+    // Long Beach's two Mk 10 columns end at a narrow black ring above
+    // the usual seat envelope. Retain it through the start of the moving head.
+    const height=unit.model==='longbeach'&&base[0]===0?2.31:1.1
+    return new Box3(bottom,bottom.clone().add(new Vector3(0,height,0)))
       .applyMatrix4(mesh.matrixWorld.clone().invert())
   }):null
   // Retain the entire sweep and its pedestal at the intermediate distance.
@@ -125,7 +130,7 @@ for(const unit of navalRegister){
     // At reduced detail discard their small straps, but keep every group
     // on the smaller mounts and scanner to retain the trunnions and lattice.
     const group=bearing?.getX(idx[i])
-    const keep=((carrier||orlan)&&group>0)||(kynda&&group>=5)||
+    const keep=((carrier||orlan||nuclear)&&group>0)||(kynda&&group>=5)||
       (marks.length&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))||
       (seats&&seats.some(box=>box.intersectsBox(pieces.get(root(idx[i])))))

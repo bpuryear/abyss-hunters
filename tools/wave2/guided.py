@@ -5,6 +5,11 @@ from frigate_pair import bake_recesses
 from cvn68_mounts import _phalanx
 
 
+# The US block 3 has two square bowls and a short central bar.
+_numerals={**_glyphs,'3': [[(0,9),(1,10),(4,10),(5,9),(5,6),(4,5),(2.5,5)],
+                            [(4,5),(5,4),(5,1),(4,0),(1,0),(0,1)]]}
+
+
 def paint(rows, number, z):
     # White shadowed digits and draught scales projected on flared plating.
     l=base.L
@@ -12,11 +17,20 @@ def paint(rows, number, z):
         for c,offset,dy,dz in [(ink,.07,-.136,-.14),('e2e3d9',.10,0,0)]:
             for i,digit in enumerate(number):
                 def project(p):
-                    y=l*.798+s*(dy+((i-.5)*8.7+p.x-(0 if digit=='1' else 2.5))*.227)
+                    y=l*.798+s*(dy+((i-(len(number)-1)*.5)*8.7+p.x-(0 if digit=='1' else 2.5))*.227)
                     h=z-.5+dz+(p.y-5)*.262
                     return (s*(_beam(rows,y,h)+offset),y,h)
-                for path in _glyphs[digit]:
+                for path in _numerals[digit]:
                     _stroke(path,1.00,project,c)
+        if number in ('9','36','38'):
+            # Smaller white quarter numbers visible below the flight deck nets.
+            for i,digit in enumerate(number):
+                def quarter(p):
+                    y=-l*.924+s*((i-(len(number)-1)*.5)*9+p.x-2.5)*.073
+                    h=z-1.77+(p.y-5)*.081
+                    return (s*(_beam(rows,y,h)+.057),y,h)
+                for path in _numerals[digit]:
+                    _stroke(path,1,quarter,'e2e3d9')
         for u in (-.828,-.16,.761):
             for tick in range(9):
                 h=.43+tick*.305
