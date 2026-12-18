@@ -1,6 +1,6 @@
 import {recentPatchNotice} from './review.js'
 import {localKeldaReport} from './contact-watch.js'
-import {preparedSummary} from './launch-panel.js'
+import {preparedSummary,withdrawalReport} from './launch-panel.js'
 import {crewAssignment} from './integrity.js'
 import {evadeSeconds} from './incoming-watch.js'
 import {crewCalls} from './crew-call.js'
@@ -201,7 +201,7 @@ export function warHint({career,replay,reports}){
   }
   const holdExplained=escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'||
     flight&&b.flight.phase==='hunt'&&b.flight.withdrawn
-  const status=b.plan.seconds&&incompleteAssignment(b)?' incomplete':''
+  const status=b.plan.seconds&&incompleteAssignment(b)&&(!withdrawn||b.pending)?' incomplete':''
   // The booked lane can differ from the circle earning return credit.
   const progress=returnProgress(s)
   const notice=recentPatchNotice(s,replay.review??[])
@@ -213,7 +213,7 @@ export function warHint({career,replay,reports}){
   }
   return [
     boat+warOrders[b.career.mission].title+status+' · '+campaignStamp(s),
-    ...threats,preparedSummary(s),
+    ...threats,preparedSummary(s),...withdrawalReport(s),
     ...summary,patrolRemaining(s),
     withdrawn&&!holdExplained&&'Hold fire until port',
     progress&&progress+' to end patrol via '+s.goal.name,jobs.join(b.pending?'\n':' · '),

@@ -2173,3 +2173,25 @@ OUT=results/hunt-helm-watch node tools/watch-decision.mjs --hunt
 OUT=results/hunt-helm-escort node tools/escort-choice.mjs --warning
 node --test --test-concurrency=2 flight-*.test.js escort-*.test.js launch-panel.test.js crew-*.test.js live-brief.test.js incoming-*.test.js contact-watch.test.js
 ```
+
+## Did the last torpedo complete the order?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#352](https://github.com/bpuryear/abyss-hunters/issues/352) · Reid, seed 7. At 02:53 the two Intercept Kelda saves had identical Continue text in 72dcaac8. [Battle orders](evidence/withdrawal-credit/control.jpg) reported the hit while the impact camera was available, leaving the captain to infer its effect on Hunt Petrel. Continue and Battle orders now use the crew’s dated reports. The chart keeps the return and fire restriction visible. Changing the selected contact cannot change credit.
+
+| Break off at 02:24 during drive patch | Result at 02:53 | East return at 21:40 | Next Hunt Petrel |
+| --- | --- | --- | --- |
+| Cancel loaded round | [Kelda damaged at 01:12](evidence/withdrawal-credit/1440-raider-ready-hint.jpg) | Intercept incomplete, 0 t | 5 torpedoes, Kelda under repair |
+| Second torpedo in water | [Assigned sinking](evidence/withdrawal-credit/1440-raider-out-hint.jpg) | Intercept complete, 8,400 t | 4 torpedoes, Kelda absent |
+| Same launches under Hunt Petrel | [Secondary sinking](evidence/withdrawal-credit/1440-wolf-out-brief.jpg) | [Hunt incomplete, 8,400 t](evidence/withdrawal-credit/1440-wolf-out-port.jpg) | 4 torpedoes, Kelda absent |
+
+[Control](evidence/withdrawal-credit/old.json) and [revision](evidence/withdrawal-credit/new.json) each ran all three cases in muted offline Chromium at 1440×900/120% by keyboard and 1920×1080/150% by pointer. All 24 paired journal hashes matched across impact, final hold, docking and departure. The browser inspected Continue and Battle orders, then loaded the same route at 21:39, resumed, reviewed Faslane and sailed. The simulation drove the intervening passage on manual heading 019°, stopping at 21:29. The saved [before](evidence/withdrawal-credit/wolf-out-before.json), [withdrawn](evidence/withdrawal-credit/wolf-out-after.json), [impact](evidence/withdrawal-credit/wolf-out-end.json) and [return](evidence/withdrawal-credit/wolf-out-returning.json) journals include the inputs. All three retained Heavy and VLS, with three hours of service.
+
+Two Astra 6.3 readers inferred credit from intermediate stills but questioned the award and prominence of the unfinished assignment. After adding tonnage and promoting “Order incomplete”, a fresh reader identified 8,400 t, the secondary sinking, unfinished Hunt Petrel, helicopter, hold fire and East exit. They could not tell how to resume from the still. Roadmap to assess under #102. No human comprehension, continuous browser passage, time acceleration, speech or M2 performance claim.
+
+Build both revisions with `npm run build && npm run offline`. Run from this checkout with the control HTML built separately. The focused suite passed 225 tests.
+
+```sh
+BUILD=/path/to/72dcaac8/dist/Abyss.html OUT=results/credit-old node tools/hunt-helm.mjs --credit --prior-credit
+OUT=results/credit-final node tools/hunt-helm.mjs --credit
+node --test --test-concurrency=2 war-*.test.js flight-*.test.js escort-*.test.js launch-panel.test.js live-brief.test.js off-assignment.test.js crew-*.test.js
+```

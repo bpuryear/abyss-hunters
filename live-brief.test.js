@@ -440,3 +440,47 @@ test('Continue never invites a duplicate or a stale report during flight',()=>{
   assert.doesNotMatch(titlePreview(s),/Kelda sighting/)
   assert.match(titlePreview(sent),/Kelda sighting · Fleet accepted/)
 })
+
+for(const mission of ['raider','wolf','sweep']){
+  test('Break off keeps a late sinking distinct from assignment credit · '+mission,()=>{
+    const s=startCareerPatrol(mission)
+    function until(t){while(s.time<t){step(s);respond(s)}}
+    order(s,'survey','Sonar')
+    until(12)
+    s.battle.selected='C05'
+    for(const t of [12,52]){
+      until(t)
+      assert.ok(order(s,'prepare','single'))
+      until(t+4)
+      assert.ok(order(s,'fire'))
+    }
+    until(88)
+    assert.ok(order(s,'breakOff'))
+    until(91)
+    for(const read of [titlePreview,briefing])assert.doesNotMatch(read(s),/Confirmed sunk|Return to complete|Secondary target only/)
+    for(const t of [92,115]){
+      until(t)
+      s.battle.selected='P8'
+      for(const read of [titlePreview,briefing]){
+        const text=read(watchView(s))
+        assert.equal(text,read(s))
+        assert.equal(text.split('Confirmed sunk · 01:32').length,2)
+        assert.match(text,/Sable · 8,400 t confirmed/)
+        if(mission==='wolf')assert.match(text,/Secondary target only.*Hunt Petrel incomplete/s)
+        else if(mission==='raider')assert.match(text,/Return to complete Intercept Kelda/)
+        else assert.doesNotMatch(text,/incomplete|Return to complete|Secondary target only/)
+      }
+    }
+  })
+}
+
+test('A damaged survivor earns no tonnage, even after its track expires',()=>{
+  const s=savedBattle('watch-hunt/before')
+  assert.ok(order(s,'breakOff'))
+  while(s.time<220){step(s);respond(s)}
+  for(const read of [titlePreview,briefing]){
+    const text=read(watchView(s))
+    assert.match(text,/Kelda · Damaged .*No tonnage for damage.*Intercept Kelda incomplete/s)
+    assert.doesNotMatch(text,/Confirmed sunk|Return to complete/)
+  }
+})

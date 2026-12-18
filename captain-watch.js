@@ -33,7 +33,7 @@ export function weaponBrief(s){
   if(holdingFire(b)){
     const warning=b.flight?.phase==='hunt'?' Helicopter still hunting.':
       b.response?.withdrawn&&!b.response.outcome?' Depth charges still incoming.':''
-    return ['Attack abandoned · Hold fire until port.'+warning]
+    return [(b.secured?'':'Attack abandoned · ')+'Hold fire until port.'+warning]
   }
   const remaining=remainingPatrolTargets(s)
   if(!remaining.length)return [patrolTargets(b.career).length?
@@ -154,13 +154,15 @@ export function careerTask(s,closureTime=clock,returnCue){
     // Launch warnings and confirmed losses remain public after the live report expires.
     const danger=counterstrikeTask(s)
     const home=returnCue??s.goal.name+' · Circle hold '+s.goal.hold+' s'
+    const losses=c.engagements.filter(e=>e.sunkAt>0&&e.sunkAt<=s.time)
+    const assigned=losses.some(e=>warTarget(c.mission,e.id))
     if(holdingFire(b)){
       const other=c.engagements.find(e=>e.id!=='C05'&&e.enemyAt>s.time)
-      return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
+      const task=(assigned?'Target sunk':losses.length?'Order incomplete':'Return')+' · Hold fire'
+      return {task,routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
     }
     if(danger)return danger
-    const losses=c.engagements.filter(e=>e.sunkAt>0&&e.sunkAt<=s.time)
-    if(c.mission!=='sweep'&&!losses.some(e=>warTarget(c.mission,e.id)))
+    if(c.mission!=='sweep'&&!assigned)
       return {task:'Sink '+b.rival,routeOnly:true,deadline:home}
     const sunk=losses.map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}

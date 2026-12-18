@@ -4,9 +4,10 @@ import {crewCalls} from './crew-call.js'
 import {evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus,recordedOutcome} from './contact-status.js'
+import {confirmedSunk} from './report-events.js'
 import {weaponTrack} from './weapon-track.js'
 import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
-import {targets,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
+import {targets,warOrders,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -154,6 +155,27 @@ function lastImpact(s){
   return weapon+' · '+targets[shot.targetId].name+' · '+outcome+damage+camera
 }
 
+// The patrol can still be incomplete after a confirmed secondary sinking.
+// Keep the order separate from any selected contact and from the port award.
+export function withdrawalReport(s,shownImpact=null){
+  const b=s.battle
+  if(!holdingFire(b)||b.pending)return []
+  const order=warOrders[b.career.mission]
+  const lines=[]
+  for(const id of Object.keys(targets)){
+    const outcome=recordedOutcome(s,id,s.time)
+    if(!outcome)continue
+    const result=id===shownImpact?'':targets[id].name+' · '+outcome
+    const credit=!confirmedSunk(s,id)?'No tonnage for damage':
+      'Sable · '+targets[id].tonnes.toLocaleString('en-GB')+' t confirmed'+
+      (order.id&&id!==order.id?' · Secondary target only':'')
+    if(result||credit)lines.push([result,credit].filter(Boolean).join(' · '))
+  }
+  if(order.id)lines.push(confirmedSunk(s,order.id)?
+    'Return to complete '+order.title+'.':order.title+' incomplete.')
+  return lines
+}
+
 // Use the crew's published warning and the order's own report, even when
 // the captain has another contact selected. Evade never fires a loaded tube.
 export function battleAdvice(s,scoping=false,scopeKey='F'){
@@ -204,6 +226,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
     const escortHold=escort&&call===escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'
     const flightHold=flight&&call===flight&&b.flight.phase==='hunt'
     if(!escortHold&&!flightHold)lines.push(...weaponBrief(s))
+    lines.push(...withdrawalReport(s,impact?b.weapon.targetId:null))
     return {alert,lines}
   }
   const horizon=!offer&&incoming?.[2]?evadeSeconds:launchHold(s)
