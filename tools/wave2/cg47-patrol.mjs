@@ -13,6 +13,7 @@
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
 // HULL_PAINT=1 MODEL=kirov captures a tight bow quarter and a low broadside.
+// CRUISER_LIGHT=1 MODEL=virginia, california or longbeach saves matched 00:03 PNGs.
 // GALLERY=pair or LIVE_GALLERY=pair checks the starboard pair on Kynda, Kresta I or Kirov.
 // GALLERY=after or LIVE_GALLERY=after checks the port aft pair on Kirov.
 // GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
@@ -27,7 +28,7 @@
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {mkdir,readFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 
@@ -44,6 +45,8 @@ const signal=['tribal','river','z36','flower'].includes(model)
 const wartime=!!support||carrier||boat||signal
 const tender=['emory','yellowstone'].includes(model)
 const nuclear=['longbeach','california','virginia'].includes(model)
+const cruiserLight=process.env.CRUISER_LIGHT==='1'
+if(cruiserLight)assert.ok(nuclear)
 const longEscort=nuclear||model==='kirov'||kiev||jets||model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
 const royal=wartime&&!german&&!pacific&&!carrier&&!support||['bristol','type21','leander'].includes(model)
 const soviet=['grisha','petya','kashin','kresta1','kresta2','kiev','kirov','kynda'].includes(model)
@@ -209,7 +212,7 @@ async function patrol(){
   // Find the closest mount independently of the preset's choice of station.
   const stations=bofors||rails?asset.batteries.map(({base,joint,range})=>({base,joint,range})):null
   const wash=process.env.WASH
-  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,rails,live,wash})=>{
+  await p.addInitScript(({ranges,model,landmarks,twinRange,stations,rails,live,wash,cruiserLight})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -242,6 +245,13 @@ async function patrol(){
         if(m.name==='Signal lens')window.lenses.ids.add(m.id)
         const ship=m.parent
         if(ship?.userData.naval!==model)return result
+        // Reuse one camera and scene between animation ticks. Even a paused
+        // orbit settles by fractions of a pixel between ordinary captures.
+        if(cruiserLight)window.previewPaint=loss=>{
+          ship.userData.setDamage(loss)
+          r.render(scene,camera)
+          return r.domElement.toDataURL().split(',')[1]
+        }
         // There can be a second Type 1936A on screen. Follow keeps the
         // selected crossing closest. Never mix one hull with another's flag.
         const distance=camera.position.distanceTo(ship.position)
@@ -306,7 +316,7 @@ async function patrol(){
         return result
       }
     })
-  },{ranges,model,landmarks,twinRange,stations,rails,live,wash})
+  },{ranges,model,landmarks,twinRange,stations,rails,live,wash,cruiserLight})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -360,7 +370,12 @@ async function patrol(){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='rommel'?'Bundesmarine ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(!galleryOnly&&(name===phalanx||easternPose(name)||['moving','beam','quarter','detail','bridge',galleryView,'sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
+    if(cruiserLight){
+      if(['moving','beam','port','quarter','high','detail','distant'].includes(name)){
+        assert.match(await p.textContent('#clock'),/^00:03( |$)/)
+        await p.screenshot({timeout:120000,path:out+'/'+name+'.png'})
+      }
+    }else if(!galleryOnly&&(name===phalanx||easternPose(name)||['moving','beam','quarter','detail','bridge',galleryView,'sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name)))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -739,6 +754,33 @@ async function patrol(){
     const view=await frame(angle)
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+    if(cruiserLight&&angle==='beam'){
+      const panels=[]
+      for(const [i,loss] of [0,1,2,0].entries()){
+        const png=Buffer.from(await p.evaluate(n=>window.previewPaint(n),loss),'base64')
+        await writeFile(out+'/'+['clean','loss1','loss2','restored'][i]+'.png',png)
+        panels.push(png)
+      }
+      assert.ok(panels[0].equals(panels[3]),'clean paint restored')
+      assert.equal(new Set(panels.map(p=>createHash('sha256').update(p).digest('hex'))).size,3)
+      // Rotate by pi at .006 radians per pixel, keeping the same beam zoom.
+      await p.mouse.move(295,350)
+      await p.mouse.down()
+      await p.mouse.move(819,350)
+      await p.mouse.up()
+      assert.equal(await p.inputValue('#orbit'),'free')
+      const port=await frame('port')
+      assert.ok(view.eye[0]>0&&port.eye[0]<0)
+      assert.deepEqual(port.parts,moving.parts)
+    }
+    if(cruiserLight&&angle==='quarter'){
+      await p.selectOption('#orbit','overhead')
+      await tick()
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-520})
+      const high=await frame('high')
+      assert.ok(high.eye[1]>.8*high.distance)
+      assert.deepEqual(high.parts,moving.parts)
+    }
   }
   if(bofors){
     boforsView=await checkBofors('bofors')

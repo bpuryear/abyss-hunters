@@ -130,8 +130,8 @@ const paint=`
   // leaving boot topping, antifouling, white markings and canvas alone.
   vec3 enamel=diffuseColor.rgb;
   float spread=max(enamel.r,max(enamel.g,enamel.b))-min(enamel.r,min(enamel.g,enamel.b));
-  float steelMask=upright*smoothstep(.055,.145,enamel.g)*
-    (1.-smoothstep(.44,.61,enamel.g))*(1.-smoothstep(.38,.62,spread/max(.05,enamel.g)));
+  float neutralPaint=smoothstep(.055,.145,enamel.g)*(1.-smoothstep(.38,.62,spread/max(.05,enamel.g)));
+  float steelMask=upright*neutralPaint*(1.-smoothstep(.44,.61,enamel.g));
   // Broad sun bleaching and a few locally renewed sections. Keep the
   // repaint inside each course and soften its edges at patrol distance.
   float bleach=yardNoise(metal*vec2(.071,.23));
@@ -151,7 +151,10 @@ const paint=`
   // Red stores top height in eighths of a metre, green local sky
   // obstruction. Below a roof, shade the deck but avoid casting a high
   // mast all the way down the ship. Keep the moving mounts out of the bake.
-  float receiver=smoothstep(.74,.96,yardNormal.y)*nearPlates*smoothstep(.1,2.,yardPos.y);
+  // A platform shadow spans metres. Let it outlast the narrow plate
+  // seams, fading before individual quarter-metre samples can sparkle.
+  float deckRange=1.-smoothstep(.38,1.65,pixel);
+  float receiver=smoothstep(.74,.96,yardNormal.y)*deckRange*smoothstep(.1,2.,yardPos.y);
   if(receiver>0.){
     vec2 cover=texture2D(deckTop,yardPos.xz/vec2(32.,256.)+.5).rg;
     float delta=cover.r*31.875-yardPos.y;

@@ -209,7 +209,8 @@ export function navalModel(unit){
   // These hulls end with the mount groups and their pedestals.
   // On Groznyy and Kiev the moving scanner follows the last battery. It uses
   // the same finish so paint stays attached as the aerial turns.
-  const enamel=phalanxGallery(unit.model)||!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
+  // Any ship using the baked deck map must exclude its moving fittings.
+  const enamel=!!covers[unit.model]||unit.model==='kidd'||!!mk42Mount(unit)||Object.hasOwn(sovietViews,unit.model)
   if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
@@ -254,6 +255,13 @@ export function skySheen(root){
       #ifdef ABYSS_ATLANTIC
         // A thin wet line along rounded shoulders. Suppress flat plane flashes.
         glint*=.18+1.18*smoothstep(.08,.56,abs(yardNormal.x));
+      #endif
+      #ifdef ABYSS_STEEL
+        // Share the hull's sky fill with pale markings and moving enamel
+        // without applying hull-space weathering to those surfaces.
+        float fillExcess=max(0.,min(outgoingLight.g,outgoingLight.b)-outgoingLight.r);
+        float wall=upright*neutralPaint*(1.-charred);
+        outgoingLight+=wall*fillExcess*vec3(.58,-.07,-.16);
       #endif
       #ifdef ABYSS_ESCORT_PAINT
         // Compress only the excess cyan from sky and rim light. Leave the

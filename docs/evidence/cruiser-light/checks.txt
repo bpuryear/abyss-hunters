@@ -1,0 +1,115 @@
+Cruiser lighting, art 46161649 against bb2705e1
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Parent and revised offline SHA256
+43b91d1824924082782012f6945bca54bc7a49a071e628bb21e804338179abcd  dist/Abyss.html
+e8c8c8653d6d58b9b24ae947d0326cb9bab2ab2f63752fc6bd97054b1ca9b7ec  dist/Abyss.html
+Focused
+ℹ tests 504
+ℹ pass 504
+ℹ fail 0
+ℹ skipped 0
+Full npm test
+✖ Moss · without launching, the clear East estimate matches the completed hold (184.694291ms)
+ℹ tests 2283
+ℹ pass 2282
+ℹ fail 1
+ℹ skipped 0
+Build and patched preview build
+✓ built in 14.00s
+✓ built in 17.93s
+Combined fleet with skySheen blocks retained and deck covers regenerated identically
+Fleet review df838e197a2a5328c6001c7998f1ebf92334e8fe
+ℹ tests 488
+ℹ pass 488
+ℹ fail 0
+ℹ skipped 0
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
+Viewer, lossless 1440 x 592 center strip
+Underway · 1440 × 592 · 49,209 pixels changed by ≥2 levels in any RGB channel
+Starboard · 1440 × 592 · 79,362 pixels changed by ≥2 levels in any RGB channel
+Port · 1440 × 592 · 4,320 pixels changed by ≥2 levels in any RGB channel
+Quarter · 1440 × 592 · 75,522 pixels changed by ≥2 levels in any RGB channel
+Above · 1440 × 592 · 24,594 pixels changed by ≥2 levels in any RGB channel
+Deck · 1440 × 592 · 155,656 pixels changed by ≥2 levels in any RGB channel
+Economy · 1440 × 592 · 54,849 pixels changed by ≥2 levels in any RGB channel
+passed offline, seven views, endpoints, drag and keyboard
+USS California Underway · 1440 × 592 · 46,267 pixels changed by ≥2 levels in any RGB channel
+USS California Deck · 1440 × 592 · 546,643 pixels changed by ≥2 levels in any RGB channel
+USS Long Beach Underway · 1440 × 592 · 49,544 pixels changed by ≥2 levels in any RGB channel
+USS Long Beach Deck · 1440 × 592 · 229,234 pixels changed by ≥2 levels in any RGB channel
+USS Virginia Underway · 1440 × 592 · 49,209 pixels changed by ≥2 levels in any RGB channel
+USS Virginia Deck · 1440 × 592 · 155,656 pixels changed by ≥2 levels in any RGB channel
+all three ships selected and decoded
+Patrol logs matched including camera, rig checksums, journal, detail and depth draws
+
+virginia
+moving 00:03 52962 triangles
+moving depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 52962 triangles
+beam depth draws 0 hull casts false receives false
+port 00:03 / 05:30 52962 triangles
+port depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 52962 triangles
+quarter depth draws 0 hull casts false receives false
+high 00:03 / 05:30 52962 triangles
+high depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 52962 triangles
+detail depth draws 1 hull casts true receives true
+journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+distant 00:03 32138 triangles
+distant depth draws 0 hull casts false receives false
+Frozen WebGL canvas PNG SHA256
+ca96f9052d701428476c0b2623714b637fd03a7bb4ec254a2d5dfe54aca8b3f2  clean.png
+9167269ffbe616a62a6606245e8c9afc0082639ecf6573d95c6d2f33e3bc7c28  loss1.png
+cec5206952332544f07169b9b8557b91cdad4826a4d7d47a188dcfb32fa03f56  loss2.png
+ca96f9052d701428476c0b2623714b637fd03a7bb4ec254a2d5dfe54aca8b3f2  restored.png
+
+california
+moving 00:03 51998 triangles
+moving depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 51998 triangles
+beam depth draws 0 hull casts false receives false
+port 00:03 / 05:30 51998 triangles
+port depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 51998 triangles
+quarter depth draws 0 hull casts false receives false
+high 00:03 / 05:30 51998 triangles
+high depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 51998 triangles
+detail depth draws 1 hull casts true receives true
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+distant 00:03 34284 triangles
+distant depth draws 0 hull casts false receives false
+Frozen WebGL canvas PNG SHA256
+b013770d87f1e9e3c0417ca23f6422ebf6c25df4ef505ede9da01dfa3d0c026e  clean.png
+3faf0820cd912c5ad9944325c293b446ad2508f76377bae1ed2cc7abfb1562d0  loss1.png
+acaf1e3ac8d111b46df68c45786140e2bac4071dc5dbf6ae473dca67ee10428e  loss2.png
+b013770d87f1e9e3c0417ca23f6422ebf6c25df4ef505ede9da01dfa3d0c026e  restored.png
+
+longbeach
+moving 00:03 70272 triangles
+moving depth draws 0 hull casts false receives false
+beam 00:03 / 05:30 70272 triangles
+beam depth draws 0 hull casts false receives false
+port 00:03 / 05:30 70272 triangles
+port depth draws 0 hull casts false receives false
+quarter 00:03 / 05:30 70272 triangles
+quarter depth draws 0 hull casts false receives false
+high 00:03 / 05:30 70272 triangles
+high depth draws 0 hull casts false receives false
+detail 00:03 / 05:30 70272 triangles
+detail depth draws 1 hull casts true receives true
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+distant 00:03 38206 triangles
+distant depth draws 0 hull casts false receives false
+Frozen WebGL canvas PNG SHA256
+8b0b5ac594af033b7ac712a394cb9946771f078bf203ffe6deb2871ea3140323  clean.png
+5b1d4ef7f81c131139689e164d62a593645b9e45c11d1daf94592c01bc9e1a9f  loss1.png
+9da8fdf3794a7961ebcbf68b4d75b8d505ce4c385aff7c342fabe3bb4fa632d4  loss2.png
+8b0b5ac594af033b7ac712a394cb9946771f078bf203ffe6deb2871ea3140323  restored.png

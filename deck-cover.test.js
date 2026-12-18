@@ -25,8 +25,12 @@ test('nuclear cruisers keep ship-specific deck elevations through weathering and
     const {root,material,shader}=transitHull(model)
     assert.equal(material.defines.ABYSS_STEEL,1)
     assert.equal(material.defines.ABYSS_ATLANTIC,1)
-    assert.match(shader.fragmentShader,/texture2D\s*\(\s*deckTop\s*,/)
     assert.match(shader.fragmentShader,/wetSky/)
+    assert.equal(material.defines.ABYSS_ENAMEL,1)
+    assert.equal(shader.uniforms.mountStart.value,assets[model].batteries[0].range[0])
+    assert.equal(shader.fragmentShader.match(/texture2D\s*\(\s*deckTop\s*,/g).length,1)
+    assert.match(shader.fragmentShader,/float receiver=.*deckRange/)
+    assert.match(shader.fragmentShader,/upright\*neutralPaint\*\(1\.-charred\)/)
     root.userData.setDamage(2)
     assert.equal(shader.uniforms.yardLoss.value,2)
 
@@ -178,7 +182,7 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
 })
 
 test('Moving gun fittings keep their paint boundary across both index ranges',()=>{
-  const enamel=['california','virginia','kidd','rommel','adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
+  const enamel=[...covered,'kidd','rommel','adams','knox','kynda','kashin','kresta1','petya','kresta2','kiev']
   for(const model of ['essex','casablanca','cimarron','lst',...enamel]){
     const {root,shader,material}=transitHull(model)
     const {batteries,vertices,distant}=assets[model]
@@ -209,7 +213,7 @@ test('Moving gun fittings keep their paint boundary across both index ranges',()
     assert.equal(shader.uniforms.yardLoss.value,2)
     assert.match(shader.fragmentShader,/wetSky/)
   }
-  for(const model of ['gato','tribal','nimitz','longbeach']){
+  for(const model of ['gato','tribal','nimitz','ticonderoga']){
     const {material,shader}=transitHull(model)
     assert.equal(material.defines.ABYSS_PACIFIC,undefined)
     assert.equal(shader.uniforms.mountStart,undefined)
