@@ -102,18 +102,19 @@ test('Same flight clock under manual helm and repeated Watch inspection',()=>{
   observed.reload()
 })
 
-for(const [mode,cue] of [['manual','You steer home.'],['direct','Auto helm stays on.'],['waypoint','Auto keeps W1.']]){
+for(const [mode,cue] of [['manual','You steer home.'],['direct','Auto to East exit.'],['waypoint','Auto keeps W1.'],['brake','Auto brakes at W1.']]){
   test('Break off preserves the displayed '+mode+' helm through reload',()=>{
     const {s,b,issue,until,reload,attack}=patrol()
     attack()
     until(173)
-    if(mode!=='manual')issue('waypoint',mode==='direct'?null:[1400,-500])
+    if(mode!=='manual')issue('waypoint',mode==='direct'?null:mode==='brake'?[1400,-500,'stop']:[1400,-500])
     const helm=()=>[s.goal.name,s.targetHeading,s.targetSpeed,s.targetDepth,b.guided,b.waypoint]
     const before=structuredClone(helm())
     assert.ok(flightCall(s)[1].includes(cue))
     issue('breakOff')
     assert.deepEqual(helm(),before)
-    reload()
+    const restored=reload().state
+    assert.ok(flightCall(restored)[1].includes(mode==='manual'?'Steer to East exit.':cue))
   })
 }
 
@@ -274,4 +275,22 @@ test('Full Watch keeps both 02:16 notices in order when the rolling log fills',(
   for(let i=0;i<40;i++)addReport(s,'More traffic')
   assert.deepEqual(review().lines.filter(line=>/Helicopter|Emergency crew clear|Sonar · /i.test(line)),events)
   assert.ok(!watchEntries(s,143,[]).lines.includes(hunt[1]))
+})
+
+for(const kind of ['single','heavy','vls'])test('Hunt distinguishes preparing and loaded '+kind+' before withdrawal',()=>{
+  const {s,b,attack,issue,until,reload}=patrol()
+  attack()
+  until(144)
+  issue('prepare',kind)
+  const stock=()=>[b.ammo,b.vlsSpent,b.career.heavySpent]
+  const before=stock()
+  until(b.prepared.readyAt-1)
+  assert.match(flightCall(s)[1],/Cancels preparation. Round kept/)
+  until(b.prepared.readyAt)
+  assert.match(flightCall(s)[1],/Cancels loaded order. Round kept/)
+  issue('breakOff')
+  assert.deepEqual(stock(),before)
+  assert.equal(b.prepared,undefined)
+  assert.ok(!order(s,'fire'))
+  assert.doesNotMatch(flightCall(reload().state)[1],/Cancels/)
 })

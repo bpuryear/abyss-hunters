@@ -611,3 +611,43 @@ for(const kind of ['single','heavy','vls'])test(kind+' follow-up agrees with the
   until(b.pending)
   assert.equal(kelda.loss,2)
 })
+
+test('Withdrawal preserves the selected ship’s reported damage and a later sinking',()=>{
+  const {s,b,issue,until}=preparedPatrol('single')
+  until(36)
+  issue('fire')
+  until(133)
+  issue('survey','Sonar')
+  issue('prepare','single')
+  until(137)
+  issue('fire')
+  until(143)
+  issue('patch')
+  respond(s)
+  until(144)
+  issue('breakOff')
+  until(172)
+  assert.match(panel(s).tubeNote.textContent,/in water/)
+  until(173)
+  const note=()=>panel(s).tubeNote.textContent
+  assert.equal(note(),'Confirmed sunk · 02:53 · Hold fire until port')
+  assert.equal(b.patch.finished,173)
+  for(const id of ['P8','C06',null]){
+    b.selected=id
+    assert.equal(note(),'Attack abandoned · Hold fire until port')
+  }
+  b.selected='C05'
+  delete b.seen164.C05
+  assert.equal(note(),'Attack abandoned · Hold fire until port')
+})
+
+test('Withdrawal shows damage only after a public hit and keeps launch disabled',()=>{
+  const {s,issue,until}=preparedPatrol('single')
+  until(16)
+  issue('fire')
+  until(52)
+  issue('breakOff')
+  const ui=panel(s)
+  assert.equal(ui.tubeNote.textContent,'Damaged · 00:52 · Hold fire until port')
+  assert.ok(ui.fire.disabled)
+})

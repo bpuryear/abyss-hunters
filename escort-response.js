@@ -31,6 +31,12 @@ function resolve(r,time,outcome){
   r.at=time
 }
 
+export function cancelledRound(s){
+  const prep=s.battle.prepared
+  if(!prep)return ''
+  return s.time<prep.readyAt?' Cancels preparation. Round kept.':' Cancels loaded order. Round kept.'
+}
+
 export function holdingFire(b){
   return !!(b.response?.withdrawn||b.flight?.withdrawn)
 }
@@ -104,6 +110,6 @@ export function escortCall(s){
   const left=r.due-s.time
   if(r.withdrawn)return ['Breaking off · '+left+'s to burst','Depth charges in the water. Hold fire until port.']
   const effect=left>committedWindow?'Break off stops the escort attack.':'Charges in the water. Break off prevents damage.'
-  const cost=s.battle.pending?' Weapons in flight continue.':s.battle.prepared?' Cancels preparation. Round kept.':''
+  const cost=s.battle.pending?' Weapons in flight continue.':cancelledRound(s)
   return ['Depth charges · '+left+'s',effect+' Helm unchanged.'+cost,true]
 }

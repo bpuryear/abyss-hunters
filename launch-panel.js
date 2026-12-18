@@ -385,7 +385,11 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')
     if(canLaunch&&paused)note+=' · Launch keeps time paused'
   }
-  else if(holdingFire(b))note='Attack abandoned · Hold fire until port'
+  else if(holdingFire(b)){
+    // Withdrawal blocks another launch. A shot already away can still hit.
+    const outcome=target&&b.seen164?.[v.id]===true&&recordedOutcome(s,v.id,s.time)
+    note=(outcome||'Attack abandoned')+' · Hold fire until port'
+  }
   else if(noTargets)note='No eligible targets · No weapon prepared.'
   else if(noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
   else if(inventory)note=magazineAdvice(s,choice,scoping)

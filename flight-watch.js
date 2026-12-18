@@ -1,3 +1,5 @@
+import {cancelledRound} from './escort-response.js'
+
 // The off-screen assignment uses the same whole seconds as the convoy.
 // The crew learns its purpose only from a later Fleet dispatch.
 export function assignFlight(group,seed){
@@ -42,10 +44,11 @@ export function flightCall(s){
   const f=s.battle.flight
   if(!f||f.phase==='scheduled')return
   if(f.phase==='hunt'){
-    if(f.withdrawn)return ['Sable · Breaking off','Helicopter still hunting. Hold fire until port. '+(s.battle.guided?'Helm unchanged.':'Steer to '+s.goal.name+'.')]
     const b=s.battle
-    const cost=b.pending?' Launched weapons continue.':b.prepared?' Break off cancels preparation.':''
-    const helm=b.guided?(b.waypoint?'Auto keeps W1.':'Auto helm stays on.'):'You steer home.'
+    const auto=b.waypoint?.stop?'Auto brakes at W1.':b.waypoint?'Auto keeps W1.':'Auto to '+s.goal.name+'.'
+    if(f.withdrawn)return ['Sable · Breaking off','Helicopter still hunting. Hold fire until port. '+(b.guided?auto:'Steer to '+s.goal.name+'.')]
+    const cost=b.pending?' Launched weapons continue.':cancelledRound(s)
+    const helm=b.guided?auto:'You steer home.'
     return ['Fleet · Helicopter hunting submarines','Break off for port? '+helm+' Hunt continues either way.'+cost,true]
   }
   // A filtered watch has the public phase but no dated departure history.

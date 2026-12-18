@@ -2155,3 +2155,21 @@ node --test --test-concurrency=2 launch-panel.test.js *weapon*.test.js wake*.tes
 At 1440×900/120% and 1920×1080/150%, the [control](evidence/track-resume/control.json) reopened Weapons after Space on both W and pointer entry. The [revised build](evidence/track-resume/revised.json) resumed after W and returned to Sable after pointer entry. Both builds accepted X as a remapped pause key and preserved running time. All eight paired journal hashes matched after advancing one second and returning home. Each saved journal contained one launch and the expected pending weapon. Both [delayed imports](evidence/track-resume/delay.json) preserved Tab to rate. The [lens tests](evidence/track-resume/lens.json) matched the previous saves at 1440×900/120% and 1920×1080/100%. 129 focused tests passed.
 
 An independent keyboard pilot repeated the original VLS sequence and [advanced the camera](evidence/track-resume/pilot.jpg) from 00:20 to 00:21 with Space. The [1920 run](evidence/track-resume/advanced.jpg) also showed 23 seconds left. These are simulated clock checks in Chromium, with no hardware performance claim.
+
+## What survives Break off during the hunt?
+
+#397 #60 #22 #102 #6 · The crew warning, Battle orders and Continue distinguish a round in preparation from a loaded order and state that Sable keeps the round. Break off leaves an outgoing shot underway. Weapons now pairs the selected contact’s dated public outcome with the hold on new fire. Selecting Traffic or losing the track cannot transfer that outcome to a different ship.
+
+Reid, seed 7, Intercept Kelda. Fire at 00:36, damage Kelda at 01:12, take the drive hit at 02:06, start Sonar at 02:13 and patch at 02:23. At the hunt announcement at 02:24 the report is one second away. Break off, save, Continue and advance 29 seconds. In two branches a [loading or loaded round](evidence/hunt-helm/loaded.jpg) stays aboard, leaving five torpedoes and [Kelda damaged](evidence/hunt-helm/damage.jpg). In the third, a second launch at 02:17 leaves four. [Confirmation at 02:53](evidence/hunt-helm/impact.jpg) coincides with the patch finishing. The hunt continues. Sable stays on manual helm. Direct Auto, W1 and braking are journal regression cases only. Current wartime controls are manual.
+
+At 1440×900/120% by keyboard and 1920×1080/150% by pointer, six [revised runs](evidence/hunt-helm/new.json) matched all 12 post-decision journal hashes in the [control](evidence/hunt-helm/old.json) and the uninterrupted simulation. [Four Watch](evidence/hunt-helm/watch.json) and [six escort](evidence/hunt-helm/escort.json) cases and 198 focused tests passed. Two independent Astra 6.3 readers each saw one unlabeled still. The [control reader](evidence/hunt-helm/control.jpg) inferred that Sable would keep the ready round. The revised reader identified that promise explicitly. Both understood manual steering and continued pursuit. No human or speech result.
+
+Build with `npm run build && npm run offline`. Use a separate 0c24290b offline build as the control.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/hunt-helm-old node tools/hunt-helm.mjs --baseline
+OUT=results/hunt-helm-new node tools/hunt-helm.mjs
+OUT=results/hunt-helm-watch node tools/watch-decision.mjs --hunt
+OUT=results/hunt-helm-escort node tools/escort-choice.mjs --warning
+node --test --test-concurrency=2 flight-*.test.js escort-*.test.js launch-panel.test.js crew-*.test.js live-brief.test.js incoming-*.test.js contact-watch.test.js
+```
