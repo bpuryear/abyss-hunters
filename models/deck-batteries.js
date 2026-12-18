@@ -15,7 +15,12 @@ export function deckBatteries(root,geometry,mounts,scanners=[]){
   const {position,normal}=geometry.attributes
   const first=(mounts[0]??scanners[0]).range[0]*3
   const p=position.array.slice(first),n=normal.array.slice(first)
-  const clamp=x=>Math.max(-32767,Math.min(32767,Math.round(x)))
+  const pos=position.array,norm=normal.array
+  // Integer output makes signed zero irrelevant. Keep half ties toward +infinity.
+  function clamp(value){
+    const floor=Math.floor(value)
+    return Math.max(-32767,Math.min(32767,floor+(value-floor>=.5)))
+  }
   const attrs=[position,normal]
   const uploads=attrs.map(attr=>{
     attr.setUsage(DynamicDrawUsage)
@@ -43,31 +48,42 @@ export function deckBatteries(root,geometry,mounts,scanners=[]){
       const x=base[0],y=base[1],z=base[2],l=joint[0],h=joint[1],d=joint[2]
       const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch)
       const start=range[0],barrel=range[1],end=range[2]
-      // Elevate in house space first. Then turn both about the deck bearing.
-      for(let i=start*3;i<end*3;i+=3){
+      // The house and scanner only yaw. Their signed 16-bit vertical
+      // normals stay at rest. Preserve the original pivot arithmetic.
+      for(let i=start*3;i<barrel*3;i+=3){
+        const j=i-first
+        const u=p[j]-x,w=p[j+2]-z,nx=n[j],nz=n[j+2]
+        pos[i]=x+c*u+s*w
+        pos[i+1]=y+(p[j+1]-y)
+        pos[i+2]=z-s*u+c*w
+        norm[i]=clamp(c*nx+s*nz)
+        norm[i+2]=clamp(-s*nx+c*nz)
+      }
+      // Elevate the barrel in house space before applying the same yaw.
+      for(let i=barrel*3;i<end*3;i+=3){
         const j=i-first
         let u=p[j]-x,v=p[j+1]-y,w=p[j+2]-z
         let nx=n[j],ny=n[j+1],nz=n[j+2]
-        if(side&&i>=barrel*3){
-          // The four outboard mounts have their trunnions parallel to Z.
+        if(side){
+          // Outboard mounts have their trunnions parallel to Z.
           const r=u-l,q=v-h,m=nx
           u=l+a*r-b*q
           v=h+b*r+a*q
           nx=a*m-b*ny
           ny=b*m+a*ny
-        }else if(i>=barrel*3){
+        }else{
           const r=v-h,q=w-d,m=ny
           v=h+a*r-b*q
           w=d+b*r+a*q
           ny=a*m-b*nz
           nz=b*m+a*nz
         }
-        position.array[i]=x+c*u+s*w
-        position.array[i+1]=y+v
-        position.array[i+2]=z-s*u+c*w
-        normal.array[i]=clamp(c*nx+s*nz)
-        normal.array[i+1]=clamp(ny)
-        normal.array[i+2]=clamp(-s*nx+c*nz)
+        pos[i]=x+c*u+s*w
+        pos[i+1]=y+v
+        pos[i+2]=z-s*u+c*w
+        norm[i]=clamp(c*nx+s*nz)
+        norm[i+1]=clamp(ny)
+        norm[i+2]=clamp(-s*nx+c*nz)
       }
     }
     if(changed)for(let i=0;i<attrs.length;i++){
