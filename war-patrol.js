@@ -68,6 +68,17 @@ export function warReport(s){
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
 export const tourOver=reports=>reports.length===2||reports[0]?.service?.delay>=nextMorning||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2
 
-export function warInventory(b){
-  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · Heavy upgrade ${b.career.heavySpent?'spent':'available'}`
+export function heavyStore(spent,ammo){
+  if(spent)return 'Heavy upgrade spent'
+  return ammo===0?'Heavy unused · Needs 1 torpedo':'Heavy upgrade available'
+}
+
+export function warInventory(b,planning=false){
+  let heavy=heavyStore(b.career.heavySpent,b.ammo)
+  if(planning&&b.ammo&&!b.career.heavySpent){
+    heavy=patrolTargets(b.career).length?
+      'Weapons → Heavy · '+(b.career.second?'1 launch left':'1 launch across both patrols'):
+      'Heavy unused · No eligible target'
+  }
+  return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${b.vlsSpent?'VLS spent':'1 VLS'} · ${heavy}`
 }

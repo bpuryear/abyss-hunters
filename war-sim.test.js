@@ -1,4 +1,4 @@
-import {warReport,displacement} from './war-patrol.js'
+import {warReport,displacement,warInventory} from './war-patrol.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
@@ -503,4 +503,30 @@ test('Entry on the inclusive edge is distinct from an earned second and a hidden
   s.battle.sweep.lane='alternate'
   assert.doesNotMatch(preview(s),/Blocked|Tern|124/)
   assert.equal(hud().deadline,'Or return · Hold East exit circle · 0 / 210 s')
+})
+
+test('Heavy is shared across patrols and spent only at launch',()=>{
+  const {s,identify,issue,wait,reload}=patrol('raider')
+  const b=s.battle
+  assert.match(warInventory(b,true),/Weapons → Heavy · 1\slaunch\sacross\sboth\spatrols/)
+  issue('chooseRound','heavy')
+  identify('C05')
+  issue('prepare','heavy')
+  issue('prepare','cancel')
+  assert.equal(b.ammo,6)
+  assert.match(warInventory(b),/Heavy upgrade available/)
+  issue('prepare','heavy')
+  wait(24)
+  issue('fire')
+  assert.match(warInventory(b,true),/^5 torpedoes · 1 VLS · Heavy upgrade spent$/)
+  reload()
+  const next=patrol('wolf',7,['C05']).s.battle
+  assert.match(warInventory(next,true),/Weapons → Heavy · 1 launch left/)
+  next.career.service={repairs:['C04']}
+  assert.match(warInventory(next,true),/Heavy unused · No eligible target/)
+  next.ammo=0
+  for(const planning of [true,false]){
+    assert.match(warInventory(next,planning),/Heavy unused · Needs 1 torpedo/)
+    assert.match(warInventory({...b,ammo:0},planning),/Heavy upgrade spent/)
+  }
 })

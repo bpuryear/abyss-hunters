@@ -1389,3 +1389,21 @@ Run `npm run build && npm run offline`, then `OUT=results/yard-final node tools/
 An independent Astra reader interpreted the [previous orders board](evidence/reid-yard/orders.jpg) as a jump to the next morning. They were unsure whether Back could undo it. The [return report](evidence/sailing-preview/1440-pump-port.jpg) now states that Sable waits for scheduled sailing. The [orders preview](evidence/sailing-preview/1440-pump-orders.jpg) labels the future timestamp and specifies which patrol Kelda misses. A different Astra reader correctly predicted that Back returns to the report and Accept and sail begins the 24-hour patrol on 19 June at 06:00 UTC. Both readers wondered where to apply the Heavy upgrade. The second could not infer the cause of the Drive fault. These are screenshot readings, with no human or speech trial.
 
 The [late report](evidence/sailing-preview/1920-late-port.jpg) and [preview](evidence/sailing-preview/1920-late-orders.jpg) agree on 08:46:40 UTC and 21 h 13 min 20 s remaining. After building offline, run `node tools/faslane-service.mjs --drive`, `node tools/faslane-service.mjs --late` and `node tools/stand-down.mjs` with distinct OUT directories. Check [scheduled](evidence/sailing-preview/drive.json), [delayed](evidence/sailing-preview/late.json) and [optional patrol](evidence/sailing-preview/stand.json) results. The first two select Free patrol, check the untouched save, go Back, compare the report text, focus and save, then accept Hunt Petrel and reload. The optional patrol check also covers the operation report and cancelling a replacement campaign.
+
+## Where do I use Heavy?
+
+Two readers of the [old preview](evidence/sailing-preview/1440-pump-orders.jpg) looked for an upgrade to install. The [first orders](evidence/heavy-orders/first.jpg) now name Weapons → Heavy and the shared limit. On the [second departure](evidence/heavy-orders/next.jpg), Sable can have one launch left or [none](evidence/heavy-orders/spent.jpg).
+
+* At sea with no contact selected, choosing [Heavy in Weapons](evidence/heavy-orders/inventory.jpg) sets a preference. The clock is paused at 00:00. Five torpedoes remain.
+* With an eligible report selected, Heavy starts 24 seconds of preparation. Stand down keeps the round. Launch spends one torpedo and the single upgrade for the operation. Hit or miss, Faslane does not replace it.
+* When the patrol offers no eligible targets or the boat has no torpedoes, the preview explains why an unused upgrade cannot be fired. These two boundaries use constructed states in `war-sim.test.js`.
+
+Run `npm run build && npm run offline`, then use separate OUT directories for each Chromium check.
+
+| Check | Evidence |
+| --- | --- |
+| `node tools/war-patrol.mjs` | [Kelda](evidence/heavy-orders/first.json) at 1440×900/120% and 1920×1080/100%. Cancel Heavy, launch two Singles and reload. The additional Petrel run prepares and fires Heavy at 1920×1080/100%. |
+| `node tools/faslane-service.mjs --drive` | [Patch and pumps](evidence/heavy-orders/drive.json) at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Accept Hunt Petrel, reload, select Heavy from Sable’s Weapons and inspect the stores. |
+| `node tools/war-return.mjs` | [Spent upgrade](evidence/heavy-orders/spent.json) at 1440×900/120% and 1920×1080/100%. Simulation fires Heavy on the first patrol. Chromium takes over one second before docking and checks the report, second orders, task and briefing. |
+
+An independent Astra reader of the revised screens identified the station, the two-patrol limit and the uncommitted selection. They flagged a possible misreading of the neighboring VLS restriction as applying to Heavy. The first orders received a line-wrap adjustment after this reading. Human comprehension, speech and M2 performance remain open.

@@ -242,6 +242,19 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     await use('#patrolTaskNow')
     run.task=await p.innerText('#orderDetails')
     await shot('task')
+    if(!baseline&&drive){
+      assert.match(run.port,/Choose Heavy in Weapons at sea/)
+      assert.match(run.orders,/Weapons → Heavy · 1 launch left/)
+      await use('#deskClose')
+      await use('#ownWeapons')
+      await use('[data-act=prepareHeavy]')
+      run.inventory=await p.innerText('#weaponDrawer')
+      assert.match(run.inventory,/5 torpedoes · 1 VLS/)
+      assert.match(run.inventory,/Select a live contact/i)
+      assert.equal(await p.getAttribute('[data-act=prepareHeavy]','aria-pressed'),'true')
+      assert.equal(await p.innerText('#clock'),'00:00')
+      await shot('inventory')
+    }
     if(late){
       for(const text of [run.port,run.orders,run.task]){
         if(baseline)assert.match(text,/\d+\.\d{5}/)

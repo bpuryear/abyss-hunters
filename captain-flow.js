@@ -6,7 +6,7 @@ import {escortCall,holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchBlocked,patchCause,patchOffer} from './patch.js'
-import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
+import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory,heavyStore} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {patrolTraffic,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
@@ -256,7 +256,7 @@ export function captainFlow(show,launch,button,home){
       <div class="warChoices" role="group" aria-label="Assignment">${choices.map(key=>'<button data-war="'+key+'">'+warOrders[key].title+(key==='pursuit'?'<small>From your '+utc(slot.reports[0].sighting.time,true)+' report</small>':'')+'</button>').join('')}</div>
       <p id="warBrief" aria-live="polite"></p>
       <div class="warRow"><strong>Return via either exit</strong><span>${patrolBudget(preview)} available</span></div>
-      <p>${warInventory(preview.battle)}</p>
+      <p>${warInventory(preview.battle,true)}</p>
       <small id="verticalOrder"></small>
       <button class="sail" id="sailWar">Accept and sail</button>
       <button id="warBack" data-keep-board>Back</button></div>`,'',false,'captain')
@@ -334,7 +334,7 @@ export function captainFlow(show,launch,button,home){
     </section>`
     }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
-      'New orders await at Faslane. Heavy upgrade '+(last.heavySpent?'spent.':'available.')
+      'New orders await at Faslane. '+(!last.heavySpent&&last.service?.ammo?'Choose Heavy in Weapons at sea':heavyStore(last.heavySpent,last.service?.ammo))+'.'
     const homeButton=button('home','Title screen')
     const actions=standby?
       `<button class="sail" id="reportBack" data-keep-board>Back</button>
