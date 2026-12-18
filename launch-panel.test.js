@@ -455,7 +455,7 @@ test('after a confirmed Heavy hit on Kelda, VLS stays aboard without a surface t
   issue('select',null)
   const ui=panel(s)
   assert.equal(ui.prepareVls.textContent,'VLS · No surface target')
-  assert.match(ui.tubeStatus.textContent,/5 torpedoes · 1 VLS/)
+  assert.match(ui.tubeStatus.textContent,/5 torpedoes · 1 VLS round/)
   assert.ok(ui.prepareVls.disabled&&ui.prepareHeavy.disabled&&!ui.prepareSingle.disabled)
 })
 
@@ -544,4 +544,27 @@ test('the shared fire control drops an old launch cost when leaving wartime patr
   assert.match(fields.launchCost.textContent,/Heavy upgrade/)
   updateLaunch({},id=>fields[id],id=>fields[id],true,false)
   assert.equal(fields.launchCost.textContent,'')
+})
+
+test('VLS inventory counts rounds and only offers port service before the last patrol',()=>{
+  for(const second of [false,true]){
+    const s=startCareerPatrol(second?'pursuit':'raider',second)
+    assert.ok(order(s,'chooseRound','vls'))
+    const ui=panel(s)
+    assert.equal(ui.tubeStatus.textContent,'6 torpedoes · 1 VLS round')
+    const policy=second?/Final patrol · No reload/:/Port reload · 2 h/
+    assert.match(ui.launchCost.textContent,policy)
+    assert.match(ui.prepareVls.title,policy)
+    s.battle.selected='C05'
+    if(!second){
+      order(s,'survey','Sonar')
+      for(let i=0;i<12;i++){step(s);respond(s)}
+    }
+    assert.match(panel(s).tubeNote.textContent,policy)
+    assert.ok(order(s,'prepare','vls'))
+    while(s.time<s.battle.prepared.readyAt){step(s);respond(s)}
+    assert.equal(panel(s).tubeStatus.textContent,ui.tubeStatus.textContent)
+    assert.ok(order(s,'fire'))
+    assert.equal(panel(s).tubeStatus.textContent,'6 torpedoes · 0 VLS rounds')
+  }
 })

@@ -2056,3 +2056,41 @@ node --test --test-concurrency=2 war-save.test.js sighting.test.js faslane-servi
 [Control](evidence/final-assignment/control.json) and [revision](evidence/final-assignment/board.json) matched across 20 paired cases. Both first boards and both terminal reports kept their text. All 18 departures matched assignment lists, starting track, save hash and Back geometry. No overflow at 1440×900/120% keyboard or [1920×1080/150% pointer](evidence/final-assignment/pursuit.jpg). Eight pursuit departures got the track. [Four stand-down returns](evidence/final-assignment/stand.json) and [four drive returns](evidence/final-assignment/drive.json) also passed. 78 tests passed, including guided returns from all three choices using [Reid’s journal](evidence/final-assignment/reid.json). Each rejected another pursuit after returning.
 
 An independent Astra keyboard playthrough at 1440×900/120% used Escape after selecting Kelda. Review next orders regained focus. Reopening selected Petrel. The player predicted no Fleet track, sailed and found Sink Petrel with no Kelda contact. They noted that the Petrel brief leaves the track tradeoff implicit. This check did not assess combat or scoring.
+
+## Does Sable get another VLS round?
+
+[#38](https://github.com/bpuryear/abyss-hunters/issues/38) · #397 #22 #352 #6 #102 · [First patrol](evidence/vls-stores/first.jpg) · [Final patrol before](evidence/vls-stores/before.jpg) · [Final patrol after](evidence/vls-stores/after.jpg)
+
+The earlier inventory reader was unsure whether “1 VLS” counted launchers or ammunition. Sable’s Weapons, Orders, Briefing and [Continue](evidence/vls-stores/continue.jpg) now count rounds. The first patrol price uses the same two hours as the yard. Older campaigns without yard service retain the once-per-patrol rule. The final patrol no longer promises a reload. Selection, preparation and Stand down preserve the round. Launch spends it separately from torpedoes and Heavy.
+
+Two independent Astra readers saw one final-patrol still apiece. The control reader expected a replacement at Faslane. The revised reader predicted no replacement, though they were uncertain about “Kelda only”. A third reader looking at the pursuit understood that choosing VLS left all six torpedoes untouched and that no shot was prepared. They questioned whether a hit was guaranteed. These readings concern the visible information only. Human play and native speech remain open.
+
+### Matched returns
+
+Reid, seed 7, Free patrol. Sonar at 00:00, select Kelda, submit and prepare VLS at 00:12. The launch branch fires at 00:20 and patches at 01:50. Both use Guide at 02:30 and reach Faslane at 06:15:15 UTC. The harness previews the first-patrol cost in Chromium, then uses simulator-generated checkpoints one tick before docking. It drives the report, review, sailing, reload and Weapons through the UI.
+
+| Outcome | [Keep the round](evidence/vls-stores/retained.jpg) | [Fire](evidence/vls-stores/reload.jpg) |
+| --- | --- | --- |
+| Yard work | Inspection, 2 h | Inspection, 2 h plus kit, 1 h and reload, 2 h |
+| Ready | 08:15:15 UTC | 11:15:15 UTC |
+| Scheduled sailing | 19 June 06:00 UTC | 19 June 06:00 UTC |
+| Confirmed tonnage | 0 | 0 |
+| Second patrol | Pursuit offered, VLS selectable | Kelda under repair, no pursuit, VLS disabled |
+| Inventory on Hunt Petrel | 6 torpedoes, Heavy, 1 VLS round | Same |
+
+The launch branch includes damage and repair. The three-hour difference comprises two hours for VLS and one hour for the kit. The yards finish before sailing in both cases. A reloaded round still requires an eligible surface target.
+
+Rebuild with `npm run build && npm run offline`. Point BUILD to a separate 2ae1681f offline build for the control.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/vls-control node tools/vls-stores.mjs --baseline
+OUT=results/vls-service node tools/vls-stores.mjs
+OUT=results/vls-fire node tools/sighting.mjs --vls-spend
+OUT=results/vls-heavy node tools/sighting.mjs --spend
+OUT=results/vls-outgoing node tools/war-preview.mjs --outgoing
+OUT=results/vls-drive node tools/faslane-service.mjs --drive
+OUT=results/vls-rosters node tools/next-hunt.mjs
+node --test --test-concurrency=2 vls*.test.js war-*.test.js sighting.test.js launch-panel.test.js faslane-service.test.js live-brief.test.js reid-yard.test.js incoming-*.test.js contact-watch.test.js
+```
+
+Across 1440×900 at 120% and 1920×1080 at 150%, the [service comparison](evidence/vls-stores/service.json) matched all 22 saved checkpoints and first reports in the [control](evidence/vls-stores/control.json). The new build passed 34 offline Chromium runs including those four returns, [two VLS](evidence/vls-stores/fire.json) and [two Heavy](evidence/vls-stores/heavy.json) launch paths, [eight outgoing weapon checks](evidence/vls-stores/outgoing.json), [four drive returns](evidence/vls-stores/drive.json) and [14 roster cases](evidence/vls-stores/rosters.json). The roster departures matched the [earlier hashes](evidence/sable-stores/parent.json). The [VLS reload of the saved flight](evidence/vls-stores/continued.jpg) showed zero rounds and all six torpedoes at 00:08. 171 focused tests passed.

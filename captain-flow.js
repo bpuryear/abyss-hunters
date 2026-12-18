@@ -8,7 +8,7 @@ import {holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchBlocked,patchCause,patchOffer} from './patch.js'
-import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,warPatrolLimit,displacement,warInventory,heavyStore} from './war-patrol.js'
+import {yardWork,vlsStock,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,warPatrolLimit,displacement,warInventory,heavyStore} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {patrolTraffic,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
@@ -56,6 +56,7 @@ export function warService(service,departure=false,optional=false,repairBays){
     service.delay?'Service delayed sailing by '+delay:'Scheduled sailing · '+stamp(sail)+' UTC'
   return `<section class="warService">
     <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
+    ${departure||service.reload?'':'<small>1 VLS round retained</small>'}
     ${departure||optional?'':'<small>'+heavy+'</small>'}
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
     ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+timing+'</small>'}
@@ -148,7 +149,7 @@ export function warHint({career,replay,reports}){
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
   const withdrawn=holdingFire(b)
-  const vls=b.vlsSpent?'spent':'1 aboard'
+  const vls=vlsStock(b)+' aboard'
   const selected=b.traffic.diverted?'alternate':'main'
   const reserved=b.exitBooking?.lane
   // A booking fixes the hold duration. Traffic may still block either circle.
@@ -156,9 +157,9 @@ export function warHint({career,replay,reports}){
   const route=lane.title+' selected'+(reserved===selected?' and booked for Sable':'')
   const paused='Chart and timers paused'
   const summary=[]
-  if(!reserved&&!lane.closed)summary.push(paused+' · '+route+' · VLS '+vls)
+  if(!reserved&&!lane.closed)summary.push(paused+' · '+route+' · '+vls)
   else{
-    summary.push(paused+' · VLS '+vls)
+    summary.push(paused+' · '+vls)
     const reason=lane.text.replace(/^(Blocked|Closed) · /,'')
     summary.push(route+(lane.closed?' · Hold blocked · '+reason:''))
     if(reserved&&reserved!==selected){

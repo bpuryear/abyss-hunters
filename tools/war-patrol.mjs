@@ -122,7 +122,7 @@ async function play(browser,width,height,scale,heavy=false){
     assert.equal(await ready(),0)
     assert.equal(await p.innerText('#clock'),'00:12')
     assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)
-    assert.match(run.cancelled,/6 torpedoes · 1 VLS/i)
+    assert.match(run.cancelled,/6 torpedoes · 1 VLS round/i)
     assert.match(run.cancelled,/Prepare Heavy\s+24 s prep/i)
     assert.match(run.cancelled,/Prepare Single\s+4 s prep/i)
     for(const stage of ['first','second']){
@@ -143,7 +143,7 @@ async function play(browser,width,height,scale,heavy=false){
       if(stage==='first'){
         run.launch=await drawer.innerText()
         assert.match(await drawer.locator('#weaponTarget:visible').innerText(),/Kelda/i)
-        assert.match(run.launch,/5 torpedoes · 1 VLS/i)
+        assert.match(run.launch,/5 torpedoes · 1 VLS round/i)
         await shot('launch')
       }
       await advance(36)

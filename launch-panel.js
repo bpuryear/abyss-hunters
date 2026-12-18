@@ -6,7 +6,7 @@ import {holdingFire} from './escort-response.js'
 import {contactStatus,recordedOutcome} from './contact-status.js'
 import {weaponTrack} from './weapon-track.js'
 import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
-import {targets,vlsLimit} from './war-patrol.js'
+import {targets,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -19,7 +19,13 @@ const launchCost={
 const costs={
   single:launchCost.single+' · One hit',
   heavy:launchCost.heavy+' · Two hits · Once across both patrols',
-  vls:launchCost.vls+' · One surface hit · Reloads in port'
+  vls:launchCost.vls+' · One surface hit'
+}
+function roundCost(kind,b){
+  if(kind!=='vls')return costs[kind]
+  if(b.career.second)return costs.vls+' · Final patrol · No reload'
+  if(b.career.legacyStores||!Object.hasOwn(b,'incoming'))return costs.vls+' · Once per patrol'
+  return costs.vls+' · Port reload · '+vlsReloadHours+' h'
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
@@ -284,7 +290,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const remainingTargets=remainingPatrolTargets(s)
   text($('vlsLimit'),vlsLimit(b,remainingTargets))
   text($('weaponObjective'),'Objective · '+battleObjective(s))
-  text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+(b.vlsSpent?0:1)+' VLS')
+  text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+vlsStock(b))
   const optional=secondaryTarget(b,subjectId)
   const launched=flight&&trackedTarget(s)
   const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):prep?'Order · '+label:label?'Selected · '+label:'No contact selected'
@@ -326,7 +332,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     else button.removeAttribute('aria-describedby')
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
-    button.title=noSurface&&kind==='vls'&&!b.vlsSpent?'No eligible surface target':costs[kind]
+    button.title=noSurface&&kind==='vls'&&!b.vlsSpent?'No eligible surface target':roundCost(kind,b)
     let caption=(inventory?'Choose ':'Prepare ')+names[kind]+'\n'+prepSeconds[kind]+' s prep'
     if(kind==='heavy'&&b.career.heavySpent)caption='Heavy spent'
     if(kind==='vls'){
@@ -342,7 +348,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   act('standDown').hidden=!prep
   const cost=$('launchCost')
   cost.hidden=!prep&&!preview
-  text(cost,prep?launchCost[prep.kind]:preview?costs[choice]:'')
+  text(cost,prep?launchCost[prep.kind]:preview?roundCost(choice,b):'')
   const meter=$('tubeMeter')
   meter.hidden=!flight&&(!prep||ready)
   if(!meter.hidden){
@@ -384,7 +390,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Prepare another round'
   else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
-  else if(b.choice)note='Prepare '+names[b.choice]+' · '+costs[b.choice]
+  else if(b.choice)note='Prepare '+names[b.choice]+' · '+roundCost(b.choice,b)
   else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
   text($('tubeNote'),note)
 }

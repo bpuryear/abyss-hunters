@@ -63,7 +63,7 @@ async function play(width,height,scale,renew){
     row[stage]=r
     console.log(id,stage,r.clock,r.drawer.replaceAll('\n',' / '))
     await p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
-    assert.equal(r.stock,'6 torpedoes · 1 VLS')
+    assert.equal(r.stock,baseline?'6 torpedoes · 1 VLS':'6 torpedoes · 1 VLS round')
     assert.ok(!r.clipped)
     assert.deepEqual(r.helm,row.open.helm)
     return r

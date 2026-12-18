@@ -120,7 +120,7 @@ try{
     await advance(7)
     assert.match(await p.innerText('[data-unit=C05] time'),/03:00/)
     assert.equal(await heavy.isEnabled(),true)
-    const inventory='6 torpedoes · 1 VLS'
+    const inventory=priorReady?'6 torpedoes · 1 VLS':'6 torpedoes · 1 VLS round'
     const reload=async()=>{
       await p.reload()
       await use('#continueCareer')
@@ -207,7 +207,7 @@ try{
       await use(act('fire'))
       trial.launched=await status()
       assert.equal(trial.launched.order,'Launched at Kelda')
-      assert.equal(trial.launched.ammo,kind==='Heavy'?'5 torpedoes · 1 VLS':'6 torpedoes · 0 VLS')
+      assert.equal(trial.launched.ammo,kind==='Heavy'?inventory.replace('6 torpedoes','5 torpedoes'):priorReady?'6 torpedoes · 0 VLS':'6 torpedoes · 0 VLS rounds')
       // Restore the same partial job and let it finish while inspecting Traffic.
       await reload()
       await advance(left)

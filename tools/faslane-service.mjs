@@ -250,7 +250,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
       await use('#ownWeapons')
       await use('[data-act=prepareHeavy]')
       run.inventory=await p.innerText('#weaponDrawer')
-      assert.match(run.inventory,/5 torpedoes · 1 VLS/)
+      assert.match(run.inventory,/5 torpedoes · 1 VLS round/)
       assert.match(run.inventory,/Select a live contact/i)
       assert.equal(await p.getAttribute('[data-act=prepareHeavy]','aria-pressed'),'true')
       assert.equal(await p.innerText('#clock'),'00:00')

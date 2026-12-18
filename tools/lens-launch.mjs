@@ -187,7 +187,7 @@ async function play(width,height,scale){
     await use('#continueCareer')
     await use('#ownWeapons')
     row.inventory=await p.textContent('#tubeStatus')
-    assert.equal(row.inventory,'5 torpedoes · 1 VLS')
+    assert.equal(row.inventory,'5 torpedoes · 1 VLS round')
     assert.equal(await p.innerText('#tubeNote'),'Heavy torpedo in water')
     assert.equal(await p.innerText('#weaponTarget'),'Launched at Kelda')
     assert.ok(await fire.isDisabled())

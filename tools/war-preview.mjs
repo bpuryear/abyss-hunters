@@ -105,7 +105,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
     if(booked&&!baseline)assert.match(row.hint,trafficControl?/West exit selected · East exit booked/:/West exit selected.*\nEast exit booked for Sable/)
     else assert.doesNotMatch(row.hint,/booked/i)
     if(!flight){
-      assert.match(row.hint,baseline?/VLS 1 ready/:/VLS 1 aboard/)
+      assert.match(row.hint,baseline?/VLS 1 ready/:/1 VLS round aboard/)
       assert.equal(row.hint.includes(observation(damage?2:12)),pending&&(!baseline||returning))
     }
     assert.ok(await hint.evaluate(el=>{
@@ -128,7 +128,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       const report=(vls?'VLS in flight':'Your torpedo')+' · '+(age?'Track expired':'Kelda')+' · Report in '+seconds+' s'
       const sonar=(baseline?'Report':'Sonar report')+' in '+(12-age)+' s'
       assert.equal(row.next,sonar)
-      assert.ok(row.hint.includes(vls?'VLS spent':baseline?'VLS 1 ready':'VLS 1 aboard'))
+      assert.ok(row.hint.includes(vls?(baseline?'VLS spent':'0 VLS rounds aboard'):baseline?'VLS 1 ready':'1 VLS round aboard'))
       row.weaponGap=await p.evaluate(()=>document.querySelector('#wakeRun').getBoundingClientRect().left-
         document.querySelector('#patrolTaskNow').getBoundingClientRect().right)
       if(!baseline)assert.ok(row.weaponGap>0,'Objective overlaps weapon by '+(-row.weaponGap)+' px')

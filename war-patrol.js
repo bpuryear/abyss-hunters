@@ -29,12 +29,13 @@ export function availableOrders(sunk,first){
 }
 // Fictional overnight service. Use the yard's existing hull and kit rates.
 // Ordinary torpedoes and Heavy are campaign stores. VLS has its own reload.
+export const vlsReloadHours=2
 export function yardWork({kits,points,faults,reload},bays=[]){
   const jobs=[['Inspection',7200]]
   if(points)jobs.push(['hull repairs',readyAt({time:0,yard:{points,kits:0}})])
   if(kits)jobs.push(['replace '+kits+' repair kit'+(kits===1?'':'s'),readyAt({time:0,yard:{points:0,kits}})])
   if(faults)jobs.push([bays.length?bays.join(' and ')+' repairs':'system repairs',faults*10800])
-  if(reload)jobs.push(['reload VLS',7200])
+  if(reload)jobs.push(['reload VLS',vlsReloadHours*3600])
   return jobs
 }
 
@@ -75,13 +76,15 @@ export function heavyStore(spent,ammo){
   return ammo===0?'Heavy unused · Needs 1 torpedo':'Heavy upgrade available'
 }
 
+export const vlsStock=b=>b.vlsSpent?'0 VLS rounds':'1 VLS round'
+
 export function vlsLimit(b,remaining){
   if(b.vlsSpent||!remaining)return ''
   return ' ('+(holdingFire(b)?'Hold fire':remaining.includes('C05')?'Kelda only':'No surface target')+')'
 }
 
 export function warInventory(b,planning=false,remaining){
-  const vls=b.vlsSpent?'VLS spent':'1 VLS'+vlsLimit(b,remaining)
+  const vls=vlsStock(b)+vlsLimit(b,remaining)
   let heavy=heavyStore(b.career.heavySpent,b.ammo)
   if((holdingFire(b)||remaining?.length===0)&&!b.career.heavySpent)heavy='Heavy upgrade retained'
   else if(planning&&b.ammo&&!b.career.heavySpent){

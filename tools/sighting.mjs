@@ -13,7 +13,8 @@ import {clock} from '../operations.js'
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
-const spend=process.argv.includes('--spend'),oldCost=process.argv.includes('--old-cost')
+const vertical=process.argv.includes('--vls-spend')
+const spend=vertical||process.argv.includes('--spend'),oldCost=process.argv.includes('--old-cost')
 const oldBrief=process.argv.includes('--old-brief')
 const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
@@ -73,7 +74,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={expiry,jump,navigation,urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={vertical,expiry,jump,navigation,urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method,hunt=false,departure){
   const mission=departure??(urgent?'raider':method==='pointer'?'raider':'sweep')
   const warning=hunt?'watch-hunt/before':'escort-choice/early-before'
@@ -247,7 +248,9 @@ async function play(width,height,scale,method,hunt=false,departure){
     await p.goto(url)
     if(spend)await p.clock.pauseAt(new Date(+start+60000))
     await resume(0)
-    const heavy='[data-act=prepareHeavy]'
+    const roundButton=vertical?'[data-act=prepareVls]':'[data-act=prepareHeavy]'
+    const kind=vertical?'vls':'heavy',readyAt=vertical?8:24
+    const cost=vertical?'Launch uses 1 VLS round':'Launch uses 1 torpedo + the Heavy upgrade'
     const read=async (stage,t=0)=>{
       assert.equal(await p.innerText('#clock'),clock(t))
       assert.ok(await p.isVisible('[data-act=pause].active'))
@@ -265,7 +268,7 @@ async function play(width,height,scale,method,hunt=false,departure){
       const geometry=await buttons.evaluateAll(nodes=>nodes.map(el=>({
         width:el.clientWidth,height:el.clientHeight,clipped:el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1
       })))
-      run[stage+'Buttons']={names,geometry,tree:await p.locator(heavy).ariaSnapshot()}
+      run[stage+'Buttons']={names,geometry,tree:await p.locator(roundButton).ariaSnapshot()}
       assert.ok(geometry.every(b=>!b.clipped))
       if(!oldButtons)for(const [i,round] of ['Single','Heavy','VLS'].entries()){
         assert.ok(names[i].startsWith(verb+' '+round+'\n'),names[i])
@@ -274,20 +277,21 @@ async function play(width,height,scale,method,hunt=false,departure){
     }
     await actions('inventory','Choose')
     if(method==='keyboard'){
-      for(let i=0;i<12&&!await p.locator(heavy).evaluate(el=>el===document.activeElement);i++)await p.keyboard.press('Tab')
-      assert.ok(await p.locator(heavy).evaluate(el=>el===document.activeElement))
+      for(let i=0;i<12&&!await p.locator(roundButton).evaluate(el=>el===document.activeElement);i++)await p.keyboard.press('Tab')
+      assert.ok(await p.locator(roundButton).evaluate(el=>el===document.activeElement))
       await p.keyboard.press('Space')
-    }else await use(heavy)
+    }else await use(roundButton)
     await read('choice')
     await actions('choice','Choose')
-    assert.ok(await p.locator(heavy).evaluate(el=>el===document.activeElement))
+    assert.ok(await p.locator(roundButton).evaluate(el=>el===document.activeElement))
     if(!oldButtons){
-      assert.match(run.choice,/Heavy chosen\. No weapon prepared/)
+      assert.ok(run.choice.includes((vertical?'VLS':'Heavy')+' chosen. No weapon prepared'))
+      if(vertical)assert.match(run.choice,/Final patrol · No reload/)
       assert.deepEqual(run.inventoryButtons.names,run.choiceButtons.names)
-      assert.equal(await p.getAttribute(heavy,'aria-describedby'),'launchCost')
+      assert.equal(await p.getAttribute(roundButton,'aria-describedby'),'launchCost')
       assert.match(run.choiceButtons.tree,/pressed/)
     }
-    assert.equal(await p.getAttribute(heavy,'aria-pressed'),'true')
+    assert.equal(await p.getAttribute(roundButton,'aria-pressed'),'true')
     for(const text of [run.inventory,run.choice]){
       assert.match(text,/No contact selected/)
       assert.equal(text.includes('Fleet'),!oldOrders)
@@ -300,18 +304,18 @@ async function play(width,height,scale,method,hunt=false,departure){
     assert.ok(!await button.isVisible())
     await read('selected')
     await actions('selected','Prepare')
-    assert.equal(await p.getAttribute(heavy,'aria-pressed'),null)
-    assert.equal(await p.getAttribute(heavy,'aria-describedby'),null)
+    assert.equal(await p.getAttribute(roundButton,'aria-pressed'),null)
+    assert.equal(await p.getAttribute(roundButton,'aria-describedby'),null)
     assert.match(run.selected,/Selected · Kelda/)
     assert.ok(!await p.isVisible('[data-act=standDown]'))
-    assert.ok(await p.isEnabled(heavy))
+    assert.ok(await p.isEnabled(roundButton))
     await use('#deskClose')
     if(spend&&!oldButtons){
       assert.equal(await p.locator('#tubePanel :is([data-act=prepareSingle],[data-act=prepareHeavy],[data-act=prepareVls]):visible:enabled').count(),3)
       await brief('selectedBrief')
-      assert.ok(await p.isEnabled(heavy))
+      assert.ok(await p.isEnabled(roundButton))
     }
-    await use(heavy)
+    await use(roundButton)
     await read('ordered')
     assert.match(run.ordered,/Order · Kelda/)
     assert.ok(await p.isVisible('[data-act=standDown]'))
@@ -324,8 +328,8 @@ async function play(width,height,scale,method,hunt=false,departure){
     const packet=await raw()
     const {state,inputs}=(await slot()).replay
     run.commands=inputs.slice(1)
-    assert.deepEqual(run.commands,[[0,'chooseRound','heavy'],[0,'select','C05'],[0,'prepare','heavy']])
-    assert.equal(state.battle.prepared.readyAt,24)
+    assert.deepEqual(run.commands,[[0,'chooseRound',kind],[0,'select','C05'],[0,'prepare',kind]])
+    assert.equal(state.battle.prepared.readyAt,readyAt)
     assert.equal(state.battle.ammo,6)
     run.journal=createHash('sha256').update(packet).digest('hex')
     await p.reload()
@@ -338,22 +342,22 @@ async function play(width,height,scale,method,hunt=false,departure){
     for(const stage of ['choice','selected','ordered','resumed'])assert.equal(run[stage].includes('Launch uses'),!oldCost)
     await use('[data-act=standDown]')
     await read('cancelled')
-    assert.ok(await p.isEnabled(heavy))
-    await use(heavy)
+    assert.ok(await p.isEnabled(roundButton))
+    await use(roundButton)
     await p.keyboard.press('n')
     for(let i=0;i<55&&!await p.isVisible('[data-act=pause].active');i++)await p.clock.fastForward(500)
-    await read('ready',24)
+    await read('ready',readyAt)
     for(const stage of ['choice','selected','ordered','resumed','cancelled','ready']){
-      assert.match(run[stage],/6 torpedoes · 1 VLS/)
+      assert.match(run[stage],oldCost?/6 torpedoes · 1 VLS/:/6 torpedoes · 1 VLS round/)
     }
     const fire='[data-act=fire]'
     assert.ok(await p.isEnabled(fire))
-    assert.equal(run.ready.includes('Launch uses 1 torpedo + the Heavy upgrade'),!oldCost)
-    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),'Launch uses 1 torpedo + the Heavy upgrade')
+    assert.equal(run.ready.includes(cost),!oldCost)
+    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),cost)
     assert.ok(await p.locator(fire).evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('#weaponDrawer').getBoundingClientRect().bottom+1))
     await use(fire)
-    await read('launched',24)
-    assert.match(run.launched,/5 torpedoes · 1 VLS/)
+    await read('launched',readyAt)
+    assert.match(run.launched,vertical?/6 torpedoes · 0 VLS rounds/:oldCost?/5 torpedoes · 1 VLS/:/5 torpedoes · 1 VLS round/)
     assert.doesNotMatch(run.launched,/Launch uses/)
     assert.ok(await p.isDisabled(fire))
     await use('#closeWeapons')
@@ -363,14 +367,15 @@ async function play(width,height,scale,method,hunt=false,departure){
     await p.waitForSelector('#continueCareer:visible')
     const saved=await raw(),after=(await slot()).replay
     run.after=after.inputs.slice(inputs.length)
-    assert.deepEqual(run.after,[[0,'prepare','cancel'],[0,'prepare','heavy'],[24,'fire',null]])
-    assert.ok(after.state.battle.career.heavySpent)
-    assert.equal(after.state.battle.ammo,5)
+    assert.deepEqual(run.after,[[0,'prepare','cancel'],[0,'prepare',kind],[readyAt,'fire',null]])
+    assert.equal(!!after.state.battle.career.heavySpent,!vertical)
+    assert.equal(!!after.state.battle.vlsSpent,vertical)
+    assert.equal(after.state.battle.ammo,vertical?6:5)
     run.launchedJournal=createHash('sha256').update(saved).digest('hex')
     await p.reload()
-    await resume(24)
+    await resume(readyAt)
     await use('#ownWeapons')
-    await read('continued',24)
+    await read('continued',readyAt)
     assert.equal(run.continued,run.launched)
     assert.equal(await raw(),saved)
   }

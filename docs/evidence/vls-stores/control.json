@@ -1,0 +1,644 @@
+{
+  "sha256": "cae13426157243d022cc352b3b66afccad596e9fca334ecfc95433074d5a3683",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "branch": "retained",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          150,
+          "guide",
+          null
+        ]
+      ],
+      "hashes": {
+        "returning": "438fb3f0c5596cce31f3c5342f08f824714ec445bffa65e22c1dad98c31e51fb",
+        "start": "cd255dfe96b3098a0d448ae654725851e61f7d6690266d175f0716e6f63e6a7b",
+        "port": "791941b416995bd6fbf1fb19283d0edd64e3b45233263c22719ef010c660c087",
+        "sailed": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c",
+        "reloaded": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c",
+        "inventory": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c"
+      },
+      "firstCost": "Launch uses 1 VLS round · One surface hit · Reloads in port",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "service": "Sable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 6,
+          "stock": [
+            3,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 7200,
+          "delay": 0,
+          "repairs": [],
+          "sunk": [],
+          "heavy": false,
+          "mission": "sweep",
+          "returnAt": 915,
+          "arrived": 559
+        },
+        "sighting": {
+          "id": "C05",
+          "observed": 12,
+          "time": 12
+        },
+        "stamp": "18 June 1984 · 06:15:15 UTC",
+        "mission": "sweep",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [],
+        "time": 915,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Reid\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nPursue Kelda\nSighted 18 Jun 06:00:12 UTC\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane. Sinking Kelda earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nLOCK FINAL ASSIGNMENT AND SAIL\nBack",
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C05",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C05",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "cost": "Launch uses 1 VLS round · One surface hit · Reloads in port",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Petrel\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nVLS chosen. No weapon prepared. Select a live contact in Contacts.\nLaunch uses 1 VLS round · One surface hit · Reloads in port\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "overflow": [
+        {
+          "id": "weaponDrawer",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubePanel",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubeNote",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "launchCost",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "prepareVls",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "branch": "retained",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          150,
+          "guide",
+          null
+        ]
+      ],
+      "hashes": {
+        "returning": "438fb3f0c5596cce31f3c5342f08f824714ec445bffa65e22c1dad98c31e51fb",
+        "start": "cd255dfe96b3098a0d448ae654725851e61f7d6690266d175f0716e6f63e6a7b",
+        "port": "791941b416995bd6fbf1fb19283d0edd64e3b45233263c22719ef010c660c087",
+        "sailed": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c",
+        "reloaded": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c",
+        "inventory": "c57b656e26be6de49c28f28a5d150fa0fc05ec66ee9ee3e47959ae92b56bbc6c"
+      },
+      "firstCost": "Launch uses 1 VLS round · One surface hit · Reloads in port",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "service": "Sable service · 2 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 6,
+          "stock": [
+            3,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 7200,
+          "delay": 0,
+          "repairs": [],
+          "sunk": [],
+          "heavy": false,
+          "mission": "sweep",
+          "returnAt": 915,
+          "arrived": 559
+        },
+        "sighting": {
+          "id": "C05",
+          "observed": 12,
+          "time": 12
+        },
+        "stamp": "18 June 1984 · 06:15:15 UTC",
+        "mission": "sweep",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [],
+        "time": 915,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Reid\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nPursue Kelda\nSighted 18 Jun 06:00:12 UTC\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane. Sinking Kelda earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nLOCK FINAL ASSIGNMENT AND SAIL\nBack",
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C05",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C05",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "cost": "Launch uses 1 VLS round · One surface hit · Reloads in port",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Petrel\n6 torpedoes · 1 VLS (Kelda only)\nNo contact selected\nVLS chosen. No weapon prepared. Select a live contact in Contacts.\nLaunch uses 1 VLS round · One surface hit · Reloads in port\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "overflow": [
+        {
+          "id": "weaponDrawer",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubePanel",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubeNote",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "launchCost",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "prepareVls",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "branch": "reload",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          20,
+          "fire",
+          null
+        ],
+        [
+          110,
+          "patch",
+          null
+        ],
+        [
+          150,
+          "guide",
+          null
+        ]
+      ],
+      "hashes": {
+        "returning": "1e9be1d75c666397ed015bd0ea7709fe8740553d23bd6253e71dd88106a4483e",
+        "port": "3926d2cac767571aa02ca97ca3a8f727e652e56f798b0bd9993a4b0f93784705",
+        "sailed": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7",
+        "reloaded": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7",
+        "inventory": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7"
+      },
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 5 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h) · replace 1 repair kit (1 h) · reload VLS (2 h)\nReady 18 Jun 11:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "service": "Sable service · 5 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h) · replace 1 repair kit (1 h) · reload VLS (2 h)\nReady 18 Jun 11:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 6,
+          "stock": [
+            3,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 1,
+          "points": 0,
+          "faults": 0,
+          "reload": true,
+          "seconds": 18000,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "sweep",
+          "returnAt": 915,
+          "arrived": 559
+        },
+        "sighting": {
+          "id": "C05",
+          "observed": 12,
+          "time": 12
+        },
+        "stamp": "18 June 1984 · 06:15:15 UTC",
+        "mission": "sweep",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 915,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Reid\nFaslane service complete\n5 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS unavailable against submarines.\nLOCK FINAL ASSIGNMENT AND SAIL\nBack",
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Petrel\n6 torpedoes · 1 VLS (No surface target)\nNo contact selected\nPetrel · Torpedoes only. Select a live contact.\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nVLS · No surface target",
+      "overflow": [
+        {
+          "id": "weaponDrawer",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubePanel",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubeNote",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "prepareVls",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "branch": "reload",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "submitSighting",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "vls"
+        ],
+        [
+          20,
+          "fire",
+          null
+        ],
+        [
+          110,
+          "patch",
+          null
+        ],
+        [
+          150,
+          "guide",
+          null
+        ]
+      ],
+      "hashes": {
+        "returning": "1e9be1d75c666397ed015bd0ea7709fe8740553d23bd6253e71dd88106a4483e",
+        "port": "3926d2cac767571aa02ca97ca3a8f727e652e56f798b0bd9993a4b0f93784705",
+        "sailed": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7",
+        "reloaded": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7",
+        "inventory": "75ea1f89bdde3ba3793ce86798674b3ae9dccc5a5f9b2fad83159373fe0e97e7"
+      },
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 5 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h) · replace 1 repair kit (1 h) · reload VLS (2 h)\nReady 18 Jun 11:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "service": "Sable service · 5 h\n6 torpedoes retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h) · replace 1 repair kit (1 h) · reload VLS (2 h)\nReady 18 Jun 11:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 6,
+          "stock": [
+            3,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 1,
+          "points": 0,
+          "faults": 0,
+          "reload": true,
+          "seconds": 18000,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "sweep",
+          "returnAt": 915,
+          "arrived": 559
+        },
+        "sighting": {
+          "id": "C05",
+          "observed": 12,
+          "time": 12
+        },
+        "stamp": "18 June 1984 · 06:15:15 UTC",
+        "mission": "sweep",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 915,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "SAIL · 19 JUNE 1984 · 06:00:00 UTC\nPatrol 2 of 2\nHMS Sable\nCommander Reid\nFaslane service complete\n5 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable on this patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Weapons → Heavy · 1 launch left\n\nVLS unavailable against submarines.\nLOCK FINAL ASSIGNMENT AND SAIL\nBack",
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 6,
+        "stock": [
+          3,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Petrel\n6 torpedoes · 1 VLS (No surface target)\nNo contact selected\nPetrel · Torpedoes only. Select a live contact.\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nVLS · No surface target",
+      "overflow": [
+        {
+          "id": "weaponDrawer",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubePanel",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tubeNote",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "prepareVls",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

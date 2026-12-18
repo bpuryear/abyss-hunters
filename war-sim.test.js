@@ -518,7 +518,7 @@ test('Heavy is shared across patrols and spent only at launch',()=>{
   issue('prepare','heavy')
   wait(24)
   issue('fire')
-  assert.match(warInventory(b,true),/^5 torpedoes · 1 VLS · Heavy upgrade spent$/)
+  assert.match(warInventory(b,true),/^5 torpedoes · 1 VLS round · Heavy upgrade spent$/)
   reload()
   const next=patrol('wolf',7,['C05']).s.battle
   assert.match(warInventory(next,true),/Weapons → Heavy · 1 launch left/)

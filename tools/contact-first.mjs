@@ -77,7 +77,7 @@ async function play(width,height,scale,update,panned=false){
       }
       assert.match(view.weaponTarget,/Kelda/)
       assert.equal(view.weaponWindow,'Track · 4 s left')
-      assert.equal(view.tubeStatus,'6 torpedoes · 1 VLS')
+      assert.equal(view.tubeStatus,baseline?'6 torpedoes · 1 VLS':'6 torpedoes · 1 VLS round')
       if(lens){
         view.reading=await p.innerText('#scopeReading')
         assert.ok(await p.isDisabled('#markSight'))

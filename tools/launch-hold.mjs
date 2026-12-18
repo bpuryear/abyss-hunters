@@ -122,7 +122,7 @@ async function play(width,height,scale,name){
     assert.ok(await p.isVisible('#menuHint'))
     if(!baseline){
       assert.match(row.hint,/Single torpedo · Target Petrel · /)
-      assert.match(row.hint,/VLS 1 aboard/)
+      assert.match(row.hint,/1 VLS round aboard/)
       assert.equal(row.hint.includes('Evade blocks fire 45s.'),name==='close')
       assert.ok(await p.locator('#menuHint').evaluate(el=>{
         const range=document.createRange()
