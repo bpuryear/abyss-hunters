@@ -18,8 +18,10 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
   const pos=position.array,norm=normal.array
   // Integer output makes signed zero irrelevant. Keep half ties toward +infinity.
   function clamp(value){
-    const floor=Math.floor(value)
-    return Math.max(-32767,Math.min(32767,floor+(value-floor>=.5)))
+    // Floor in half units, then round odd counts up (also for negatives).
+    // Even a rotated full-range Int16 vector stays well inside int32.
+    const rounded=(Math.floor(value*2)+1)>>1
+    return rounded>32767?32767:rounded< -32767?-32767:rounded
   }
   // One contiguous bufferSubData per attribute at most. Three clears the
   // range after upload. If a draw was skipped, include that pending work.

@@ -84,3 +84,26 @@ test('undrawn yaw, pitch and lift changes survive pause and a culled reset',()=>
   assert.equal(position.getY(5),0)
   draw()
 })
+
+test('rotated normals match signed rounding at half steps and saturate before Int16 storage',()=>{
+  const root=new Object3D(),geometry=new BufferGeometry()
+  const values=[1,-1,3,-3,32767,-32768].flatMap(v=>[0,0,v,v,0,v])
+  const position=new Float32BufferAttribute(new Float32Array(values.length),3)
+  const normal=new Int16BufferAttribute(values,3,true)
+  geometry.setAttribute('position',position)
+  geometry.setAttribute('normal',normal)
+  const angles=[0,30,-30,45,-45,60,-60,120,-120,150,-150,180,0]
+  const keys=angles.map((angle,time)=>[time,angle,0])
+  deckBatteries(root,geometry,[{base:[0,0,0],joint:[0,0,0],range:[0,normal.count,normal.count],keys}])
+  // sin(30°) rounds to just below 0.5 here. Adding 0.5 before flooring can lose that bit.
+  const pack=v=>Math.max(-32767,Math.min(32767,Math.round(v)))||0
+  for(let t=1;t<angles.length;t++){
+    root.userData.animateDeck(t,8,0,true,0)
+    const a=angles[t]*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+    for(let i=0;i<values.length;i+=3){
+      const x=values[i],z=values[i+2]
+      assert.equal(normal.array[i],pack(c*x+s*z))
+      assert.equal(normal.array[i+2],pack(-s*x+c*z))
+    }
+  }
+})
