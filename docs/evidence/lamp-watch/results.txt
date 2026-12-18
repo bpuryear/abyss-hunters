@@ -1,0 +1,97 @@
+Project ABYSS | Five signal lamps, four 1943 escorts
+Parent 15988fb6949d1f1da520355ddf7b8949cb011058 (#445)
+Game e95b6ae012ab8c2cede6b81cd2efe479e3608239
+Study ddd2c6afb829069ca61209a96fc21e5bd4771394
+Node v24.22.3, Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie), SwiftShader
+Build and offline succeeded. Repeated standalone builds match byte for byte.
+6d1ad19b23678a4489dfb6b253799272a5d944c6ba3aa6f1bab0107d32f3e8ee  Abyss.html
+19616a8092e3b43a56dc33310b26ceed459b453137c26e395b831b0d8bd4537b  Inspect.html
+
+Art branch focused checks
+ℹ tests 362
+ℹ pass 362
+ℹ fail 0
+npm test
+✖ Moss · without launching, the clear East estimate matches the completed hold (315.579977ms)
+ℹ tests 2172
+ℹ pass 2171
+ℹ fail 1
+test at moss-hold.test.js:72:1
+✖ Moss · without launching, the clear East estimate matches the completed hold (315.579977ms)
+Same hold estimate failure recorded in parent docs/AK725.md.
+
+Offline game | Coastal drill 4 | 1440 x 900 | 00:03 and 00:08
+tribal
+ Parent and release quarter JPEG match 7e0f87ac8f8243fcb2ebd3ed3967e2f3206108e945aeef0322499a2249e588af
+ Parent and release detail JPEG match e3feddadc42c95947c4cdda2174dd5ee884522da203931dfd94f8b381b9aaefe
+ before journal 92c2354565f8cf2ae49f6162932bf6a5a54a9b4f3a75ddbdb29d21d78e1656e1
+ white journal 92c2354565f8cf2ae49f6162932bf6a5a54a9b4f3a75ddbdb29d21d78e1656e1
+quarter signal lenses 0
+lamp signal lenses 1
+switched signal lenses 0
+distant signal lenses 0
+lampReload signal lenses 1
+lampKept signal lenses 0
+lamp 00:03 / 05:30 54810 hull triangles
+lamp 00:08 / 05:30 54810 hull triangles
+river
+ Parent and release quarter JPEG match e78a72d6345440c5f5dd2af9c8f33015f2cf74943f24258f08181d18a3ae7afa
+ Parent and release detail JPEG match 75dabcfcbec94e7db01597d0938e01e67c24c9613aeeb030cd89d2e5ccf5f8e0
+ before journal 3d8bde7c71b5c9d11f43a76ed31bd39f0e2a1109d2d3c117dfa893f27d2ad1c4
+ white journal 3d8bde7c71b5c9d11f43a76ed31bd39f0e2a1109d2d3c117dfa893f27d2ad1c4
+quarter signal lenses 0
+lamp signal lenses 1
+switched signal lenses 0
+distant signal lenses 0
+lampReload signal lenses 1
+lampKept signal lenses 0
+lamp 00:03 / 05:30 45401 hull triangles
+lamp 00:08 / 05:30 45401 hull triangles
+z36
+ Parent and release quarter JPEG match f9c4d7cd27c30de989a5b6932c7e398e5067fd2c050df54ba065117a967f8828
+ Parent and release detail JPEG match 2b225c71e2b0ec8c904d8f4931120f2823c0b6acdfda9794759cd93fa5c7df91
+ before journal 9f01321d6172adc9866dabce97691d71a92a0bb23f3c6abc763ffb055126340e
+ white journal 9f01321d6172adc9866dabce97691d71a92a0bb23f3c6abc763ffb055126340e
+quarter signal lenses 0
+lamp signal lenses 1
+switched signal lenses 0
+distant signal lenses 0
+lampReload signal lenses 1
+lampKept signal lenses 0
+lamp 00:03 / 05:30 52859 hull triangles
+lamp 00:08 / 05:30 52859 hull triangles
+flower
+ Parent and release quarter JPEG match 33229ff4d511ad86ed3bdea0c3083374c1e28783ebdbd030a66980ae604e14a2
+ Parent and release detail JPEG match dbe40b4ed23581ef064382e92431b97f17071917239a4b1bbb26a60f63a3882f
+ before journal eca4fe9224c65874a5cee894eb697eeaab5c02d9fac085fcd12beaeb07a62959
+ white journal eca4fe9224c65874a5cee894eb697eeaab5c02d9fac085fcd12beaeb07a62959
+quarter signal lenses 0
+lamp signal lenses 2
+switched signal lenses 0
+distant signal lenses 0
+lampReload signal lenses 2
+lampKept signal lenses 0
+lamp 00:03 / 05:30 44608 hull triangles
+lamp 00:08 / 05:30 44608 hull triangles
+
+Study | 1152 x 740 | 3.50 s | 390 x 820 at 8.50 s
+On, off, repeated on, five unique views, Day, playback and scrub passed.
+First and second builds produced identical JPEGs.
+Count pixels at least 200 px off centre with red increase over 14 of 255.
+tribal-0 lit mist pixels 59334
+river-0 lit mist pixels 61751
+z36-0 lit mist pixels 63347
+flower-0 lit mist pixels 81853
+flower-1 lit mist pixels 81692
+Baked minimum and maximum probe lengths in metres
+tribal [ [ 1.2, 10 ] ]
+river [ [ 1.74, 10 ] ]
+z36 [ [ 10, 10 ] ]
+flower [ [ 10, 10 ], [ 10, 10 ] ]
+
+Disposable #403 preview adapted for this stack on main f0f5c952283592006b18bdefee4d35823a2ef357
+Build and offline passed. Newer e2283608 changed AGENTS.md only.
+ℹ tests 377
+ℹ pass 377
+ℹ fail 0
+River journal 3d8bde7c71b5c9d11f43a76ed31bd39f0e2a1109d2d3c117dfa893f27d2ad1c4

@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Five 1943 projectors](docs/LAMP_WATCH.md) on art/lamp-watch follow #445. Include the optics module with the deck pose return, naval accessor and Photo hooks. Keep mist in the standalone study. Build owns combat state and merge.
+
 **Art → Build · #215 #397** · [AK-725 twins](docs/AK725.md) on art/twin-fifty-seven follow #444. Take the three packed ships, packing rule, Yumashev cap and Photo hooks together. Preserve the AK-630 option too. Build owns live combat state and merge.
 
 **Art → Build · #215 #397** · [Deck transfers](docs/DECK_MOTION.md) on art/deck-motion follow #443. Use its deck-batteries.js in the assembled fleet so skipped draws retain pending movement. Build owns combat state and merge.
