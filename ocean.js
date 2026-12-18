@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,mk26Mount,sparrowMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,mk26Mount,sparrowMount,seacatMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1027,9 +1027,9 @@ export function createOcean(canvas){
  const snow=marineSnow(uniforms)
  scene.add(snow)
  const detailPoint=new T.Vector3()
- const closeUps={mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount}
+ const closeUps={mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount}
  let deckDetail=false
- const poses={mk26:[1.04,.62,69],bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={mk26:[1.04,.62,69],bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],seacat:[1.17,.195,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1199,7 +1199,7 @@ export function createOcean(canvas){
    const mount=closeUp?.(unit)
    if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)||(closeUp&&!mount)))deckDetail=false
    const pin=deckDetail&&!group&&!inWake&&!sharedOrbit&&pennantPin(unit)
-   const orbit=pin?rad*(deckDetail==='ak630'||deckDetail==='lamp'||deckDetail==='bofors' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const orbit=pin?rad*(deckDetail==='ak630'||deckDetail==='lamp'||deckDetail==='seacat'||deckDetail==='bofors' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
@@ -1653,6 +1653,7 @@ export function createOcean(canvas){
  render.hasLamp=unit=>!!lampMount(unit)
  render.hasAK725=unit=>!!twinMount(unit)
  render.hasAK630=unit=>!!akMount(unit)
+ render.hasSeacat=unit=>!!seacatMount(unit)
  render.hasSparrow=unit=>!!sparrowMount(unit)
  render.onDeck=()=>deckDetail
  render.preset=(pose,submerged=false,unit=null)=>{
@@ -1669,6 +1670,8 @@ export function createOcean(canvas){
    if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.72;e=.62;r=80}
    else if(deckDetail==='bofors'&&unit?.model==='casablanca'){a=.58;e=.67}
    else if(deckDetail==='bofors'&&unit?.model==='cimarron'){a=.52;e=.64}
+   // Ariadne trains the other way. Separate the far pair from the aerial.
+   else if(deckDetail==='seacat'&&unit?.model==='leander'){a=.78;e=.27}
    else if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13
    else if(deckDetail==='ak630'&&unit?.model==='grisha')a=.87
    else if(deckDetail==='ak725'&&unit?.model==='grisha'){a=.61;e=.32}
