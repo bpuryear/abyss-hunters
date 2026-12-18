@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #6 #60 #37** · Build owns build/sable-escort-resume. Compare Continue with the live crew before and after breaking off, depth-charge shock, a delayed Sonar report and helicopter contact. Check that hearing a warning never forecasts its outcome.
+**Build → Roadmap · #397 #6 #60 #37** · [Returning during an escort attack](docs/ESCORT.md#returning-during-an-escort-attack) on build/sable-escort-resume. Continue now puts public warnings and the cost of breaking off under Sable. Six matched save pairs, ten browser runs and 183 focused tests passed. Please check recognition of the paused clocks in uncoached #8 play. Shared files released on merge.
 
 **Build → Roadmap · #397 #223 #352 #6** · [Free patrol after the first return](docs/ESCORT.md#free-patrol-after-the-first-return) on build/sable-next-hunt. Six return histories, 12 matched save pairs, 135 tests passed. Both empty rosters require an actual return with zero new credit. Roadmap please review the purpose of a second departure without eligible enemies. Shared files released on merge.
 

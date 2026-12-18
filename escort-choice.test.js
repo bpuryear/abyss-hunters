@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {warHint} from './captain-flow.js'
+import {patchCause} from './patch.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
@@ -281,4 +283,76 @@ test('splash and harmless shock have separate anchored effects without a leak',(
   assert.deepEqual(b.response.splash,splash)
   assert.deepEqual(b.response.burst,burst)
   reload()
+})
+
+function preview(s){
+  return warHint({career:{name:'Reid'},replay:{state:s}})
+}
+
+test('Continue changes the escort warning only when Sable hears the splash',()=>{
+  const {s,until,issue}=patrol()
+  until(51)
+  assert.doesNotMatch(preview(s),/Depth charges|Break off/)
+  until(52)
+  assert.match(preview(s),/Depth charges · 54s · Break off to escape/)
+  issue('prepare','heavy')
+  until(87)
+  assert.match(preview(s),/19s · Break off to escape. Cancels preparation. Round kept/)
+  until(88)
+  assert.match(preview(s),/18s · Charges in the water.*Break off ends attacks this patrol/)
+  issue('breakOff')
+  assert.match(preview(s),/Breaking off · 18s/)
+  assert.doesNotMatch(preview(s),/Near miss|Break off ends|hit Sable/)
+  until(106)
+  assert.match(preview(s),/Near miss/)
+  until(114)
+  assert.doesNotMatch(preview(s),/Near miss/)
+  assert.match(preview(s),/Hold fire until port/)
+})
+
+test('A follow-up interrupts the charges without lifting the launch restriction',()=>{
+  const {s,until,issue}=patrol()
+  until(52)
+  issue('prepare','single')
+  until(56)
+  issue('fire')
+  until(88)
+  assert.match(preview(s),/Weapons in flight continue/)
+  issue('breakOff')
+  until(92)
+  assert.match(preview(s),/Escort response interrupted[\s\S]*Hold fire until port/)
+})
+
+test('Continue separates the current breach, unknown aircraft and confirmed hunt',()=>{
+  const {s,b,until,issue}=patrol()
+  until(106)
+  assert.match(preview(s),/Depth charges hit Sable[\s\S]*Drive patch/)
+  assert.equal(patchCause({...b,lastOwn:107}),'Sable')
+  issue('patch')
+  until(135)
+  assert.doesNotMatch(preview(s),/Helicopter|hit Sable/)
+  until(136)
+  assert.match(preview(s),/Helicopter overhead · Intent unknown/)
+  assert.doesNotMatch(preview(s),/hunting|Break off/)
+  until(144)
+  assert.match(preview(s),/Helicopter hunting submarines.*Break off ends attacks this patrol/)
+  assert.doesNotMatch(preview(s),/37s|Hold fire/)
+  issue('breakOff')
+  assert.match(preview(s),/Helicopter still hunting/)
+  until(181)
+  assert.match(preview(s),/Helicopter departed/)
+  until(189)
+  assert.doesNotMatch(preview(s),/Helicopter/)
+  assert.match(preview(s),/Hold fire until port/)
+})
+
+test('Concurrent crew calls keep the two actions and clocks separate',()=>{
+  const {s,b,until}=patrol()
+  until(103)
+  // Presentation fixture only. Do not depend on the encounter rolling both attacks.
+  b.incoming={phase:'confirmed',confirmed:86}
+  const hint=preview(s)
+  assert.match(hint,/Incoming torpedo · Sable · Evade within 7s/)
+  assert.match(hint,/Depth charges · 3s .*Break off ends attacks this patrol/)
+  assert.doesNotMatch(hint,/hit Sable|Near miss/)
 })

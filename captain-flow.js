@@ -1,7 +1,8 @@
 import {incomingCall,launchHold} from './incoming-watch.js'
-import {holdingFire} from './escort-response.js'
+import {flightCall} from './flight-watch.js'
+import {escortCall,holdingFire} from './escort-response.js'
 import {patrolWork} from './patrol-task.js'
-import {patchOffer} from './patch.js'
+import {patchCause,patchOffer} from './patch.js'
 import {warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
@@ -105,7 +106,7 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   return summary.join(' · ')+'\n'+watch.join(' · ')
 }
 
-function warHint({career,replay,reports}){
+export function warHint({career,replay,reports}){
   const boat='Commander '+career.name+' · HMS Sable · '
   if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
   const s=replay.state,b=s.battle
@@ -128,14 +129,26 @@ function warHint({career,replay,reports}){
   const jobs=work.sort((a,b)=>a.seconds-b.seconds).map(job=>job.text)
   if(blockedRoom)jobs.push(blockedRoom+' blocked')
   if(b.pumping)jobs.push('Pumps running')
-  // Use the same public warning as the crew panel. Never forecast a
-  // confirmation, miss or impact from the encounter's private timeline.
-  const hit=offer&&b.incoming?.phase==='hit'&&b.incoming.at===b.lastOwn
-  const threat=warning?warning.slice(0,2).join(' · '):hit?'Torpedo hit Sable':''
+  // Keep concurrent warnings distinct. Only the crew's public calls may
+  // reveal a splash, a miss or the purpose of an aircraft overhead.
+  const escort=escortCall(s),flight=flightCall(s)
+  const threats=[]
+  const cause=offer&&patchCause(b)
+  if(cause&&cause!=='Sable')threats.push(cause)
+  if(warning)threats.push(warning.slice(0,2).join(' · '))
+  for(const call of [escort,flight]){
+    if(!call)continue
+    const [title,detail,canBreakOff]=call
+    const cost=canBreakOff&&!withdrawn?' Break off ends attacks this patrol.':''
+    threats.push(title+' · '+detail+cost)
+  }
+  const holdExplained=escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'||
+    flight&&b.flight.phase==='hunt'&&b.flight.withdrawn
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
+    ...threats,
     'Chart paused · '+s.goal.name+' selected'+booking+' · VLS '+vls,patrolRemaining(s),
-    threat,withdrawn&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
+    withdrawn&&!holdExplained&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')
 }
 

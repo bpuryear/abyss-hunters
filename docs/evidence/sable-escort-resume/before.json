@@ -1,0 +1,281 @@
+{
+  "sha256": "5fef3b048b31fafb76a5de52f2f18b58864518e17c3fbb938b8550dae7a5d06e",
+  "runs": [
+    {
+      "name": "chart-pointer-early",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "5b987fd47543a6bb33b20fd9c9c14cab63ef2f30d74d8910d78077510495fe06",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:51 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min 9 s remaining\nYour torpedo · Kelda · Report in 1 s",
+      "assistedStop": 52,
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off to escape. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "saved": "0a5a8d1e69a609318eadfa87b7f6db54b145cde359838a688baf82a15d2ef4c7",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min remaining\nHold fire until port",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-withdraw",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "e9bd516bc31ac5148082bd3fab3c28da9f93cb77f6427df76639aac65bc1f3f1",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 17 s remaining\nReport in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s\nDepth charges in the water. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "3056c4809e451c72342462295bd251ab4aa0cb572e2141af7530fd7ecb854cc2",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 9 s remaining\nHold fire until port",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-continue",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "e9bd516bc31ac5148082bd3fab3c28da9f93cb77f6427df76639aac65bc1f3f1",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 17 s remaining\nReport in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "b4e834bb7a93c82855ecb897c415531bfeaea01ef867ca6e50f9b645240396d6",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 9 s remaining\nDrive patch · Decide in 13 s",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-early",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "5b987fd47543a6bb33b20fd9c9c14cab63ef2f30d74d8910d78077510495fe06",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 59 min remaining",
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off to escape. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "saved": "0a5a8d1e69a609318eadfa87b7f6db54b145cde359838a688baf82a15d2ef4c7",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min remaining\nHold fire until port",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-withdraw",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "e9bd516bc31ac5148082bd3fab3c28da9f93cb77f6427df76639aac65bc1f3f1",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 17 s remaining\nReport in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s\nDepth charges in the water. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "3056c4809e451c72342462295bd251ab4aa0cb572e2141af7530fd7ecb854cc2",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 9 s remaining\nHold fire until port",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-continue",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "e9bd516bc31ac5148082bd3fab3c28da9f93cb77f6427df76639aac65bc1f3f1",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 17 s remaining\nReport in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "b4e834bb7a93c82855ecb897c415531bfeaea01ef867ca6e50f9b645240396d6",
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 58 min 9 s remaining\nDrive patch · Decide in 13 s",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

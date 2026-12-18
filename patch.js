@@ -6,6 +6,13 @@ export const patchSeconds=30
 export const patchWindow=18
 export const patchSpeed=4
 
+// Match the current breach only. An older hit must not label a new fault.
+export function patchCause(b){
+  if(b.incoming?.phase==='hit'&&b.incoming.at===b.lastOwn)return 'Torpedo hit Sable'
+  if(b.response?.outcome==='hit'&&b.response.at===b.lastOwn)return 'Depth charges hit Sable'
+  return 'Sable'
+}
+
 export function patchOffer(s){
   if(!s.single||s.result||s.repairing||!s.repairs||s.battle.patch)return
   const b=s.battle,m=b.own,key=m.latest

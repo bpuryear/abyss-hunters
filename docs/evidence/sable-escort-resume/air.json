@@ -1,0 +1,298 @@
+{
+  "timeout": false,
+  "skip": true,
+  "wait": false,
+  "baseline": false,
+  "sha256": "01fc609ecbaf948d3250556dfb355a83d6fa29139501ad16584495fc00b75c93",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nDepth charges hit Sable\nHelicopter overhead · Intent unknown.\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 57 min 37 s remaining\nDrive patch · Decide in 1 s · Report in 2 s",
+      "arrival": {
+        "time": 143,
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "skipFocus": "ownSystems",
+      "skipped": {
+        "time": 143,
+        "crew": "Helicopter overhead\nIntent unknown.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        },
+        "actionable": true
+      },
+      "ordered": {
+        "time": 144,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 6.78125,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "delivery": "Tern\n02:25\nSonar · Just in\n03:00 left",
+      "saved": "f41fba27f530ce9f5f75f8191a717a4cf1b87ea7c6920606d47234aea68be459",
+      "returnTitle": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:25 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 35 s remaining",
+      "kits": {
+        "before": 2,
+        "restored": 2
+      },
+      "reload": {
+        "time": 145,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "gap": 36.9375,
+        "mode": {
+          "left": 49,
+          "top": 722.40625,
+          "right": 161.828125,
+          "bottom": 744.40625,
+          "clear": true
+        },
+        "center": {
+          "x": 293.03125,
+          "y": 713.40625,
+          "width": 111.765625,
+          "height": 40
+        }
+      },
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nSable broke off during the hunt. Holding fire until port.\nFleet · Helicopter hunting submarines.\nDrive patch skipped · Kit kept\nHelicopter overhead · Intent unknown.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nCrew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "9cdc3c6dc07d8b16782ff95eaca7d07effba7121be202bfbbc1f15b590e9d892",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:23 UTC\nDepth charges hit Sable\nHelicopter overhead · Intent unknown.\nChart paused · East exit selected · VLS 1 ready\nReturn deadline · 23 h 57 min 37 s remaining\nDrive patch · Decide in 1 s · Report in 2 s",
+      "arrival": {
+        "time": 143,
+        "crew": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "skipFocus": "ownSystems",
+      "skipped": {
+        "time": 143,
+        "crew": "Helicopter overhead\nIntent unknown.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "hunt": {
+        "time": 144,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null,
+        "actionable": true
+      },
+      "ordered": {
+        "time": 144,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 16.203125,
+        "mode": {
+          "left": 49,
+          "top": 930,
+          "right": 153.421875,
+          "bottom": 948,
+          "clear": true
+        },
+        "center": null
+      },
+      "delivery": "Tern\n02:25\nSonar · Just in\n03:00 left",
+      "saved": "f41fba27f530ce9f5f75f8191a717a4cf1b87ea7c6920606d47234aea68be459",
+      "returnTitle": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:25 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 35 s remaining",
+      "kits": {
+        "before": 2,
+        "restored": 2
+      },
+      "reload": {
+        "time": 145,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter\nDrive patch skipped · Kit kept",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        },
+        "gap": 43,
+        "mode": {
+          "left": 49,
+          "top": 922,
+          "right": 143.0625,
+          "bottom": 940,
+          "clear": true
+        },
+        "center": {
+          "x": 248.984375,
+          "y": 911,
+          "width": 103.015625,
+          "height": 40
+        }
+      },
+      "restored": true,
+      "departure": "Helicopter departed\nNo change to orders.",
+      "watch": "Helicopter departed.\nBergen · Berth reopened. Under way.\nKelda stopped. Machinery flooded.\nSonar · Tern reported\nSable broke off during the hunt. Holding fire until port.\nFleet · Helicopter hunting submarines.\nDrive patch skipped · Kit kept\nHelicopter overhead · Intent unknown.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nUnidentified vessel inbound · West exit.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nCrew acknowledged · Kelda · Pending. Sink Kelda within 90 s to prevent a counterstrike.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

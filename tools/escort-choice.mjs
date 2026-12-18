@@ -10,6 +10,7 @@ import {step,order} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {clock} from '../operations.js'
 
+const baseline=process.argv.includes('--baseline')
 const out=process.env.OUT||'results/escort-choice',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -115,11 +116,33 @@ async function play(browser,choice,chart){
     assert.deepEqual(box,run.warning.box)
     return crew
   }
+  async function preview(stage){
+    await p.focus('#continueCareer')
+    const hint=p.locator('#menuHint')
+    run[stage]=await hint.innerText()
+    await shot(stage)
+    assert.ok(await hint.evaluate(el=>{
+      const range=document.createRange()
+      range.selectNodeContents(el)
+      return Array.from(range.getClientRects()).every(r=>!r.width||
+        r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&
+        [r.left+1,r.right-1].every(x=>el.contains(document.elementFromPoint(x,(r.top+r.bottom)/2))))
+    }))
+    return run[stage]
+  }
   try{
     const startDate=new Date('2026-01-01')
     await p.clock.install({time:startDate})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+startDate+60000))
+    const hint=await preview('title')
+    if(compressed||baseline)assert.doesNotMatch(hint,/Depth charges/)
+    else{
+      assert.ok(hint.includes('Depth charges · '+(106-start)+'s'))
+      assert.match(hint,/Break off ends attacks this patrol/)
+      if(choice!=='early')assert.match(hint,/Charges in the water[\s\S]*Report in 8 s/)
+      assert.doesNotMatch(hint,/hit Sable|Near miss|Drive patch/)
+    }
     await use('#continueCareer')
     if(!chart)await p.keyboard.press('v')
     await p.waitForSelector(chart?'#map:visible':'#game.exterior #sea:visible')
@@ -184,6 +207,11 @@ async function play(browser,choice,chart){
     assert.deepEqual(helm(replay),orders)
     assert.deepEqual(replay,state)
     await p.reload()
+    const after=await preview('result')
+    if(!baseline){
+      assert.match(after,choice==='early'?/Sable clear/:choice==='continue'?/Depth charges hit Sable[\s\S]*Drive patch · Decide in 13 s/:/Near miss · No new damage/)
+      assert.equal(after.split('Hold fire until port').length-1,choice==='continue'?0:1)
+    }
     await use('#continueCareer')
     assert.equal(await p.innerText('#clock'),clock(time))
     assert.equal(await journal(),saved)

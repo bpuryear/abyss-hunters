@@ -2,7 +2,7 @@ import {canViewFlight} from './flight-pass.js'
 import {incomingCall} from './incoming-watch.js'
 import {flightCall} from './flight-watch.js'
 import {escortCall} from './escort-response.js'
-import {patchOffer,patchSeconds,patchSpeed} from './patch.js'
+import {patchCause,patchOffer,patchSeconds,patchSpeed} from './patch.js'
 import {clock} from './operations.js'
 import {forecast} from './sim.js'
 
@@ -65,8 +65,8 @@ export function updateCrew(s,projection,$,act,notice){
   const name=key[0].toUpperCase()+key.slice(1)
   act('patch').hidden=act('declinePatch').hidden=!offer
   act('patch').disabled=!!offer?.unsafe
-  const cause=offer&&s.battle.incoming?.phase==='hit'&&s.battle.incoming.at===s.battle.lastOwn?'Torpedo hit ':''
-  $('crewTask').textContent=cause+'Sable · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
+  const cause=offer?patchCause(s.battle):'Sable'
+  $('crewTask').textContent=cause+' · '+name+(offer?' · Decide in '+Math.min(offer.left,Math.max(0,s.deadline-s.time))+'s':p.remaining?' patch · '+p.remaining+'s':' · Main crew clear')
   const cost=patchSpeed+' kn limit · pumps off'
   const benefit=s.deadline-s.time<patchSeconds?'past deadline':offer?.benefit
   $('crewCost').textContent=offer?'Patch takes '+patchSeconds+'s · '+cost+' · '+benefit+'. Skip or timeout keeps the kit.':
