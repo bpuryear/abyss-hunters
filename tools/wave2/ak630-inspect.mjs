@@ -1,4 +1,4 @@
-// node tools/wave2/ak630-inspect.mjs Inspect.html output-folder
+// node tools/wave2/ak630-inspect.mjs Inspect.html output-folder [--ak725]
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -7,7 +7,8 @@ import assert from 'node:assert/strict'
 
 const [file,out]=process.argv.slice(2)
 const body=await readFile(file),url='http://localhost/Inspect.html'
-const counts={kirov:8,kiev:8,kynda:4,kresta1:2,kresta2:4,grisha:1}
+const counts=process.argv.includes('--ak725')?{grisha:1,kresta1:2,kresta2:2}:
+  {kirov:8,kiev:8,kynda:4,kresta1:2,kresta2:4,grisha:1}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})

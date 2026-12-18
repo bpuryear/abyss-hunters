@@ -1,15 +1,17 @@
-// node tools/wave2/phalanx-study.mjs Inspect.html [--carriers | --ak630]
+// node tools/wave2/phalanx-study.mjs Inspect.html [--carriers | --ak630 | --ak725]
 // Embed only the ships under review. Use the game's packed meshes,
 // battery clips and update loop under neutral daylight for inspection.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 import hulls from '../../models/naval.json' with {type:'json'}
 
-const ak630=process.argv.includes('--ak630')
-const carriers=!ak630&&process.argv.includes('--carriers')
-const title=ak630?'AK-630':carriers?'Carrier batteries':'Phalanx'
+const ak725=process.argv.includes('--ak725')
+const ak630=!ak725&&process.argv.includes('--ak630')
+const carriers=!ak725&&!ak630&&process.argv.includes('--carriers')
+const title=ak725?'AK-725':ak630?'AK-630':carriers?'Carrier batteries':'Phalanx'
 const decks={nimitz:'Nimitz',forrestal:'Forrestal',kittyhawk:'Kitty Hawk'}
-const names=ak630?{kiev:'Kiev',kirov:'Kirov',kynda:'Groznyy · Kynda',
+const names=ak725?{grisha:'Grisha III',kresta1:'Kresta I',kresta2:'Kresta II'}:
+  ak630?{kiev:'Kiev',kirov:'Kirov',kynda:'Groznyy · Kynda',
   kresta1:'Kresta I',kresta2:'Kresta II',grisha:'Grisha III'}:carriers?decks:{california:'California',longbeach:'Long Beach',virginia:'Virginia',
   belknap:'Belknap',leahy:'Leahy',kidd:'Kidd',...decks}
 const selected=Object.fromEntries(Object.keys(names).map(id=>[id,hulls[id]]))
@@ -21,9 +23,9 @@ const {outputFiles}=await build({bundle:true,write:false,minify:true,plugins:[{
 }],stdin:{resolveDir:process.cwd(),contents:`
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {navalModel,akStations} from './models/naval.js'
+import {navalModel,akStations,twinStations} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
-const ak630=${ak630}
+const ak630=${ak630},ak725=${ak725}
 const get=id=>document.getElementById(id)
 const canvas=get('view'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
 const camera=new T.PerspectiveCamera(31,1,.08,1400),scene=new T.Scene()
@@ -48,16 +50,22 @@ orbit.addEventListener('change',()=>{dirty=true})
 function focus(){
   const {base,side,joint}=stations[station.value]
   orbit.target.fromArray(base)
-  orbit.target.y+=ak630?1:2.3
+  orbit.target.y+=ak630?1:ak725?1.46:2.3
   const launcher=joint?.[0]===0
-  if(ak630&&!side)camera.position.set(3.15,1.4,4.85)
+  if(ak725){
+    // Keep the moving muzzle and the back of the skirt in frame together.
+    if(side)orbit.target.x+=side
+    else orbit.target.z+=1
+    if(side)camera.position.set(8.6*side,3.5,7.1*side)
+    else camera.position.set(7.1,3.5,8.6)
+  }else if(ak630&&!side)camera.position.set(3.15,1.4,4.85)
   // Look in from the end of each pair, clear of the director between them.
   else if(ak630&&ship.value==='kresta2')camera.position.set(4.9*side,2.3,base[2]<-4?-2.6:2.6)
   else if(ak630)camera.position.set(4.85*side,1.4,-3.15*side)
   else camera.position.set((launcher?10:8)*side,launcher?3.6:2.4,(launcher?6:-7)*side)
   camera.position.multiplyScalar(Math.max(1,.82/camera.aspect)).add(orbit.target)
   sun.target.position.copy(orbit.target)
-  sun.position.set(24*side,23,-12*side).add(orbit.target)
+  sun.position.set(24*(side||1),23,ak725?15*(side||1):-12*side).add(orbit.target)
   dirty=true
   orbit.update()
 }
@@ -72,13 +80,13 @@ function change(){
   root.children[0].castShadow=root.children[0].receiveShadow=true
   const carrier=${carriers}
   const batteries=hulls[model].batteries
-  stations=ak630?akStations(model).slice().sort((a,b)=>a.side-b.side||a.base[2]-b.base[2])
+  stations=ak725?twinStations(model):ak630?akStations(model).slice().sort((a,b)=>a.side-b.side||a.base[2]-b.base[2])
     :batteries.filter(m=>m.side&&(carrier||m.joint[0]!==0))
   station.replaceChildren(...stations.map(({side,base,joint},i)=>new Option(
     (carrier?(joint[0]===0?'Mk 29 · ':'Phalanx · '):'')+
     (!side?'Centreline':side>0?'Starboard':'Port')+' · '+(base[1]>24?'island':base[2]<0?'forward':'aft')+
     (ak630&&stations.length>2?' '+(i%2+1):'')+(ak630&&!joint?' · stowed':''),i)))
-  station.value=stations.findIndex(m=>(ak630?m.side!==-1:m.side>0)&&(!carrier||m.joint[0]===0))
+  station.value=stations.findIndex(m=>(ak630||ak725?m.side!==-1:m.side>0)&&(!carrier||m.joint[0]===0))
   focus()
 }
 function resize(){
@@ -124,7 +132,7 @@ output{font:14px monospace;width:64px}small{color:#aec3ce}
 @media(max-width:700px){strong{width:100%}header,footer{padding:10px;gap:6px}button,select{font-size:13px}small{display:none}}
 </style>
 <header><strong>ABYSS &nbsp; <span>${title.toUpperCase()} · 1987</span></strong>
-<select id=ship aria-label=Ship>${Object.entries(names).map(([id,n])=>'<option value="'+id+'">'+(ak630?'':'USS ')+n+'</option>').join('')}</select>
+<select id=ship aria-label=Ship>${Object.entries(names).map(([id,n])=>'<option value="'+id+'">'+(ak630||ak725?'':'USS ')+n+'</option>').join('')}</select>
 <select id=station aria-label=Station></select><button id=home>Recenter</button></header>
 <canvas id=view aria-label="3D ship inspection"></canvas>
 <footer><button id=play>Play</button><input id=clock type=range min=0 max=12 step=.01 value=0 aria-label="Animation time">

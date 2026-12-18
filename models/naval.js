@@ -31,6 +31,13 @@ export function akMount(unit){
     m.side!==-1&&(!best||m.base[2]<best.base[2])?m:best,undefined)
 }
 
+// The after gun on Grisha and the two waist stations on each Kresta.
+export function twinStations(model){
+  if(model==='grisha')return hulls[model].batteries.slice(1,2)
+  if(model==='kresta1'||model==='kresta2')return hulls[model].batteries.slice(-2)
+}
+export const twinMount=unit=>twinStations(unit?.model)?.find(m=>m.side!==-1)
+
 // The battery animation updates the hull position buffer in place. Use that
 // same mesh for one close-up depth pass, without any duplicate pose work.
 export function deckSun(renderer,sun){

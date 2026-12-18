@@ -99,7 +99,9 @@ try{
     const aft=asset.batteries.reduce((a,b)=>a.base[2]>b.base[2]?a:b)
     landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
   }
-  await p.addInitScript(({ranges,model,landmarks})=>{
+  const twinRange=!before&&['grisha','kresta1','kresta2'].includes(model)
+    ?asset.batteries.at(model==='grisha'?1:-1).range:null
+  await p.addInitScript(({ranges,model,landmarks,twinRange})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -141,13 +143,25 @@ try{
           window.ship.receives=m.receiveShadow
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
+          if(twinRange){
+            const v=ship.position.clone()
+            let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity
+            for(let i=twinRange[0];i<twinRange[2];i++){
+              v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(m.matrixWorld).project(camera)
+              left=Math.min(left,v.x)
+              right=Math.max(right,v.x)
+              bottom=Math.min(bottom,v.y)
+              top=Math.max(top,v.y)
+            }
+            window.ship.bounds=[left,right,bottom,top]
+          }
           window.ship.landmarks=landmarks.map(point=>
             ship.localToWorld(ship.position.clone().fromArray(point)).project(camera).toArray())
         }
         return result
       }
     })
-  },{ranges,model,landmarks})
+  },{ranges,model,landmarks,twinRange})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -188,14 +202,15 @@ try{
       for(const [x,y,z] of s.landmarks)
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
-    // At the lift, parked helicopter or aft battery the island and masthead flag are outside the frustum.
+    // The twin view can include the masthead on the smaller subjects.
+    // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
-    if(escort&&!far&&!offFlag&&asset.pin){
+    if(name!=='ak725')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -237,6 +252,15 @@ try{
     await p.selectOption('#orbit','ak630')
     const gun=await frame('ak630')
     assert.deepEqual(gun.mounts,moving.mounts)
+  }
+  if(twinRange){
+    await p.selectOption('#orbit','ak725')
+    const twin=await frame('ak725')
+    if(twin.cloth!==null)assert.equal(twin.cloth,moving.cloth)
+    assert.deepEqual(twin.mounts,moving.mounts)
+    console.log('twin bounds',twin.bounds)
+    const [left,right,bottom,top]=twin.bounds
+    assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,'twin framing')
   }
   if((jets||model==='nimitz')&&!before){
     await p.selectOption('#orbit','sparrow')

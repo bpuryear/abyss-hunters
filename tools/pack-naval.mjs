@@ -138,8 +138,13 @@ for(const unit of navalRegister){
     // Groznyy's first four groups are the two twin-axis launcher banks.
     // Keep the scanner lattice beyond the last pair of gun groups.
     const group=bearing?.getX(idx[i])
-    if(gunCount&&group>lastGun-gunCount*2&&group<=lastGun){
-      const solid=Math.min(size.x,size.y,size.z)>.14
+    // Keep the continuous cheek conduit on the AK-725 but drop
+    // the fine lines beside each barrel, regardless of their length.
+    const twin=kresta&&group>=5||unit.model==='grisha'&&(group===3||group===4)
+    if(twin||(gunCount&&group>lastGun-gunCount*2&&group<=lastGun)){
+      // The low, broad ring under the twin is only .11 m tall.
+      const solid=Math.min(size.x,size.y,size.z)>.14||
+        (twin&&size.x>2&&size.z>2)
       const bucket=solid?large:small
       bucket.push(idx[i],idx[i+1],idx[i+2])
       continue

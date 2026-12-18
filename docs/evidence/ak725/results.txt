@@ -1,0 +1,126 @@
+Art 59a0061c | parent a3ad0e0a | assembled on main 8af394bd
+Matched release game and inspection bundle
+0e14410881a224fd39a92bf4b20677166646f863758daa5c0e51acd5a2233762  Abyss.html
+faab4a1ac4ac2643dd48dad1f1afddc984b004c5271f821a0461c3b76f01ea43  Inspect.html
+849ffc66d3b0cb3d6c59f07130ad501b22b375ca3fc74fe8dc99fac703a8d477  Ships.zip
+fbe57235b8fb0c5b6415e9384e774e1e36451ec131dc20f9a4e1fcec468913c5  Patrol.jpg
+a7cae40159ffcf7643d462bcde74f0101a9cabd57d605b918d8fa2b6f1cc9812  Compare.jpg
+Blender 4.3.2 | clearance at 24 Hz | animated GLBs | poses and CPU samples under concurrent load
+grisha 289 frames clear {'House1': 0.46200013160705566, 'House2': 0.3400001525878906, 'House3': 0.8000001907348633, 'Barrel1': 0.24500131718004142, 'Barrel2': 1.5793071676669452, 'Barrel3': 0.8456072896172783}
+kresta1 289 frames clear {'House1': 0.35200023651123047, 'House2': 0.35200023651123047, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.17599984458488407, 'Barrel2': 0.17599984458488407, 'Barrel3': 1.5793057335079823, 'Barrel4': 1.5793057335079823}
+kresta2 289 frames clear {'House1': 0.3170003890991211, 'House2': 0.3170003890991211, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'Barrel1': 0.3030022128518311, 'Barrel2': 0.3030022128518311, 'Barrel3': 1.5793058367061419, 'Barrel4': 1.5793058367061419}
+kresta1 0.00000507792174327171
+kresta2 0.0000051428205724436214
+grisha 0.0000037197991951913427
+{"model":"grisha","samples":2523259,"maxPosition":0.0000018588060447318432,"maxNormal":0.00015913627587456534,"maxRest":0.00014734877537325415,"maxRotation":0.00002605888715563495}
+{"model":"kresta1","samples":5040449,"maxPosition":0.000002371194552820593,"maxNormal":0.0001679773328109458,"maxRest":0.00014699834322553032,"maxRotation":0.00002609519507271679}
+{"model":"kresta2","samples":5269626,"maxPosition":0.0000023388113567481576,"maxNormal":0.00016392588551090135,"maxRest":0.00015150592048624245,"maxRotation":0.00002609519507271679}
+{"model":"grisha","node":"v24.22.3","frames":2160,"medianMs":0.043795999999929336,"p95Ms":0.07616400000006252}
+{"model":"kresta1","node":"v24.22.3","frames":2160,"medianMs":0.11449099999936152,"p95Ms":0.2771050000001196}
+{"model":"kresta2","node":"v24.22.3","frames":2160,"medianMs":0.10529799999858369,"p95Ms":0.23938799999996263}
+First detailed and final trials against the same parent at 60 Hz
+{"key":"kresta1","before":{"vertices":90984,"triangles":52120,"distant":28804,"bytes":166274640,"calls":1440},"after":{"vertices":95427,"triangles":54848,"distant":30524,"bytes":216695520,"calls":1440}}
+{"key":"kresta2","before":{"vertices":103005,"triangles":58478,"distant":33702,"bytes":166378320,"calls":1440},"after":{"vertices":107470,"triangles":61206,"distant":35422,"bytes":214671600,"calls":1440}}
+{"key":"grisha","before":{"vertices":51272,"triangles":29190,"distant":13950,"bytes":91418760,"calls":1440},"after":{"vertices":53037,"triangles":30554,"distant":14810,"bytes":112497120,"calls":1440}}
+Matched 60 other ships
+{"key":"kresta1","before":{"vertices":90984,"triangles":52120,"distant":28804,"bytes":166274640,"calls":1440},"after":{"vertices":94413,"triangles":54240,"distant":29892,"bytes":205201080,"calls":1440}}
+{"key":"kresta2","before":{"vertices":103005,"triangles":58478,"distant":33702,"bytes":166378320,"calls":1440},"after":{"vertices":106437,"triangles":60582,"distant":34774,"bytes":203761440,"calls":1440}}
+{"key":"grisha","before":{"vertices":51272,"triangles":29190,"distant":13950,"bytes":91418760,"calls":1440},"after":{"vertices":52431,"triangles":30250,"distant":14494,"bytes":105297840,"calls":1440}}
+Matched 60 other ships
+WebGL readback | final 3
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+{"model":"kresta1","bytes":205201080,"calls":1440,"checks":38}
+{"model":"kresta2","bytes":203761440,"calls":1440,"checks":38}
+{"model":"grisha","bytes":105297840,"calls":1440,"checks":38}
+Detail overlap
+{"id": "kresta1", "triangles": 54240, "distant": 29892, "reductionPct": 44.8893805, "side": 0.9882462, "top": 0.9997753}
+{"id": "kresta2", "triangles": 60582, "distant": 34774, "reductionPct": 42.6001122, "side": 0.9829957, "top": 0.999263}
+{"id": "grisha", "triangles": 30250, "distant": 14494, "reductionPct": 52.0859504, "side": 0.9875891, "top": 1}
+grisha | control journal
+journal a00cd9b4730d40f0c0d14e7e93d89fc23bde2686450cf11096fa1a6171f76770
+grisha | revised
+initial 00:00 30250 [
+initial depth draws 0 hull casts false receives false
+moving 00:03 30250 [
+moving depth draws 0 hull casts false receives false
+ak725 00:03 / 05:30 30250 [
+ak725 depth draws 0 hull casts false receives false
+journal a00cd9b4730d40f0c0d14e7e93d89fc23bde2686450cf11096fa1a6171f76770
+distant 00:03 14494 [
+distant depth draws 0 hull casts false receives false
+twin bounds [
+  -0.5516552190610545,
+  0.3574064844233354,
+  -0.4055151997501947,
+  0.26559856541336335
+]
+kresta1 | control journal
+journal 47365756d1d99227b6db86aa90014197913cde5486f7fd57f0a724c6ea493504
+kresta1 | revised
+initial 00:00 54240 [
+initial depth draws 0 hull casts false receives false
+moving 00:03 54240 [
+moving depth draws 0 hull casts false receives false
+ak725 00:03 / 05:30 54240 [
+ak725 depth draws 0 hull casts false receives false
+journal 47365756d1d99227b6db86aa90014197913cde5486f7fd57f0a724c6ea493504
+distant 00:03 29892 [
+distant depth draws 0 hull casts false receives false
+twin bounds [
+  -0.36557649637466283,
+  0.5310827357328713,
+  -0.38605652188729267,
+  0.3518446527908461
+]
+kresta2 | control journal
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+kresta2 | revised
+initial 00:00 60582 [
+initial depth draws 0 hull casts false receives false
+moving 00:03 60582 [
+moving depth draws 0 hull casts false receives false
+ak725 00:03 / 05:30 60582 [
+ak725 depth draws 0 hull casts false receives false
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 34774 [
+distant depth draws 0 hull casts false receives false
+twin bounds [
+  -0.33114765768183113,
+  0.2780411806847849,
+  -0.36576557309125274,
+  0.3513977429643762
+]
+Assembly | Yumashev on 8af394bd
+initial 00:00 60582 [
+initial depth draws 0 hull casts false receives false
+moving 00:03 60582 [
+moving depth draws 0 hull casts false receives false
+ak725 00:03 / 05:30 60582 [
+ak725 depth draws 0 hull casts false receives false
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+distant 00:03 34774 [
+distant depth draws 0 hull casts false receives false
+twin bounds [
+  -0.33114765768183113,
+  0.2780411806847849,
+  -0.36576557309125274,
+  0.3513977429643762
+]
+Inspection controls
+grisha 1
+kresta1 2
+kresta2 2
+5 unique camera views, play, pause, seek, recenter, mobile width, zero errors
+tests-end
+ℹ tests 355
+ℹ pass 355
+ℹ fail 0
+suite-end
+✖ Moss · without launching, the clear East estimate matches the completed hold (345.710723ms)
+ℹ tests 2167
+ℹ pass 2166
+ℹ fail 1
+seated-tests
+ℹ tests 372
+ℹ pass 372
+ℹ fail 0
