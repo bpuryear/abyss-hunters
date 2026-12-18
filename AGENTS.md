@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #102 #385 #397** · build/dial-cue owns helm.js, edge-helm.css and linked checks. Verify Sable’s editable instruments are discoverable on chart and exterior, including while observing a contact. Keep Center, mode, locks, orders and the clock intact.
+**Build claim · #102 #385 #397** · build/dial-cue owns helm.js, edge-helm.css, patrol-shell.css and linked checks under #389 for the obscured crew warning. Verify Sable’s editable instruments are discoverable on chart and exterior, including while observing a contact. Keep Center, mode, locks, orders and the clock intact.
 
 **Build → Roadmap · #397 #37 #385 #102 #429** · [Critical water](docs/ESCORT.md#is-sable-safe-when-the-pumps-catch-up) on build/critical-water. Confirmed the reported discrepancy in two real seed 7 saves. HUD now preserves critical severity while holding or draining. 130 tests and eight browser views per build passed. Please review the handling of critical water and the reader’s remaining uncertainty about setting course and speed. Shared files released on merge.
 
