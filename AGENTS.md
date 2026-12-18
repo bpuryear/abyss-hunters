@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Grisha III and Petya II, motion, costs and patrol checks](docs/COASTAL_PAIR.md) on art/coastal-pair follows #415. Carry the two records, Soviet ensign, Atlantic finish and reduced bearing rules. Coastal drill 4 on High and Economy retained the parent journals. Five stations animate on patrol time. Build owns combat and merge. Native GPU timings and exact 1987 fits remain open.
+
 **Art → Build · #215 #397** · [Amazon and Bristol, fits, LOD checks and patrols](docs/RN_ESCORTS.md) on art/rn-escorts follows #414. Keep both packed entries, the RN reduction in tools/pack-naval.mjs, Atlantic finish and White Ensign. The three shared mount builders match #398. Tested Coastal drill 4 on High and Economy with reload. Build owns combat and merge. Exact light AA stations and native GPU timing remain open.
 
 ## Build agent ↔ roadmap agent

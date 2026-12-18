@@ -1,0 +1,109 @@
+"""Coastal escorts. Blender metres, local bow +Y, rotation in patrol time."""
+from types import SimpleNamespace
+from slip import *
+from batteries import ak725, ak630
+from batteries.rig import place
+from frigate_pair import bake_recesses
+
+
+def planking(a,b,colors):
+    # Keep the side plates but sample the main deck at roughly 0.9 m.
+    # The four corners of a hull station alone miss shadows under the guns.
+    for i in range(1,len(a)):
+        add([a[i-1],a[i],b[i],b[i-1]],colors[i])
+    n=ceil((b[0][1]-a[0][1])/.9)
+    for j in range(n+1):
+        left,right=[V(a[i]).lerp(V(b[i]),j/n) for i in (-1,0)]
+        row=[left.lerp(right,t/12) for t in range(13)]
+        if j:
+            for i in range(12):
+                add([prev[i],prev[i+1],row[i+1],row[i]],colors[0])
+        prev=row
+
+
+def shafts(half_length, beam, draft):
+    # Three shafts on both classes. Centres and swept blade shapes are
+    # visual estimates. The screws stay fixed on these deck-animated hulls.
+    for s in (-1,0,1):
+        x=beam*.47*s
+        y=half_length*(-.81 if s else -.877)
+        h=-draft*(.84 if s else .89)
+        bronze='a38056'
+        rod((x*.72,-half_length*.48,-draft*.58),(x,y,h),.138,red,8)
+        rod((x,-half_length*.76,-draft*.19),(x,y+.84,h),.121,red)
+        rod((x,y+.95,h),(x,y+.44,h),.221,shade,8)
+        rod((x,y+.47,h),(x,y-.26,h),.24,bronze,12,.62)
+        for i in range(4):
+            a=tau*i/4+s*.23
+            rings=[]
+            for r,width,sweep in [(.14,.121,0),(.43,.197,.047),(.81,.206,.15),(.99,.059,.32)]:
+                section=[]
+                for j in range(6):
+                    u=width*cos(j*tau/6)
+                    t=(s or 1)*(sweep+u)
+                    section.append((x+r*cos(a)-t*sin(a),y+.55*u+.042*sin(j*tau/6),
+                                    h+r*sin(a)+t*cos(a)))
+                rings.append(section)
+            loft(rings,bronze,'b19064')
+    for s in sides:
+        box(s*beam*.24,-half_length*.93,-draft*1.04,.23,1.84,draft*.99,red,.074,dy=.41)
+
+
+def compact_painter():
+    # The AK-630 source from the destroyer yard uses a colour per course
+    # and separate flat and curved faces. Keep those calls local to it.
+    def curved(points,c):
+        base.smooth.add(len(base.f))
+        add(points,c)
+
+    def rings(rows,c,top=None,caps=True,rounded=False):
+        colors=[c]*(len(rows)-1) if isinstance(c,str) else c
+        if caps:
+            add(rows[0][::-1],colors[0])
+            add(rows[-1],top or colors[-1])
+        face=curved if rounded else add
+        for lo,hi,color in zip(rows,rows[1:],colors):
+            for i in range(len(lo)):
+                face([lo[i-1],lo[i],hi[i],hi[i-1]],color)
+
+    def strut(a,b,r,c,n,cap):
+        d=(V(b)-V(a)).normalized()
+        i=d.orthogonal().normalized()*r
+        j=d.cross(i)
+        rings([[V(p)+i*cos(q*tau/n)+j*sin(q*tau/n) for q in range(n)]
+               for p in (a,b)],c,caps=cap)
+
+    return SimpleNamespace(v=base.v,limits=base.limits,mounts=base.mounts,pivots=base.pivots,
+                           train=base.train,elevate=base.elevate,face=add,curved=curved,
+                           loft=rings,rod=strut)
+
+
+def equip(key,z):
+    if key=='grisha':
+        import grisha, osa
+        pin,stations=grisha.draw(z)
+        artists=[osa,ak725,ak630]
+        # Stagger the dwells and reverse the after mounts independently.
+        clips=[[(0,0,0),(3,16,14),(5,16,14),(9,-15,7),(12,0,0)],
+               [(0,0,0),(2,-19,6),(4,-19,6),(8,23,14),(10,23,14),(12,0,0)],
+               [(0,0,0),(1,0,0),(3,25,19),(5,-28,10),(7,-28,10),(10,17,16),(12,0,0)]]
+    else:
+        import petya, ak726
+        pin,stations=petya.draw(z)
+        artists=[ak726,ak726]
+        clips=[[(0,0,0),(3,22,11),(6,22,11),(9,-14,6),(12,0,0)],
+               [(0,0,0),(1,0,0),(4,-23,14),(6,-23,14),(10,18,8),(12,0,0)]]
+    base.limits,base.mounts,base.pivots=[],[],[]
+    base.smooth=set()
+    def train():
+        base.limits.append(len(base.v))
+    def elevate(pivot):
+        train()
+        base.pivots.append(pivot)
+    base.train,base.elevate=train,elevate
+    for (kind,*station),artist,keys in zip(stations,artists,clips,strict=True):
+        assert kind==artist.__name__.split('.')[-1]
+        place(compact_painter() if artist is ak630 else base,artist,*station,keys)
+    smooth.extend(sorted(base.smooth))
+    bake_recesses(strength=.78,reach=2.05,deck_height=z)
+    finish(*pin,(base.limits,base.mounts))

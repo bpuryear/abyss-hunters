@@ -10,7 +10,9 @@ const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
 const kidd=model==='kidd'
 const royal=['bristol','type21'].includes(model)
+const soviet=['grisha','petya'].includes(model)
 const escort={
+  grisha:['Grisha III',71.2,10.15,3],petya:['Petya',81.8,9.2,2],
   type21:['Type 21',117,12.7,4],bristol:['Bristol',154.5,16.8,6],
   garcia:['Garcia',126.3,13.5,2],brooke:['Brooke',126.3,13.5,2],
   kidd:['Kidd',171.6,16.8,6],adams:['Charles F. Adams',133.2,14.3,3],knox:['Knox',133.5,14.25,2]
@@ -20,7 +22,7 @@ assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:escort[0],nation:royal?'UK':'US',
+    model,name:escort[0],nation:soviet?'USSR':royal?'UK':'US',
     length:escort[1],beam:escort[2],
     kind:'ship',year:1987,role:'Escort',shape:'escort'
   })
@@ -104,7 +106,7 @@ try{
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     assert.equal(s.cloth===null,far)
     if(escort&&!far){
-      assert.equal(s.flag,before?'Yard pennant':royal?'White Ensign':'U.S. ensign')
+      assert.equal(s.flag,before?'Yard pennant':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
     if(['moving','beam','quarter','detail','economy'].includes(name))

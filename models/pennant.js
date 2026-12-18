@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {ensign,whiteEnsign} from './ensign.js'
+import {ensign,whiteEnsign,sovietEnsign} from './ensign.js'
 import clip from './pennant.json' with {type:'json'}
 
 // The yard pennant shortens each step after station 10 by the same
@@ -23,8 +23,10 @@ function ensignFrames(ratio){
 // absolute so a paused frame, fast-forward and a replay take the same path.
 export function pennant([x,y,z,scale],national=false){
   const {rows,bands,colors,seconds}=clip
-  const british=national==='white'
-  const frames=national?ensignFrames(british?2:1.9):clip.frames
+  const [name,ratio,texture]=national==='soviet'?['Soviet ensign',1.5,sovietEnsign]:
+    national==='white'?['White Ensign',2,whiteEnsign]:
+    national?['U.S. ensign',1.9,ensign]:['Yard pennant']
+  const frames=national?ensignFrames(ratio):clip.frames
   const g=new T.BufferGeometry()
   const indices=[],paint=[],offsets=[]
   for(let i=0;i<bands.length;i++){
@@ -48,9 +50,9 @@ export function pennant([x,y,z,scale],national=false){
   else g.setAttribute('color',new T.Float32BufferAttribute(paint,3))
   g.boundingSphere=new T.Sphere(new T.Vector3(),1.2)
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({
-    vertexColors:!national,map:british?whiteEnsign():national?ensign():null,side:T.DoubleSide,roughness:.92
+    vertexColors:!national,map:texture?.()??null,side:T.DoubleSide,roughness:.92
   }))
-  mesh.name=british?'White Ensign':national?'U.S. ensign':'Yard pennant'
+  mesh.name=name
   mesh.userData.fabric=true
   mesh.position.set(x,y,z)
   mesh.scale.setScalar(scale)

@@ -40,16 +40,18 @@ bands=[2,0,0,1,1]+[0]*(nx-5)
 clip=dict(rows=ny+1,colors=colors,bands=bands,frames=frames,seconds=2)
 (dst/'pennant.json').write_text(json.dumps(clip,separators=(',',':'))+'\n')
 
-def ensign_texture(tree,british):
+def ensign_texture(tree,design):
     # Use the same original artwork as the game. Source is top-down sRGB.
     import numpy as np
     from subprocess import check_output
-    script="""import {ensign,whiteEnsign} from './models/ensign.js'
-const {data}=(process.argv[1]==='white'?whiteEnsign:ensign)().image
+    script="""import * as designs from './models/ensign.js'
+const {data}=designs[process.argv[1]]().image
 process.stdout.write(data)"""
-    raw=check_output(['node','--input-type=module','-e',script,'white' if british else 'us'],cwd=Path(__file__).resolve().parents[2])
-    width,height=(720,360) if british else (494,260)
-    image=b.data.images.new('White Ensign' if british else 'Ensign',width,height)
+    raw=check_output(['node','--input-type=module','-e',script,design],cwd=Path(__file__).resolve().parents[2])
+    title,width,height={'whiteEnsign':('White Ensign',720,360),
+                        'sovietEnsign':('Soviet ensign',720,480),
+                        'ensign':('Ensign',494,260)}[design]
+    image=b.data.images.new(title,width,height)
     px=np.frombuffer(raw,dtype=np.uint8).reshape(height,width,4)[::-1].astype(np.float32)/255
     image.pixels.foreach_set(px.ravel())
     image.pack()
@@ -61,8 +63,9 @@ def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
     british=name in ('type21','bristol')
-    ensign=british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
-    folds=[sample(i/steps,2 if british else 1.9) for i in range(steps)] if ensign else frames
+    soviet=name in ('grisha','petya')
+    ensign=soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox')
+    folds=[sample(i/steps,1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene
@@ -73,7 +76,7 @@ def rig(meta):
     def local(frame):return [(a,-c,d) for a,d,c in frame]
     mesh.from_pydata(local(folds[0]),[],faces)
     mesh.update()
-    flag=b.data.objects.new('White Ensign' if british else 'Yard pennant',mesh)
+    flag=b.data.objects.new('Soviet ensign' if soviet else 'White Ensign' if british else 'Yard pennant',mesh)
     sc.collection.objects.link(flag)
     flag.location=(x,-z,y)
     flag.scale=(size,)*3
@@ -91,7 +94,7 @@ def rig(meta):
     mat.use_backface_culling=False
     tree=mat.node_tree
     if ensign:
-        node=ensign_texture(tree,british)
+        node=ensign_texture(tree,'sovietEnsign' if soviet else 'whiteEnsign' if british else 'ensign')
     else:
         node=tree.nodes.new('ShaderNodeVertexColor')
         node.layer_name='Cloth'

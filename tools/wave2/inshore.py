@@ -19,6 +19,7 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
     step=2.35 if base.name=='bristol' else 0
     amazon=base.name=='type21'
     royal=amazon or bool(step)
+    coastal=base.name in ("grisha","petya")
     if step:
         stations[6:6]=[(-.462,.991),(-.46,.9911)]
     for u,f in stations:
@@ -48,6 +49,9 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     return row[:2]+[p]+row[2:-2]+[(-p.x,p.y,p.z)]+row[-2:]
                 cs.insert(2,'81949f')
                 join(knuckle(prev),knuckle(q),[floor]+cs+['64302c']+cs[::-1])
+            elif coastal:
+                from coastal import planking
+                planking(prev,q,[floor]+cs+['64302c']+cs[::-1])
             else:
                 join(prev,q,[floor]+cs+['64302c']+cs[::-1])
             for s in sides:
@@ -60,7 +64,8 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     return (s*(v.x+.055),v.y,v.z)
                 def stain(t,r,w,h,c):
                     add([p(t,r),p(t,r+h),p(t+w,r+h),p(t+w,r)][::s],c)
-                for i in range(1 if royal else 3):
+                digits=coastal and .16<u<=.58
+                for i in range(0 if digits else 1 if royal else 3):
                     t=.07+i*.32+random.uniform(0,.17)
                     if royal:
                         if u not in (-.46,-.462,.32,.16) and u<.85:
@@ -69,7 +74,7 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     else:
                         stain(t,.04,.054,.057,deck)
                         stain(t,.097,.028,random.uniform(.04,.48),random.choice(grime))
-                if -.85<u<.78 and u not in (-.34,.16,-.46) and (not royal or u in (-.64,-.17,.46)):
+                if not digits and -.85<u<.78 and u not in (-.34,.16,-.46) and (not royal or u in (-.64,-.17,.46)):
                     for t in ((.28,.46) if royal else (.23,.48,.73)):
                         a1,b1,c1=p(t,.33)
                         rod((a1-s*.34,b1,c1),(a1+s*.02,b1,c1),.132 if royal else .145,ink,7)
@@ -95,23 +100,30 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
     if royal:
         from royal_names import markings
         markings(rows,base.name=='bristol')
+    if coastal:
+        from coastal import shafts
+        shafts(L,B,draft)
+    if base.name=='petya':
+        from petya import markings
+        markings(rows)
     oval(0,L*.795,-draft*.68,B*.31,L*.142,draft*.61,'5f3737',14)
     for s in sides:
-        x=s*B*.45
-        rod((x*.71,-L*.53,-draft*.58),(x,-L*.85,-draft*.91),.22,red)
-        rod((x,-L*.81,-draft*.24),(x,-L*.84,-draft*.91),.15,red)
-        for i in range(5):
-            angle=tau*i/5
-            rod((x,-L*.85,-draft*.91),(x+draft*.36*cos(angle),-L*.85-.28,
-                draft*(.36*sin(angle)-.91)),.32,'957557',6,.5)
-        box(x,-L*.914,-draft*1.1,.34,2.5,draft*.97,red,.1,dy=.41)
-        fore=(.815,.879) if step else (.705,.775)
+        if not coastal:
+            x=s*B*.45
+            rod((x*.71,-L*.53,-draft*.58),(x,-L*.85,-draft*.91),.22,red)
+            rod((x,-L*.81,-draft*.24),(x,-L*.84,-draft*.91),.15,red)
+            for i in range(5):
+                angle=tau*i/5
+                rod((x,-L*.85,-draft*.91),(x+draft*.36*cos(angle),-L*.85-.28,
+                    draft*(.36*sin(angle)-.91)),.32,'957557',6,.5)
+            box(x,-L*.914,-draft*1.1,.34,2.5,draft*.97,red,.1,dy=.41)
+        fore=(.815,.879) if step or coastal else (.705,.775)
         for r in fore:
             y=r*L
             z=Z+rise*((r-.48)/.52)**1.76
             post(s*1.39,y,z-.29,.45,1.04,shade)
             post(s*1.39,y,z+.75,.54,.14,black)
-        rod((s*1.39,L*fore[1],Z+rise*(.63 if step else .4)+.63),(s*.65,L*.94,Z+rise*.95),.096,black)
+        rod((s*1.39,L*fore[1],Z+rise*(.63 if step or coastal else .4)+.63),(s*.65,L*.94,Z+rise*.95),.096,black)
         moorings=(-.94,-.61,.44,.77) if step else (-.94,-.61,.44,.81)
         for r in moorings:
             x=s*B*(.39 if r>.75 else .63)
@@ -363,52 +375,15 @@ def kashin():
 def grisha():
     colors(True)
     shell(71.2,10.15,3.22,3.13,1.92,.82,3.87)
-    block(-4,17,Z,8,2.48)
-    block(1,13,Z+2.48,6.58,2.4)
-    pilot(9.37,Z+4.88,6.48,5.32)
-    mast(3,Z+4.88,10.81,1.63)
-    lookout(2.38,11.21,5.41,4.24)
-    for s in sides:
-        box(s*3.74,8.6,Z+2.48,1.19,7.13,1.09,steel,.34,deck)
-        rod((s*3.65,4.71,6.18),(s*3.65,2.11,14.13),.091,white)
-        for y in (6,8,10,12):
-            box(s*4.33,y,Z+2.86,.12,.61,.31,ink)
-    chimney(0,-1,Z+2.48,4.32,4.71,5.12,1.22)
-    block(-20,-9,Z,5.75,2.64)
-    post(0,-15,Z+2.64,1.34,2.21,steel,12)
-    oval(0,-15,Z+5.39,1.64,1.64,1.49,pale)
-    boat(-3.97,-8,Z)
-    rafts(-15,Z,3.94)
-    shroud(22,Z+.29,3.23,1.65)
-    shroud(-25,Z,3.4,2.12)
-    ensign(2.31,-18,Z+2.64)
+    from coastal import equip
+    equip('grisha',Z)
 
 
 def petya():
     colors(True)
     shell(81.8,9.2,2.84,2.93,1.86,.57,3.62)
-    block(-2,19,Z,7.35,2.56)
-    block(4,14,Z+2.56,5.37,2.25)
-    pilot(11,Z+4.81,5.79,4.53)
-    mast(6,Z+4.81,11.19,1.32)
-    chimney(0,-.32,Z+2.56,3.34,4.26,5.91,1.5,True)
-    block(-24,-12,Z,6.12,2.44)
-    # Aft deckhouse and boat handling derrick
-    post(0,-15,Z+2.44,1.24,1.48,steel,12)
-    box(0,-15,Z+3.92,2.24,2.36,.75,ash,.44,deck)
-    post(0,-12.86,Z+2.44,.21,6.86,shade)
-    rod((0,-12.86,6.41),(0,-6.14,9.73),.21,steel)
-    rod((0,-12.86,12.18),(0,-6.14,9.73),.058,black)
-    rod((0,-6.14,9.73),(0,-6.14,6.64),.055,black)
-    rod((0,-12.86,12.18),(0,4.41,17.13),.049,black)
-    box(0,12.12,10.31,5.37,2.47,.82,ash,.48,floor)
-    for s in sides:
-        boat(s*3.26,-7,Z)
-        post(s*2.37,-19,Z+2.44,.086,6.26,ash)
-    rafts(1,Z+2.56,2.69)
-    shroud(26,Z+.21,3.47,2.09)
-    shroud(-30,Z,3.47,2.09)
-    ensign(0,-22,Z+2.44)
+    from coastal import equip
+    equip('petya',Z)
 
 
 selected=sys.argv[sys.argv.index('--')+2:]

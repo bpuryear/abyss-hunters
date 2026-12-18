@@ -20,12 +20,13 @@ export function navalModel(unit){
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   const british=['type21','bristol'].includes(unit.model)
-  const cloth=asset.pin&&pennant(asset.pin,british?'white':
+  const soviet=['grisha','petya'].includes(unit.model)
+  const cloth=asset.pin&&pennant(asset.pin,soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox'].includes(unit.model))
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
-    if(british||['kidd','adams','knox'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
+    if(soviet||british||['kidd','adams','knox'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
     root.userData.animate=cloth.sample
   }
