@@ -1,0 +1,118 @@
+Art 07cb9107 from 16f48635   /   catalogue b1c865c8   /   main assembly 3640feff
+Offline HTML
+bd73cd288cfdba6872d0859d500f876d3dbbab2863abf3bb486b5e9873592a52  dist/Abyss.html
+Blender export
+california [ '19.15', '49.85', '181.86' ] -8.1 88304 48238
+brooke [ '14.52', '40.68', '126.38' ] -6.0 46762 25150
+brooke 289 frames clear {'House1': 0.28999996185302734, 'House2': 0.679999828338623, 'Barrel1': 1.082193920204389, 'Barrel2': 0.31200198335936086}
+california 289 frames clear {'House1': 0.679999828338623, 'House2': 0.6800003051757812, 'House3': 0.3399996757507324, 'House4': 0.3399996757507324, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.3120033920612372, 'Barrel2': 0.3120046116313488, 'Barrel3': 1.1530316469640938, 'Barrel4': 1.153029648268122, 'Barrel5': 0.44908438621921865, 'Barrel6': 0.44908438621921865}
+{"model":"brooke","samples":2833645,"maxPosition":0.0000022883227488501493,"maxNormal":0.00017088886920103678,"maxRest":0.0001523826613810875,"maxRotation":0.000026307734446225195}
+{"model":"california","samples":6978772,"maxPosition":0.000004293800068596683,"maxNormal":0.00033180338542449194,"maxRest":0.00031690512331256586,"maxRotation":0.000026119721995552142}
+brooke / thread CPU ms per 720 calls / first parent then refit
+Parallel load
+{"node":"v24.22.3","rows":[[51.386,37.42,20.714,27.418,33.438,18.885],[56.36,32.827,35.51,27.558,49.12,28.191]],"medianMs":[24.066,31.850499999999997]}
+Pinned, longer series
+{"node":"v24.22.3","rows":[[27.192,37.436,27.996,28.002,26.78,27.999,25.437,16.001,34.933,35.998,27.995,16,19.999,17.418,28.003,37.439,23.775,37.776,21.422,19.999,20,43.521],[51.38,47.993,24.001,29.453,36.734,27.995,27.999,26.78,49.423,45.429,32.001,25.439,28,28.001,41.426,47.996,35.505,39.973,24.001,28,25.432,44.134]],"medianMs":[27.387500000000003,28.727]}
+brooke / before
+initial 00:00 23310
+single depth draws 1 hull casts true receives true
+single station 1 bounds
+journal 5a22adf34b91a8fc408ecda4d3817733380898c2c260e9a69f918cd12c04d11e
+singleReload depth draws 1 hull casts true receives true
+singleReload station 1 bounds
+distant 00:03 12858
+brooke / final
+initial 00:00 25150
+single depth draws 1 hull casts true receives true
+single station 1 bounds
+journal 5a22adf34b91a8fc408ecda4d3817733380898c2c260e9a69f918cd12c04d11e
+singleReload depth draws 1 hull casts true receives true
+singleReload station 1 bounds
+distant 00:03 13242
+brooke / live
+initial 00:00 25150
+single depth draws 1 hull casts true receives true
+single station 1 bounds
+underway 4 2 true
+underway 5 3 true
+underway 6 4 true
+underway 7 5 true
+underway 8 6 true
+underway 9 7 true
+california / thread CPU ms per 720 calls / first parent then refit
+Parallel load
+{"node":"v24.22.3","rows":[[77.838,57.27,81.138,61.681,60.691,53.404],[78.579,72.221,105.046,108.746,81.644,100.194]],"medianMs":[61.186,102.62]}
+Pinned, longer series
+{"node":"v24.22.3","rows":[[129.478,67.994,73.432,51.998,47.999,53.412,56.007,53.555,77.29,103.989,51.995,65.445,69.432,55.999,57.528,69.441,57.396,81.454,60.006,49.434,47.999,73.439],[171.053,110.758,110.794,81.434,61.424,61.438,114.842,80.635,67.996,76.311,77.438,97.428,65.429,69.434,77.405,69.437,113.426,77.482,97.433,61.438,65.408,81.435]],"medianMs":[57.462,77.42150000000001]}
+california / before
+initial 00:00 45566
+single depth draws 1 hull casts true receives true
+single station 0 bounds
+singleb depth draws 1 hull casts true receives true
+singleb station 1 bounds
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+singleReload depth draws 1 hull casts true receives true
+singleReload station 0 bounds
+distant 00:03 28300
+california / final
+initial 00:00 48238
+single depth draws 1 hull casts true receives true
+single station 0 bounds
+singleb depth draws 1 hull casts true receives true
+singleb station 1 bounds
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+singleReload depth draws 1 hull casts true receives true
+singleReload station 0 bounds
+distant 00:03 30804
+california / live
+initial 00:00 48238
+single depth draws 1 hull casts true receives true
+single station 0 bounds
+underway 4 2 true
+underway 5 3 true
+underway 6 4 true
+underway 7 5 true
+underway 8 6 true
+underway 9 7 true
+california / aft
+initial 00:00 48238
+singleb depth draws 1 hull casts true receives true
+singleb station 1 bounds
+underway 4 2 true
+underway 5 3 true
+underway 6 4 true
+underway 7 5 true
+underway 8 6 true
+underway 9 7 true
+california / assembly
+initial 00:00 48238
+single depth draws 1 hull casts true receives true
+single station 0 bounds
+singleb depth draws 1 hull casts true receives true
+singleb station 1 bounds
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+singleReload depth draws 1 hull casts true receives true
+singleReload station 0 bounds
+distant 00:03 30804
+ship-focus
+ℹ tests 402
+ℹ pass 402
+ℹ fail 0
+ship-suite
+ℹ tests 2212
+ℹ pass 2211
+ℹ fail 1
+test at moss-hold.test.js:72:1
+branch-register
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+initial-assembly-tests
+ℹ tests 417
+ℹ pass 416
+ℹ fail 1
+test at fleet-stations.test.js:11:1
+seated-tests
+ℹ tests 417
+ℹ pass 417
+ℹ fail 0

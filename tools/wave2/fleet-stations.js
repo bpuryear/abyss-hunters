@@ -9,7 +9,18 @@ const flank=['3″/50','3″/50',bofors,bofors,'Twin 20 mm','Twin 20 mm']
 const carrier=[...repeat(3,sparrow),...repeat(3,phalanx)]
 const aegis=['Mk 45','Mk 26','Mk 26','Mk 45']
 const close=pair(phalanx)
+// Extra rigs in Build's combined #215 fleet. The art-only register
+// has the same ships without these animated groups.
+const escorts={
+  perry:['Mk 75',phalanx],spruance:['Mk 45','Mk 45',...close],
+  type42:['Mk 8','Sea Dart','Twin 30 mm','Twin 30 mm'],
+  type22:['Sea Wolf','Sea Wolf','Twin 30 mm','Twin 30 mm'],
+  udaloy:[...pair('AK-100'),...repeat(4,ak)],
+  sovremenny:[...pair('AK-130'),...repeat(4,ak)],
+  ugra:repeat(4,twin)
+}
 const names={
+  ...escorts,
   nimitz:[phalanx,sparrow,phalanx,sparrow,phalanx],
   forrestal:carrier,kittyhawk:carrier,
   ticonderoga:aegis,kidd:[...aegis,...close],
@@ -19,7 +30,7 @@ const names={
   virginia:['Mk 26','Mk 26','Mk 45','Mk 45',...close],
   california:['Mk 13','Mk 13','Mk 45','Mk 45',...close],
   knox:['Mk 42','Mk 25 Sea Sparrow'],
-  garcia:['Mk 30','Mk 30'],brooke:['Mk 30','Mk 13'],adams:['Mk 42','Mk 42','Mk 11'],
+  garcia:['Mk 30','Mk 30'],brooke:['Mk 30','Mk 22'],adams:['Mk 42','Mk 42','Mk 11'],
   bristol:['Mk 8','Sea Dart','Twin 30 mm','Twin 30 mm',light,light],
   leander:['Twin Mk 6','Sea Cat',light,light],type21:['Mk 8','Sea Cat',light,light],
 

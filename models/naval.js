@@ -16,6 +16,15 @@ export function mk10bMount(unit){
   if(unit?.model==='leahy'||unit?.model==='longbeach')return hulls[unit.model].batteries[1]
 }
 
+export function singleMount(unit){
+  if(unit?.model==='brooke')return hulls.brooke.batteries[1]
+  if(unit?.model==='california')return hulls.california.batteries[0]
+}
+
+export function singlebMount(unit){
+  if(unit?.model==='california')return hulls.california.batteries[1]
+}
+
 // Both the CG-47 and Kidd have a gun before the rails. Virginia puts
 // its launchers first. Only the forward group is the Photo subject.
 export function mk26Mount(unit){
@@ -103,6 +112,8 @@ export function deckSun(renderer,sun){
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
       view==='mk10'&&!!mk10Mount({model:root?.userData.naval})||
       view==='mk10b'&&!!mk10bMount({model:root?.userData.naval})||
+      view==='single'&&!!singleMount({model:root?.userData.naval})||
+      view==='singleb'&&!!singlebMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const hull=root?.visible&&(close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
