@@ -2262,3 +2262,29 @@ OUT=results/evade-ship node tools/launch-hold.mjs --tie
 OUT=results/evade-safe node tools/launch-hold.mjs --late
 node --test --test-concurrency=2 incoming-*.test.js launch-panel.test.js live-brief.test.js crew-*.test.js escort-*.test.js war-*.test.js contact-watch.test.js
 ```
+
+## What does Space do after Evade?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#6](https://github.com/bpuryear/abyss-hunters/issues/6). Reid, seed 7, [Hunt Petrel at 02:27](evidence/incoming-watch/close.json). The [control](evidence/evade-clock/control.jpg) moved keyboard focus from the disappearing Evade button to Systems. An independent Astra pilot pressed Space twice. The first press ordered Evade. The second opened Systems, leaving the clock frozen at 02:27 and the launch restriction at 45 seconds.
+
+The [warning](evidence/evade-clock/1440-keyboard-before.jpg) says Evade keeps a paused clock paused. On acceptance the [focus ring moves to the clock](evidence/evade-clock/1440-keyboard-accepted.jpg). A fresh Space activates the focused button. A held key cannot spend time or issue another order. The change applies only when the captain used the focused Evade button. A threat expiring on its own retains the previous fallback.
+
+| From 02:27, then one second of browser time | Control | Revised |
+| --- | --- | --- |
+| Paused, Space after Evade via keyboard, pointer or from Contacts | Systems, 02:27 | Running, 02:28 |
+| Running, Space after Evade | Systems, 02:28 | Paused, 02:27 |
+| Paused, X bound to pause, X after Evade | Running, 02:28 | Running, 02:28 |
+
+Two independent Astra 6.3 readers each saw a single unlabeled still. Both expected Space to resume, and both noted the missing shortcut label. The revised behavior matched their expectation. This does not establish human comprehension, screen reader output or performance on Apple hardware.
+
+[Control](evidence/evade-clock/control.json) and [revised](evidence/evade-clock/new.json) each ran ten offline Chromium cases at 1440×900/120% and [1920×1080/150%](evidence/evade-clock/1920-keyboard-accepted.jpg). All saved exactly one Evade at 02:27 with the same prepared order. Reload hashes matched at equal elapsed times across builds. [Two miss saves](evidence/evade-clock/hold.json) also matched the previous build at 02:34. [Eight Watch checks](evidence/evade-clock/watch.json) kept native Space activation on chart and exterior. Production and offline builds and 145 focused tests passed.
+
+Build with `npm run build && npm run offline`. Use a separate 5f80580e build as control.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/evade-key-old node tools/escort-timer-keys.mjs --evade --baseline
+OUT=results/evade-key-new node tools/escort-timer-keys.mjs --evade
+OUT=results/evade-key-watch node tools/escort-timer-keys.mjs --watch
+OUT=results/evade-key-hold node tools/launch-hold.mjs --late
+node --test --test-concurrency=2 crew-*.test.js incoming-*.test.js patch-*.test.js launch-panel.test.js live-brief.test.js
+```

@@ -1,0 +1,526 @@
+{
+  "baseline": true,
+  "evade": true,
+  "watch": false,
+  "build": "83396a3265e55d147ced74259a112d2b8a10167f9cbcb744179f584c3ffc60ec",
+  "save": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "trials": [
+        {
+          "mode": "keyboard",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "pointer",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "desk",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "running",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "1×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:28",
+            "paused": false,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 44s left\nView Sable",
+          "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d"
+        },
+        {
+          "mode": "remap",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:28",
+            "paused": false,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": null,
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 44s left\nView Sable",
+          "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "trials": [
+        {
+          "mode": "keyboard",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "pointer",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "desk",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "saved": "5d77d9de0832af6d49951daddd6c2ca6f2b9eec206990140324c034ed4124736"
+        },
+        {
+          "mode": "running",
+          "before": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "1×",
+            "focus": "pause",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": false,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:28",
+            "paused": false,
+            "rate": "1×",
+            "focus": "deskClose",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": "Systems",
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 44s left\nView Sable",
+          "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d"
+        },
+        {
+          "mode": "remap",
+          "before": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "closeWeapons",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "warning": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged. Evade now keeps the Petrel order.\nEvade · Block fire 45s\nView Sable",
+          "accepted": {
+            "clock": "02:27",
+            "paused": true,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "receipt": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 45s left\nView Sable",
+          "next": {
+            "clock": "02:28",
+            "paused": false,
+            "rate": "1×",
+            "focus": "ownSystems",
+            "menu": false,
+            "time": false,
+            "exterior": false,
+            "helm": [
+              "36",
+              "9",
+              "38"
+            ]
+          },
+          "desk": null,
+          "after": "Sable evading · Torpedo incoming\nEvade blocks Sable’s launches · 44s left\nView Sable",
+          "saved": "d5f87b20d76408858809b87e4d58db750fb4729964d43e56e4a7833d4aeb7b5d"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

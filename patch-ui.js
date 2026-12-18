@@ -57,8 +57,9 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
   if(call&&!offer&&(!p?.remaining||call[2]||flight)){
     $('crewCall').hidden=false
     act('patch').hidden=act('declinePatch').hidden=true
-    $('crewTask').textContent=call[0]
-    $('crewCost').textContent=call[1]
+    const pausedThreat=clockPaused&&call===incoming&&b.incoming.phase==='confirmed'
+    $('crewTask').textContent=call[0]+(pausedThreat&&!call[2]?' · Paused':'')
+    $('crewCost').textContent=call[1]+(pausedThreat&&call[2]?' Evade keeps time paused.':'')
     const detail=$('crewETA')
     // A passive overflight is secondary to Sable's repair. Fleet's hunt
     // decision and an accepted withdrawal still take precedence.

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #102 #22 #6** · Build owns build/evade-clock, main.js, patch-ui.js, crew-handoff.test.js and tools/escort-timer-keys.mjs. Test what Space activates after Evade from paused or running Sable with a loaded Petrel order. Compare native keyboard, pointer, remap, chart, open desk, saved input and reload.
+**Build → Roadmap · #397 #102 #22 #6** · [Space after Evade](docs/ESCORT.md#what-does-space-do-after-evade) on build/evade-clock. Evade hands focus to the clock. Ten paired desktop cases, eight Watch checks, two miss saves and 145 focused tests passed. Both still readers predicted resume, both missed an explicit shortcut. Human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #6 #102** · [Evade and track expiry](docs/ESCORT.md#will-the-loaded-order-survive-evade) on build/evade-track. The same prepared order can expire or launch at 03:48. Four matching save hashes, two longer tracks, 226 tests. An independent Astra pilot renewed and launched. Please assess whether Evade makes the pause state clear. Human and speech checks remain open. Shared files released on merge.
 

@@ -10,7 +10,7 @@ const body=await readFile(BUILD)
 const raw=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const baseline=process.argv.includes('--baseline')
-const report={baseline,watch:process.argv.includes('--watch'),build:hash(body),save:hash(raw),runs:[],errors:[],passed:false}
+const report={baseline,evade:process.argv.includes('--evade'),watch:process.argv.includes('--watch'),build:hash(body),save:hash(raw),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
   args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
@@ -36,6 +36,85 @@ async function run(width,height,scale){
     exterior:document.querySelector('#game').classList.contains('exterior'),
     helm:['heading','speed','depth'].map(id=>document.getElementById(id).value)
   }))
+  async function evadeTrials(){
+    const button='#crewCall [data-act=evade]'
+    const crew=()=>p.innerText('#crewCall')
+    const slot=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+    for(const mode of ['keyboard','pointer','desk','running','remap']){
+      const remap=mode==='remap',running=mode==='running'
+      if(mode!=='keyboard'){
+        await p.evaluate(([key,raw,remap])=>{
+          localStorage.setItem(key,raw)
+          if(remap){
+            const options=JSON.parse(localStorage.getItem('options'))
+            options.keys={pause:'KeyX',log:'KeyK',view:'KeyV',rate:'KeyT'}
+            localStorage.setItem('options',JSON.stringify(options))
+          }
+        },[captainKey,raw,remap])
+        await p.reload()
+        await p.locator('#continueCareer').press('Enter')
+      }
+      if(mode==='desk')await p.locator('#contactToggle').press('Enter')
+      else await p.locator('#ownWeapons').press('Enter')
+      if(running)await p.locator(pause).press('Enter')
+      const t={mode,before:await state(),warning:await crew()}
+      row.trials.push(t)
+      const shot=stage=>p.screenshot({path:OUT+'/'+width+'-'+mode+'-'+stage+'.jpg',quality:89})
+      if(mode==='keyboard')await shot('before')
+      if(mode==='pointer'){
+        const r=await p.locator(button).boundingBox()
+        await p.mouse.click(r.x+r.width/2,r.y+r.height/2)
+      }else{
+        await p.locator(button).focus()
+        const k=mode==='keyboard'?'Space':'Enter'
+        await p.keyboard.down(k)
+        await p.keyboard.down(k)
+        await p.keyboard.up(k)
+      }
+      t.accepted=await state()
+      t.receipt=await crew()
+      assert.equal(t.accepted.paused,!running)
+      assert.equal(t.accepted.clock,'02:27')
+      assert.match(t.receipt,/45s left/)
+      assert.deepEqual(t.accepted.helm,t.before.helm)
+      if(!baseline){
+        assert.equal(t.accepted.focus,'pause')
+        assert.equal(t.warning.includes('Evade keeps time paused'),!running)
+        assert.equal(t.receipt.includes('Paused'),!running)
+      }
+      if(mode==='keyboard')await shot('accepted')
+      await press(remap?'x':'Space')
+      await p.clock.fastForward(1000)
+      t.next=await state()
+      t.desk=await p.isVisible('#patrolDesk')?await p.innerText('#deskTitle'):null
+      t.after=await crew()
+      console.log(width,mode,t.accepted.focus,t.next.clock,t.desk)
+      if(!baseline){
+        assert.equal(t.next.paused,running)
+        assert.equal(t.next.clock,running?'02:27':'02:28')
+        assert.equal(t.desk,null)
+        assert.match(t.after,running?/45s left/:/44s left/)
+      }
+      if(!t.next.paused)await p.locator(pause).press('Enter')
+      if(await p.isVisible('#patrolDesk'))await p.locator('#deskClose').press('Enter')
+      if(await p.isVisible('#weaponDrawer'))await p.locator('#closeWeapons').press('Enter')
+      assert.equal(await slot(),raw)
+      await press('Escape')
+      await p.locator('[data-act=leaveCareer]').press('Enter')
+      await p.locator('[data-act=saveCaptainExit]').press('Enter')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await slot()
+      t.saved=hash(saved)
+      const replay=value=>loadCaptain({getItem:()=>value}).replay
+      const restored=replay(saved)
+      assert.deepEqual(restored.inputs,[...replay(raw).inputs,[147,'evade',null]])
+      assert.deepEqual(restored.state.battle.prepared,replay(raw).state.battle.prepared)
+      await p.reload()
+      await p.locator('#continueCareer').press('Enter')
+      assert.equal((await state()).clock,t.next.clock)
+      assert.equal(await slot(),saved)
+    }
+  }
   async function watchTrials(){
     const watch=p.locator('#top [data-act=watchHistory]')
     const modal='#panel[open] #watchHistory'
@@ -126,6 +205,7 @@ async function run(width,height,scale){
     const initial=await state()
     assert.equal(initial.paused,true)
     assert.equal(initial.clock,'02:27')
+    if(report.evade)return await evadeTrials()
     if(report.watch)return await watchTrials()
     for(const exterior of [false,true]){
       if(exterior){
