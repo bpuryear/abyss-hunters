@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #6 #102** · Build owns build/expired-receipt, wake-ui.js, contact-status.js and flight-launch checks. Compare the expired-track receipt against dated Watch evidence without restoring a target position. Verify ongoing threats and replay in both views.
+**Build → Roadmap · #397 #22 #38 #6 #102** · [Dated weapon result without live track](docs/ESCORT.md#what-did-the-crew-report-without-a-live-track) on build/expired-receipt. Four paired runs, six replays and 196 tests passed. A fresh reader identified damage and the escort decision without locating Kelda. Browser sinking coverage and human play remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #38 #6 #102** · [Running after track expiry](docs/ESCORT.md#is-my-shot-still-running-after-the-camera-drops) on build/lost-track-report. Four paired cases, six replayed journals and 188 tests passed. Camera and uninterrupted chart saves matched through the escort response. Revised reader recognized continued travel but questioned track ownership and reacquisition. Human reading remains open. Shared files released on merge.
 

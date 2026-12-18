@@ -20,13 +20,21 @@ export function impactLine(career,line,time){
   return hit?line.replace(' · Lost.',' · '+confirmed+'.'):line
 }
 
-export function recordedOutcome(s,id,at){
+export function recordedOutcome(s,id,at,since=0){
   const career=s.battle.career
   if(!career?.war||!Object.hasOwn(targets,id)||at>s.time)return ''
-  const hit=career.engagements.find(e=>e.id===id&&e.sunkAt>0&&e.sunkAt<=at)
+  const hit=career.engagements.find(e=>e.id===id&&e.sunkAt>0&&e.sunkAt>=since&&e.sunkAt<=at)
   if(hit)return confirmed+' · '+clock(hit.sunkAt)
   const prefix=targets[id].name+' · Damaged.'
-  const index=s.log.findIndex((line,i)=>s.logTimes[i]<=at&&line.startsWith(prefix))
-  const time=index>=0?s.logTimes[index]:s.battle.combatReports?.findLast(e=>e.time<=at&&e.line.startsWith(prefix))?.time
+  const index=s.log.findIndex((line,i)=>s.logTimes[i]>=since&&s.logTimes[i]<=at&&line.startsWith(prefix))
+  const time=index>=0?s.logTimes[index]:s.battle.combatReports?.findLast(e=>e.time>=since&&e.time<=at&&e.line.startsWith(prefix))?.time
   return time==null?'':'Damaged · '+clock(time)
+}
+
+// A past report can identify a hit without granting a live track.
+// Only the exact shot time can supply this receipt.
+export function shotReceipt(s,shot){
+  if(!shot?.hit)return ''
+  const result=recordedOutcome(s,shot.targetId,shot.end,shot.end)
+  return result?targets[shot.targetId].name+' · '+result:''
 }

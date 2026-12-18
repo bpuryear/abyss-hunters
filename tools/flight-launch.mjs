@@ -11,6 +11,7 @@ import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 
 const outcome=process.argv.includes('--outcome'),oldLoss=process.argv.includes('--old-loss')
+const oldReceipt=oldLoss||process.argv.includes('--old-receipt')
 const expiry=outcome||process.argv.includes('--expiry'),oldTimer=process.argv.includes('--old-timer')
 const shortChart=expiry&&process.argv.includes('--chart')
 const launchTime=expiry?179:136
@@ -45,7 +46,7 @@ function fixture(kind){
 
 const prior=process.argv.includes('--prior'),out=process.env.OUT||'results/flight-launch'
 const url='http://localhost/play',body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const report={outcome,oldLoss,prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
+const report={outcome,oldLoss,oldReceipt,prior,expiry,oldTimer,sha256:createHash('sha256').update(body).digest('hex'),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 async function run(width,height,scale,kind,renew=false,chase=false){
@@ -114,8 +115,16 @@ async function run(width,height,scale,kind,renew=false,chase=false){
         assert.deepEqual(state.helm,initial.helm)
         assert.ok(gap>0)
         assert.ok(!await p.isVisible(track))
-        assert.equal(title,(time===end?(kind==='vls'?'VLS':'Torpedo'):weapon+(oldLoss?'':running))+' · Track expired')
-        assert.equal(plan,time===end?'Report logged':clock(end-time)+' to report')
+        const reportTitle=(kind==='vls'?'VLS':'Torpedo')+(oldReceipt?' · Track expired':' report · No live track')
+        assert.equal(title,time===end?reportTitle:weapon+(oldLoss?'':running)+' · Track expired')
+        const receipt=oldReceipt?'Report logged':'Kelda · Damaged · '+clock(end)
+        assert.equal(plan,time===end?receipt:clock(end-time)+' to report')
+        if(time===end){
+          row.threat=await p.innerText('#crewCall')
+          assert.match(row.threat,kind==='vls'?/Depth charges · 66s/:/Depth charges · 54s/)
+          assert.match(row.threat,/Break off/)
+          assert.ok(!await p.isVisible('[data-act=trackWeapon]'))
+        }
       }
       await advance(2)
       await sample('expired',192,chase?'own':'chart')

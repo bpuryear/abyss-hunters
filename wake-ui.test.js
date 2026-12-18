@@ -204,3 +204,15 @@ for(const [type,end] of [['torpedo',215],['vls',203]]){
     assert.equal(ui.trackWeapon.hidden,false)
   })
 }
+
+test('a dated receipt cannot restore the camera or expose a missing track',()=>{
+  const {s,draw}=scene(),b=s.battle
+  b.career={war:true,engagements:[{id:'C04',sunkAt:36}]}
+  b.weapon={type:'torpedo',start:0,end:36,targetId:'C04',targetName:'Private',hit:true}
+  b.seen164={}
+  const ui=draw(36,true)
+  assert.equal(ui.wakeTitle.textContent,'Torpedo report · No live track')
+  assert.equal(ui.wakePlan.textContent,'Petrel · Confirmed sunk · 00:36')
+  assert.equal(ui.trackWeapon.hidden,true)
+  assert.equal(draw(41).wakePlan.textContent,'Petrel · Confirmed sunk · 00:36')
+})

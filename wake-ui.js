@@ -1,4 +1,4 @@
-import {contactStatus} from './contact-status.js'
+import {contactStatus,shotReceipt} from './contact-status.js'
 import {reportCovers} from './contact-watch.js'
 import {weaponTrack} from './weapon-track.js'
 import {status} from './breakwater.js'
@@ -40,13 +40,14 @@ export function updateWake(s,$,act,paused,following,returnZoom=null,openingTrack
     const outgoing=vertical?'Your VLS':'Your torpedo'
     const running=!track.visible&&!track.impact
     const owner=running?outgoing+(vertical?' in flight':' running'):!track.impact||overlap?outgoing:weapon
-    const title=owner+' · '+target
-    if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const subject=track.visible&&s.contacts.find(v=>v.id===track.targetId)
+    const receipt=track.impact&&!subject?shotReceipt(s,track):''
+    const title=receipt?owner+' report · No live track':owner+' · '+target
+    if($('wakeTitle').textContent!==title)$('wakeTitle').textContent=title
     const stamp=clock(track.end)
     const impact=b.prepared?'Last impact '+stamp:'Impact'
     $('wakePlan').textContent=!track.impact?clock(track.end-s.time)+' to report':
-      !subject?'Report logged':subject.loss===2?contactStatus(s,subject)+' · '+stamp:
+      !subject?receipt||'Report logged':subject.loss===2?contactStatus(s,subject)+' · '+stamp:
       impact+' · '+contactStatus(s,subject)
     // A track may lapse while the shot continues. A timely renewal covers
     // the report even when the original sighting has only seconds left.

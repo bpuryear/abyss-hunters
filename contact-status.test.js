@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {contactStatus,impactLine,recordedOutcome} from './contact-status.js'
+import {contactStatus,impactLine,recordedOutcome,shotReceipt} from './contact-status.js'
 
 function fixture(){
   return {
@@ -47,4 +47,22 @@ test('report history uses only information available at the selected time',()=>{
   assert.equal(recordedOutcome(s,'C02',220),'')
   s.battle.career.engagements=[]
   assert.equal(recordedOutcome(s,'C05',220),'Damaged · 00:52')
+})
+
+test('a receipt requires a public result for this contact at the shot time',()=>{
+  const s=fixture(),shot={targetId:'C05',targetName:'Private',end:52,hit:true}
+  assert.equal(shotReceipt(s,shot),'Kelda · Damaged · 00:52')
+  for(const end of [51,53,91,93])assert.equal(shotReceipt(s,{...shot,end}),'')
+  assert.equal(shotReceipt(s,{...shot,hit:false}),'')
+  assert.equal(shotReceipt(s,{...shot,targetId:'C04'}),'')
+  assert.equal(shotReceipt(s,{...shot,end:92}),'Kelda · Confirmed sunk · 01:32')
+  s.time=100
+  assert.equal(shotReceipt(s,{...shot,end:93}),'')
+  s.log=[]
+  assert.equal(shotReceipt(s,shot),'')
+  s.battle.combatReports=[{time:52,line:'Kelda · Damaged.'}]
+  assert.equal(shotReceipt(s,shot),'Kelda · Damaged · 00:52')
+  assert.equal(shotReceipt(s,{...shot,end:53}),'')
+  s.time=51
+  assert.equal(shotReceipt(s,shot),'')
 })
