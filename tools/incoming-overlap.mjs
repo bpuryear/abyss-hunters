@@ -15,6 +15,7 @@ const replay=value=>loadCaptain({getItem:()=>value}).replay.state
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const origin='http://localhost',url=origin+'/play'
+const baseline=process.argv.includes('--baseline')
 const desktop=process.argv.includes('--desktop')
 const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
 const options={scale:desktop?100:120,muted:true,reduceMotion:true,quality:'high'}
@@ -141,9 +142,27 @@ async function play(browser,choice){
     assert.equal(weapon.targetName,'Petrel')
     assert.equal(weapon.end,183)
     await p.reload()
+    await p.focus('#continueCareer')
+    run.hint=await p.innerText('#menuHint')
+    console.log(choice,run.hint)
+    await shot('title')
     await use('#continueCareer')
     assert.equal(await journal(),saved)
     assert.equal(await p.innerText('#crewCall'),outcome.crew)
+    await use('#patrolTaskNow')
+    run.orders=await p.innerText('#orderDetails')
+    await shot('orders')
+    await use('#deskClose')
+    assert.equal(await journal(),saved)
+    for(const text of [run.hint,run.orders]){
+      assert.match(text,baseline?/Impact in 29 s/:/Your torpedo · Petrel · Report in 29 s/)
+      if(!baseline)assert.doesNotMatch(text,/Impact in|Confirmed sunk/)
+    }
+    if(!baseline){
+      assert.match(run.hint,/VLS 1 aboard/)
+      assert.match(run.hint,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
+      if(evade)assert.match(run.hint,/Sable cannot launch for 40s/)
+    }
     // Run the long interval on chart, then rejoin the same round just before impact.
     await advance(182)
     await p.keyboard.press('w')

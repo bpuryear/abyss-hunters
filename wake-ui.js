@@ -26,7 +26,7 @@ export function updateWake(s,$,act,paused,following){
     load.hidden=result.hidden=true
     box.hidden=false
     box.style.setProperty('--signal',vertical?'#ffb16b':'#74e7ff')
-    const target=track.visible?track.targetName:'Report expired'
+    const target=track.visible?track.targetName:'Track expired'
     // Keep the same wording after the incoming threat resolves, including
     // when the captain restores midway through the outgoing shot.
     const overlap=!vertical&&b.incoming?.confirmed!=null&&track.start<(b.incoming.at??Infinity)

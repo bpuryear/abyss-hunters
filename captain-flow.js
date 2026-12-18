@@ -113,7 +113,7 @@ function warHint({career,replay,reports}){
   const warning=incomingCall(s)
   const hold=launchHold(s)
   const withdrawn=holdingFire(b)
-  const vls=b.vlsSpent?'spent':hold||withdrawn?'1 aboard':'1 ready'
+  const vls=b.vlsSpent?'spent':hold||withdrawn||b.pending?'1 aboard':'1 ready'
   const booking=b.exitBooking?' · '+b.traffic[b.exitBooking.lane].name+' booked':''
   const offer=patchOffer(s)
   if(offer){
@@ -135,7 +135,7 @@ function warHint({career,replay,reports}){
   return [
     boat+warOrders[b.career.mission].title+' · '+campaignStamp(s),
     s.goal.name+' selected'+booking+' · '+patrolBudget(s)+' remaining · VLS '+vls,
-    threat,withdrawn&&'Hold fire until port',returnProgress(s),jobs.join(' · ')
+    threat,withdrawn&&'Hold fire until port',returnProgress(s),jobs.join(b.pending?'\n':' · ')
   ].filter(Boolean).join('\n')
 }
 

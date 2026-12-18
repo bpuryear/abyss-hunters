@@ -130,7 +130,7 @@ test('the outgoing torpedo keeps its identity through a concurrent warning and r
   assert.equal(draw(182,true).wakeTitle.textContent,'Your torpedo · Petrel')
   b.seen164.A=false
   const expired=draw(182)
-  assert.equal(expired.wakeTitle.textContent,'Your torpedo · Report expired')
+  assert.equal(expired.wakeTitle.textContent,'Your torpedo · Track expired')
   assert.equal(expired.trackWeapon.hidden,true)
   b.seen164.A=true
   b.weapon.start=155

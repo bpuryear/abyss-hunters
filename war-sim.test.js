@@ -343,3 +343,30 @@ for(const west of [false,true])test('wartime return credit follows the selected 
   assert.ok(!s.result)
   reload()
 })
+
+for(const kind of ['single','heavy','vls'])test(kind+' reports stay separate from Sonar and track expiry',()=>{
+  const {s,issue,wait,identify,reload}=patrol('raider')
+  identify('C05')
+  issue('prepare',kind)
+  wait(191-s.time)
+  issue('fire')
+  issue('survey','Sonar')
+  const name=kind==='vls'?'VLS in flight':'Your torpedo'
+  const delay=kind==='vls'?24:36
+  for(const [elapsed,target] of [[0,'Kelda'],[1,'Track expired']]){
+    wait(elapsed)
+    const before=structuredClone(s)
+    for(const state of [s,watchView(s)]){
+      const view=patrolTask(state)
+      assert.equal(view.next,'Sonar report in '+(12-elapsed)+' s')
+      assert.ok(view.orders.includes(name+' · '+target+' · Report in '+(delay-elapsed)+' s'),view.orders)
+      assert.doesNotMatch(view.orders,/Impact in|Confirmed sunk/)
+    }
+    assert.deepEqual(s,before)
+    reload()
+  }
+  wait(delay-1)
+  assert.equal(s.battle.pending,0)
+  assert.ok(!patrolTask(s).orders.includes(name+' · '))
+  reload()
+})

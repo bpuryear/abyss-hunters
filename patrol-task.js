@@ -63,10 +63,24 @@ export function patrolWork(s){
   const add=(label,seconds,shown=false)=>{
     if(seconds>0&&seconds<=left)work.push({seconds,shown,text:label+' in '+seconds+' s'})
   }
-  if(b.observation)add('Report',b.observation.until-s.time)
+  if(b.observation){
+    const station=b.career?.war&&b.pending&&b.observation.station
+    add(station?station+' report':'Report',b.observation.until-s.time)
+  }
   // A live weapon has its own countdown on both chart and exterior.
   // Keep the entry in Orders and let a different job use the clock.
-  if(b.pending)add('Impact',b.pending-s.time,b.weapon?.end===b.pending)
+  if(b.pending){
+    const shot=b.weapon?.end===b.pending?b.weapon:null
+    let label='Impact'
+    if(b.career?.war&&shot){
+      // The pending report belongs to our launch, even while Sonar is
+      // warning of a different torpedo. Never predict its outcome.
+      const weapon=shot.type==='vls'?'VLS in flight':'Your torpedo'
+      const target=b.seen164?.[shot.targetId]===true?shot.targetName:'Track expired'
+      label=join([weapon,target,'Report'])
+    }
+    add(label,b.pending-s.time,!!shot)
+  }
   const i=b.support?.active
   const support=i>=0&&supportState(s,i)
   if(support&&!support.blocked)add(workrooms[i],support.remaining)

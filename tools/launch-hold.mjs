@@ -89,7 +89,7 @@ async function play(width,height,scale,name){
     assert.match(restored.crew,/Torpedo missed Sable/)
     if(!baseline){
       assert.doesNotMatch(row.hint,/VLS 1 ready/)
-      assert.match(row.hint,/Launches suspended · 21s/)
+      assert.match(row.hint,/Sable cannot launch for 21s/)
       assert.match(restored.note,/Single torpedo loaded · Manual launch/)
       assert.ok(!await p.isVisible('#tubeMeter'))
       assert.doesNotMatch(restored.note,/Evading/)

@@ -1,4 +1,5 @@
 // #6 #397. Compare the title against the actual paused chart using saved inputs.
+import {fixture} from './prepared-order.mjs'
 import {chromium} from 'playwright-core'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
@@ -56,11 +57,11 @@ function assignCrew(){
 const busy=assignCrew()
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
-async function run(width,height,scale,west,pending,damage=false,booked=false){
+async function run(width,height,scale,west,pending,damage=false,booked=false,flight=null){
   const assigned=damage==='assigned'
-  const raw=assigned?busy:damage?breach:journal(west,pending,booked)
+  const raw=flight?fixture(flight.kind,flight.age):assigned?busy:damage?breach:journal(west,pending,booked)
   const exit=west?'West exit':'East exit'
-  const id=width+'-'+(booked?'diverted':assigned?'assigned':damage?'breach':(west?'west':'east')+(pending?'-pending':'-idle'))
+  const id=width+'-'+(flight?flight.kind+'-'+flight.age:booked?'diverted':assigned?'assigned':damage?'breach':(west?'west':'east')+(pending?'-pending':'-idle'))
   const row={id,scale,journal:hash(raw)}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -83,8 +84,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
     assert.doesNotMatch(row.hint,/Tern/i)
     if(booked&&!baseline)assert.match(row.hint,/West exit selected · East exit booked/)
     else assert.doesNotMatch(row.hint,/booked/i)
-    assert.match(row.hint,/VLS 1 ready/)
-    assert.equal(row.hint.includes('Report in '),pending&&(!baseline||returning))
+    if(!flight){
+      assert.match(row.hint,/VLS 1 ready/)
+      assert.equal(row.hint.includes('Report in '),pending&&(!baseline||returning))
+    }
     assert.ok(await hint.evaluate(el=>{
       const range=document.createRange()
       range.selectNodeContents(el)
@@ -98,7 +101,32 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
     row.task=await p.innerText('#patrolTaskNow')
     row.next=await p.innerText('#nextChange')
     row.clock=await p.innerText('#clock')
-    assert.ok(row.task.includes(exit))
+    if(!flight)assert.ok(row.task.includes(exit))
+    if(flight){
+      const {kind,age}=flight,vls=kind==='vls'
+      const seconds=(vls?24:36)-age
+      const report=(vls?'VLS in flight':'Your torpedo')+' · '+(age?'Track expired':'Kelda')+' · Report in '+seconds+' s'
+      const sonar=(baseline?'Report':'Sonar report')+' in '+(12-age)+' s'
+      assert.equal(row.next,sonar)
+      assert.ok(row.hint.includes(vls?'VLS spent':baseline?'VLS 1 ready':'VLS 1 aboard'))
+      row.weapon=await p.innerText('#wakeTitle')
+      row.timer=await p.innerText('#wakePlan')
+      row.follow=await p.isVisible('[data-act=trackWeapon]')
+      console.log(row.weapon,row.timer,row.follow)
+      assert.equal(row.follow,!age)
+      assert.ok(row.weapon.endsWith(age?(baseline?'Report expired':'Track expired'):'Kelda'))
+      assert.ok(row.timer.includes('00:'+seconds+' to report'))
+      await p.click('#patrolTaskNow')
+      row.orders=await p.innerText('#orderDetails')
+      await shot('orders')
+      for(const text of [row.hint,row.orders]){
+        assert.ok(text.includes(sonar),text)
+        assert.ok(text.includes(baseline?'Impact in '+seconds+' s':report),text)
+        if(!baseline&&age)assert.doesNotMatch(text,/(Your torpedo|VLS in flight) · Kelda/)
+      }
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
+      return
+    }
     if(!baseline&&!damage&&!returning)assert.ok(row.task.includes('Stay inside '))
     if(returning){
       const {state:s}=loadCaptain({getItem:()=>raw}).replay
@@ -193,6 +221,10 @@ async function run(width,height,scale,west,pending,damage=false,booked=false){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(process.argv.includes('--outgoing')){
+      for(const kind of ['vls','single'])for(const age of [0,1])await run(...size,false,true,false,false,{kind,age})
+      continue
+    }
     if(returning){
       for(const west of [false,true])await run(...size,west,true)
       continue

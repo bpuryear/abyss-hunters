@@ -5,7 +5,7 @@ import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 import {saveWar} from '../captain-save.js'
 
-export function fixture(kind){
+export function fixture(kind,flightAge=null){
   const s=startCareerPatrol('raider')
   const inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
@@ -25,6 +25,12 @@ export function fixture(kind){
   issue('select','C05')
   issue('prepare',kind)
   until(kind==='vls'?20:16)
+  if(flightAge!==null){
+    until(191)
+    issue('fire',null)
+    issue('survey','Sonar')
+    until(191+flightAge)
+  }
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Lynn',seed:7},[],s,inputs,null,storage).ok)
   return storage.value
