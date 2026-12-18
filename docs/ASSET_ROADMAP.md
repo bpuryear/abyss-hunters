@@ -4,6 +4,14 @@ The immediate goal is to let the player judge size, distance and the condition o
 
 ## Fleet production
 
+### Late Cold War surface detail
+
+The [Mk 26](RAIL_WATCH.md), [Sea Cat](SEA_CAT.md) and [Bristol Sea Dart](SEA_DART.md) passes cover six ships on the art branch. Each has a patrol Photo angle and a replayable comparison. Keep Type 42 verification separate because the other escort branch supplies that rig. Measure pose time and the cost of retained small parts at both distances before extending the same treatment.
+
+Next inspect the five Mk 10 positions on Leahy, Belknap and Long Beach. The [SeaForces gallery](https://www.seaforces.org/wpnsys/SURFACE/Mk-10-missile-launcher.htm) shows [Worden's empty mounting](https://www.seaforces.org/wpnsys/SURFACE/Mk-10-GMLS_DAT/Mk-10-missile-launcher-photo-019.jpg) and [Josephus Daniels with a display load](https://www.seaforces.org/wpnsys/SURFACE/Mk-10-GMLS_DAT/Mk-10-missile-launcher-photo-011.jpg). Compare the shadowed underside, projecting handles and climbing irons to the existing empty model. The [1987 Leahy view](https://www.seaforces.org/usnships/cg/CG-16-USS-Leahy-Dateien/image030.jpg) supports keeping both mounts empty on patrol. Verify Long Beach independently. Treat display stores, names and awards as ship-specific details until dated photographs support them. Check the five installations for clearance through their existing movements and compare them blind with the empty original.
+
+### Register groups
+
 [Wave 2](WAVE_TWO.md) adds the 25 carriers, cruisers and escorts from the second register group. All 63 exteriors now have a selectable crossing on this branch. Next focus on existing ships. Start with the five [blind comparison losses](evidence/wave2/blind.md), then compare Forrestal and Kitty Hawk at a common distance with markings obscured. For each family check a moving close view, low and high light, water contact, distant silhouette overlap, unpack time and memory. Preserve earlier revisions and report inconclusive results. Look for dated evidence for Garcia and the four tender families before making individual paint claims.
 
 [Four eras](FOUR_ERAS.md) brings 26 further models from the [proposed register](https://github.com/bpuryear/abyss-hunters/pull/199) into the public crossing. This makes 38 Blender exteriors including the first 12. Ten existing AI slots also use the new art. Track the distant coast seam separately.
