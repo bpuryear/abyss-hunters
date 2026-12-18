@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="revision" content="FINGERPRINT">
+<title>Project Abyss · Fleet Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#324955;--ink:#edf5f4;--soft:#afc4cc;--gold:#ffca79;--sea:#8dd5ce}
+body{margin:0;background:#0c1b24;color:var(--ink);font:14px system-ui,sans-serif}
+header,.row,nav,section,aside,main,footer{display:flex;gap:12px;align-items:center}
+header{height:68px;padding:0 26px;border-bottom:1px solid var(--line)}
+header b{font-size:14px;letter-spacing:.18em}
+header span{padding-left:17px;border-left:1px solid #49606c;color:var(--soft)}
+small,output,label,.code{font:12px ui-monospace,monospace;color:var(--soft);letter-spacing:.04em}
+small,label,.code{text-transform:uppercase}
+.push{margin-left:auto}
+main{align-items:stretch;height:calc(100dvh - 68px);min-height:640px;gap:0}
+aside{width:270px;flex:none;flex-direction:column;align-items:stretch;padding:23px 14px 0;border-right:1px solid var(--line)}
+button,input,select,a{border-radius:5px;color:inherit;background:#152b37;border:1px solid #395462;font:inherit;min-width:0;padding:8px 12px}
+button,a,select{cursor:pointer}
+button:hover,select:hover,a:hover{border-color:var(--sea)}
+button:disabled,input:disabled{cursor:default;opacity:.55}
+button[aria-pressed=true]{background:#264854;border-color:var(--sea);color:white}
+#count,#geometry{color:var(--sea)}
+#list{overflow:auto;flex:1;padding-bottom:15px;scrollbar-color:#426272 transparent}
+#list button{width:100%;background:none;border:1px solid transparent;display:block;text-align:left;padding:10px 12px;font-weight:550}
+#list small{display:block;margin-top:5px;font-size:11px}
+#list button:hover{background:#162e38}
+#list button[aria-current=true]{color:var(--gold);background:#213740;border-left:3px solid var(--gold)}
+section{flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:0}
+#stage{flex:1;position:relative;min-height:295px;color:#0d2634;background:linear-gradient(163deg,#c1d8e2,#f2efe3 73%,#cededa);overflow:hidden}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#4765710c 1px,transparent 1px),linear-gradient(90deg,#4765710c 1px,transparent 1px);background-size:52px 52px}
+#stage small,#stage output{color:#345563;font-weight:bold}
+canvas{display:block;width:100%;height:100%;position:absolute;object-fit:contain;cursor:grab}
+canvas:active{cursor:grabbing}
+#title,#hints{position:absolute;pointer-events:none;left:3%;right:3%}
+#title{top:5%}
+.close #title>*,.close #hints>*{padding:7px 10px;background:#edf3efed;border-radius:4px}
+.close h1{font-size:22px;margin-bottom:0}
+@media(max-width:420px){h1{font-size:22px}#title>div{max-width:62%}#identity{font-size:10px}}
+h1{font-size:clamp(29px,3vw,58px);line-height:1.1;margin:4px 0;letter-spacing:-.05em}
+#hints{bottom:4%;align-items:end}
+#dimensions{text-align:right;line-height:1.65}
+nav,footer,#transport{padding:14px 2.5%;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:9px}
+nav select{max-width:210px}
+#clock{flex:1;min-width:65px;accent-color:var(--gold);padding:0}
+#play{width:76px}
+#time{width:66px}
+#rig{margin-right:auto}
+#geometry{min-width:194px;text-align:right}
+footer{background:#102530;min-height:94px;border:none}
+footer div{max-width:100%;line-height:1.7}
+#bench{background:var(--gold);color:#102530;font-weight:bold;border-color:transparent}
+a{color:var(--gold);text-decoration:none}
+#progress{display:block;overflow-wrap:anywhere}
+#device{color:var(--sea)}
+[hidden]{display:none!important}
+@media(max-width:1020px){
+aside{width:223px}nav button,nav select{padding:7px;font-size:13px}
+#geometry{font-size:11px;min-width:0}nav,footer,#transport{gap:6px}
+}
+@media(max-width:760px){
+header{padding:0 14px;height:48px}header b{font-size:12px}header small,#hint{display:none}
+main{flex-direction:column;height:auto;min-height:0}
+aside{width:auto;border:0;padding:10px;gap:7px}aside label,#list{display:none}
+aside .row>*{flex:1}#mobile{display:block;width:100%}
+#stage{min-height:clamp(286px,43dvh,470px)}
+#title{top:16px}#dimensions{font-size:10px}#hints{bottom:14px}
+nav,footer,#transport{padding:10px}
+#geometry{width:100%;text-align:left}#rig{max-width:175px}nav .push{margin-left:0}
+footer div{width:100%}footer button.push{margin-left:0}
+}
+@media(min-width:761px){#mobile{display:none}}
+</style>
+<header>
+<svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="#ffca79" stroke-width="2.2" aria-hidden="true">
+<path d="M2 24l17-9 17 9M7 28l12-6 12 6M19 15V3h7v5M3 15h7m18 0h7"/>
+</svg>
+<b>PROJECT ABYSS</b><span>Fleet Lab</span><small class="push">Vessel inspection &nbsp; / &nbsp; <output id="build"></output></small>
+</header>
+<main>
+<aside>
+<label for="search">Ship register <output id="count"></output></label>
+<input id="search" type="search" aria-label="Filter vessels" placeholder="Search ship, role or nation">
+<div class="row">
+<select id="era" aria-label="Year"><option value="">All years</option></select>
+<select id="role" aria-label="Role"><option value="">All roles</option></select>
+</div>
+<select id="mobile" aria-label="Vessel"></select>
+<div id="list"></div>
+</aside>
+<section>
+<div id="stage">
+<canvas id="view" aria-label="3D vessel. Drag to orbit, pinch or scroll to zoom, right drag to pan."></canvas>
+<div id="title" class="row">
+<div><small id="identity"></small><h1></h1></div>
+<small class="push" id="dimensions"></small>
+</div>
+<div id="hints" class="row"><output id="shot"></output><small class="push" id="hint">Drag to orbit · Scroll to zoom · Right drag to pan</small></div>
+</div>
+<nav aria-label="Camera and detail">
+<button data-shot="Quarter">Quarter</button><button data-shot="Beam">Beam</button><button data-shot="Bow">Bow</button><button data-shot="Plan">Plan</button>
+<select id="rig" aria-label="Inspect moving parts"></select>
+<button id="near" class="push">Full</button><button id="far">Reduced</button>
+</nav>
+<div class="row" id="transport">
+<button id="play">Play</button><input type="range" min="0" max="12" value="0" step=".01" id="clock" aria-label="Animation time">
+<output id="time"></output><output id="geometry"></output>
+</div>
+<footer>
+<div><small id="device">Starting WebGL 2…</small><output id="progress" aria-live="polite"></output></div>
+<button id="bench" class="push">Compare detail</button><a hidden id="save">Save JSON</a>
+</footer>
+</section>
+</main>
+<!--bundle-->
+</html>
