@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6]]){
+for(const [model,label,count] of [['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 

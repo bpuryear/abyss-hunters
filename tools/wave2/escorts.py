@@ -30,6 +30,40 @@ def markings(patch,s):
                 patch(.52+.157*(s*(a+dx+w/2)-w/2),.195+.46*y+dy,.157*w,.46*h,c,.065 if dx else .097)
 
 
+def stencil(number,s,breadth):
+    # Continuous bevelled strokes keep the full figure connected in Economy.
+    paths={
+        '0':[(.37,.2),(1.51,.2),(1.68,.37),(1.68,2.49),(1.51,2.66),
+             (.37,2.66),(.2,2.49),(.2,.37),(.37,.2)],
+        '1':[(.25,2.28),(.64,2.66),(1.02,2.66),(1.02,.01)],
+        '2':[(.2,2.04),(.2,2.49),(.37,2.66),(1.51,2.66),(1.68,2.49),
+             (1.68,1.95),(.2,.71),(.2,.2),(1.87,.2)],
+        '5':[(1.84,2.66),(.2,2.66),(.2,1.49),(1.51,1.49),(1.68,1.32),
+             (1.68,.37),(1.51,.2),(.37,.2),(.2,.37),(.2,.72)]
+    }
+    for index,digit in enumerate(number):
+        points=list(map(V,paths[digit]))
+        station=(57.65 if number=='2' else 55.81+(index-1.5)*2.36)
+        for shadow in (True,False):
+            def stroke(p):
+                y=station+s*(p.x-.94-(.15 if shadow else 0))
+                z=3.07+p.y-(.17 if shadow else 0)
+                return (s*(breadth(y,z)+(.06 if shadow else .104)),y,z)
+            norms=[]
+            for a,b in zip(points,points[1:]):
+                delta=(b-a).normalized()
+                norms.append(V((-delta.y,delta.x)))
+            closed=points[0]==points[-1]
+            edges=[]
+            for j,p in enumerate(points):
+                a=norms[j-1 if j or closed else 0]
+                b=norms[j] if j<len(norms) else norms[0 if closed else -1]
+                n=(a+b)*(.195/(1+a.dot(b)))
+                edges.append((stroke(p-n),stroke(p+n)))
+            for (a,b),(c,d) in zip(edges,edges[1:]):
+                add([a,c,d,b][::s],ink if shadow else white)
+
+
 def shell():
     stations=[(-1,stern,stern*.77,.29),(-.94,stern+.092,stern*.92,.43),
               (-.84,.872,.778,.65),(-.7,.955,.916,.86),(-.5,.995,.982,.98),
@@ -38,7 +72,6 @@ def shell():
               (.89,.41,.282,.32),(.95,.227,.136,.2),(1,.009,.007,.11)]
     previous=None
     flank=[]
-    projected=key in ("brooke","garcia","kidd")
     for u,w,m,d in stations:
         y=u*L
         sheer=Z+2.76*(max(0,u-.45)/.55)**1.6
@@ -68,57 +101,57 @@ def shell():
                         x,yy,z=a.lerp(b,i)
                         return (s*(x+offset),yy,z)
                     add([point(t,v),point(t,v+height),point(t+width,v+height),point(t+width,v)][::s],c)
-                if projected and .815<=u<=.95:
+                if .815<=u<=.95:
                     continue
-                if u==.815:
-                    markings(patch,s)
-                else:
-                    for i in range(2 if projected else 4):
-                        t=random.uniform(.07,.89)
-                        patch(t,.03,.036,.06,deck)
-                        patch(t,.09,.017,random.uniform(.07,.39),random.choice(['829297','828684','868e8b']))
+                for i in range(2):
+                    t=random.uniform(.07,.89)
+                    patch(t,.03,.036,.06,deck)
+                    patch(t,.09,.017,random.uniform(.07,.39),random.choice(['829297','828684','868e8b']))
                 for i in range(3):
                     patch(random.uniform(0,.72),random.uniform(.8,.96),.19,.026,'819195')
         else:
             add(row[::-1],steel)
         previous=row
     add(row,steel)
-    if projected:
-        # Project the number in profile, above the hawse. Interpolate
-        # longitudinally at constant height to counter the stem rake.
-        def breadth(y,z):
-            last=None
-            for section in flank:
-                a,b=map(V,section[1:3])
-                q=a.lerp(b,(z-a.z)/(b.z-a.z))
-                if last and last.y<=y<=q.y:
-                    return last.lerp(q,(y-last.y)/(q.y-last.y)).x
-                last=q
-            raise ValueError((y,z))
-        for s in sides:
-            def paint(t,v,w,h,c,offset):
-                def point(i,j):
-                    z=(8.32-7.02*j) if key=="kidd" else (6.98-6.2*j)
-                    if key=='kidd':
-                        y=67.4+(i-.52)*9.48+s*(.45-j)*1.48
-                    else:
-                        y=(54.08 if number=='1' else 52.46)+(i-.52)*7.59
-                    return (s*(breadth(y,z)+offset),y,z)
+    # Project the number in profile, above the hawse. Interpolate
+    # longitudinally at constant height to counter the stem rake.
+    def breadth(y,z):
+        last=None
+        for section in flank:
+            a,b=map(V,section[1:3])
+            q=a.lerp(b,(z-a.z)/(b.z-a.z))
+            if last and last.y<=y<=q.y:
+                return last.lerp(q,(y-last.y)/(q.y-last.y)).x
+            last=q
+        raise ValueError((y,z))
+    for s in sides:
+        def paint(t,v,w,h,c,offset):
+            def point(i,j):
+                z=(8.32-7.02*j) if key=="kidd" else (6.98-6.2*j)
                 if key=='kidd':
-                    # Low-visibility hull numbers seen on the 1987 homecoming.
-                    c='27333b' if c==white else '0b1319'
-                add([point(t,v),point(t,v+h),point(t+w,v+h),point(t+w,v)][::s],c)
+                    y=67.4+(i-.52)*9.48+s*(.45-j)*1.48
+                else:
+                    station={'brooke':54.08,'garcia':52.46}
+                    y=station[key]+(i-.52)*7.59
+                return (s*(breadth(y,z)+offset),y,z)
+            if key=='kidd':
+                # Low-visibility hull numbers seen on the 1987 homecoming.
+                c='27333b' if c==white else '0b1319'
+            add([point(t,v),point(t,v+h),point(t+w,v+h),point(t+w,v)][::s],c)
+        if key in ('knox','adams'):
+            stencil(number,s,breadth)
+        else:
             markings(paint,s)
-            y,z=(75.21,5.82) if key=='kidd' else (46.03,4.32)
-            a=V((s*breadth(y,z),y,z))
-            out=V((s*.51,.11,-.09))
-            rod(a-out*.34,a+out*.53,.69,steel,12)
-            rod(a+out*.53,a+out*.62,.48,black,12)
-            rod(a,a+out,.175,shade,7)
-            for j in sides:
-                b=a+out+V((0,j*.68,-.21))
-                rod(a+out,b,.154,deck,5)
-                rod(b,b+V((0,j*.18,.72)),.245,shade,5,.23)
+        y,z=(75.21,5.82) if key=='kidd' else (46.03,4.32)
+        a=V((s*breadth(y,z),y,z))
+        out=V((s*.51,.11,-.09))
+        rod(a-out*.34,a+out*.53,.69,steel,12)
+        rod(a+out*.53,a+out*.62,.48,black,12)
+        rod(a,a+out,.175,shade,7)
+        for j in sides:
+            b=a+out+V((0,j*.68,-.21))
+            rod(a+out,b,.154,deck,5)
+            rod(b,b+V((0,j*.18,.72)),.245,shade,5,.23)
     loft([[(a*B*cos(i*tau/16),L*u+b*sin(i*tau/16),z) for i in range(16)]
           for a,b,u,z in [(.28,5.65,.79,-D+.16),(.346,7.57,.777,-D+1.16),
                           (.325,8.6,.752,-1.38),(.225,9.42,.746,.06)]],red)
@@ -133,7 +166,7 @@ def shell():
     for s in sides:
         for u in (.67,-.76,-.9):
             x=s*B*.56
-            rise=.72 if projected and u>0 else 0
+            rise=.72 if u>0 else 0
             box(x,L*u,Z+rise-.08,.92,1.88,.32,shade,.15)
             for j in sides:
                 post(x,L*u+j*.5,Z+rise+.24,.2,.47,black)
@@ -151,123 +184,6 @@ def shell():
         oval(*b,.56,.72,.19,ink,7)
 
 
-def shelter(y,z,k=1):
-    post(0,y,z,2.34*k,.72,shade,12)
-    box(0,y,z+.7,4.5*k,5.16*k,2.81*k,ash,.88*k,steel,t=.78)
-
-
-def rafts(y,z,x):
-    for s in sides:
-        box(x*s,y,z,1.68,4.8,.48,shade)
-        for j in range(4):
-            yy=y-1.7+j*1.13
-            rod((x*s-.85,yy,z+.97),(x*s+.85,yy,z+.97),.48,pale,8)
-            rod((x*s-.11,yy,z+.97),(x*s+.11,yy,z+.97),.495,shade,8)
-
-
-def landing(y,z,r):
-    box(0,y,z,r*2.45,r*3.44,.16,steel,.83,'36424b')
-    circle(0,y,z+.19,r,.19,white)
-    stripe(0,y-r*1.7,z+.193,0,y+r*1.7,.16,white)
-    for s in sides:
-        stripe(s*r*.81,y-r*1.5,z+.19,s*r*.81,y+r*1.5,.14,'d7be73')
-        stripe(s*r*.44,y-r*.28,z+.2,s*r*.44,y+r*.28,.27,white)
-    stripe(-r*.45,y,z+.2,r*.45,y,.3,white)
-
-
-def shutter(x,y,z,w,h):
-    box(x,y,z,w,.31,h,ink)
-    box(x,y-.17,z,w-.3,.15,h-.22,shade)
-    for i in range(10):
-        box(x,y-.27,z+.23+i*(h-.45)/10,w-.28,.11,.071,steel)
-
-
-def tower(y,z,h,w):
-    start=len(base.colors)
-    mast(y,z,h,w)
-    for i in range(start,len(base.colors),4):
-        c=base.colors[i:i+3]
-        if c[0]<.87:
-            base.colors[i:i+3]=[v*.56 for v in c]
-    for s in sides:
-        rod((s*w,y+w*.63,z),(s*7.3,y-1.16,z+h*.58),.044,black,3)
-        rod((s*5.6,y-.62,z+h*.31),(s*7.3,y-1.16,z+h*.58),.036,deck,3)
-        rod((s*4,y-1.56,z+h*.78),(0,y-3.2,z+h+4.86),.036,deck,3)
-        post(s*3.6,y-1.56,z+h*.78,.11,.55,ash)
-    post(0,y-3.2,z+h+5.86,.17,.22,orange)
-
-
-def mack(y,z,h,wide):
-    # Elliptical uptake carrying a narrow lattice topmast.
-    a,b=(3.2,3.74) if wide else (2.82,3.23)
-    def barrel(dt,r):
-        return [(a*r*cos(i*tau/16),y+b*r*sin(i*tau/16)-dt*.1,z+dt) for i in range(16)]
-    loft([barrel(0,1),barrel(h*.64,.86),barrel(h,.84)],ash,black)
-    loft([barrel(h-.87,.862),barrel(h+.15,.852)],black,ink)
-    for i in range(5):
-        loft([barrel(.42+i*.51,1.01),barrel(.62+i*.51,1)],shade)
-    yy=y-h*.1
-    for s in sides:
-        rod((s*a*.75,y+2,z),(s*a*.66,yy+1.85,z+h),.145,steel)
-        post(s*a*.48,yy+.63,z+h,.73,.49,ink)
-        rail((s*3.32,yy-2.75,z+h-.51),(s*3.32,yy+2.75,z+h-.51))
-    box(0,yy,z+h-.76,6.96,7.24,.26,steel,.64,deck)
-    tower(yy-1.19,z+h-.49,11.83 if wide else 10.32,1.52)
-    box(0,yy+3.35,z+h-.78,4.48,4.21,.33,steel,.48,deck)
-    post(0,yy+4,z+h-.46,.63,2.34,shade)
-    oval(0,yy+4,z+h+2,1.91,1.12,1.2,steel)
-
-
-def knox():
-    front,rear=20,-31
-    house(rear,front,Z,B*2-.25,2.78)
-    house(-8,front-1,Z+2.78,9.79,2.81)
-    bridge(front-4.45,Z+5.59,9.5)
-    mack(-3,Z+5.59,12.7,True)
-    rafts(6.67,Z+2.78,5.95)
-    for s in sides:
-        boat((B-1.3)*s,-13.38,Z+2.78)
-        rail((s*(B-.15),-8,Z+2.78),(s*(B-.15),front-.46,Z+2.78))
-        post(s*4.51,-6.43,Z+5.58,.093,8.4,steel,5,.25)
-        rod((s*B*.912,front-.2,Z+.15),(s*B*.694,.78*L,Z+1.37),.146,ash,4)
-    box(0,26,Z,7.73,8.4,2.95,steel,.52,deck)
-    shelter(39,Z+.58)
-    house(rear,-18,Z+2.78,9.35,3.32)
-    shutter(0,rear,Z+.13,7.31,5.34)
-    box(0,-24,Z+6.1,5.93,6.21,1.73,steel,.58,deck)
-    post(0,-24,Z+7.83,.92,1.46)
-    oval(0,-24,Z+9.24,1.02,1.02,1.3)
-    shelter(-59,Z,.69)
-    landing(rear-11,Z,4.93)
-    rafts(-21,Z+2.78,5.62)
-    for s in sides:
-        rail((s*4.61,rear+.51,Z+6.1),(s*4.61,-18.48,Z+6.1))
-
-
-def adams():
-    house(6,25,Z,11.96,3)
-    house(9,23,Z+3,10.16,2.9)
-    bridge(19,Z+5.9,10.18)
-    tower(12,Z+5.9,17.32,2.43)
-    house(-10,6,Z,8.59,3)
-    stack(0,4,Z+3,10.21,4.84)
-    house(-32,-10,Z,10.67,3)
-    stack(0,-12.96,Z+3,10,4.56)
-    house(-30,-17,Z+3,8.59,2.82)
-    tower(-21,Z+5.82,10.17,1.71)
-    for s in sides:
-        rod((s*4,10.44,Z+19.41),(s*4,-22.56,Z+13.75),.047,black,3)
-        boat(s*5.78,-4,Z)
-        rail((s*5.89,7,Z+3),(s*5.89,24,Z+3))
-    rafts(-24,Z,6.06)
-    shelter(42,Z+.71)
-    shelter(31,Z+.14,.9)
-    shelter(-39,Z)
-    box(0,-51,Z,5.83,7.7,2.37,steel,.57,deck)
-    shelter(-51,Z+2.37,.71)
-    oval(0,-27,Z+7.01,1.63,1.84,1.64,pale)
-
-
 if __name__=='__main__':
     selected=sys.argv[sys.argv.index("--")+2:]
     for key,(length,beam,D,Z,stern,number) in ships.items():
@@ -277,10 +193,6 @@ if __name__=='__main__':
         B=beam/2
         begin(key,length)
         shell()
-        if key=='adams':
-            adams()
-        elif key=='knox':
-            knox()
         # Fairleads, capstans, deck lockers and stern safety rail.
         rail((-B*stern,-L,Z),(B*stern,-L,Z))
         for s in sides:
@@ -301,5 +213,5 @@ if __name__=='__main__':
             from frigate_pair import draw
             draw(key,Z)
             continue
-        post(0,-L+.48,Z,.098,4.72,pale,6,.61)
-        finish(0,-L+.48,Z+4.72)
+        from steam_escorts import draw
+        draw(key,Z)
