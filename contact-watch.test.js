@@ -1,4 +1,6 @@
 import test from 'node:test'
+import {watchEntries} from './watch-history.js'
+import {addReport} from './watch-stamps.js'
 import assert from 'node:assert/strict'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
@@ -124,5 +126,39 @@ for(const [kind,seconds] of [['vls',8],['heavy',24]]){
     assert.equal(watch.selected,traffic.id)
     assert.equal(watch.ammo,6)
     assert.ok(!watch.vlsSpent&&!watch.career.heavySpent)
+  })
+}
+
+for(const [kind,round] of [['single','single torpedo'],['heavy','heavy torpedo'],['vls','VLS round']]){
+  test(kind+' loading and target confirmation remain distinct through Watch and replay',()=>{
+    const {s,b,issue,wait,verify}=patrol()
+    issue('prepare',kind)
+    issue('select','P8')
+    wait(b.prepared.readyAt-s.time-1)
+    const held=verify()
+    held.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+12}
+    step(held)
+    assert.match(held.log[0],/ready\. Launch suspended · 11s\./)
+    wait(1)
+    const line='Kelda · '+round+' loaded. Select Kelda to confirm the target.'
+    const time=s.time
+    assert.equal(b.cue,'tubeReady')
+    assert.equal(b.report,line)
+    assert.equal(order(s,'fire'),false)
+    assert.equal(verify().log[0],line)
+    issue('select','C05')
+    assert.equal(b.committed,null)
+    assert.equal(b.ammo,6)
+    issue('fire')
+    const restored=verify()
+    assert.equal(restored.battle.committed,'C05')
+    for(const rollover of [false,true]){
+      if(rollover)for(let i=0;i<35;i++)addReport(restored,'Helm '+i)
+      const {lines,times}=watchEntries(restored,time,[])
+      assert.equal(lines.filter(l=>l===line).length,1)
+      assert.equal(times[lines.indexOf(line)],time)
+      assert.equal(lines.filter(l=>l.includes(' launched · Kelda')).length,1)
+      assert.ok(lines.findIndex(l=>l.includes(' launched · Kelda'))<lines.indexOf(line))
+    }
   })
 }

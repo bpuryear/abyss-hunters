@@ -328,8 +328,12 @@ export function runTheatre(s,report,finish,random){
   }
   if(b.prepared?.readyAt===s.time){
     const v=s.contacts.find(v=>v.id===b.prepared.id)
-    const status=launchHold(s)?'Launch suspended · '+launchHold(s)+'s.':'Awaiting launch order.'
-    log(s,report,v.name+' · '+roundName(b.prepared.kind)+' ready. '+status,'tubeReady')
+    // Record what the captain could do at this instant. A later selection
+    // must not rewrite the crew's report when Watch reconstructs the log.
+    const hold=launchHold(s)
+    const status=hold?'ready. Launch suspended · '+hold+'s.':
+      b.selected!==v.id?'loaded. Select '+v.name+' to confirm the target.':'ready. Awaiting launch order.'
+    log(s,report,v.name+' · '+roundName(b.prepared.kind)+' '+status,'tubeReady')
   }
   // Honor a result on the last second. Expiry does not issue helm orders.
   if(b.career){

@@ -5,7 +5,7 @@ import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 import {saveWar} from '../captain-save.js'
 
-export function fixture(kind,flightAge=null){
+export function fixture(kind,flightAge=null,secondsBeforeReady=0){
   const s=startCareerPatrol('raider')
   const inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
@@ -24,7 +24,7 @@ export function fixture(kind,flightAge=null){
   until(12)
   issue('select','C05')
   issue('prepare',kind)
-  until(s.battle.prepared.readyAt)
+  until(s.battle.prepared.readyAt-secondsBeforeReady)
   if(flightAge!==null){
     until(191)
     issue('fire',null)

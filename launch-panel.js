@@ -447,7 +447,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     const next=same?leaveLens:'Reselect '+target.name+', then leave lens ['+scopeKey+']'
     note=(ready?'VLS loaded':'VLS preparing')+' · '+next+(ready?' to launch in Weapons':' to review in Weapons')
   }
-  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Reselect to enable launch')
+  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Selected ship must match target')
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

@@ -2552,3 +2552,19 @@ A fifth independent reader identified the inspection, target, unchanged camera a
 [Eight desktop runs](evidence/reselect-target/cues.json) at 1440×900 and 1920×1080, each at 100% and 120%, matched the [control camera and helm checks](evidence/helm-launch-gate/cues.json). At 120% we activated the contact row twice. At 100% we used the drawer shortcut and repeated Enter or clicked its old center. All eight reselection pairs kept the row rectangle unchanged. Direct activation retained focus on Kelda. The drawer moved focus to its heading. A second pointer click on inert text can clear focus. Only manual launch entered chase. Both [VLS runs](evidence/reselect-target/lens.json) matched the [earlier journals](evidence/helm-launch-gate/final.json) through stand-down and Single preparation. Specs were 1440×900/120% pointer and 1920×1080/150% keyboard with X bound for the lens. The latter scale is an injected stress case.
 
 Use `npm run build && npm run offline`, `OUT=results/row-cues node tools/contact-cues.mjs` and `OUT=results/row-lens node tools/lens-restrictions.mjs --gate`. Use b5775493 and its harness for the control. `node --test --test-concurrency=2 theatre*.test.js launch*.test.js war-sim.test.js weapon*.test.js contact-*.test.js live-brief.test.js` passed 140 tests.
+
+## What did the crew finish loading?
+
+#395 #397 #22 #385 · One second before the crew finishes loading for Kelda, inspect Royal Viking Star. Even with a current report on Kelda, Sable requires the inspected ship to match the prepared target before enabling manual launch. The [previous check](#what-changes-when-i-reselect-kelda) left this requirement unclear. Watch said “Awaiting launch order” while the game would reject that order.
+
+| [Previous Watch](evidence/loading-report/base.jpg) | [Revised Watch](evidence/loading-report/new.jpg) | [Sable’s Weapons](evidence/loading-report/weapons.jpg) |
+| --- | --- | --- |
+| At 00:36, Kelda’s Heavy torpedo appeared ready for a launch order. | The crew reports loading complete and names Kelda for target confirmation. | The drawer explains the selection requirement. The shortcut reselects Kelda. Launch stays separate. |
+
+The historical line describes selection at loading time. A later inspection can change what the captain can do. Evasion takes precedence, and lens restrictions stay in the live UI. Previously saved input journals reconstruct the revised wording on replay.
+
+[Control 4585a140](evidence/loading-report/base.json) and [revision](evidence/loading-report/new.json) each ran Single, Heavy and VLS at 1440×900/120% by pointer and 1920×1080/150% by keyboard. The latter is a stored preference stress case. All six pairs matched on saved journal hashes, helm, time, stock, inspection and restored launch availability. Only the drawer explanation and Watch lines differed in the sampled data. The browser runs stopped at enabled launch. Unit tests issued a separate launch and verified a single report of each event in order after replay and live-log rollover.
+
+Two independent Astra 6.3 readers each saw one unlabeled Heavy Watch frame. Both knew to reselect Kelda and check Weapons. Neither inferred all launch conditions. No accuracy gain demonstrated. Human and speech checks remain open.
+
+Rebuild with `npm run build && npm run offline`. Use the current harness with `BUILD=results/loading-control.html OUT=results/loading-base node tools/loading-report.mjs --control` against the earlier offline build and `OUT=results/loading-new node tools/loading-report.mjs` for the revision. Run `node --test --test-concurrency=2 launch*.test.js war-sim.test.js weapon*.test.js contact-*.test.js live-brief.test.js watch*.test.js incoming*.test.js vls*.test.js captain-save*.test.js` for 206 passing tests.
