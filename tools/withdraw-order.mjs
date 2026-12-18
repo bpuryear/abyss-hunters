@@ -9,6 +9,7 @@ import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 import {clock} from '../operations.js'
 
+const priorName=process.argv.includes('--prior-name')
 const brief=process.argv.includes('--brief')
 const control=process.argv.includes('--control')
 const out=process.env.OUT||'results/withdraw-order'+(control?'-old':'')
@@ -16,7 +17,7 @@ await mkdir(out,{recursive:true})
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html'),url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
-const report={brief,control,build:hash(body),runs:[],errors:[],passed:false}
+const report={priorName,brief,control,build:hash(body),runs:[],errors:[],passed:false}
 
 async function play(width,height,scale,hunt){
   const file=hunt?'watch-hunt/before':'escort-choice/early-before'
@@ -44,6 +45,17 @@ async function play(width,height,scale,hunt){
     await use('#continueCareer')
     await use('#ownWeapons')
     assert.match(await p.innerText('#weaponTarget'),/Target · Kelda/)
+    const inspected=await p.getAttribute('#contactToggle','aria-label')
+    assert.match(inspected,/Royal Viking Star · Observation only/)
+    async function checkInspection(){
+      assert.equal(await p.getAttribute('#contactToggle','aria-label'),inspected)
+      assert.equal(await p.innerText('#weaponTarget'),priorName||control?'Selected · Traffic':'Inspecting · Royal Viking Star')
+      if(!priorName&&!control)assert.equal(await p.innerText('#orderTrack'),'Previous target · '+receipt)
+      assert.ok(!await p.isVisible('#weaponDrawer [data-act=fire]:enabled'))
+      assert.ok(await p.isVisible('#map'))
+      assert.ok(await p.isVisible('#helm'))
+      assert.ok(await p.locator('#weaponDrawer').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight))
+    }
     if(brief){
       await use('#patrolTaskNow')
       await use('#patrolDesk [data-act=brief]')
@@ -62,6 +74,7 @@ async function play(width,height,scale,hunt){
     }else await use('[data-act=breakOff]')
     row.drawer=await p.innerText('#weaponDrawer')
     assert.equal(row.drawer.includes(receipt),!control)
+    await checkInspection()
     await shot('drawer')
     await use('#closeWeapons')
     await p.keyboard.press('Escape')
@@ -84,6 +97,9 @@ async function play(width,height,scale,hunt){
     assert.equal(row.hint.includes(receipt),!control)
     await shot('hint')
     await use('#continueCareer')
+    await use('#ownWeapons')
+    await checkInspection()
+    await use('#closeWeapons')
     await use('#top [data-act=watchHistory]')
     row.log=await p.innerText('#allLog')
     assert.equal(row.log.split(receipt).length,control?1:2)

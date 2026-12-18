@@ -3352,3 +3352,30 @@ node --test crew-handoff.test.js incoming-watch.test.js flight-watch.test.js fli
 ```
 
 For the control, add --baseline to the first escort run and set BUILD to the b3b5c915 offline file with a separate OUT directory.
+
+### Who was the previous target?
+
+[#385](https://github.com/bpuryear/abyss-hunters/issues/385) · [#395](https://github.com/bpuryear/abyss-hunters/issues/395) · [#397](https://github.com/bpuryear/abyss-hunters/issues/397)
+
+In the [original](evidence/inspection-name/before.jpg), Contacts and the chart named Royal Viking Star. Sable’s Weapons said “Selected · Traffic” followed by a cancelled order naming Kelda. The [first revision](evidence/inspection-name/after.jpg) shared the same public name with Contacts. The [final drawer](evidence/inspection-name/final.jpg) also labels the previous target. The prepared order still takes priority while active. After cancellation, inspection stays on the neutral and Sable retains the round. A vessel without a public name remains Traffic.
+
+Three independent Astra readers each received one unlabeled 1440×900 frame and the same questions on control, inspection and the order. All three got the ships right. The first briefly wondered if Kelda was selected. The second questioned whether Kelda had prepared the weapon. The third reported no conflicting cues but was unsure what Heavy meant. This is a qualitative check with one reader per version. No human or competitive result.
+
+#### Design references
+
+* [Xbox Accessibility Guideline 112](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) informed the consistent naming across panels. [Guideline 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) informed the explicit role labels alongside color.
+* The [Cold Waters Operations Manual](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) separates map selection, camera movement and weapon placement. The [Silent Hunter III manual](https://store.steampowered.com/manual/15210), pp. 12–13 and 26–27, describes persistent boat controls and the hydrophone contact record. Keep Sable’s helm visible and distinguish inspection from the order. These were manual reviews, with no reference game played.
+
+#### Reproduction
+
+Use the offline build from 0b46aa6e as BUILD with --prior-name and a separate OUT directory for the [control](evidence/inspection-name/before.json). Run these commands on the revision.
+
+```sh
+npm run build && npm run offline
+OUT=results/inspect-final node tools/withdraw-order.mjs
+OUT=results/inspect-orders node tools/withdraw-order.mjs --brief
+OUT=results/inspect-causes node tools/order-causes.mjs
+node --test launch-panel.test.js escort-*.test.js flight-*.test.js contact-*.test.js weapon-*.test.js patrol-task.test.js sighting.test.js
+```
+
+The [chart](evidence/inspection-name/final.json) and [Battle orders](evidence/inspection-name/orders.json) paths covered Heavy in preparation and [loaded VLS](evidence/inspection-name/vls.jpg) with pointer at 1440×900/120% and keyboard at 1920×1080/150%. All eight matched the four control saves, Continue hints and Watch records. Weapons fit before and after reload, with the chart and helm visible and no enabled launch. [Two further runs](evidence/inspection-name/causes.json) covered expiry, a fresh order and standing down. 189 focused tests passed. Audio and M2 performance remain unverified.

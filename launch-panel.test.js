@@ -38,6 +38,7 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   until(b.prepared.readyAt)
   assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
+  assert.equal(loaded.weaponTarget.textContent,'Target · Kelda')
   assert.equal(loaded.contactToggle.lastElementChild.textContent,'Traffic')
   assert.equal(loaded.contactToggle.getAttribute('aria-label'),'Contacts · Traffic selected · Royal Viking Star · Observation only')
   assert.equal(loaded.contactToggle.lastElementChild.getAttribute('data-detail'),'Royal Viking Star')
@@ -231,7 +232,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
     until(192)
     assert.equal(b.reportUntil.C05,372)
     const old=panel(s).orderTrack.textContent
-    assert.ok(old.startsWith('Kelda · '+label+' · Previous track expired'))
+    assert.ok(old.startsWith('Previous target · Kelda · '+label+' · Previous track expired'))
     const idle=structuredClone(s)
     while(idle.time<199){step(idle);respond(idle)}
     assert.equal(panel(idle).orderTrack.textContent,old)
@@ -258,7 +259,7 @@ for(const [kind,label] of [['single','Single'],['heavy','Heavy'],['vls','VLS']])
     for(const state of [s,restored.state]){
       for(let t=196;t<=200;t++){
         const fields=panel(state)
-        assert.equal(fields.orderTrack.textContent,'Kelda · Single stood down by captain · Round retained')
+        assert.equal(fields.orderTrack.textContent,'Previous target · Kelda · Single stood down by captain · Round retained')
         assert.equal(fields.weaponWindow.textContent,'Track · '+(372-t)+' s left')
         assert.equal(fields.prepareSingle.disabled,false)
         assert.equal(state.battle.ammo,6)
@@ -847,4 +848,21 @@ test('preparation compares remaining hits, crew time and manual launch without i
   assert.doesNotMatch(panel(s).prepareVls.textContent,/on hit/)
   assert.match(read(),/Track too short/)
   assert.equal(b.prepared,undefined)
+})
+
+test('Traffic uses the Contacts identity in Weapons without granting an order',()=>{
+  const s=startCareerPatrol('raider'),b=s.battle
+  b.selected='P8'
+  for(const publicName of [true,false]){
+    if(!publicName){
+      b.reports166=false
+      b.c.transit=false
+    }
+    const ui=panel(s)
+    assert.equal(ui.weaponTarget.textContent,'Inspecting · '+(publicName?'Royal Viking Star':'Traffic'))
+    assert.equal(ui.contactToggle.lastElementChild.getAttribute('data-detail'),publicName?'Royal Viking Star':undefined)
+    assert.equal(ui.tubeNote.textContent,'Protected traffic · Hold fire')
+    assert.ok(ui.fire.hidden&&ui.fire.disabled)
+    assert.ok(ui.prepareVls.hidden&&ui.prepareSingle.hidden&&ui.prepareHeavy.hidden)
+  }
 })

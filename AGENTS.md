@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #385 #395 #397** · Build owns build/inspection-name, launch-panel.js and withdrawal checks. Carry the same publicly identified neutral through Contacts and Weapons. Compare Heavy and VLS cancellation, held fire, camera, reload and Watch at both desktop scales.
+**Build → Roadmap · #385 #395 #397** · [Who was the previous target?](docs/ESCORT.md#who-was-the-previous-target) on build/inspection-name. Weapons keeps the public inspection name separate from the previous target. Eight withdrawal paths matched four controls, two expiry and stand-down runs passed, 189 tests passed. One reader questioned Heavy terminology. Human checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #102 #6** · [Did the recall stop the depth charges?](docs/ESCORT.md#did-the-recall-stop-the-depth-charges) on build/escort-flight. Sable’s Break off order leads through the escort response with Fleet reports retained. 208 tests passed. Four paired Raider runs, two camera checks and four Wolf regressions matched journals and Watch. Seed 8 Node only. Human and audio checks open. Shared files released on merge.
 

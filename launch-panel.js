@@ -139,7 +139,7 @@ function orderTrack(s,prep,target,hold,canLaunch){
   if(!prep){
     if(b.committed)return ''
     const released=releasedOrder(s)
-    if(released)return released
+    if(released)return 'Previous target · '+released
     return target&&job?.id===b.selected?'Updating '+target.name+' · '+(job.until-s.time)+' s':''
   }
   const left=b.reportUntil?.[prep.id]-s.time
@@ -404,7 +404,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   text($('tubeStatus'),b.ammo+' '+(b.ammo===1?'torpedo':'torpedoes')+' · '+vlsStock(b))
   const optional=secondaryTarget(b,subjectId)
   const launched=flight&&trackedTarget(s)
-  const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):prep?'Target · '+label:label?'Selected · '+label:'No contact selected'
+  // Use the same public identity as Contacts. Inspection never owns a shot.
+  const heading=flight?(launched?'Launched at '+launched:'Launched · Track expired'):
+    prep?'Target · '+label:v?.role==='Traffic'?'Inspecting · '+(vessel||inspected):
+    label?'Selected · '+label:'No contact selected'
   text($('weaponTarget'),heading+(optional&&(!flight||launched)?' · Secondary target':''))
   // The active order owns the clock during inspection. After launch the
   // public outcome timer takes over, even if the contact is still visible.
