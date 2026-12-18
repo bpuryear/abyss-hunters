@@ -1,5 +1,5 @@
 // Compare every moving packed vertex to the two exported Blender hierarchies.
-// Run with node tools/eastern-parity.mjs DIRECTORY
+// Run with node tools/eastern-parity.mjs DIRECTORY [model ...]
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -8,13 +8,14 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {navalModel} from '../models/naval.js'
 import hulls from '../models/naval.json' with {type:'json'}
 
-for(const model of ['udaloy','sovremenny']){
+const models=process.argv.length>3?process.argv.slice(3):['udaloy','sovremenny']
+for(const model of models){
   const data=Uint8Array.from(readFileSync(join(process.argv[2],model+'-rig.glb')))
   const {scene,animations}=await new GLTFLoader().parseAsync(data.buffer,'')
   assert.equal(animations.length,1)
   const [clip]=animations
   assert.equal(clip.duration,12)
-  assert.equal(clip.tracks.length,12)
+  assert.equal(clip.tracks.length,2*hulls[model].batteries.length)
   const player=new AnimationMixer(scene)
   const action=player.clipAction(clip).setLoop(LoopOnce,1)
   action.clampWhenFinished=true
@@ -78,7 +79,7 @@ for(const model of ['udaloy','sovremenny']){
 
 // Separate from GLB inspection. This measures the CPU pose update in isolation,
 // including both dwells. No GPU uploads, scene traversal or draws.
-for(const model of ['udaloy','sovremenny']){
+for(const model of models){
   const {animateDeck}=navalModel({model}).userData
   const times=[]
   for(let i=-720;i<2160;i++){

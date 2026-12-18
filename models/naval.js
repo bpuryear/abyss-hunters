@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {easternBatteries} from './eastern-batteries.js'
+import {deckBatteries} from './deck-batteries.js'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 import {decode,unpack} from './packed.js'
 import hulls from './naval.json' with {type:'json'}
@@ -13,7 +13,7 @@ export function navalModel(unit){
   const sub=unit.kind==='sub'
   const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
     roughness:sub?.64:.78,metalness:sub?.1:.04})
-  if(asset.batteries)easternBatteries(root,hull,asset.batteries)
+  if(asset.batteries)deckBatteries(root,hull,asset.batteries)
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   root.userData.detail=near=>hull.setDrawRange(0,(near?asset.triangles:asset.distant)*3)

@@ -10,7 +10,7 @@ function pose(keys,t){
   return [(x+(u-x)*s)*Math.PI/180,(y+(v-y)*s)*Math.PI/180]
 }
 
-export function easternBatteries(root,geometry,mounts){
+export function deckBatteries(root,geometry,mounts){
   const {position,normal}=geometry.attributes
   const first=mounts[0].range[0]*3
   const p=position.array.slice(first),n=normal.array.slice(first)

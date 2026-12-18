@@ -1,4 +1,5 @@
 // BUILD=dist/Abyss.html OUT=results/eastern-patrol node tools/eastern-patrol.mjs
+// Pass perry spruance as CLI arguments to select the US pair.
 // Set BASELINE to a previous report.json to compare journals and camera poses.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -52,7 +53,7 @@ async function patrol(model){
           const a=g.attributes.position.array
           const bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
           for(let i=0;i<bits.length;i++)pose=Math.imul(pose^bits[i],16777619)
-          const aa=bits.length===3*ranges.at(-1)[2]?ranges.map(([start,barrel,end])=>{
+          const aa=ranges.length&&bits.length===3*ranges.at(-1)[2]?ranges.map(([start,barrel,end])=>{
             const digest=(from,to)=>{
               let h=0
               for(let i=from*3;i<to*3;i++)h=Math.imul(h^bits[i],16777619)
@@ -68,7 +69,7 @@ async function patrol(model){
         return result
       }
     })
-  },{model,ranges:hulls[model].batteries.slice(2).map(b=>b.range)})
+  },{model,ranges:hulls[model].batteries?.slice(model==='perry'?1:2).map(b=>b.range)??[]})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
@@ -197,7 +198,7 @@ async function patrol(model){
     const poses=v=>v.shots.filter(s=>!s.file.endsWith('-gallery.jpg')).map(({clock,subject,draw})=>[clock,subject,draw.position,draw.eye,draw.center,draw.calls])
     assert.deepEqual(poses(run),poses(previous))
   }
-  // Revisit High separately. At four seconds all four AA groups should
+  // Revisit High separately. At four seconds all AA groups should
   // have changed in local space relative to the opening frame.
   if(baseline){
     await p.evaluate(()=>localStorage.setItem('options',JSON.stringify({quality:'high'})))
@@ -215,14 +216,15 @@ async function patrol(model){
     await tick(1200)
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:-2000})
     const atFour=await shot('gallery',true)
-    assert.equal(atFour.aa.length,4)
+    assert.equal(atFour.aa.length,model==='perry'?1:model==='spruance'?2:4)
     assert.equal(atFour.aa.length,initial.aa.length)
     for(const [i,h] of atFour.aa.flat().entries())assert.notEqual(h,initial.aa.flat()[i])
   }
   await p.close()
 }
 try{
-  for(const model of ['udaloy','sovremenny'])await patrol(model)
+  const models=process.argv.length>2?process.argv.slice(2):['udaloy','sovremenny']
+  for(const model of models)await patrol(model)
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{
