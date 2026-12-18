@@ -11,31 +11,37 @@ import {respond} from '../combat-watch.js'
 import {clock} from '../operations.js'
 
 const {BUILD='dist/Abyss.html',OUT='results/possible-flight'}=process.env
+const escort=process.argv.includes('--escort')
+const target=escort?'C05':'C04'
 const view=process.argv.includes('--view')
 const baseline=process.argv.includes('--baseline')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const body=await readFile(BUILD),url='http://localhost/play'
-const report={view,baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={escort,view,baseline,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 
 function journal(seed,time){
-  const s=startCareerPatrol('wolf',false,seed),inputs=[[0,'ocean207-2',0,'manual']]
+  const s=startCareerPatrol(escort?'raider':'wolf',false,seed),inputs=[[0,'ocean207-2',0,'manual']]
   function until(t){while(s.time<t){step(s);respond(s)}}
   function issue(key,value=null){
     if(key==='select')s.battle.selected=value
     else assert.ok(order(s,key,value))
     record(inputs,s,key,value)
   }
-  while(!s.battle.seen164.C04){
+  while(!s.battle.seen164[target]){
     assert.ok(s.time<48)
     issue('survey','Sonar')
     until(s.time+12)
   }
-  issue('select','C04')
+  issue('select',target)
   until(68)
   issue('prepare','single')
   until(72)
   issue('fire')
+  if(escort&&time>=150){
+    until(150)
+    issue('breakOff')
+  }
   until(time)
   let raw=null
   assert.ok(saveWar({version:2,name:'Reid',seed},[],s,inputs,null,{getItem:()=>raw,setItem:(_,v)=>raw=v}).ok)
@@ -45,7 +51,7 @@ function journal(seed,time){
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 async function play(seed,width,height,scale){
-  const raw=journal(seed,136),expected=journal(seed,150)
+  const raw=journal(seed,136),expected=journal(seed,escort?162:150)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,reduceMotion:true})}]}
   ]}})
@@ -61,7 +67,9 @@ async function play(seed,width,height,scale){
   await p.goto(url)
   await p.clock.pauseAt(new Date(+start+60000))
   await use('#continueCareer')
-  for(const [time,elapsed] of [[136,0],[144,8],[150,6]]){
+  const moments=[[136,0],[144,8],[150,6]]
+  if(escort)moments.push([162,12])
+  for(const [time,elapsed] of moments){
     for(let i=0;i<elapsed;i++){
       if(await p.isVisible(pause+'.active'))await use(pause)
       await p.clock.fastForward(1000)
@@ -77,7 +85,7 @@ async function play(seed,width,height,scale){
       await p.waitForSelector('#watch[data-mode=observer]')
       await p.clock.fastForward(200)
       run.overhead=await p.innerText('#crewCall')
-      assert.match(run.overhead,/Possible torpedo.*Intent unknown/s)
+      assert.match(run.overhead,escort?/Depth charges.*Intent unknown/s:/Possible torpedo.*Intent unknown/s)
       assert.doesNotMatch(run.overhead,/routine|recall|evade/i)
       await shot('overhead')
       await p.keyboard.press('Home')
@@ -94,14 +102,29 @@ async function play(seed,width,height,scale){
     await use('#patrolDesk [data-act=brief]')
     const brief=await p.innerText('#panel')
     run.frames.push({time,crew,brief,flight,evade})
-    const confirmed=time===150&&seed===7
+    const confirmed=!escort&&time===150&&seed===7
     assert.equal(evade,confirmed)
     const dispatch=time===136?'Helicopter overhead · Intent unknown.':seed===10?'Helicopter departed · Fleet reports recall to another group.':'Fleet · Routine helicopter passage · No change to orders.'
     for(const text of [crew,brief]){
-      assert.match(text,time<150?/Possible torpedo/:confirmed?/Incoming torpedo/:/Warning ended/)
-      assert.equal(text.split(dispatch).length,baseline&&!confirmed?1:2,text)
+      if(escort)assert.match(text,time===162?/Near miss/:new RegExp('Depth charges · '+(162-time)+'s'))
+      else assert.match(text,time<150?/Possible torpedo/:confirmed?/Incoming torpedo/:/Warning ended/)
+      if(seed===10&&time>=152)assert.doesNotMatch(text,/recall to another group/)
+      else assert.equal(text.split(dispatch).length,baseline&&!confirmed?1:2,text)
     }
     assert.equal(flight,!baseline&&!confirmed&&(time===136||seed!==10))
+    if(escort){
+      const leave='#panel [data-act=breakOffBriefing]'
+      assert.equal(await p.isVisible(leave),time<162)
+      if(time===150){
+        await use(leave)
+        await p.keyboard.press('Enter')
+        run.receipt=await p.innerText('#panel')
+        assert.match(run.receipt,/Breaking off.*Hold fire until port/s)
+        assert.equal(run.receipt.includes(dispatch),!baseline)
+        assert.ok(!await p.isVisible(leave))
+        await shot('withdrawn')
+      }
+    }
     await p.keyboard.press('Escape')
     await use('#deskClose')
   }

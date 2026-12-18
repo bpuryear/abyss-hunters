@@ -9,15 +9,12 @@ export function crewCalls(s){
   const incoming=incomingCall(s)
   const escort=escortCall(s)
   let call=incoming?.[2]?incoming:escort??incoming??flight
-  let secondary
-  // Fleet reports remain public while Sonar is uncertain and after it clears.
-  // Evade owns the controls through the pass. A hunt can take priority afterwards.
-  if(incoming&&flight&&call===incoming){
-    if(!flight[2])secondary=flight
-    else if(s.battle.incoming.phase==='miss'){
-      call=flight
-      secondary=incoming
-    }
+  // A passive flight report accompanies whichever threat owns the controls.
+  // A hunt can take priority once the torpedo passes.
+  let secondary=flight&&flight!==call&&!flight[2]?flight:undefined
+  if(flight?.[2]&&incoming&&call===incoming&&s.battle.incoming.phase==='miss'){
+    call=flight
+    secondary=incoming
   }
   return {call,secondary,flight,incoming,escort}
 }

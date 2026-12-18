@@ -3334,3 +3334,21 @@ node --test crew-handoff.test.js incoming-watch.test.js flight-watch.test.js fli
 ```
 
 For the control use --baseline with BUILD set to the e740cc9c offline file and a separate OUT directory.
+
+### Did the recall stop the depth charges?
+
+No. On Raider seed 10, Fleet recalls the helicopter at 02:24 just as charges enter the water. With 18 seconds left, [the original chart](evidence/escort-flight/before.jpg) lost Fleet’s report. [The revised chart](evidence/escort-flight/recall.jpg) keeps it under Sable’s Break off order. Two independent Astra readers each saw one unlabeled frame. Both identified the deadline and the launch restriction. Only the second could explain the departure. This small check covers still-frame comprehension only.
+
+At 02:30, [Battle orders](evidence/escort-flight/withdrawal.jpg) confirms withdrawal and the remaining 12 seconds. The recall expires at 02:32. Seed 7 instead keeps the routine passage report through the [near miss](evidence/escort-flight/miss.jpg) at 02:42.
+
+Four muted Chromium runs at 1440×900/120% and 1920×1080/150% matched [control](evidence/escort-flight/control.json) and [revised](evidence/escort-flight/chart.json) journals and Watch. Repeated Enter issued one withdrawal. Both [camera runs](evidence/escort-flight/view.json) inspected the [unknown helicopter](evidence/escort-flight/overhead.jpg) at 02:16 and returned via Home and V with identical chart results. All ten reloaded at the near miss. Four Wolf runs matched the previous [Sonar results](evidence/possible-flight/chart.json). Seed 8 was checked in Node only. Human play, audio and M2 performance remain unverified.
+
+```sh
+npm run build && npm run offline
+OUT=results/ef-new node tools/possible-flight.mjs --escort
+OUT=results/ef-view node tools/possible-flight.mjs --escort --view
+OUT=results/ef-wolf node tools/possible-flight.mjs
+node --test crew-handoff.test.js incoming-watch.test.js flight-watch.test.js flight-pass.test.js live-brief.test.js launch-panel.test.js escort-choice.test.js escort-passage.test.js
+```
+
+For the control, add --baseline to the first escort run and set BUILD to the b3b5c915 offline file with a separate OUT directory.

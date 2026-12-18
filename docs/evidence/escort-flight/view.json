@@ -1,0 +1,92 @@
+{
+  "escort": true,
+  "view": true,
+  "baseline": false,
+  "sha256": "a35378cb2c6c87890fc2f4a441d6e2a157da3c4658dc82b655faa1b6c4796e28",
+  "runs": [
+    {
+      "seed": 10,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "start": "d98b024f6e58403f978cec5e463d73dc1d40812066c4cddc42016ee7d23ac397",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Depth charges · 26s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\nDepth charges · 26s · Break off stops the escort attack. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Depth charges · 18s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\nDepth charges · 18s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Depth charges · 12s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port\nHelicopter departed · Fleet reports recall to another group.",
+          "brief": "Battle orders\nDepth charges · 12s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nHelicopter departed · Fleet reports recall to another group.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        },
+        {
+          "time": 162,
+          "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:42 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 18 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nNear miss · No new damage · Depth charges passed. Hold fire until port.\n\nKelda · Damaged · 01:48 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": false,
+          "evade": false
+        }
+      ],
+      "overhead": "Depth charges · 26s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port\nHelicopter overhead · Intent unknown.",
+      "receipt": "Battle orders\nBreaking off · 12s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nHelicopter departed · Fleet reports recall to another group.\n\nKelda · Damaged · 01:48 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "saved": "d15b645e1c40ac69ad69d1bbb2ba7d8263ac8295b4c38a00177397f6b70d1837",
+      "watch": "Unidentified vessel inbound · West exit.\nNear miss · Depth charges. Sable took no damage.\nBreaking off. Depth charges still incoming. Holding fire until port.\nHelicopter departed · Fleet reports recall to another group.\nSplash · Depth charges in the water.\nHelicopter overhead · Intent unknown.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nSonar · Petrel reported\nPatrol started."
+    },
+    {
+      "seed": 7,
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "start": "fb566132b0ded73d2ef47ca6ce2d10c5abd120a02ceb0013e99dc2f644f99b86",
+      "frames": [
+        {
+          "time": 136,
+          "crew": "Depth charges · 26s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port\nView helicopter\nHelicopter overhead · Intent unknown.",
+          "brief": "Battle orders\nDepth charges · 26s · Break off stops the escort attack. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:16 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 44 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nHelicopter overhead · Intent unknown.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 144,
+          "crew": "Depth charges · 18s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\nDepth charges · 18s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 150,
+          "crew": "Depth charges · 12s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\nDepth charges · 12s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        },
+        {
+          "time": 162,
+          "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "brief": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:42 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 18 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nNear miss · No new damage · Depth charges passed. Hold fire until port.\n\nFleet · Routine helicopter passage · No change to orders.\n\nKelda · Damaged · 01:48 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "flight": true,
+          "evade": false
+        }
+      ],
+      "overhead": "Depth charges · 26s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port\nHelicopter overhead · Intent unknown.",
+      "receipt": "Battle orders\nBreaking off · 12s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:02:30 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 30 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nFleet · Routine helicopter passage · No change to orders.\n\nKelda · Damaged · 01:48 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "saved": "e0cdd9fd38e16e268c0bd92b51d668a07e3e170e284dd4a7b40ffac33faae07e",
+      "watch": "Unidentified vessel inbound · West exit.\nNear miss · Depth charges. Sable took no damage.\nBreaking off. Depth charges still incoming. Holding fire until port.\nFleet · Routine helicopter passage.\nSplash · Depth charges in the water.\nHelicopter overhead · Intent unknown.\nFjord leaves for pilot · Puffin stays with Bergen.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nBergen · Berth closed. Slowing to a stop.\nSonar · Kelda reported\nPatrol started."
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
