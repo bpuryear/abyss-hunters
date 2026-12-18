@@ -60,6 +60,9 @@ try{
   await p.uncheck('#damage')
   assert.equal(await p.textContent('#time'),'8.40 s')
   const stations={
+    tribal:['A · Twin 4.7 in','B · Twin 4.7 in','X · Twin 4 in','Y · Twin 4.7 in',
+      '20 mm · Port','20 mm · Stbd','Searchlight','White Ensign'],
+    river:['4 in · Bow','4 in · Aft','20 mm · Port','20 mm · Stbd','Searchlight','White Ensign'],
     kresta1:['M-1 Volna · Bow','M-1 Volna · Aft','AK-725 · Port','AK-725 · Stbd','Soviet ensign'],
     kresta2:['M-11 Shtorm · Bow','M-11 Shtorm · Aft','AK-725 · Port','AK-725 · Stbd','Soviet ensign'],
     belknap:['Mk 10 · Bow','Mk 42 · Aft','Phalanx · Port','Phalanx · Stbd','U.S. ensign'],
@@ -120,7 +123,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','typhoon','u27']){
+    for(const id of ['nimitz','perry','kresta1','kresta2','belknap','leahy','emory','yellowstone','ugra','grisha','petya','kashin','leander','type21','bristol','tribal','river','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

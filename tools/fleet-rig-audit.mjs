@@ -14,13 +14,16 @@ const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
 // #415 (934c76a5) adds the RN pair to the five US escort refits.
 const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1],emory:[-2],yellowstone:[-1]}
 const tenders=['emory','yellowstone']
-const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
+const wartime=['tribal','river']
+// The final centreline station on both wartime escorts is a searchlight.
+const sides={tribal:[0,0,0,0,-1,1,0],river:[0,0,-1,1,0],
+  ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
   ugra:[0,0,0,0],brooke:[0,0],garcia:[0,0],kidd:[0,0,0,0,1,-1],adams:[0,0,0],knox:[0,0],
   kresta1:[0,0,-1,1],kresta2:[0,0,-1,1],
   belknap:[0,0,-1,1],leahy:[0,0,-1,1],
   leander:[0,0,-1,1],kashin:[0,0,0,0],grisha:[0,0,0],petya:[0,0],type21:[0,0,-1,1],bristol:[0,0,-1,1,-1,1]}
-const royal=['type21','bristol','leander']
+const royal=['type21','bristol','leander',...wartime]
 const soviet=['grisha','petya','kashin','kresta1','kresta2']
 const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy',...tenders,...royal,...soviet]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
@@ -141,6 +144,22 @@ function audit(unit){
   detail(false)
   assert.equal(geometry.drawRange.count,3*asset.distant)
   if(pin)assert.ok(!cloth.visible)
+  if(id==='river'){
+    // K232 is painted in separate strokes. Check all four glyphs in the
+    // bow panel on each side, including the disconnected bars of the K.
+    const visible=new Set(geometry.index.array.subarray(0,geometry.drawRange.count))
+    const {position:p}=geometry.attributes
+    for(const side of [-1,1])for(let glyph=0;glyph<4;glyph++){
+      const centre=25+side*(glyph-1.5)*7.4*.145
+      let count=0
+      for(let i=0;i<p.count;i++){
+        if(side*p.getX(i)<3.9||Math.abs(p.getZ(i)+centre)>.48||p.getY(i)<1.72||p.getY(i)>3.37)continue
+        assert.ok(visible.has(i),'lost River marking vertex '+i)
+        count++
+      }
+      assert.ok(count>=(glyph?30:12),'missing River glyph '+glyph)
+    }
+  }
   if(screws){
     const indices=new Set(geometry.index.array.subarray(0,geometry.drawRange.count))
     for(let i=screws[0].start;i<geometry.attributes.position.count;i++)assert.ok(indices.has(i))
@@ -168,6 +187,7 @@ function audit(unit){
       assert.ok(count>0,'reduced hull lost a moving part at '+start)
       return count
     }
+    if(wartime.includes(id))row.searchlights=1
     if(batteries)row.distantMounts=batteries.map(({range:[a,b,c]})=>[triangles(a,b),triangles(b,c)])
     if(scanners){
       row.scanners=scanners.length
@@ -282,8 +302,8 @@ function audit(unit){
 
 assert.equal(navalRegister.length,63)
 assert.equal(waveTwo.length,25)
-assert.equal(flaggedHulls.length,27)
-assert.deepEqual(new Set(flaggedHulls.map(u=>u.model)),new Set([...waveTwo.map(u=>u.model),...tenders]))
+assert.equal(flaggedHulls.length,29)
+assert.deepEqual(new Set(flaggedHulls.map(u=>u.model)),new Set([...waveTwo.map(u=>u.model),...tenders,...wartime]))
 const models={}
 for(const unit of navalRegister){
   try{models[unit.model]=audit(unit)}
@@ -291,10 +311,12 @@ for(const unit of navalRegister){
 }
 const count=rig=>Object.values(models).filter(m=>m.rig===rig).length
 const mixed=count('mixed'),sweep=count('sweep'),batteries=count('battery')+mixed,cloth=count('cloth')+mixed+sweep
+const mounts=Object.values(sides).flat().length
+const searchlights=Object.values(models).reduce((n,m)=>n+(m.searchlights??0),0)
 const result={choices:Object.keys(models).length,animated:navalRegister.length-count('static'),
   cloth,screws:count('screw'),shafts:Object.values(turns).flat().length,
-  batteries,mounts:Object.values(sides).flat().length,mixed,sweep,
+  batteries,mounts,armament:mounts-searchlights,searchlights,mixed,sweep,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:38,cloth:27,screws:4,shafts:5,batteries:24,mounts:94,mixed:17,sweep:2,radar:5,scanners:7})
+assert.deepEqual(result,{choices:63,animated:40,cloth:29,screws:4,shafts:5,batteries:26,mounts:106,armament:104,searchlights:2,mixed:19,sweep:2,radar:5,scanners:7})
 console.log(JSON.stringify({...result,models},null,1))

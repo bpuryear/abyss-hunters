@@ -29,6 +29,17 @@ try{
     },Object.values(models).map(m=>m.name))
     assert.deepEqual(missing,[])
     await p.fill('#q','')
+    await p.selectOption('#era','1943')
+    await p.fill('#q','UK White Ensign searchlight 20 mm Oerlikon')
+    assert.equal(await cards.count(),2)
+    for(const [term,id,count] of [['Eskimo Two funnels Type 285 twin 4.7-inch','tribal',6],['Tay K232 One funnel Type 271 single 4-inch','river',4]]){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),1,term)
+      const label=await cards.first().getAttribute('aria-label')
+      assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
+      assert.ok(label.includes(count+' mounts · 1 searchlight · Flag'),term)
+    }
+    await p.fill('#q','')
     await p.selectOption('#era','1987')
     assert.equal(await cards.count(),45)
     for(const [term,count] of [['Mk 42',3],['Mk42',3],['Mk 10',2],['Mk10',2],['rotating radar',5],['US tender crane',2],['AS39',1],['AD41',1],['AK-725',4],['Kresta',2],['Volna',2],['Shtorm',1],['AK-726',2],['144.8',1]]){

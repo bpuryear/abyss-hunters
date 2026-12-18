@@ -18,6 +18,8 @@ const plates=[
 ]
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
+  tribal:'Class study based on HMS Eskimo. Two funnels and Type 285 aerials above the bridge. Twin 4.7-inch guns at A and B forward and Y aft. X carries twin 4-inch guns. Single 20 mm Oerlikons to port and starboard. White Ensign.',
+  river:'K232, based on HMS Tay. One funnel and a Type 271 radar lantern above the bridge. Single 4-inch guns fore and aft, with a single 20 mm Oerlikon on each side. White Ensign.',
   essex:'Essex class · The deck carries 12, consistent with USS Hornet CV-12. USS Essex herself was CV-9. Look for the port deck-edge lift and tall starboard island.',
   casablanca:'Casablanca · CVE-55 · A short escort carrier with a compact island and two pairs of side exhausts.',
   kresta1:'Vice-Admiral Drozd · Project 1134 · Twin missile tubes on each side of the bridge. M-1 Volna fore and aft, twin AK-725 guns on both sides. Number 097 inferred for early 1987.',
@@ -52,10 +54,11 @@ for(const [sheet,ids] of plates.entries()){
   const img=await readFile(evidence+'group'+sheet+'.webp')
   images.push('data:image/webp;base64,'+img.toString('base64'))
   for(const [i,id] of ids.split(' ').entries()){
-    const {name,nation,year,role,length,beam,near,far,rig,parts,distantMounts,scanners}=models[id]
+    const {name,nation,year,role,length,beam,near,far,rig,parts,distantMounts,scanners,searchlights=0}=models[id]
     assert.ok(length>0&&beam>0&&length<=350)
     const labels=[]
-    if(distantMounts)labels.push(distantMounts.length+' mounts')
+    if(distantMounts)labels.push((distantMounts.length-searchlights)+' mounts')
+    if(searchlights)labels.push('1 searchlight')
     if(scanners)labels.push(scanners===1?'1 rotating radar':scanners+' rotating radars')
     if(rig==='screw')labels.push(parts===2?'Twin screws':'Single screw')
     if(rig==='mixed'||rig==='cloth'||rig==='sweep')labels.push('Flag')
@@ -67,11 +70,12 @@ assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
 assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
-assert.equal(fleet.filter(m=>m.rig!=='static').length,38)
+assert.equal(fleet.filter(m=>m.rig!=='static').length,40)
 assert.equal(fleet.filter(m=>m.rig==='cloth').length,8)
-assert.equal(armed.length,24)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,17)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),94)
+assert.equal(armed.length,26)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,19)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),106)
+assert.deepEqual(armed.filter(m=>m.searchlights).map(m=>m.searchlights),[1,1])
 assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,1,1,2,2])
 for(const id of ['emory','yellowstone']){
   const {rig,parts,scanners,distantScanners,distantMounts}=models[id]
@@ -79,7 +83,7 @@ for(const id of ['emory','yellowstone']){
   assert.ok(distantScanners[0]>0,id)
 }
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
+for(const [id,count] of Object.entries({tribal:7,river:5,ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6,leander:4,kashin:4,kresta1:4,kresta2:4,belknap:4,leahy:4})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>

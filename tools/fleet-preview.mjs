@@ -6,9 +6,9 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='476c68d60498b94c2074931fcaa6beaa54013452'
+const base='5a2e348d500619a605a8a17ed102e9211aabd9ab'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='69c42890b919a5cc4255effd0b26eeab14c5e301' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422
+const wave='13e7c1e6e7a493373214c17bf0bdad2e4d33df18' // #406 → #410 → #412 → #414 → #415 → #417 → #418 → #419 → #420 → #422 → #423
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
@@ -52,6 +52,9 @@ for(const [id,hull] of Object.entries(original)){
   if(id==='emory'||id==='yellowstone'){
     const tender=fleet[id]
     assert(tender.pin&&tender.scanners?.length===1&&!tender.batteries,id)
+  }else if(id==='tribal'||id==='river'){
+    const ship=fleet[id]
+    assert(ship.pin&&ship.batteries?.length===(id==='tribal'?7:5),id)
   }else assert.deepEqual(fleet[id],hull,id)
 }
 for(const [ref,field,count] of [[north,'screws',4],[escort,'batteries',7]]){
@@ -78,7 +81,7 @@ archive(base,...[
   'core85/checkpoint85*.txt','core86/hold.txt','core97/wait.txt','core99/*99.txt',
   'captain-credit/report.json','core122/queue/queue.json','core197/trips.json',
   'core199/journeys.json','incoming-watch/evade-after.json','incoming-watch/close.json','morrow-history/report.json',
-  'faslane-stand-down/empty*.json','faslane-service/*.json',
+  'faslane-overrun/sailed.json','faslane-stand-down/empty*.json','faslane-service/*.json',
   'sable-next-hunt/empty.json','sable-next-hunt/empty-reverse.json',
   'morrow-passage/comparison.json','morrow-survey/report.json','port-relief/legacy.json',
   'recorder-recovery/legacy.json','recorder-recovery/reid.json','second-patrol/m.json',
@@ -152,8 +155,8 @@ if(rebuild){
   }
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
-    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],
-    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
+    ['wave2/inshore'],['eras/tenders','emory','yellowstone'],['eras/oceanescorts','tribal','river'],
+    ['wave2/cg47-clearance','tribal','river','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol','grisha','petya','leander','kashin','belknap','leahy','kresta1','kresta2'],
     ['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])
