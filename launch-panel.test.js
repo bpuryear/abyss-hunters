@@ -49,7 +49,15 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(panel(s,true).ownWeapons.lastElementChild.textContent,'Reselect ship')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.equal(loaded.preparedContact.textContent,'Select Kelda and show Contacts')
-  assert.match(loaded.tubeNote.textContent,/loaded · Select to confirm[.] Camera stays put[.] Launch separately/)
+  assert.equal(loaded.tubeNote.textContent,round+' loaded · Inspecting Royal Viking Star. Select Kelda to confirm. Camera stays put. Weapons stays open for launch.')
+  const other=structuredClone(s)
+  other.battle.selected='C04'
+  other.battle.seen164.C04=true
+  assert.match(panel(other).tubeNote.textContent,/Inspecting Petrel[.] Select Kelda to confirm/)
+  delete other.battle.seen164.C04
+  assert.doesNotMatch(panel(other).tubeNote.textContent,/Inspecting|Petrel/)
+  other.battle.selected=null
+  assert.match(panel(other).tubeNote.textContent,/loaded · Select Kelda to confirm/)
   assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Reselect Kelda, then leave lens [F] to launch in Weapons':loaded.tubeNote.textContent)
   assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
   const urgent=structuredClone(s)

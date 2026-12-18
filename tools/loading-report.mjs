@@ -6,6 +6,7 @@ import {chromium} from 'playwright-core'
 import {fixture} from './prepared-order.mjs'
 import {captainKey,loadCaptain} from '../captain-save.js'
 
+const priorInspection=process.argv.includes('--prior-inspection')
 const prior=process.argv.includes('--prior-confirm')
 const control=process.argv.includes('--control')
 const out=process.env.OUT||'results/loading-report',url='http://localhost/play'
@@ -74,7 +75,9 @@ async function play(width,height,scale,kind){
     const line=row.lines.filter(l=>l.startsWith('Kelda · '))
     assert.equal(line.length,1)
     assert.match(line[0],control?/ready\. Awaiting launch order/:/loaded\. Select Kelda to confirm the target/)
-    if(!control)assert.match(row.loaded.note,prior?/Selected ship must match target/:/loaded · Select to confirm[.] Camera stays put[.] Launch separately/)
+    if(!control)assert.match(row.loaded.note,prior?/Selected ship must match target/:
+      priorInspection?/loaded · Select to confirm[.] Camera stays put[.] Launch separately/:
+      /loaded · Inspecting Royal Viking Star[.] Select Kelda to confirm[.] Camera stays put[.] Weapons stays open for launch[.]/)
     await p.keyboard.press('Escape')
     await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')

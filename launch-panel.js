@@ -449,7 +449,12 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     const next=same?leaveLens:'Reselect '+target.name+', then leave lens ['+scopeKey+']'
     note=(ready?'VLS loaded':'VLS preparing')+' · '+next+(ready?' to launch in Weapons':' to review in Weapons')
   }
-  else if(loaded)note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':'Select to confirm. Camera stays put. Launch separately')
+  else if(loaded){
+    const inspection=vessel||inspected
+    const context=inspection?'Inspecting '+inspection+'. ':''
+    const confirm=context+'Select '+target.name+' to confirm. Camera stays put. Weapons stays open for launch.'
+    note=weaponName(prep.kind)+' loaded · '+(same?'Launch unavailable':confirm)
+  }
   else if(prep){
     const phase=paused?'Paused with game':'Preparing'
     note=names[prep.kind]+' · '+(ready?'Ready to launch':phase+' · Manual launch')

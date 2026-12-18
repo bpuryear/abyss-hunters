@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #395 #397 #22 #102** · Build owns build/inspection-context, launch-panel.js and inspection checks. Explain why Sable needs target confirmation when inspecting another ship. Compare traffic and public target, hold and release, focus, repeated input and reload.
+**Build → Roadmap · #395 #397 #22 #102** · [Inspection and target confirmation](docs/ESCORT.md#why-confirm-petrel-if-the-round-is-already-loaded) on build/inspection-context. Six paired loads, two Evade runs and 182 tests passed. Third reader predicted both drawers and separate launch. Please review paused track update timing under #22. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #102 #103** · [Active return hold](docs/ESCORT.md#what-resets-sables-return-hold) on build/hold-reset. Six paired desktop runs matched and 143 tests passed. Leaving reset 107 seconds, preview kept 209 and a committed switch reset progress. Revised reader predicted a reset to zero. Human reading pending. Shared files released on merge.
 

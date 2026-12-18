@@ -140,6 +140,9 @@ async function play(width,height,scale,inspect=true){
           await use(select)
           await p.clock.fastForward(100)
           assert.ok(await p.isVisible('#unitList'))
+          assert.ok(await p.isVisible('#weaponDrawer'))
+          assert.ok(await p.isVisible(fire+':enabled'))
+          assert.ok(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1))
           assert.equal(await p.evaluate(()=>document.activeElement.id),'weaponTarget')
           const f=row.launch=await p.locator(fire).boundingBox()
           row.gap=f.y-r.y-r.height
