@@ -14,11 +14,13 @@ import {record} from '../single-check.js'
 const out=process.env.OUT||'results/launch-hold',url='http://localhost/play'
 const baseline=process.argv.includes('--baseline')
 const tie=process.argv.includes('--tie')
+const direct=process.argv.includes('--brief-evade')
+const control=process.argv.includes('--chart-only')
 const late=process.argv.includes('--late')
 const release=process.argv.includes('--release')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const report={baseline,tie,late,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,tie,late,direct,control,sha256:hash(body),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 report.browser=browser.version()
@@ -80,7 +82,8 @@ async function play(width,height,scale,name){
       return {tone:alert.classList[1],first:alert===body.firstElementChild,
         visible:rect.top>=body.getBoundingClientRect().top&&rect.bottom<=Math.min(deadline.top,body.getBoundingClientRect().bottom)&&alert.scrollWidth<=alert.clientWidth}
     })
-    row.briefs.push({stage,time,text,overflow,priority})
+    const available=await p.isVisible('[data-act=evadeBriefing]')
+    row.briefs.push({stage,time,text,overflow,priority,available})
     await shot('brief-'+stage)
     await p.keyboard.press('Escape')
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
@@ -94,12 +97,14 @@ async function play(width,height,scale,name){
       const tone=stage==='released'||name==='evade-before'?null:
         stage==='restored'&&(tie||['close','continue-after'].includes(name))?'danger':'hold'
       assert.deepEqual(priority,tone?{tone,first:true,visible:true}:null)
-      assert.equal(text.includes('On the chart, Evade works while paused'),stage==='restored'&&(tie||name==='close'))
+      const urgent=stage==='restored'&&(tie||name==='close')
+      assert.equal(text.includes(control?'On the chart, Evade works while paused':'Evade keeps time paused.'),urgent)
+      assert.equal(available,urgent&&!control)
       assert.match(text,/Single torpedo · Target Petrel/)
       assert.doesNotMatch(text,/Prepare a round|Request a report/)
       if(stage==='restored'){
-        const expected={close:/Evade within 7s.*blocks fire for 45s/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
-        assert.match(text,tie?/Evade within 24s.*blocks fire for 45s/:expected[name])
+        const expected={close:/Evade within 7s[^]*?(?:blocks fire for 45s|Hold fire 45s)/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
+        assert.match(text,tie?/Evade within 24s[^]*?(?:blocks fire for 45s|Hold fire 45s)/:expected[name])
       }else if(stage==='evading')assert.match(text,/Sable evading.*45s left/)
       else if(stage==='missed')assert.match(text,/Torpedo missed Sable.*38s left/)
       else if(stage==='last')assert.match(text,/Launch suspended/i)
@@ -109,6 +114,28 @@ async function play(width,height,scale,name){
       }
     }
     return text
+  }
+  async function evade(){
+    if(!direct)return use('#crewCall [data-act=evade]')
+    await use('#patrolTaskNow')
+    await use('#patrolDesk [data-act=brief]')
+    const choice='#panel [data-act=evadeBriefing]'
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+    await p.keyboard.press('Tab')
+    assert.ok(await p.locator(choice).evaluate(el=>el===document.activeElement))
+    assert.equal(await p.innerText(choice),await p.innerText('#crewCall [data-act=evade]'))
+    await use(choice)
+    await p.keyboard.press('Enter')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+    assert.equal(await p.isVisible(choice),false)
+    row.receipt=await p.innerText('#panel')
+    assert.match(row.receipt,/Sable evading.*45s left/)
+    assert.ok(await p.isVisible(pause+'.active'))
+    assert.equal(await p.innerText('#clock'),clock(s.time))
+    await shot('receipt')
+    await p.keyboard.press('Escape')
+    await use('#deskClose')
+    if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
   }
   async function sample(stage){
     await p.clock.fastForward(100)
@@ -171,7 +198,7 @@ async function play(width,height,scale,name){
         assert.match(row.hint,/Track expires in 45 s/)
         assert.match(track,/Update in Contacts/)
       }
-      await use('#crewCall [data-act=evade]')
+      await evade()
       assert.ok(order(s,'evade'))
       record(inputs,s,'evade')
       row.hold=await p.innerText('#crewCall')
@@ -232,7 +259,7 @@ async function play(width,height,scale,name){
     if(late){
       // The archived miss ordered Evade at 02:10. Branch this exact
       // 02:27 save instead so its seven seconds cost seven seconds.
-      await use('#crewCall [data-act=evade]')
+      await evade()
       assert.ok(order(s,'evade'))
       record(inputs,s,'evade')
       await brief('evading')

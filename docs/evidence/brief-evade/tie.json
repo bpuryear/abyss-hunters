@@ -1,0 +1,197 @@
+{
+  "baseline": false,
+  "tie": true,
+  "late": false,
+  "direct": true,
+  "control": false,
+  "sha256": "56dfc27bf743b999a79e35fb8d555829c01786f52b212819f40e7807f8c9bbf8",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "expire",
+      "journal": "d9798ac40af92c77d1e8813c8aec106ca4d459ec7b6dbdc068e7d114e75caf1d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nHelicopter departed · No change to orders.",
+          "target": "Target · Petrel",
+          "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready",
+          "stock": "5 torpedoes · 1 VLS round",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "text": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "overflow": 0,
+          "priority": {
+            "tone": "danger",
+            "first": true,
+            "visible": true
+          },
+          "available": true
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:03:03 UTC\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade blocks fire 45s.\nHelicopter departed · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 57 s remaining",
+      "track": "To wait longer, choose Update in Contacts · Takes 12 s · Order cancels at expiry",
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "hold": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\nView Sable\nHelicopter departed · No change to orders.",
+      "cutoff": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 13s left. Start Petrel update in Contacts now or the order cancels.",
+      "release": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nChoose a round or inspect a report. No weapon prepared.\nPetrel · Single · Previous track expired · Order cancelled · Round retained\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "saved": "006ab06023c9fac23dd6b0fe47b4efe7db2ca0757b8fa606628618a9e7b71e5b"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "renew",
+      "journal": "d9798ac40af92c77d1e8813c8aec106ca4d459ec7b6dbdc068e7d114e75caf1d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nHelicopter departed · No change to orders.",
+          "target": "Target · Petrel",
+          "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready",
+          "stock": "5 torpedoes · 1 VLS round",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "text": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "overflow": 0,
+          "priority": {
+            "tone": "danger",
+            "first": true,
+            "visible": true
+          },
+          "available": true
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:03:03 UTC\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade blocks fire 45s.\nHelicopter departed · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 57 s remaining",
+      "track": "To wait longer, choose Update in Contacts · Takes 12 s · Order cancels at expiry",
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "hold": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\nView Sable\nHelicopter departed · No change to orders.",
+      "cutoff": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 13s left. Launch is manual.",
+      "release": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda only)\nTarget · Petrel\nTrack · 147 s left\nStand down · Keep round\nSingle · Ready to launch · Chart stays open · Launch keeps time paused\nLaunch uses 1 torpedo · A hit would sink Petrel\nLaunch · Petrel",
+      "saved": "0b922e8b561a875af3bd5a1be470016df3ead0a571f34037a41acd425b73a974"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "expire",
+      "journal": "d9798ac40af92c77d1e8813c8aec106ca4d459ec7b6dbdc068e7d114e75caf1d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nHelicopter departed · No change to orders.",
+          "target": "Target · Petrel",
+          "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready",
+          "stock": "5 torpedoes · 1 VLS round",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "text": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "overflow": 0,
+          "priority": {
+            "tone": "danger",
+            "first": true,
+            "visible": true
+          },
+          "available": true
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:03:03 UTC\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade blocks fire 45s.\nHelicopter departed · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 57 s remaining",
+      "track": "To wait longer, choose Update in Contacts · Takes 12 s · Order cancels at expiry",
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "hold": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\nView Sable\nHelicopter departed · No change to orders.",
+      "cutoff": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 13s left. Start Petrel update in Contacts now or the order cancels.",
+      "release": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nChoose a round or inspect a report. No weapon prepared.\nPetrel · Single · Previous track expired · Order cancelled · Round retained\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "saved": "006ab06023c9fac23dd6b0fe47b4efe7db2ca0757b8fa606628618a9e7b71e5b"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "renew",
+      "journal": "d9798ac40af92c77d1e8813c8aec106ca4d459ec7b6dbdc068e7d114e75caf1d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\nView Sable\nHelicopter departed · No change to orders.",
+          "target": "Target · Petrel",
+          "note": "Single · Ready to launch · Chart stays open · Launch keeps time paused",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready",
+          "stock": "5 torpedoes · 1 VLS round",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "03:03",
+          "text": "Battle orders\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade keeps time paused.\nEvade · Hold fire 45s\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+          "overflow": 0,
+          "priority": {
+            "tone": "danger",
+            "first": true,
+            "visible": true
+          },
+          "available": true
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:03:03 UTC\nIncoming torpedo · Sable · Evade within 24s to avoid damage. Helm unchanged. If you evade, start Petrel update in Contacts within 32s or the order cancels. Evade blocks fire 45s.\nHelicopter departed · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch · Track expires in 45 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 57 s remaining",
+      "track": "To wait longer, choose Update in Contacts · Takes 12 s · Order cancels at expiry",
+      "receipt": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\n\nCommander Reid · HMS Sable\n18 June · 06:03:03 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 57 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nHelicopter departed · No change to orders.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended · Track expires in 45 s\n\nIf the order cancels, Sable keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "hold": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Start Petrel update in Contacts within 32s or the order cancels.\nView Sable\nHelicopter departed · No change to orders.",
+      "cutoff": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 13s left. Launch is manual.",
+      "release": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda only)\nTarget · Petrel\nTrack · 147 s left\nStand down · Keep round\nSingle · Ready to launch · Chart stays open · Launch keeps time paused\nLaunch uses 1 torpedo · A hit would sink Petrel\nLaunch · Petrel",
+      "saved": "0b922e8b561a875af3bd5a1be470016df3ead0a571f34037a41acd425b73a974"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

@@ -173,9 +173,12 @@ for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own
 
 test('incoming alert and outgoing report remain separate through Evade',()=>{
   const s=savedBattle('incoming-watch/close')
+  assert.match(battleAdvice(s).alert.pausedEvade,/Evade now keeps the Petrel order.*keeps time paused/)
   assert.ok(order(s,'fire'))
+  assert.match(battleAdvice(s).alert.pausedEvade,/Launched weapon continues/)
   assert.match(briefing(s),/Evade within 7s.*Your torpedo · Petrel · Report in 36 s/)
   assert.ok(order(s,'evade'))
+  assert.equal(battleAdvice(s).alert.pausedEvade,undefined)
   while(s.time<154){step(s);respond(s)}
   assert.match(briefing(s),/missed Sable.*38s left.*Your torpedo · Petrel · Report in 29 s/)
 })

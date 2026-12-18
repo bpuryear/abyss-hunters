@@ -236,6 +236,7 @@ export function battleAdvice(s,scoping=false,scopeKey='F'){
       const cost=call===incoming?' On the chart, Evade works while paused and blocks fire for '+evadeSeconds+'s.':
         ' Withdrawal blocks fire until port.'
       alert={tone:'danger',title,detail:detail+cost}
+      if(call===incoming)alert.pausedEvade=detail+' Evade keeps time paused.'
     }else if((call===incoming&&launchHold(s))||(call===flight&&b.flight.phase==='hunt')||
       (call===escort&&b.response.withdrawn&&!b.response.outcome))alert={tone:'hold',title,detail}
     else lines.push(title+' · '+detail)

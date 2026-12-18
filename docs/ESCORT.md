@@ -3124,3 +3124,26 @@ node --test crew-handoff.test.js incoming-watch.test.js patch-ui.test.js launch-
 ```
 
 152 focused tests passed. [1440×900 at 120%](evidence/flight-warning/t1.json) and [1920×1080 at 150%](evidence/flight-warning/t2.json) matched [laptop](evidence/flight-warning/old.json) and [desktop](evidence/flight-warning/c2.json) control save hashes per choice. After firing at Petrel, Evade produced a miss and continuing produced Drive damage. Both restored with the outgoing weapon still pending. In separate loaded-tube runs, [Evade at 02:27](evidence/flight-warning/hold.json) left 38 seconds on reload at 02:34. [An earlier Evade](evidence/flight-warning/release.json) blocked launch through 02:54 and restored Ready at 02:55 with unchanged stock until manual fire. These scripted offline runs do not measure native performance.
+
+### Can I evade from Battle orders?
+
+#397 #22 #6 · Reid, Hunt Petrel. Seven seconds remain at 02:27. [Before](evidence/brief-evade/before.jpg), the warning told the player to return to the chart. Back to Orders kept time paused, while Resume at 1× started the countdown. [Now](evidence/brief-evade/after.jpg) the paused warning offers the chart's own Evade command with its 45-second cost. Tab reaches it first. Opening the briefing never issues the order. [At 150%](evidence/brief-evade/desktop.jpg), the action sits alongside the warning. [Afterward](evidence/brief-evade/receipt.jpg) the same sheet confirms the hold and loaded tube. Focus returns to the heading. Running patrols retain the previous chart instruction when opening the briefing.
+
+Two independent Astra 6.3 research passes drew on [Xbox guideline 112](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) for consistent controls and [Cold Waters field notes](COLD_WATERS_FIELD_NOTES.md) for keeping Sable's condition available across views. The [22:14 reference](https://www.youtube.com/watch?v=Fz9-fw4uyWc&t=1334s) shows Damage Control persisting across a view change. Our design choice was to keep a paused crew decision available where the player reads it.
+
+Two other Astra readers saw one unlabeled laptop image each and predicted the next input, clock and weapon state. Both understood manual launch. The control reader wondered whether Back to Orders returned directly to the chart. The revised reader picked Evade immediately and inferred that the hold starts counting down on resume. These reads leave timed human performance and speech output open.
+
+Reproduce with `npm run offline` and Chromium. Use separate OUT directories. For the previous UI set BUILD to the 23d0273c HTML and pass `--chart-only --late` to launch-hold.
+
+```sh
+OUT=results/be-c node tools/launch-hold.mjs --late
+OUT=results/be-d node tools/launch-hold.mjs --late --brief-evade
+OUT=results/be-t node tools/launch-hold.mjs --tie --brief-evade
+OUT=results/be-release node tools/launch-hold.mjs --release
+OUT=results/be-w node tools/incoming-overlap.mjs --warning --pointer
+node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js launch-panel.test.js
+```
+
+[Chart](evidence/brief-evade/chart.json) and [briefing](evidence/brief-evade/brief.json) produced byte-identical journals across 1440×900/120% pointer and 1920×1080/150% keyboard, matching the [prior build](evidence/flight-warning/hold.json). Repeated Enter left the clock at 02:27. Reload after the miss at 02:34 showed 38 seconds left and the same Petrel order. [Release](evidence/brief-evade/release.json) still required a separate manual launch.
+
+When track life exactly equalled the hold, [Sable called for an update](evidence/brief-evade/expiry.jpg). [Four runs](evidence/brief-evade/tie.json) confirmed expiry retained all five torpedoes, while renewal and an explicit launch left four on reload. The [outgoing weapon comparison](evidence/brief-evade/warning.json) retained both prior save hashes for miss and Drive damage. 125 focused tests and 12 offline browser runs passed.

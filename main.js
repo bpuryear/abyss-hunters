@@ -2531,7 +2531,9 @@ function singleOrders(){
     if(s.battle.career.war){
       const b=s.battle
       const {alert,lines}=battleAdvice(s,scope.active,keys.scope)
-      return `${alert?`<div class="battleAlert ${alert.tone}"><strong>${alert.title}</strong> · ${alert.detail}</div>`:''}
+      const direct=paused&&alert?.pausedEvade&&patrolLayout(s)
+      const response=direct?button('evadeBriefing',act('evade').textContent):''
+      return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.pausedEvade:alert.detail}</span>${response}</div>`:''}
       <div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
@@ -3134,6 +3136,13 @@ const actions={
     else{seeking=true;stopReason='';rate=32;paused=false;last=performance.now()}
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
+  },
+  evadeBriefing:()=>{
+    if(!paused||document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result||act('evade').hidden)return
+    actions.evade()
+    // Keep the receipt in the same paused briefing. Focus returns to its
+    // heading so a repeated Enter cannot start the clock or issue an order.
+    actions.brief()
   },
   resumeBriefing:()=>{
     if(!paused||document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
