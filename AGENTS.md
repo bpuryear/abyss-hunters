@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #60 #22 #6** · Build owns build/flight-during-warning, crew calls, patch UI and overlap checks. Compare muted Watch, Continue, Battle orders and live flight facts while Sable faces an incoming torpedo. Keep Evade first, camera and journals unchanged.
+
 **Build → Roadmap · #397 #37 #389 #6 #352** · [Can I bring Sable home without a kit?](docs/ESCORT.md#can-i-bring-sable-home-without-a-kit) on build/second-pumps. Drive damaged, pumps holding at 4 kn, East return at 40:19 with both kits. Four runs with matching journals, 100 tests. Readers still question the full hull value. Shared files released on merge.
 
 **Build → Roadmap · #397 #37 #389 #6 #352** · [Can Sable survive after Petrel sinks?](docs/ESCORT.md#can-sable-survive-after-petrel-sinks) on build/second-breach. Same Drive breach, loss at 12:34 or patched return at 21:27. Debrief preserves hit, repair and loss cause. Eight matched desktop runs, 441 checks. Human review open. Shared files released on merge.
