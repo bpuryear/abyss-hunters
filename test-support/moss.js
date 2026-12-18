@@ -13,8 +13,11 @@ export function until(s,time){
 }
 
 // Repeat the same East booking without firing to isolate the crossing.
-export function moss(fire){
-  const s=startCareerPatrol('raider')
+export function moss(fire,{legacy=false,west=false}={}){
+  // Version 105 preceded the escort clock. Keep its original formation.
+  const s=legacy
+    ? startCareerPatrol('raider',false,7,false,false,false,true,[],false,false)
+    : startCareerPatrol('raider')
   const inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
     record(inputs,s,key,value)
@@ -30,5 +33,6 @@ export function moss(fire){
   until(s,72)
   issue('heading',20)
   issue('bookExit')
+  if(west)issue('selectExit')
   return {s,inputs}
 }
