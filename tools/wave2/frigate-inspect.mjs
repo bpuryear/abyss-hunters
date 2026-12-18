@@ -195,6 +195,10 @@ function cgnViews(){
     poses['Port Phalanx']=[[0,18,62],[-23,4,8]]
     poses['Starboard Phalanx']=[[0,18.45,60],[22,4,11]]
     if(cgnPair){
+      poses['Starboard gallery']=[[9.4,13.9,-2.6],[30,3,4]]
+      poses['Port gallery']=[[-9.4,13.9,-2.6],[-30,3,-4]]
+      poses['Cabin launch']=[[9.47,13.5,-9.59],[12,3,-5]]
+      poses['Upper berth']=[[-9.45,13.3,2.23],[-16,2,3]]
       poses['Boat deck']=[[6,10.6,47],[24,19,6]]
       poses['Utility launch']=[[4.94,11.5,41.69],[10,10,-3]]
       poses['Starboard whaler']=[[9.61,9,54.32],[12,5,-5]]
@@ -515,7 +519,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${longbeach}?'Boat deck':cgnPair?'Port Phalanx':orlanHull?'Bow paint':orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=${longbeach}?'Starboard gallery':cgnPair?'Port Phalanx':orlanHull?'Bow paint':orlanAft?'Starboard after pair':orlan?'Starboard forward AA':${grozny||drozd}?'AA gallery':${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){

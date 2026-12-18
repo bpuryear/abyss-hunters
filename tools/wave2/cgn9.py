@@ -4,7 +4,8 @@ circa 1990 overhead, stepped bridge and antenna fit from 6445401.
 from slip import *
 from cg47 import lifering
 from frigate_pair import door, vents
-from kidd import launch, companionway
+from kidd import companionway
+from cgn9_gantry import bridge_boats
 from cgn9_boats import utility, boat_falls, derrick
 from cruiser_rafts import canisters, long_beach_bank
 from knox_mack import scanner
@@ -42,7 +43,7 @@ def bridge(z):
         door(s*6.8,15,z,s)
         vents(s*6.8,9,z+1,s,6)
         ladder(s*7.04,16,z,5.45)
-        for y in range(-13,15,4):
+        for y in (-13,-10,4.76,14):
             stay((s*6.7,y,z+3.39),(s*9.54,y,z+7.8),.18,steel)
     # Lower flag bridge and upper navigating bridge. Leave the plated
     # array faces blank, bounded by the rain gutter and the corner wings.
@@ -284,12 +285,7 @@ def draw(z,sheer):
         for y,q in ((-70,-67),(-60.4,-54),(-49,-38),(-30,-27),(29,38),(47,58)):
             rail((s*7.88,y,a),(s*7.88,q,a))
         boat_falls(s,z)
-        for y in (5,-6):
-            start=len(base.v)
-            launch(s,y,a+.42)
-            for i in range(start,len(base.v)):
-                u,v,w=base.v[i]
-                base.v[i]=(u+s*3.44,v,w)
+        bridge_boats(s,a)
         companionway(s*6.34,-75,z,4,3.62)
         companionway(s*6.27,25,a,3.7,3.04)
         box(s*6.27,29.4,b-.19,1.91,1.52,.19,steel,.12,deck)

@@ -37,10 +37,8 @@ def boat_falls(s,z):
         rod((u,y+2.04,k+1.001),(u,y+2.22,k+1.03),.045,pale,5,.46)
 
 
-def utility(a):
-    # Build in the launch's frame. The square corners in the overhead
-    # belong to the cradle. The boat inside has a much finer entrance.
-    start=len(base.v)
+def open_launch():
+    """Utility hull and benches shared with the bridge personnel boats."""
     stations=[(-5.24,1.08),(-5.06,1.34),(-4.17,1.49),(-2.6,1.58),
               (0,1.62),(2.6,1.49),(3.74,1.24),(4.72,.71),(5.22,.14)]
 
@@ -84,6 +82,12 @@ def utility(a):
     add(edge[6:-6],pale)
     post(0,4.22,1.8,.072,.21,deck)
     rod((-.23,4.22,1.95),(.23,4.22,1.95),.044,steel)
+
+def utility(a):
+    # Build in the launch's frame. The square corners in the overhead
+    # belong to the cradle. The boat inside has a much finer entrance.
+    start=len(base.v)
+    open_launch()
     # Lid seams, louvres and lifting handles on the long motor trunk.
     box(0,-.72,.71,1.04,3.22,.63,steel,.09,deck)
     box(0,-.72,1.34,1.12,3.28,.09,'d7d4c6',.1)
