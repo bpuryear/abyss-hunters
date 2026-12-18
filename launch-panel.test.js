@@ -503,3 +503,45 @@ for(const kind of ['single','heavy','vls'])test('Fleet track from Weapons keeps 
   delete b.seen164.C05
   assert.doesNotMatch(read(),/Fleet|Kelda/)
 })
+
+for(const [kind,cost] of [
+  ['single','Launch uses 1 torpedo'],
+  ['heavy','Launch uses 1 torpedo + the Heavy upgrade'],
+  ['vls','Launch uses 1 VLS round']
+])test(kind+' stock is spent only by an accepted launch',()=>{
+  const s=startCareerPatrol('pursuit',true),b=s.battle
+  const stock=()=>[b.ammo,!!b.career.heavySpent,!!b.vlsSpent]
+  const initial=stock()
+  assert.ok(order(s,'chooseRound',kind))
+  assert.ok(panel(s).tubeNote.textContent.includes(cost))
+  if(kind==='heavy')assert.match(panel(s).tubeNote.textContent,/Once across both patrols/)
+  b.selected='C05'
+  assert.ok(panel(s).tubeNote.textContent.includes(cost))
+  if(kind==='heavy')assert.match(panel(s).tubeNote.textContent,/Once across both patrols/)
+  for(let attempt=0;attempt<2;attempt++){
+    assert.ok(order(s,'prepare',kind))
+    assert.equal(panel(s).launchCost.textContent,cost)
+    assert.ok(!order(s,'fire'))
+    while(s.time<b.prepared.readyAt){step(s);respond(s)}
+    assert.equal(panel(s).launchCost.textContent,cost)
+    assert.deepEqual(stock(),initial)
+    if(!attempt){
+      assert.ok(order(s,'prepare','cancel'))
+      assert.ok(panel(s).launchCost.hidden)
+      assert.deepEqual(stock(),initial)
+    }
+  }
+  assert.ok(order(s,'fire'))
+  assert.ok(!order(s,'fire'))
+  assert.deepEqual(stock(),[kind==='vls'?6:5,kind==='heavy',kind==='vls'])
+  assert.ok(panel(s).launchCost.hidden)
+  assert.equal(panel(s).launchCost.textContent,'')
+})
+
+test('the shared fire control drops an old launch cost when leaving wartime patrols',()=>{
+  const {s}=preparedPatrol('heavy')
+  const fields=panel(s)
+  assert.match(fields.launchCost.textContent,/Heavy upgrade/)
+  updateLaunch({},id=>fields[id],id=>fields[id],true,false)
+  assert.equal(fields.launchCost.textContent,'')
+})

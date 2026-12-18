@@ -11,10 +11,15 @@ import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
+const launchCost={
+  single:'Launch uses 1 torpedo',
+  heavy:'Launch uses 1 torpedo + the Heavy upgrade',
+  vls:'Launch uses 1 VLS round'
+}
 const costs={
-  single:'One torpedo · one hit',
-  heavy:'One torpedo + the only heavy upgrade for both patrols · two hits',
-  vls:'One independent round per departure · one hit on a surface ship'
+  single:launchCost.single+' · One hit',
+  heavy:launchCost.heavy+' · Two hits · Once across both patrols',
+  vls:launchCost.vls+' · One surface hit · Reloads in port'
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
@@ -228,6 +233,8 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const b=s.battle,panel=$('tubePanel')
   panel.hidden=!b?.career?.war
   if(panel.hidden){
+    // Other modes reuse the fire button and its accessible description.
+    text($('launchCost'),'')
     // These controls live in Contacts, outside the weapon drawer.
     act('submitSighting').hidden=true
     act('updateContact').hidden=true
@@ -318,6 +325,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     text(button,(chosen?'◆ ':'')+action)
   }
   act('standDown').hidden=!prep
+  const cost=$('launchCost')
+  cost.hidden=!prep
+  text(cost,prep?launchCost[prep.kind]:'')
   const meter=$('tubeMeter')
   meter.hidden=!flight&&(!prep||ready)
   if(!meter.hidden){

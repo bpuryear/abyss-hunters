@@ -13,7 +13,8 @@ import {clock} from '../operations.js'
 const out=process.env.OUT||'results/sighting',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const inspect=process.argv.includes('--inspect'),oldOrders=process.argv.includes('--old-orders')
-const magazine=process.argv.includes('--magazine')
+const spend=process.argv.includes('--spend'),oldCost=process.argv.includes('--old-cost')
+const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
 const late=process.argv.includes('--late'),submitAt=late?17:12
 const preparing=process.argv.includes('--preparing')
@@ -54,7 +55,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method){
   const mission=method==='pointer'?'raider':'sweep'
   const {initial,accepted,returning,inputs,time}=checkSources
@@ -154,11 +155,14 @@ async function play(width,height,scale,method){
     await shot(stage)
   }
   async function weaponsFirst(){
+    const start=new Date('2026-01-01')
+    if(spend)await p.clock.install({time:start})
     await p.goto(url)
+    if(spend)await p.clock.pauseAt(new Date(+start+60000))
     await resume(0)
     const heavy='[data-act=prepareHeavy]'
-    const read=async stage=>{
-      assert.equal(await p.innerText('#clock'),'00:00')
+    const read=async (stage,t=0)=>{
+      assert.equal(await p.innerText('#clock'),clock(t))
       assert.ok(await p.isVisible('[data-act=pause].active'))
       run[stage]=await p.innerText('#weaponDrawer')
       console.log(width,stage,run[stage])
@@ -208,6 +212,45 @@ async function play(width,height,scale,method){
     await read('resumed')
     assert.equal(run.resumed,run.ordered)
     assert.equal(await raw(),packet)
+    if(!spend)return
+    for(const stage of ['choice','selected','ordered','resumed'])assert.equal(run[stage].includes('Launch uses'),!oldCost)
+    await use('[data-act=standDown]')
+    await read('cancelled')
+    assert.ok(await p.isEnabled(heavy))
+    await use(heavy)
+    await p.keyboard.press('n')
+    for(let i=0;i<55&&!await p.isVisible('[data-act=pause].active');i++)await p.clock.fastForward(500)
+    await read('ready',24)
+    for(const stage of ['choice','selected','ordered','resumed','cancelled','ready']){
+      assert.match(run[stage],/6 torpedoes · 1 VLS/)
+    }
+    const fire='[data-act=fire]'
+    assert.ok(await p.isEnabled(fire))
+    assert.equal(run.ready.includes('Launch uses 1 torpedo + the Heavy upgrade'),!oldCost)
+    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),'Launch uses 1 torpedo + the Heavy upgrade')
+    assert.ok(await p.locator(fire).evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('#weaponDrawer').getBoundingClientRect().bottom+1))
+    await use(fire)
+    await read('launched',24)
+    assert.match(run.launched,/5 torpedoes · 1 VLS/)
+    assert.doesNotMatch(run.launched,/Launch uses/)
+    assert.ok(await p.isDisabled(fire))
+    await use('#closeWeapons')
+    await p.keyboard.press('Escape')
+    await use('[data-act=leaveCareer]')
+    await use('[data-act=saveCaptainExit]')
+    await p.waitForSelector('#continueCareer:visible')
+    const saved=await raw(),after=(await slot()).replay
+    run.after=after.inputs.slice(inputs.length)
+    assert.deepEqual(run.after,[[0,'prepare','cancel'],[0,'prepare','heavy'],[24,'fire',null]])
+    assert.ok(after.state.battle.career.heavySpent)
+    assert.equal(after.state.battle.ammo,5)
+    run.launchedJournal=createHash('sha256').update(saved).digest('hex')
+    await p.reload()
+    await resume(24)
+    await use('#ownWeapons')
+    await read('continued',24)
+    assert.equal(run.continued,run.launched)
+    assert.equal(await raw(),saved)
   }
   async function sources(){
     const start=new Date('2026-01-01')
