@@ -8,10 +8,10 @@ oxide='aa5440'
 lip='b2bdc3'
 blue='84959e'
 
-def shell(refit=False,orlan=False):
+def shell(step=None):
     rows=[]
-    if refit:
-        from coastal import planking, shafts
+    from coastal import planking, shafts
+    orlan=key=='kirov'
     # A broad, flat run and a flared, rising bow. Separate widths at rail and boot.
     last=None
     for u,w,m,d in [(-1,stern,stern-.16,.22),(-.96,stern+.056,stern-.045,.34),
@@ -21,9 +21,10 @@ def shell(refit=False,orlan=False):
                     (.84,.524,.36,.6),(.91,.352,.208,.45),(.964,.151,.072,.26),(1,.008,.006,.19)]:
         y=u*L
         z=sheer(u)
-        if orlan and y < -86:
-            z-=3.1
-            d=min(d,.22+max(0,y+110)*.021)
+        if step and y < step[0]:
+            z=step[1]
+            if orlan:d=min(d,.22+max(0,y+110)*.021)
+            else:d=min(d,.23+max(0,y+62)*.043)
         rake=max(u,0)**4*Z
         q=[(w*B,y,z),(w*B-.018,y-.03*rake,z-.24),(m*B,y-rake,.93),
            (m*B*.997,y-rake-.06,.73),(m*B*.974,y-rake-.33,-.37)]
@@ -31,9 +32,9 @@ def shell(refit=False,orlan=False):
             q.append((m*B*scale,y-rake-.44+max(-u,0)**8*depth*4,-D*d*depth))
         q.extend([(-x,b,c) for x,b,c in q[::-1]])
         colors=[lip,blue,white,black,'924739','8a4033','803b32','69332e']
-        if orlan and last and last[0][1]<-86<=y:
-            # Step down from the aft gun deck to the recessed landing area.
-            for h,station in [(Z-3.1,-86.08),(Z,-86)]:
+        if step and last and last[0][1]<step[0]<=y:
+            # Recess the flight or after gun deck without breaking the boot topping.
+            for h,station in [(step[1],step[0]-.08),(Z,step[0])]:
                 section=[V(a).lerp(V(b),(station-last[0][1])/(y-last[0][1]))
                          for a,b in zip(last,q)]
                 for j in (0,1,-2,-1):
@@ -45,10 +46,9 @@ def shell(refit=False,orlan=False):
                 last=section
         rows.append(q)
         if last:
-            palette=[oxide]+colors+['632f2c']+colors[::-1]
-            numbered=orlan and .56<=u<=.76
-            if refit:planking(last,q,palette,split_flare=numbered)
-            else:join(last,q,palette)
+            palette=['974735' if key=='kynda' else oxide]+colors+['632f2c']+colors[::-1]
+            numbered=(orlan and .56<=u<=.76) or (key=='kynda' and .27<=u<=.44)
+            planking(last,q,palette,split_flare=numbered)
             for s in sides:
                 rail((s*last[0][0],*last[0][1:]),(s*w*B,y,z))
                 def paint(a,b,width,depth,color):
@@ -71,99 +71,14 @@ def shell(refit=False,orlan=False):
         last=q
     add(last,blue)
     oval(0,L*.836,-D*.56,B*.34,L*.103,D*.45,'713932',16)
-    if refit:
-        shafts(L,B,D,True)
-        h=rows[0][0][2]
-        rail((-B*stern,-L,h),(B*stern,-L,h))
-        return rows
-    for s in sides:
-        x=s*B*.39
-        rod((x,-L*.6,-D*.44),(x,-L*.873,-D*.68),.31,red,8)
-        for i in range(5):
-            a=tau*i/5
-            rod((x,-L*.87,-D*.68),(x+D*.31*cos(a),-L*.87-.52,-D*.68+D*.31*sin(a)),D*.087,'987856',6,.52)
-        box(x,-L*.93,-D*.93,.49,3.7,D*.81,red,.14,dy=.8)
-        for u in [.79,.854,.897]:
-            h=sheer(u)
-            x=s*B*.2
-            post(x,u*L,h-.34,.49,1.3,deck)
-            post(x,u*L,h+.96,.61,.19,ash)
-        rod((s*B*.2,.79*L,sheer(.79)+.66),(s*.56,L*.957,sheer(.957)+.52),.134,black)
-    rail((-B*stern,-L,Z),(B*stern,-L,Z))
+    shafts(L,B,D,True)
+    h=rows[0][0][2]
+    rail((-B*stern,-L,h),(B*stern,-L,h))
+    return rows
+
 
 def sheer(u):
     return Z+rise*(max(0,u-.42)/.58)**1.65
-
-def level(a,b,z,w,h):
-    house(a,b,z,w,h)
-    box(0,(a+b)*.5,z+h-.045,w+.19,b-a+.19,.07,lip,.59,oxide)
-    for s in sides:
-        rail((s*w/2,a+.5,z+h),(s*w/2,b-.5,z+h))
-        ladder(s*(w/2+.27),a+.92,z,h)
-
-def cup(x,y,z,r):
-    post(x,y,z,r*.84,.5,shade,12)
-    post(x,y,z+.5,r,r*.78,ash,12,.93)
-    oval(x,y,z+.5+r*.85,r*.95,r*.95,r*.84,'d5d7cd',12)
-
-def tower(y,z,h,w,kind):
-    # Flared galleries break up the long enclosed mast.
-    box(0,y,z,w,w,h,shade,w*.21,dy=-1.65,t=.47)
-    for t,span in [(.23,.76),(.48,1.14),(.75,.61),(.984,.47)]:
-        b=y-1.65*t
-        a=z+h*t
-        r=span*w
-        box(0,b,a-.54,r*2,w*.71,.54,shade,.61,deck,t=1.04)
-        rail((-r+.64,b+w*.356,a),(r-.64,b+w*.356,a))
-        for s in sides:
-            rod((s*w*.19,b,a-2.65),(s*(r-.37),b,a-.38),.18,steel)
-            post(s*(r-.48),b,a,.086,3.1,ash,4,.53)
-            if t==.48:
-                cup(s*(r-1.67),b,a,1.06)
-                rod((s*r,b,a),(s*.52,y-1.65,z+h),.048,deck)
-    z+=h;y-=1.65
-    post(0,y,z,1.04,1.85,shade)
-    if kind=='cap':
-        cup(0,y,z+1.7,2.8)
-    else:
-        r=5.86 if kind=='wide' else 4.25
-        for s in sides:
-            box(0,y+s*.64,z+1.42,r*2,.27,3.94,deck,.08,dy=-s*.52,t=.89)
-            for i in range(-7,8):
-                x=i*r/7.1
-                rod((x,y+s*.82,z+1.42),(.89*x,y+s*.24,z+5.37),.072,steel,4)
-            for i in range(4):
-                box(0,y+s*(.82-i*.19),z+1.42+i*1.29,r*(2-.07*i),.13,.11,steel)
-    post(0,y-1.62,z,.131,8.14,ash,5,.46)
-    return y
-
-def pad(y,r):
-    box(0,y,Z,2*r+1,r*2.84,.086,('b45742' if L>100 else '6b4841'),.64)
-    circle(0,y,Z+.1,r-.42,.18,white)
-    for s in sides:
-        stripe(s*r,y-r*1.28,Z+.11,s*r,y+r*1.28,.17,white)
-        stripe(s*1.22,y-1.95,Z+.11,s*1.22,y+1.95,.34,white)
-        stripe(0,y+s*r*.98,Z+.11,0,y+s*r*1.39,.22,gold)
-    stripe(-1.22,y,Z+.11,1.22,y,.34,white)
-
-def shutter(y,h):
-    box(0,y,Z,6.5,.28,h,ink)
-    box(0,y-.13,Z,6.14,.11,h-.26,shade)
-    for i in range(int((h-.3)/.42)):
-        box(0,y-.23,Z+.22+i*.42,6.12,.11,.074,steel)
-
-def block(x,y,z,w,l,h):
-    box(x,y,z,w,l,h*.24,shade,.46,deck)
-    box(x,y,z+h*.24,w*.93,l*.97,h*.76,ash,.71,steel,t=.74)
-
-def rafts(y):
-    for s in sides:
-        x=s*(B-1.04)
-        box(x,y,Z,1.64,4.94,.59,shade)
-        for i in range(4):
-            b=y-1.72+i*1.14
-            rod((x-.82,b,Z+1.06),(x+.82,b,Z+1.06),.46,pale,8)
-            rod((x-.12,b,Z+1.06),(x+.12,b,Z+1.06),.482,shade,8)
 
 def forecastle(rows,number):
     from royal_names import _beam, _glyphs, _stroke
@@ -208,42 +123,23 @@ def forecastle(rows,number):
     post(0,.974*L,sheer(.974)-.11,.062,2.84,pale,6,.69)
 
 
-def kynda():
-    level(-29,29,Z,10.72,3.05)
-    level(7,24,Z+3.05,9.11,3.07)
-    bridge(20.69,Z+6.12,9.81)
-    for s in sides:
-        y=s*14
-        tower(y,Z+(6.12 if s>0 else 3.05),15.75,5.36,'small')
-        stack(0,y-6.9,Z+3.05,10.8,5.71)
-        boat(s*6.37,-3,Z)
-        block(0,s*34,Z,7.2,8.42,4.26)
-        cup(0,s*26,Z+3.05,1.95)
-    rafts(-20)
-    rafts(20)
-    block(0,47,Z+.28,4.29,5.56,2.81)
-    block(0,-43,Z,5.24,6.35,3.87)
-    pad(-58,5.26)
-
 selected=sys.argv[sys.argv.index("--")+2:]
-for key,L,B,D,Z,rise,stern,draw in [
-    ('kirov',126,14.25,9.1,8.25,4.28,.736,None),
-    ('kresta1',78.25,8.5,6,5.64,3.02,.685,None),
-    ('kresta2',79.25,8.45,6,5.87,3.4,.708,None),
-    ('kynda',71.35,7.9,5.3,5.19,2.82,.639,kynda)]:
+for key,L,B,D,Z,rise,stern in [
+    ('kirov',126,14.25,9.1,8.25,4.28,.736),
+    ('kresta1',78.25,8.5,6,5.64,3.02,.685),
+    ('kresta2',79.25,8.45,6,5.87,3.4,.708),
+    ('kynda',71.35,7.9,5.3,6.05,2,.639)]:
     if selected and key not in selected:continue
     begin(key,2*L)
     if key=='kirov':
         import orlan
-        shell(True,True)
+        shell((-86,5.15))
         orlan.build(sheer)
-        continue
-    if draw is None:
+    elif key=='kynda':
+        import grozny
+        shell((-24,3.65))
+        grozny.build(sheer)
+    else:
         from coastal import equip
-        forecastle(shell(True),'097' if key=='kresta1' else '688')
+        forecastle(shell(),'097' if key=='kresta1' else '688')
         equip(key,Z)
-        continue
-    shell()
-    draw()
-    post(0,-L+.42,Z,.094,6.18,pale,6,.72)
-    finish(0,-L+.42,Z+6.18)

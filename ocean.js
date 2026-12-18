@@ -1215,6 +1215,7 @@ export function createOcean(canvas){
      if(unit.model==='forrestal')detailPoint.set(29.5,17.2,-63)
      else if(unit.model==='kittyhawk')detailPoint.set(30,17.4,-66)
      else if(unit.model==='kiev')detailPoint.set(-11,18.5,60)
+     else if(unit.model==='kynda')detailPoint.set(0,9.1,-34)
      else if(unit.model==='kirov')detailPoint.set(0,11.6,74)
      else if(unit.model==='lst')detailPoint.set(0,14.25,39.7)
      else if(unit.model==='cimarron')detailPoint.set(0,10.4,80.6)
@@ -1636,6 +1637,9 @@ export function createOcean(canvas){
    }else if(deckDetail&&unit?.model==='kiev'){
      // Look across the Kamovs to the aft pair of parked Yaks.
      a=-1.93;e=.42;r=235
+   }else if(deckDetail&&unit?.model==='kynda'){
+     // Look down the forward bank from the starboard bow.
+     a=2.35;e=.4;r=163
    }else if(deckDetail&&unit?.model==='kirov'){
      // See over the after gun to the higher mount on the next deck.
      a=1.09;e=.36;r=186

@@ -21,7 +21,7 @@ export function navalModel(unit){
   root.userData.subFinish=sub
   const british=['type21','bristol','leander','tribal','river','flower','tclass'].includes(unit.model)
   const pacific=['gato','essex','casablanca','cimarron','lst'].includes(unit.model)?'us48':unit.model==='b1'?'japanese':null
-  const soviet=['grisha','petya','kashin','kresta1','kresta2','kiev','kirov'].includes(unit.model)
+  const soviet=['grisha','petya','kashin','kresta1','kresta2','kiev','kirov','kynda'].includes(unit.model)
   const german=unit.model==='viic'||unit.model==='z36'
   const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model)))

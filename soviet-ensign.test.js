@@ -24,7 +24,7 @@ test('Soviet naval ensign has a blue lower sixth and aligned star and tool handl
     assert.deepEqual(pixel(x,y),white)
 })
 
-for(const model of ['grisha','petya','kashin','kresta1','kresta2','kiev','kirov']){
+for(const model of ['grisha','petya','kashin','kresta1','kresta2','kiev','kirov','kynda']){
   test(model+' flies a rectangular Soviet ensign with a fixed hoist and repeating folds',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName('Soviet ensign')
