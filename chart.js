@@ -830,6 +830,7 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
     // A filtered chart may have a sweep event but no published escort.
     // Do not infer its position from a route line or gate decorations.
     const ship=s.battle?.sweep&&s.contacts.find(v=>v.id==='C06')
+    let approach=''
     const northClosed=traffic&&(eastReserved(s)||occupied(traffic,s.time)||ship&&escortAt(s,'main'))
     const outerClosed=westReserved(s)||outerShip||ship&&escortAt(s,'alternate')
     const northClosure=!s.battle?.civilianCrossing?'':northClosed?' · CLOSED':' · CLEAR NOW'
@@ -883,6 +884,8 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         if(!pass.holding){
           c.setLineDash([3,5])
           line(X(ship.x),Y(ship.y),a,b,'#ffa864')
+          // Attach the published route to its moving contact, even beside a wreck.
+          if(pass.announced&&s.battle.seen164?.[ship.id]===true)approach=' · TO '+gate.name.toUpperCase()
           circle(a,b,r+4,'#ffa864')
         }else{
           circle(a,b,r+3,rust,'#b44d3433')
@@ -1179,8 +1182,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const dx=Math.abs(Math.sin(v.heading*Math.PI/180))*half+beam
         const dy=Math.abs(Math.cos(v.heading*Math.PI/180))*half+beam
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
-        const range=selected&&bluewater&&!compact&&!hull?' · '+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
-        const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range
+        const routeLabel=v===ship?approach:''
+        const range=selected&&bluewater&&!compact&&!hull?(routeLabel?' · RANGE ':' · ')+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
+        const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range+routeLabel
         hits.push(hit)
         // Only ordinary glyphs have padding that a leader can pass through.
         const marker=selected||hull?undefined:{x:a,y:b,heading:v.kind==='site'?undefined:v.heading}
