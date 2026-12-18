@@ -25,6 +25,8 @@ export function recordedOutcome(s,id,at){
   if(!career?.war||!Object.hasOwn(targets,id)||at>s.time)return ''
   const hit=career.engagements.find(e=>e.id===id&&e.sunkAt>0&&e.sunkAt<=at)
   if(hit)return confirmed+' · '+clock(hit.sunkAt)
-  const damage=s.log.findIndex((line,i)=>s.logTimes[i]<=at&&line.startsWith(targets[id].name+' · Damaged.'))
-  return damage<0?'':'Damaged · '+clock(s.logTimes[damage])
+  const prefix=targets[id].name+' · Damaged.'
+  const index=s.log.findIndex((line,i)=>s.logTimes[i]<=at&&line.startsWith(prefix))
+  const time=index>=0?s.logTimes[index]:s.battle.combatReports?.findLast(e=>e.time<=at&&e.line.startsWith(prefix))?.time
+  return time==null?'':'Damaged · '+clock(time)
 }

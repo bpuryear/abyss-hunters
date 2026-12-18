@@ -13,23 +13,19 @@ export function watchEntries(state,last,frames){
   // Only full Watch has replay frames. Keep the live sidebar and saved log intact.
   const career=state.battle?.career
   const warWatch=frames&&career?.war
-  const entries=state.log.map((line,i)=>{
-    const time=state.logTimes[i]
-    return {line:warWatch?impactLine(career,line,time):line,time}
-  })
-  if(warWatch)for(const skip of state.battle.patchSkips??[])entries.push(skip)
-  if(warWatch&&state.battle.flight){
-    // The rolling log can age out both notices at the same second.
-    // Flight follows repair in simulation, so it appears first in Watch.
-    const {flight,patch}=state.battle
-    const archive=[...flight.history]
-    if(patch?.notice)archive.push({time:patch.finished,line:patch.notice})
-    for(const event of archive){
-      if(!entries.some(e=>e.time===event.time&&e.line===event.line))entries.push(event)
+  const entries=state.log.map((line,i)=>({line,time:state.logTimes[i]}))
+  if(warWatch){
+    // Consume matches from the live tail once. A tick may straddle the
+    // 32-line boundary, and two identical announcements can both be real.
+    const history=state.battle.combatReports??[]
+    const recent=entries.slice()
+    for(let i=history.length-1;i>=0;i--){
+      const event=history[i]
+      const match=recent.findIndex(e=>e.time===event.time&&e.line===event.line)
+      if(match>=0)recent.splice(match,1)
+      else entries.push(event)
     }
-  }
-  if(warWatch)for(const event of state.battle.incoming?.history??[]){
-    if(!entries.some(e=>e.time===event.time&&e.line===event.line))entries.push(event)
+    for(const skip of state.battle.patchSkips??[])entries.push(skip)
   }
   frames?.forEach((frame,i)=>{
     if(frame.patchExpiry)entries.push({time:frame.time,line:frame.patchExpiry})
@@ -47,7 +43,7 @@ export function watchEntries(state,last,frames){
     entries.push({time:r.time+180,line:r.name+' · '+source+'report expired'})
   }
   const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
-  return {lines:visible.map(e=>e.line),times:visible.map(e=>e.time)}
+  return {lines:visible.map(e=>warWatch?impactLine(career,e.line,e.time):e.line),times:visible.map(e=>e.time)}
 }
 
 // A delivery may outlive its schedule revision in the rolling patrol log.

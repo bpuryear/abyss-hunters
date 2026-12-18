@@ -15,7 +15,7 @@ import {canWithdraw} from './withdrawal.js'
 import {bookExit} from './return-pilot.js'
 import {pilotOffer} from './patrol-duty.js'
 import {pierSite,canTakeSupplies,canTakeMail,mailSite,canVolunteer,surveyWindowOpen,surveySite} from './captain-calendar.js'
-import {addReport as report} from './watch-stamps.js'
+import {addReport as report,combatReport} from './watch-stamps.js'
 import {bookPassage,bookingDue,isPilot} from './permit104.js'
 import {speedLimit} from './speed-limit.js'
 import {wakeOrder} from './resonance.js'
@@ -144,8 +144,8 @@ export function order(s,key,value) {
     return true
   }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
-  if(key==='evade')return value==null&&evade(s,report)
-  if(key==='breakOff')return value==null&&breakOff(s,report)
+  if(key==='evade')return value==null&&evade(s,combatReport)
+  if(key==='breakOff')return value==null&&breakOff(s,combatReport)
   if(key==='submitSighting'){
     const card=localSighting(s,value)
     if(!card||s.battle.career.sighting)return false
@@ -267,7 +267,7 @@ export function order(s,key,value) {
   }
   if(key==='prepare')return prepare(s,value,report)
   if(s.battle?.duty&&key==='fire')return false
-  if (s.battle && key==='fire')return fire(s,report)
+  if (s.battle && key==='fire')return fire(s,combatReport)
   if (key==='divert') {
     const r=s.rescue
     if (!r || s.rescued) return
@@ -286,7 +286,7 @@ export function order(s,key,value) {
   if(key==='patch'){
     if(!beginPatch(s))return false
     s.battle.report='Emergency crew on '+s.battle.patch.key+'. Pumps offline.'
-    report(s,s.battle.report)
+    combatReport(s,s.battle.report)
     return true
   }
   if(key==='declinePatch')return skipPatch(s)
@@ -323,7 +323,7 @@ export function order(s,key,value) {
     s.repairs--
     s.repairing=60
     s.targetSpeed=0
-    report(s,'Repair detail out. Engines locked for 60 s.')
+    combatReport(s,'Repair detail out. Engines locked for 60 s.')
     return
   }
   if (!Number.isFinite(value)) return
@@ -664,7 +664,7 @@ export function step(s) {
   helm(s)
   if(s.battle){
     damage(s)
-    contest(s,report,finish,random,working)
+    contest(s,combatReport,finish,random,working)
     if(s.battle.relief164!==undefined)protectFleet(s)
     return
   }
