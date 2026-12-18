@@ -248,11 +248,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & .portChoices{display:grid;grid-template-columns:2fr 1fr;gap:.6rem;margin-top:.65rem}
   & .portChoices button{font-size:.93rem;padding:.5rem}
   & .warOrders:has(#operationReport) #panelTitle{text-wrap:balance}
-  & .warOrders.departure:has(.warService){
+  & .warOrders:is(.departure,:has(#nextWar)):has(.warService){
     & p{margin:.5rem 0}
     & .warChoices,& button.sail{margin-top:.7rem}
   }
-  & .warOrders:has(#reportBack),& .warOrders.departure:has(.warService){
+  & .warOrders:has(#reportBack),& .warOrders:is(.departure,:has(#nextWar)):has(.warService){
     & #panelTitle{margin:.7rem 0}
     & .warRow{padding:.5rem 0}
     & .warService .warRow{padding:.1rem 0 .25rem}

@@ -1,4 +1,4 @@
-import {sightingRecord} from './captain-flow.js'
+import {sightingRecord,warHint} from './captain-flow.js'
 import {reportEvent} from './report-events.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -118,6 +118,13 @@ for(const mission of ['raider','sweep']){
     const returned=submitted.home(resumed)
     const [report]=returned.reports
     assert.equal(report.time,first.reports[0].time)
+    assert.doesNotMatch(warHint(first),/Pursue Kelda/)
+    assert.match(warHint(returned),/Pursue Kelda.*3-minute Fleet track starting at departure/)
+    for(const change of [{exit:null},{sunk:['C05']},{service:{...report.service,repairs:['C05']}},
+      {service:{...report.service,delay:86400}}]){
+      assert.doesNotMatch(warHint({...returned,reports:[{...report,...change}]}),/Pursue Kelda/)
+    }
+    assert.doesNotMatch(warHint({...returned,reports:[report,report]}),/Pursue Kelda/)
     assert.deepEqual(report.sighting,{time:12,id:'C05',observed:12})
     assert.deepEqual(report.sunk,[])
     assert.deepEqual(report.damaged,[])

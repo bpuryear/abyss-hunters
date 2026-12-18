@@ -128,10 +128,21 @@ export function standingDown({reports,replay}){
     patrolTargets(reports[0]).length===0
 }
 
+// Match the playable board. A receipt alone cannot guarantee another departure.
+function pursuitLead(reports){
+  if(reports.length!==1||tourOver(reports))return ''
+  const first=reports[0]
+  return availableOrders(first.sunk,first).includes('pursuit')?
+    'Your sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.':''
+}
+
 export function warHint({career,replay,reports}){
   const boat='Commander '+career.name+' · HMS Sable · '
   if(standingDown({reports,replay}))return boat+'Standing down at Faslane\nOperation report available · No further assignment'
-  if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
+  if(!replay){
+    const status=!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report'
+    return [boat+status,pursuitLead(reports)].filter(Boolean).join('\n')
+  }
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
   const withdrawn=holdingFire(b)
@@ -353,7 +364,7 @@ export function captainFlow(show,launch,button,home){
     </section>`
     }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
-      'New orders await at Faslane. '+(!last.heavySpent&&last.service?.ammo?'Choose Heavy in Weapons at sea':heavyStore(last.heavySpent,last.service?.ammo))+'.'
+      (pursuitLead(reports)||'New orders await at Faslane.')+'<small>'+(!last.heavySpent&&last.service?.ammo?'Choose Heavy in Weapons at sea':heavyStore(last.heavySpent,last.service?.ammo))+'.</small>'
     const homeButton=button('home','Title screen')
     const actions=standby?
       `<button class="sail" id="reportBack" data-keep-board>Back</button>

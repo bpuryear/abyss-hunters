@@ -1,0 +1,187 @@
+{
+  "baseline": false,
+  "sha256": "10145feb9a9ffdc62d64eb8090a7ee826347fad18e463d4fe503fcbf047b104f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "label": "1440-sweep-port-pursuit",
+      "first": "c35d9d4be0c078f14ae0d2a5cadb939c527153441927b2f747e6271e2215f784",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "1be9f1c700123b5b2827dfc7528dc64e7ec7d66278a22adfeb1316f182872d9d",
+      "track": 180
+    },
+    {
+      "label": "1440-sweep-port-wolf",
+      "first": "c35d9d4be0c078f14ae0d2a5cadb939c527153441927b2f747e6271e2215f784",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "1794098932d99949d597ecd348c7400e694abc86e6b8bb731b2b09a18ea9a59b",
+      "track": null
+    },
+    {
+      "label": "1440-raider-port-pursuit",
+      "first": "27460806f2630c9db18f832b981e344e2efe81b5c507c5ec473778fa77d0bc87",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "e8b0cf64c4687371bfb85ef0750e34c87a64b72233d532beb1976a7a028d89a0",
+      "track": 180
+    },
+    {
+      "label": "1440-notebook-raider",
+      "first": "77de437e8926cff30ac083d66e10e3fa048bcf439e5b50c3dd522511374fcacd",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nNew orders await at Faslane.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "next": "fd8af68df7a4d995373abb3a4360cc060527c4012b39bbd5a3b4ff93f20f448f",
+      "track": null
+    },
+    {
+      "label": "1440-kelda-sweep",
+      "first": "bb543bae75f35804add7b0ba6551ade96561c13890401a0bb99c4fb6e6918ce9",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:13:28 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n13 min 28 s\nKelda sighting accepted · 06:00:36 UTC · Observed 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\nEnemy tonnage sunk this patrol\n8,400 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection (2 h)\nReady 18 Jun 08:13:28 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\nHeavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "sweep"
+      ],
+      "next": "fd1181473f435add0750f5e3b9f30a67e6ba5c4eaba41fb4395eaca78c6875e8",
+      "track": null
+    },
+    {
+      "label": "1440-petrel-pursuit",
+      "first": "d2908cb9bff4eff5d1aa79b964ca99644f46239de813c6df0861a0308d375065",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:01:12 UTC · Observed 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "pursuit",
+        "sweep"
+      ],
+      "next": "38b4d6b033972a007200d9d1a1edf28bdda998517a3d6ec39b76168d4b25d44d",
+      "track": 180
+    },
+    {
+      "label": "1440-terminal-end",
+      "first": "ebf09c6124a3e85cee8818665fdfd5461e513865033e26b00f60caf3d0572442",
+      "hint": "Commander Reid · HMS Sable · Operation report",
+      "port": "FASLANE · 19 JUNE 1984 · 06:12:35 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nYour sighting replaced Intercept Kelda with Pursue Kelda in the next orders.\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    },
+    {
+      "label": "1920-sweep-port-pursuit",
+      "first": "c35d9d4be0c078f14ae0d2a5cadb939c527153441927b2f747e6271e2215f784",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "1be9f1c700123b5b2827dfc7528dc64e7ec7d66278a22adfeb1316f182872d9d",
+      "track": 180
+    },
+    {
+      "label": "1920-sweep-port-wolf",
+      "first": "c35d9d4be0c078f14ae0d2a5cadb939c527153441927b2f747e6271e2215f784",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "1794098932d99949d597ecd348c7400e694abc86e6b8bb731b2b09a18ea9a59b",
+      "track": null
+    },
+    {
+      "label": "1920-raider-port-pursuit",
+      "first": "27460806f2630c9db18f832b981e344e2efe81b5c507c5ec473778fa77d0bc87",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "pursuit",
+        "sweep"
+      ],
+      "next": "e8b0cf64c4687371bfb85ef0750e34c87a64b72233d532beb1976a7a028d89a0",
+      "track": 180
+    },
+    {
+      "label": "1920-notebook-raider",
+      "first": "77de437e8926cff30ac083d66e10e3fa048bcf439e5b50c3dd522511374fcacd",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\n\nNew orders await at Faslane.\nHeavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "raider",
+        "sweep"
+      ],
+      "next": "fd8af68df7a4d995373abb3a4360cc060527c4012b39bbd5a3b4ff93f20f448f",
+      "track": null
+    },
+    {
+      "label": "1920-kelda-sweep",
+      "first": "bb543bae75f35804add7b0ba6551ade96561c13890401a0bb99c4fb6e6918ce9",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:13:28 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n13 min 28 s\nKelda sighting accepted · 06:00:36 UTC · Observed 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\nEnemy tonnage sunk this patrol\n8,400 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection (2 h)\nReady 18 Jun 08:13:28 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\nHeavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "wolf",
+        "sweep"
+      ],
+      "next": "fd1181473f435add0750f5e3b9f30a67e6ba5c4eaba41fb4395eaca78c6875e8",
+      "track": null
+    },
+    {
+      "label": "1920-petrel-pursuit",
+      "first": "d2908cb9bff4eff5d1aa79b964ca99644f46239de813c6df0861a0308d375065",
+      "hint": "Commander Reid · HMS Sable · Faslane · Patrol report\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n15 min 15 s\nKelda sighting accepted · 06:01:12 UTC · Observed 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection (2 h)\nReady 18 Jun 08:15:15 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nYour sighting unlocked Pursue Kelda. Choose it for a 3-minute Fleet track starting at departure.\nHeavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "fit": true,
+      "offers": [
+        "pursuit",
+        "sweep"
+      ],
+      "next": "38b4d6b033972a007200d9d1a1edf28bdda998517a3d6ec39b76168d4b25d44d",
+      "track": 180
+    },
+    {
+      "label": "1920-terminal-end",
+      "first": "ebf09c6124a3e85cee8818665fdfd5461e513865033e26b00f60caf3d0572442",
+      "hint": "Commander Reid · HMS Sable · Operation report",
+      "port": "FASLANE · 19 JUNE 1984 · 06:12:35 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nYour sighting replaced Intercept Kelda with Pursue Kelda in the next orders.\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "fit": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

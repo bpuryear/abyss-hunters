@@ -1981,3 +1981,28 @@ OUT=results/fleet-jump-urgent node tools/sighting.mjs --urgent
 The [expiry check](evidence/fleet-focus/expiry.json) opens Contacts by targeting the opener directly, verifies Shift+Down and the normal Tab path, then moves to Send at 03:11. X resumes the clock. At 03:12 focus returns to Close. Down cannot recall the expired order. Space closes Contacts and restores focus to its opener. Both layouts kept sensor bounds and stored saves intact. The hint is visual. Native screen reader announcements and human performance remain unverified.
 
 [Eight paired navigation runs](evidence/fleet-focus/fleet-jump.json) matched all 16 prior journal hashes and receipt bounds. [Four urgent replays](evidence/fleet-focus/fleet-jump-urgent.json) kept Break off available and matched all eight [previous hashes](evidence/withdrawal-label/urgent.json). 139 focused tests passed.
+
+## What did Fleet offer at the first return?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #352 #22 #6 #102 · [Control](evidence/fleet-payoff/before.jpg) · [First trial](evidence/fleet-payoff/after.jpg) · [Revised report](evidence/fleet-payoff/1440-port.jpg) · [Orders](evidence/fleet-payoff/1440-orders.jpg)
+
+Reid can return with zero confirmed tonnage and still change Fleet orders. Continue and the patrol report now name Pursue Kelda when the next board offers it. Choosing that patrol grants a three-minute track starting at departure. Inspection and the overnight wait cost none of it. Hunt Petrel remains selected when available. A captain who keeps that assignment receives no starting track.
+
+Two independent Astra readers saw one unlabeled legacy still apiece. The control reader saw Heavy availability and could not identify the report's benefit. The first trial reader correctly chose Review Next Orders → Pursue Kelda but could not place the start of the timer. Both questioned the relationship to Heavy. The [first trial overflowed](evidence/fleet-payoff/overflow.jpg) at 1920×1080 and 150% with the full service record. The revision uses the existing departure spacing, separates the store reminder and names the start of the track.
+
+Two further reviews informed the revision. [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/give-a-clear-indication-that-interactive-elements-are-interactive/) calls for distinguishable controls. Review leads to a choice and only Accept and Sail commits it. The [Cold Waters field notes](COLD_WATERS_FIELD_NOTES.md) distinguish reviewing orders from continuing a course. In the [Silent Hunter IV review](SH4_REVIEW.md#why-start-another-patrol), a report can change a captain's plans. Our test asks what the player can choose because of the sighting. These are design references and still predictions. Human comprehension and comparative gameplay preference remain open.
+
+Rebuild with `npm run build && npm run offline`. To repeat the control, build revision 397c8388 separately and point BUILD to its offline HTML.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/payoff-base node tools/fleet-payoff.mjs --baseline
+OUT=results/port-final node tools/fleet-payoff.mjs
+OUT=results/port-current node tools/sighting.mjs
+node --test --test-concurrency=2 sighting.test.js war-*.test.js captain-*.test.js convoy-history.test.js off-assignment.test.js petrel-reassignment.test.js escort-choice.test.js live-brief.test.js
+```
+
+A third independent reader saw the [revised legacy report](evidence/fleet-payoff/revised.jpg) and predicted the correct choice, duration and start time. They could not tell if Heavy was earned or if skipping the pursuit would preserve the offer. Heavy is a campaign store. This operation ends after the second patrol.
+
+The [current no-fire check](evidence/fleet-payoff/current.json) uses simulation checkpoints before submission and just before returning. It drives the intervening UI in offline Chromium. [Continue](evidence/fleet-payoff/1920-menu.jpg) and the [150% return](evidence/fleet-payoff/1920-port.jpg) both fit. Intercept Kelda remains incomplete. The sighting earns a new option without credit for a sinking.
+
+[Control](evidence/fleet-payoff/control.json) and [revision](evidence/fleet-payoff/report.json) matched across 14 paired cases at 1440×900/120% with keyboard activation and 1920×1080/150% with pointer activation. All reports fit. The 12 departures matched save hashes and reloaded at 00:00. Eight offers yielded six pursuits with 180 seconds and two Hunt Petrel departures without the track. Two terminal cases had no departure. The harness uses archived journals for the unarmed and terminal comparisons. For armed returns it simulates submission with Heavy underway before opening the resulting journal in Chromium. [Petrel sunk](evidence/fleet-payoff/petrel.jpg) keeps pursuit available. [Kelda sunk](evidence/fleet-payoff/kelda.jpg) keeps the receipt and removes pursuit. 441 focused tests passed.
