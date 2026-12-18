@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {ensign,whiteEnsign,sovietEnsign} from './ensign.js'
+import {ensign,whiteEnsign,sovietEnsign,navalCross} from './ensign.js'
 import clip from './pennant.json' with {type:'json'}
 
 // The yard pennant shortens each step after station 10 by the same
@@ -23,7 +23,8 @@ function ensignFrames(ratio){
 // absolute so a paused frame, fast-forward and a replay take the same path.
 export function pennant([x,y,z,scale],national=false){
   const {rows,bands,colors,seconds}=clip
-  const [name,ratio,texture]=national==='soviet'?['Soviet ensign',1.5,sovietEnsign]:
+  const [name,ratio,texture]=national==='cross'?['Naval cross',5/3,navalCross]:
+    national==='soviet'?['Soviet ensign',1.5,sovietEnsign]:
     national==='white'?['White Ensign',2,whiteEnsign]:
     national?['U.S. ensign',1.9,ensign]:['Yard pennant']
   const frames=national?ensignFrames(ratio):clip.frames

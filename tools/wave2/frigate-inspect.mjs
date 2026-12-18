@@ -3,6 +3,7 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
+// Append convoy for flower.glb and z36.glb, in that order.
 // Append wartime for tribal.glb and river.glb, in that order.
 // Append tender for Emory S. Land and Yellowstone, in that order.
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
@@ -13,7 +14,10 @@ const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sona
 const guided=group==='guided',kresta=group==='kresta'
 const cruiser=guided||kresta
 const tender=group==='tender',wartime=group==='wartime'
-const [left,right,leftId,rightId]=wartime?
+const convoy=group==='convoy'
+const [left,right,leftId,rightId]=convoy?
+  ['Flower','Type 1936A','Corvette','Destroyer']:
+  wartime?
   ['Tribal','River','Destroyer','Frigate']:
   tender?
   ['USS Emory S. Land','USS Yellowstone','AS-39','AD-41']:
@@ -65,7 +69,8 @@ scene.add(fill)
 // Whole-ship presets fit the hull and mast separately at a shared scale.
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
 const tender=${tender},wartime=${wartime}
-const poses=wartime?{
+const convoy=${convoy}
+const poses=convoy?{}:wartime?{
  'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
  'Profile':[[0,11,0],[1,.05,0],true]
 }:tender?{
@@ -86,12 +91,30 @@ const poses=wartime?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+// Keep the same button index on a hull change, including the two extra
+// searchlight and gun positions where the ships differ.
+function convoyViews(){
+  poses['Bow quarter']=ship?[[0,7,-12],[1,.34,-.76],true]:[[0,7,-6],[1,.36,-.78],true]
+  poses.Profile=[[0,ship?11:8,0],[1,.05,0],true]
+  poses.Foredeck=ship?[[0,6,-42],[20,23,-26]]:[[0,5,-19],[11,14,-14]]
+  poses['Forward gun']=ship?[[0,8,-41],[15,7,-10]]:[[0,6.4,-18],[9,4,-6]]
+  poses.Bridge=ship?[[0,11,-25],[-20,10,-23]]:[[0,9,-9],[14,7,-15]]
+  const [beam,height,aft]=ship?[3.91,7.25,6.5]:[3.94,9.55,-7.6]
+  poses['Port AA']=[[-beam,height,aft],ship?[-6,3,6]:[-5.5,2.2,2.8]]
+  poses['Starboard AA']=[[beam,height,aft],ship?[6,3,-6]:[5.5,2.2,2.8]]
+  poses['Port lamp']=ship?[[0,10,11.3],[5,3,4]]:[[-3.85,9.55,-10.17],[-4,2,-3]]
+  poses['Starboard lamp']=ship?[[0,7.5,32],[14,7,9]]:[[3.85,9.55,-10.17],[4,2,-3]]
+  poses['Pom-pom']=ship?[[0,7.5,43],[-14,7,9]]:[[0,7.45,12.2],[-6,3,5]]
+  poses['After deck']=ship?[[0,4.9,51],[14,7,9]]:[[0,2.8,29],[3,3,16]]
+  poses.Ensign=ship?[[4.5,22.4,-18.5],[6,1,1]]:[[0,5.1,32.15],[6,1,2.5]]
+}
+if(convoy)convoyViews()
 function wartimeViews(){
   poses.Foredeck=ship?[[0,5,-31],[14,17,-18]]:[[0,7,-37],[18,20,-23]]
   poses['Forward gun']=ship?[[0,6.5,-28],[9,4,-6]]:[[0,6.9,-37],[11,5,-7]]
   poses['B gun']=ship?[[0,9,-13],[14,7,-14]]:[[0,9.5,-30],[-11,5,-7]]
   const [beam,height,aft]=ship?[4.42,10.5,-11.4]:[4.27,9,-15.2]
-  poses['Port 20 mm']=[[-beam,height,aft],[-4,2,4.5]]
+  poses['Port 20 mm']=[[-beam,height,aft],[-5.5,2.2,2.8]]
   poses['Starboard 20 mm']=[[beam,height,aft],[4,2,-4.5]]
   poses.Searchlight=[[0,ship?8.2:10.4,ship?16:20],[4,2,4]]
   poses['X gun']=ship?[[0,6,2],[-19,15,9]]:[[0,7.1,33],[10,5,7]]
@@ -166,7 +189,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(wartime){
+  if(convoy){
+    convoyViews()
+  }else if(wartime){
     wartimeViews()
   }else if(tender){
     tenderViews()
@@ -213,7 +238,11 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of wartime?[
+    for(const [xs,ys,zs] of convoy?(ship?[
+      [[-6,6],[-5,7],[-63.5,63.5]],[[-6,6],[7,16],[-33,35]],[[-5,5],[16,29],[-24,20]]
+    ]:[
+      [[-5.1,5.1],[-4,6],[-31.25,31.25]],[[-5,5],[6,13],[-13,15]],[[-4,4],[13,22],[-6,6]]
+    ]):wartime?[
       [[-5.6,5.6],[-4,7],[-57.5,57.5]],[[-6,6],[7,16],[-31,33]],[[-5,5],[16,30],[-21,24]]
     ]:tender?[
       [[-13,13],[-9,17],[-98.15,98.15]],[[-13,13],[17,34],[-62,66]],[[-9,9],[34,50],[-48,30]]
@@ -289,12 +318,16 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
+    if(convoy){
+      const labels=ship?{'Port lamp':'Searchlight','Starboard lamp':'Gun 2','Pom-pom':'Gun 3','After deck':'Gun 4',Ensign:'Naval cross'}:{}
+      for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
+    }
     if(wartime){
       // Keep each angle selected across the change from four gun mounts to two.
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime)preset(selected)
+    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -359,7 +392,7 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　${wartime?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${wartime||convoy?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>

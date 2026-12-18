@@ -127,3 +127,17 @@ export function sovietEnsign(){
     ...arc([471,231],[569,321],[662,190],[534,96])])
   return soviet=clothTexture(pixels,width,height)
 }
+
+// Simplified 5:3 recognition cloth for the 1943 German destroyer.
+// Keep the offset, bordered naval cross. Omit political emblems.
+let cross
+export function navalCross(){
+  if(cross)return cross
+  const width=600,height=360,pixels=new Uint8Array(width*height*4)
+  const dark=[28,31,36,255],white=[234,232,220,255],red=[164,36,40,255]
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const d=Math.min(Math.abs(x+.5-208),Math.abs(y+.5-180))
+    pixels.set(d<22||d>=31&&d<37?dark:d<45?white:red,4*(width*y+x))
+  }
+  return cross=clothTexture(pixels,width,height)
+}

@@ -24,7 +24,7 @@ test('White Ensign has a white field, St George cross and counterchanged Union c
   }
 })
 
-for(const model of ['type21','bristol','leander','tribal','river']){
+for(const model of ['type21','bristol','leander','tribal','river','flower']){
   test(model+' flies a two-to-one White Ensign with fixed hoist and looping folds',()=>{
     const root=navalModel({model})
     const flag=root.getObjectByName('White Ensign')
@@ -48,3 +48,18 @@ for(const model of ['type21','bristol','leander','tribal','river']){
     assert.equal(flag.visible,true)
   })
 }
+
+test('Type 1936A carries an offset naval cross on a 5:3 fly',()=>{
+  const root=navalModel({model:'z36'})
+  const flag=root.getObjectByName('Naval cross')
+  const {width,height,data}=flag.material.map.image
+  assert.equal(width/height,5/3)
+  const rgb=(x,y)=>[...data.slice(4*(y*width+x),4*(y*width+x)+3)]
+  assert.deepEqual(rgb(208,20),rgb(570,180))
+  assert.deepEqual(rgb(208,20),[28,31,36])
+  assert.deepEqual(rgb(300,20),[164,36,40])
+  assert.deepEqual(rgb(235,20),[234,232,220])
+  const {position,uv}=flag.geometry.attributes
+  for(let i=0;i<position.count;i++)if(!uv.getX(i))
+    assert.ok(Math.abs(position.getY(i)+.6*uv.getY(i))<1e-6)
+})
