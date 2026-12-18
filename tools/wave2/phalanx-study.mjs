@@ -27,6 +27,7 @@ const {outputFiles}=await build({bundle:true,write:false,minify:true,plugins:[{
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {navalModel,akStations,twinStations,boforsStations} from './models/naval.js'
+import {weatherHull} from './weathering.js'
 import hulls from './models/naval.json' with {type:'json'}
 const bofors=${bofors},ak630=${ak630},ak725=${ak725}
 const get=id=>document.getElementById(id)
@@ -91,6 +92,7 @@ function change(){
   }
   const model=ship.value
   root=navalModel({model})
+  if(bofors)weatherHull(root)
   scene.add(root)
   root.children[0].castShadow=root.children[0].receiveShadow=true
   const carrier=${carriers}
