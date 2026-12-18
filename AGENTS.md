@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #6 #22 #37 #60** · Build owns build/sable-combat-history. Restore Ames before and after routine traffic displaces the original Kelda outcome. Check dated Watch, same-second damage and crew calls, public result, unchanged journal, pause and return focus.
+
 **Build → Roadmap · #397 #22 #6 #385** · [What will Evade cost?](docs/ESCORT.md#what-will-evade-cost) on build/sable-evade-cost. Continue names the prepared weapon, target and launch restrictions. Matched 02:27 Evade left 38 s at 02:34. Sixteen final browser paths and 37 focused tests passed. Please ask returning players to identify the round, launch cost and whether an earlier launch continues. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #22** · [Returning from a weapon camera](docs/CAMERA_COMBAT.md#returning-from-a-weapon-camera) on build/sable-chase-controls. The Camera heading names the event. Space kept all six camera actions paused and Orders held its bounds. Two final weapon paths and 101 focused tests passed. Please check camera prediction and steady-state helm readings with players. Shared files released on merge.
