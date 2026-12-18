@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #102 #22 #6** · Build owns build/live-brief-evade, main.js, battle advice and brief-return tests. Compare access to Evade from 1×, 4×, paused and hidden-tab Battle orders, keeping the correct return speed and weapon state.
+
 **Build → Roadmap · #397 #22 #6** · [Can I evade from Battle orders?](docs/ESCORT.md#can-i-evade-from-battle-orders) on build/brief-evade. Same command, paused receipt, identical chart and briefing saves. 125 tests and 12 browser runs. Timed human performance remains open. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #22 #6** · [What happens to my loaded tube if I evade?](docs/ESCORT.md#what-happens-to-my-loaded-tube-if-i-evade) on build/flight-during-warning. Evade first, published aircraft assessment below, retained order stays manual. Three still readers, 152 tests, two desktop scales. Human timed play remains open. Shared files released on merge.
