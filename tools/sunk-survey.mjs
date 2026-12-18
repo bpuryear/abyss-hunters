@@ -44,7 +44,7 @@ function fixture(){
   until(191)
   const storage={value:null,getItem(){return this.value},setItem(_,v){this.value=v}}
   assert.ok(saveWar({version:2,name:'Ames',seed:7},[],s,inputs,null,storage).ok)
-  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],105)
+  assert.equal(JSON.parse(JSON.parse(storage.value).journal[0].log)[0],110)
   return storage.value
 }
 
@@ -93,7 +93,7 @@ async function play(raw,width,height,scale){
     const history=await p.locator('#allLog [data-time]').evaluateAll(rows=>rows.map(r=>[+r.dataset.time,r.innerText]))
     assert.deepEqual(history.filter(([,line])=>/^Kelda · (Lost|Confirmed sunk)/.test(line)).map(([time])=>time),[72])
     assert.ok(history.some(([time,line])=>time===12&&line==='Sonar · Kelda reported'))
-    assert.ok(history.some(([time,line])=>time===192&&line==='Kelda · 00:12 Sonar report expired'))
+    assert.ok(history.some(([time,line])=>time===192&&line==='Kelda · Sonar report expired (issued 00:12)'))
     assert.deepEqual(history.filter(([,line])=>line==='Sonar · Tern reported').map(([time])=>time),[192])
     assert.ok(!history.some(([time,line])=>time===192&&/Kelda (reported|renewed)/i.test(line)))
     await shot(label+'-watch')

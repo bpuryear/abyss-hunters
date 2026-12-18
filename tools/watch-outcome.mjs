@@ -91,7 +91,7 @@ async function play(width,height,scale){
     const match=phrase=>entries.filter(([,line])=>line.includes(phrase)).map(([t])=>t)
     const sunk=fired&&time>=72
     assert.deepEqual(match('Sonar · Kelda reported'),[12])
-    assert.deepEqual(match(baseline?'Kelda · report expired':'Kelda · 00:12 Sonar report expired'),time===192?[192]:[])
+    assert.deepEqual(match(baseline?'Kelda · report expired':'Kelda · Sonar report expired (issued 00:12)'),time===192?[192]:[])
     assert.deepEqual(match('Kelda · Lost'),baseline&&sunk?[72]:[])
     assert.deepEqual(match('Confirmed sunk'),!baseline&&sunk?[72]:[])
     assert.ok(entries.every(([t,line,label])=>t<=time&&label.includes(line)))

@@ -575,3 +575,20 @@ On 24f7848b Puffin's departure at 240:00 displaced Kelda's sinking from the 32-l
 Run `npm run offline`, then `node tools/watch-rollover.mjs` and `node tools/watch-outcome.mjs`. For the control set `BUILD` to the 24f7848b offline HTML and pass `--baseline` to the rollover script. The same six Ames orders at 239:59 and 240:00 went through Watch search, review and return at 1440×900 with 120% UI and 1920×1080 with 150% UI. The [control](evidence/sable-combat-history/prior.json) and [new runs](evidence/sable-combat-history/final.json) matched on journal bytes, helm, time, pause, speed multiplier and focus return. [Eight exterior checks](evidence/sable-combat-history/exterior.json) covered pre-impact, impact, expiry and withheld fire. `node --test combat-history.test.js` checks simultaneous reports, repeated text across the log boundary, earlier damage and save reconstruction.
 
 Two independent Astra 6.3 readers each saw one unlabeled 1440×900 capture. Both identified the paused return and report expiry. Only the new capture's reader could date the sinking and identify the prevented counterstrike. That reader flagged competing timestamps in the expiry row. Human comprehension remains open. Four hours elapsed in replay. Continuous play and M2 performance remain untested here.
+
+## Which report expired?
+
+[Original](evidence/sable-combat-history/final.jpg) · [First revision](evidence/sable-watch-expiry/long.jpg) · [Laptop](evidence/sable-watch-expiry/compact.jpg) · [Desktop](evidence/sable-watch-expiry/large.jpg)
+
+Ames, Intercept Kelda, seed 7. At 03:12 the 00:12 Sonar report expired. The 01:12 sinking stands. Full wartime Watch now puts the event time in the left column and the original issue time in parentheses after the event. Search still accepts either time and a source together. A Radar renewal at that second appears above the old Sonar expiry.
+
+Two independent Astra 6.3 readers saw the first two captures in opposite orders. Both preferred the explicit issue label. Both also saw that “issued at” wrapped onto a second line and hid the original report. Dropping “at” restored all five matches at 1440×900, 120%. At 1920×1080, 150%, the issue time wraps and the list still scrolls. A fresh reader of the revised laptop capture identified the three times, Sable's helm and paused return. The reader could not date launch from “Crew acknowledged”. That wording remains a gap for #22. Human readability is untested.
+
+After `npm run offline`, run the following scripts with Node. Set a separate `OUT` directory for each.
+
+- [watch-rollover.mjs](evidence/sable-watch-expiry/chart.json) checks the same four saved chart cases as 4f11dbb0, including the last row’s laptop fit. Chromium placed the font box 0.47 px past the edge with all glyphs visible. The check allows less than one pixel of rounding.
+- [watch-outcome.mjs](evidence/sable-watch-expiry/exterior.json) compares fire and withheld fire through impact and expiry in exterior Watch.
+- [sunk-survey.mjs](evidence/sable-watch-expiry/current.json) resumes a current v110 war journal, advances to Tern's report, saves, reloads and checks Watch again. This fixture previously expected v105.
+- [sunk-expiry.mjs](evidence/sable-watch-expiry/legacy.json) recreates the v103 patrol without the newer escort clock. Checks include Petrel, live expiry, simultaneous delivery and legacy renewal.
+
+The scripts live in `tools/`. These checks use Chromium and simulated clocks. They provide no M2 performance measurement.

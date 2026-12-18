@@ -21,7 +21,7 @@ function fixture(kind){
   const wolf=kind==='Petrel',sunk=kind!=='live',renew=kind==='renewal'
   const delay=kind==='simultaneous'||renew?0:5
   const name=wolf?'Petrel':'Kelda',id=wolf?'C04':'C05'
-  const s=startCareerPatrol(wolf?'wolf':'raider')
+  const s=startCareerPatrol(wolf?'wolf':'raider',false,7,false,false,false,true,[],false,false)
   // Replay the original #372 saves on both builds, including the legacy renewal.
   s.battle.career.legacySurvey=true
   const inputs=[[0,'ocean207-2',0,'manual']]
@@ -119,7 +119,7 @@ async function play({kind,name,id,expiry,sunk,delay,renew,raw},width,height,scal
   await p.waitForSelector('#allLog:visible')
   run.history=await p.locator('#allLog [data-time]').evaluateAll(rows=>rows.map(r=>[+r.dataset.time,r.innerText]))
   assert.ok(run.history.some(([time,line])=>time===expiry-180&&line==='Sonar · '+name+' reported'))
-  assert.ok(run.history.some(([time,line])=>time===expiry&&line===name+' · '+(baseline?'':clock(expiry-180)+' Sonar ')+'report expired'))
+  assert.ok(run.history.some(([time,line])=>time===expiry&&line===name+' · '+(baseline?'report expired':'Sonar report expired (issued '+clock(expiry-180)+')')))
   await p.close()
 }
 

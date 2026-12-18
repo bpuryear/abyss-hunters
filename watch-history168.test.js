@@ -61,7 +61,7 @@ test('only full Watch labels a recorded sinking at its own impact time',()=>{
   const recent=watchEntries(state,192)
   const full=watchEntries(state,192,[])
   assert.deepEqual(full.times,[192,72,72,40,12])
-  assert.deepEqual(full.lines,['Kelda · 00:12 Sonar report expired',other,confirmed,'Kelda · Damaged.','Sonar · Kelda reported'])
+  assert.deepEqual(full.lines,['Kelda · Sonar report expired (issued 00:12)',other,confirmed,'Kelda · Damaged.','Sonar · Kelda reported'])
   assert.deepEqual(watchEntries(state,71,[]),{times:[40,12],lines:full.lines.slice(3)})
   assert.deepEqual(recent.lines,['Kelda · report expired',other,impact,'Kelda · Damaged.','Sonar · Kelda reported'])
   assert.equal(state.log[1],impact)
@@ -73,4 +73,16 @@ test('only full Watch labels a recorded sinking at its own impact time',()=>{
   state.log.splice(1,1)
   state.logTimes.splice(1,1)
   assert.deepEqual(watchEntries(state,192,[]).times,[192,72,40,12])
+})
+
+test('a renewal at expiry names the old source and keeps both clocks searchable',()=>{
+  const state={log:[],logTimes:[],battle:{career:{war:true,engagements:[]},reports166:[
+    {time:192,name:'Kelda',station:'Radar'},
+    {time:12,name:'Kelda',station:'Sonar'}
+  ]}}
+  const {lines,times}=watchEntries(state,192,[])
+  assert.deepEqual(times,[192,192,12])
+  assert.deepEqual(lines,['Radar · Kelda reported','Kelda · Sonar report expired (issued 00:12)','Sonar · Kelda reported'])
+  assert.ok(reportFilter('03:12 00:12 sonar expired')('03:12 '+lines[1]))
+  assert.equal(watchEntries(state,372,[]).lines[0],'Kelda · Radar report expired (issued 03:12)')
 })

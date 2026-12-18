@@ -66,6 +66,18 @@ async function play(width,height,scale,time,checksum,check){
   const present=!baseline||time===14399
   assert.deepEqual(run.filtered.map(([t])=>t),baseline?(present?[192,72,12]:[192,12]):[192,72,36,36,12])
   if(!baseline){
+    assert.equal(run.filtered[0][1],'Kelda · Sonar report expired (issued 00:12)')
+    // At laptop scale the captain can see the original report beside its expiry
+    // without scrolling. Allow the larger desktop text to wrap.
+    if(width===1440){
+      run.textClearance=await rows.last().evaluate(row=>{
+        const text=document.createRange()
+        text.selectNodeContents(row)
+        return row.parentElement.getBoundingClientRect().bottom-text.getBoundingClientRect().bottom
+      })
+      // Allow subpixel rounding of the font box at 120% scale.
+      assert.ok(run.textClearance>-1,'Original report clipped by '+(-run.textClearance)+' px')
+    }
     assert.match(run.filtered[2][1],/Crew acknowledged · Kelda · Pending/)
     assert.match(run.filtered[3][1],/heavy torpedo ready/)
   }

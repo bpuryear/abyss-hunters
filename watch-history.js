@@ -39,8 +39,8 @@ export function watchEntries(state,last,frames){
     // Reports are newest first. A same-tick renewal therefore sorts above
     // its predecessor's expiry, matching the order the crew saw them.
     entries.push({time:r.time,line:r.station+' · '+r.name+' reported'})
-    const source=warWatch?clock(r.time)+' '+r.station+' ':''
-    entries.push({time:r.time+180,line:r.name+' · '+source+'report expired'})
+    const expiry=warWatch?r.station+' report expired (issued '+clock(r.time)+')':'report expired'
+    entries.push({time:r.time+180,line:r.name+' · '+expiry})
   }
   const visible=entries.filter(e=>e.time<=last).sort((a,b)=>b.time-a.time)
   return {lines:visible.map(e=>warWatch?impactLine(career,e.line,e.time):e.line),times:visible.map(e=>e.time)}
