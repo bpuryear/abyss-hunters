@@ -1711,10 +1711,11 @@ function refresh(){
     if(flightCamera)act('viewFlight').hidden=true
     if(exitShortcut()!=='Compare exits')act('huntExits').hidden=true
     if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){
-      // Evade consumes its own button. The next Space controls time, even
-      // with Contacts open. Expiry without an order keeps the usual fallback.
-      const evaded=choice===act('evade')&&b.incoming?.evaded===s.time
-      const fallback=!shell||evaded?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
+      // A committed defensive order removes its button. Return Space to
+      // the clock. Expiry and repair decisions keep their usual fallback.
+      const committed=choice===act('evade')&&b.incoming?.evaded===s.time||
+        choice===act('breakOff')&&(b.response?.withdrawn===s.time||b.flight?.withdrawn===s.time)
+      const fallback=!shell||committed?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
       fallback.focus()
     }
     const repeated=prompt&&prompt.key===nextRepair?.key&&prompt.benefit===nextRepair.effect

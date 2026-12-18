@@ -2288,3 +2288,20 @@ OUT=results/evade-key-watch node tools/escort-timer-keys.mjs --watch
 OUT=results/evade-key-hold node tools/launch-hold.mjs --late
 node --test --test-concurrency=2 crew-*.test.js incoming-*.test.js patch-*.test.js launch-panel.test.js live-brief.test.js
 ```
+
+## What does Space do after Break off?
+
+Two independent Astra readers saw one unlabelled helicopter pursuit image apiece. Both expected Space to resume. In the [control](evidence/withdraw-clock/control.jpg) that would open Systems. In the [revision](evidence/withdraw-clock/1440-hunt-accepted.jpg) the clock shows the shortcut and the next action. The revised reader still couldn't identify the dotted route or locate the helicopter. These were still readings. Human first-use and assistive technology checks remain open.
+
+[Cold Waters](COLD_REVIEW.md) and [Silent Hunter IV](SH4_REVIEW.md) reviews describe the value of controlling time and issuing orders without detours. Following [Xbox guidance on predictable focus](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112), we chose the clock as the destination when Break off or Evade consumes its own button. Repair decisions and automatic expiry retain their previous behavior. The clock shows the configured key while focused. Native Space still activates the focused button even with [X assigned](evidence/withdraw-clock/1920-late-accepted.jpg).
+
+[Control](evidence/withdraw-clock/control.json) and [revision](evidence/withdraw-clock/new.json) ran pursuit, charges in the water and helicopter hunt in offline Chromium at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Both stayed paused on acceptance. The next Space opened Systems in all six controls and resumed in all six revisions. We paused again before the next tick to compare saves. All six hashes matched, ammunition stayed intact, and no prepared order survived withdrawal. An independent Astra pilot let time advance from 01:43 through the near miss at 01:46 with no new damage. [Ten Evade saves](evidence/withdraw-clock/evade.json) also matched the previous build. Production and offline builds and 180 focused tests passed.
+
+Build with `npm run build && npm run offline`. Use 3063112e for the control build.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/withdraw-clock-old node tools/crew-brief.mjs --clock --baseline
+OUT=results/withdraw-clock-new node tools/crew-brief.mjs --clock
+OUT=results/withdraw-clock-evade node tools/escort-timer-keys.mjs --evade
+node --test --test-concurrency=2 shortcuts.test.js crew-*.test.js incoming-*.test.js escort-*.test.js flight-*.test.js patch-*.test.js launch-panel.test.js
+```

@@ -7,25 +7,30 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/crew-brief',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const clockTest=process.argv.includes('--clock')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={clockTest,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 const saves={early:'escort-choice/early-before',late:'escort-choice/withdraw-before',hunt:'watch-hunt/before'}
 async function check(name,width,height,scale){
   const raw=(await readFile('docs/evidence/'+saves[name]+'.json','utf8')).trim()
   const s=loadCaptain({getItem:()=>raw}).replay.state
+  const keys=clockTest&&name==='late'?{pause:'KeyX',log:'KeyK',view:'KeyV',rate:'KeyT'}:undefined
   const row={name,width,height,scale,time:s.time,save:hash(raw)}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true})}]}
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,keys,muted:true})}]}
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
   const shot=stage=>p.screenshot({path:out+'/'+width+'-'+name+'-'+stage+'.jpg',quality:89})
   try{
+    const epoch=new Date('2026-01-01')
+    if(clockTest)await p.clock.install({time:epoch})
     await p.goto(url)
+    if(clockTest)await p.clock.pauseAt(new Date(+epoch+60000))
     await use('#continueCareer')
     row.clock=await p.innerText('#clock')
     const prepare=name!=='late',leave='#crewCall [data-act=breakOff]'
@@ -63,7 +68,53 @@ async function check(name,width,height,scale){
       }
     }
     await read('before')
-    await use(leave)
+    if(clockTest){
+      const pause=p.locator('#top [data-act=pause]')
+      const inspect=()=>pause.evaluate(el=>{
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el,'::before')
+        return {focus:document.activeElement.dataset.act||document.activeElement.id,
+          paused:el.classList.contains('active'),key:el.getAttribute('aria-keyshortcuts'),
+          cue:style.content,box:[r.x,r.y,r.width,r.height],
+          clear:el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
+          desk:document.querySelector('#patrolDesk').hidden?null:document.querySelector('#deskTitle').textContent}
+      })
+      row.initial=await inspect()
+      if(width===1440){
+        const r=await p.locator(leave).boundingBox()
+        await p.mouse.click(r.x+r.width/2,r.y+r.height/2)
+      }else{
+        await p.locator(leave).focus()
+        await p.keyboard.down('Space')
+        await p.keyboard.down('Space')
+        await p.keyboard.up('Space')
+      }
+      row.accepted=await inspect()
+      await shot('accepted')
+      assert.equal(row.accepted.paused,true)
+      assert.equal(row.accepted.key,keys?'X':'Space')
+      assert.equal(await p.innerText('#clock'),row.clock)
+      assert.match(await p.innerText('#crewCall'),/Hold fire until port/)
+      if(!baseline){
+        assert.equal(row.accepted.focus,'pause')
+        assert.ok(row.accepted.clear)
+        assert.deepEqual(row.accepted.box,row.initial.box)
+        assert.ok(row.accepted.cue.includes(row.accepted.key)&&row.accepted.cue.includes('Resume'))
+      }
+      await p.keyboard.press('Space')
+      row.next=await inspect()
+      console.log(width,name,row.accepted.focus,row.next.paused,row.next.desk)
+      if(baseline){
+        assert.equal(row.next.desk,'Systems')
+        await p.keyboard.press('Escape')
+      }else{
+        assert.equal(row.next.desk,null)
+        assert.equal(row.next.paused,false)
+        assert.ok(row.next.cue.includes('Pause'))
+        // Stop before the next tick so both branches save identical choices.
+        await p.keyboard.press(keys?'x':'Space')
+        assert.ok((await inspect()).paused)
+      }
+    }else await use(leave)
     await read('after')
     await use('#ownWeapons')
     row.weapons=await p.innerText('#weaponDrawer')

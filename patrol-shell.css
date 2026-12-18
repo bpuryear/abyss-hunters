@@ -50,6 +50,16 @@
   & #top .timer [data-act=pause]::after{content:'Running'}
   & #top .timer [data-act=pause].active{color:#ffcf88}
   & #top .timer [data-act=pause].active::after{content:'Paused'}
+  /* The focused clock owns this shortcut. Keep the timer footprint fixed. */
+  & #top .timer [data-act=pause]:focus{
+    position:relative;
+    & svg,&::after{transform:translateY(-.38rem)}
+    &::before{
+      content:attr(aria-keyshortcuts) ' · Pause';position:absolute;bottom:2px;left:0;right:0;
+      font:500 .71rem/1 var(--display);text-align:center;white-space:nowrap
+    }
+    &.active::before{content:attr(aria-keyshortcuts) ' · Resume'}
+  }
   & #top .timer [data-act=rate]{display:block}
   & #nextChange:not(:empty){display:block;grid-column:1/-1;grid-row:2;padding:3px 8px;text-align:right}
   --bank-height:clamp(68px,4rem,88px);
