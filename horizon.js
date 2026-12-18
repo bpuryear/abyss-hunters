@@ -92,7 +92,7 @@ const palettes=[
 ]
 // Signed grids keep metres on all three axes. Legacy charts retain their
 // scenic silhouette and compression. All vertices share the chart origin.
-export function coastRange(index,job,bed=null,surfaceOnly=false){
+export function coastRange(index,job,bed=null,surfaceOnly=false,lensPlane=null){
   const group=new T.Group()
   const [x0,y0]=centers[index][job]
   const fallback=landField(coasts[index],x0,y0)
@@ -158,11 +158,13 @@ export function coastRange(index,job,bed=null,surfaceOnly=false){
     // Only the regional coast has a metre-scale waterline. A 250 m
     // shore triangle can cut through the eye even when the fine floor
     // leaves three metres of clearance. Let the latter own nearby terrain.
+    if(lensPlane)shader.uniforms.lensPlane=lensPlane
     const varyings='varying vec3 stonePos;\n'+(clipNear?'varying float belowSea;\n':'')
     shader.vertexShader=varyings+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n stonePos=position;'+(clipNear?' belowSea=modelMatrix[3].y-cameraPosition.y;':''))
-    shader.fragmentShader=varyings+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader=(lensPlane?'uniform vec4 lensPlane;\n':'')+varyings+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
+      ${lensPlane?'if(lensPlane.w>0. && dot(lensPlane.xyz,vViewPosition*mat3(viewMatrix))>0.)discard;':''}
       ${clipNear?`if(belowSea>0. && dot(vViewPosition,vViewPosition)<${floorRange**2}.)discard;`:''}
       vec3 q=stonePos*.089;
       float ledge=sin(q.y*4.+q.x*.41+sin(q.z*.51)+sin(q.x*1.26));

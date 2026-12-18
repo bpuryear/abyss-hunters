@@ -1,0 +1,170 @@
+[
+  {
+    "start": "sweep-00.jpg",
+    "end": "sweep-01.jpg",
+    "original": {
+      "meanRGB": 13.493,
+      "changedPercent": 24.1
+    },
+    "revised": {
+      "meanRGB": 13.492,
+      "changedPercent": 24.09
+    }
+  },
+  {
+    "start": "sweep-01.jpg",
+    "end": "sweep-02.jpg",
+    "original": {
+      "meanRGB": 10.914,
+      "changedPercent": 19.06
+    },
+    "revised": {
+      "meanRGB": 10.912,
+      "changedPercent": 19.07
+    }
+  },
+  {
+    "start": "sweep-02.jpg",
+    "end": "sweep-03.jpg",
+    "original": {
+      "meanRGB": 8.17,
+      "changedPercent": 13.74
+    },
+    "revised": {
+      "meanRGB": 8.868,
+      "changedPercent": 14.52
+    }
+  },
+  {
+    "start": "sweep-03.jpg",
+    "end": "sweep-04.jpg",
+    "original": {
+      "meanRGB": 5.885,
+      "changedPercent": 8.34
+    },
+    "revised": {
+      "meanRGB": 7.59,
+      "changedPercent": 10.89
+    }
+  },
+  {
+    "start": "sweep-04.jpg",
+    "end": "sweep-05.jpg",
+    "original": {
+      "meanRGB": 36.423,
+      "changedPercent": 74.33
+    },
+    "revised": {
+      "meanRGB": 13.672,
+      "changedPercent": 26.6
+    }
+  },
+  {
+    "start": "sweep-05.jpg",
+    "end": "sweep-06.jpg",
+    "original": {
+      "meanRGB": 6.095,
+      "changedPercent": 6.89
+    },
+    "revised": {
+      "meanRGB": 13.862,
+      "changedPercent": 28.95
+    }
+  },
+  {
+    "start": "sweep-06.jpg",
+    "end": "sweep-07.jpg",
+    "original": {
+      "meanRGB": 6.785,
+      "changedPercent": 12.18
+    },
+    "revised": {
+      "meanRGB": 13.531,
+      "changedPercent": 28.91
+    }
+  },
+  {
+    "start": "sweep-07.jpg",
+    "end": "sweep-08.jpg",
+    "original": {
+      "meanRGB": 11.544,
+      "changedPercent": 23.37
+    },
+    "revised": {
+      "meanRGB": 14.394,
+      "changedPercent": 28.47
+    }
+  },
+  {
+    "start": "sweep-08.jpg",
+    "end": "sweep-09.jpg",
+    "original": {
+      "meanRGB": 12.511,
+      "changedPercent": 22.08
+    },
+    "revised": {
+      "meanRGB": 12.515,
+      "changedPercent": 22.07
+    }
+  },
+  {
+    "start": "sweep-09.jpg",
+    "end": "sweep-10.jpg",
+    "original": {
+      "meanRGB": 12.17,
+      "changedPercent": 22.93
+    },
+    "revised": {
+      "meanRGB": 12.173,
+      "changedPercent": 22.93
+    }
+  },
+  {
+    "start": "sweep-10.jpg",
+    "end": "sweep-11.jpg",
+    "original": {
+      "meanRGB": 17.645,
+      "changedPercent": 29.52
+    },
+    "revised": {
+      "meanRGB": 20.318,
+      "changedPercent": 29.51
+    }
+  },
+  {
+    "start": "sweep-11.jpg",
+    "end": "sweep-12.jpg",
+    "original": {
+      "meanRGB": 37.831,
+      "changedPercent": 77.14
+    },
+    "revised": {
+      "meanRGB": 34.901,
+      "changedPercent": 72.11
+    }
+  },
+  {
+    "start": "sweep-12.jpg",
+    "end": "sweep-13.jpg",
+    "original": {
+      "meanRGB": 15.705,
+      "changedPercent": 27.03
+    },
+    "revised": {
+      "meanRGB": 15.704,
+      "changedPercent": 27.04
+    }
+  },
+  {
+    "start": "sweep-13.jpg",
+    "end": "sweep-14.jpg",
+    "original": {
+      "meanRGB": 47.891,
+      "changedPercent": 80.03
+    },
+    "revised": {
+      "meanRGB": 47.891,
+      "changedPercent": 80.03
+    }
+  }
+]

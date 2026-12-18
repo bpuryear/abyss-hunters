@@ -32,6 +32,7 @@ export function floorMesh(scene,uniforms,common){
       uniform bool fastWater,adaptiveShelf;
       void main(){
         vec3 ray=p-cameraPosition;
+        if(lensPlane.w>0.&&dot(lensPlane.xyz,ray)>=0.)discard;
         float range=length(ray);
         if(range>${floorRange}.)discard;
         vec2 q=mat2(.8,.6,-.6,.8)*bed;

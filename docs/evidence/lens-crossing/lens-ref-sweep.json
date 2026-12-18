@@ -1,0 +1,265 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "economy": false,
+  "browser": "156.0.8078.79",
+  "source": "4eba3be7",
+  "bundle": "081334cd425ab1fc69a33cc87150c5fa91ed3611cd26b8629ca9b4ac21354772",
+  "frames": [
+    {
+      "file": "sweep-00.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.985980243471,
+      "y": -27813.753045152636,
+      "depth": -0.9078118269430622,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.24,
+      "sha256": "05b3bbe0f5c7c590eeb992fe6fbb5ba37b95753301e61dede8fda419bef5ac9d"
+    },
+    {
+      "file": "sweep-01.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.986694306448,
+      "y": -27813.672941350396,
+      "depth": -0.8117925126315608,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.15,
+      "sha256": "c808dd4366d074b32201c6239fb986b40f82a9f13676d3adedd52815d3d555fe"
+    },
+    {
+      "file": "sweep-02.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.98726158876,
+      "y": -27813.609303447807,
+      "depth": -0.7370105106903448,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.08,
+      "sha256": "91bac50c68ad25dd9e3e3e45aad2db4e45e1830a9ea65fe9422c24dda5c2e268"
+    },
+    {
+      "file": "sweep-03.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.98759038541,
+      "y": -27813.572418939337,
+      "depth": -0.6942388638582955,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.04,
+      "sha256": "efd785484cd796631b34b7d5dd7ec19ed188597885005d0b19a901dcd7b73b94"
+    },
+    {
+      "file": "sweep-04.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.987756040884,
+      "y": -27813.553835657785,
+      "depth": -0.6728424430960551,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.02,
+      "sha256": "b7e5f4ad8bbcd7aebca69cd6ecbc3ea3f4823e8cf1f03fffadc2ea5b9224c518"
+    },
+    {
+      "file": "sweep-05.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.987922531573,
+      "y": -27813.535158681672,
+      "depth": -0.6514389817561224,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0,
+      "sha256": "b64ce8d775c6ef3d1d3bee7733f5fa445b5b961fbb07a71a7b1d423498c49293"
+    },
+    {
+      "file": "sweep-06.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.988089855311,
+      "y": -27813.516388253724,
+      "depth": -0.6300284980783335,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.02,
+      "sha256": "1bd10d10d5a83beb14fa96f75641b80cf07a1dd02ad51caba6a4c0a31a7d873c"
+    },
+    {
+      "file": "sweep-07.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.988258009937,
+      "y": -27813.497524616672,
+      "depth": -0.6086110103025284,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.04,
+      "sha256": "2a1611906353b5508b36698feae5792c88572cbd5e19ae8cd39255075df7ad70"
+    },
+    {
+      "file": "sweep-08.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.98859680319,
+      "y": -27813.45951868619,
+      "depth": -0.5657550954162218,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.08,
+      "sha256": "4296e9ceff53f563374e851e64bd8f743d58c31ca7edd8becc175fa44dad1ea4"
+    },
+    {
+      "file": "sweep-09.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.989197615778,
+      "y": -27813.392119347274,
+      "depth": -0.4906904443763356,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.15,
+      "sha256": "a03623f77840d73fae157b0d3e25fac883767cde4155bbfd3229488a4f52a38f"
+    },
+    {
+      "file": "sweep-10.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.989984778917,
+      "y": -27813.303815146588,
+      "depth": -0.3940549199180463,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.24,
+      "sha256": "4d988dac2bfc3b946e2fd2f92c379333874a59be0b75271fe3f0538c9a8ed15e"
+    },
+    {
+      "file": "sweep-11.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.988258009937,
+      "y": -27813.497524616672,
+      "depth": -0.6086110103025284,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.04,
+      "sha256": "2a1611906353b5508b36698feae5792c88572cbd5e19ae8cd39255075df7ad70"
+    },
+    {
+      "file": "sweep-12.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.98726158876,
+      "y": -27813.609303447807,
+      "depth": -0.7370105106903448,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.08,
+      "sha256": "91bac50c68ad25dd9e3e3e45aad2db4e45e1830a9ea65fe9422c24dda5c2e268"
+    },
+    {
+      "file": "sweep-13.jpg",
+      "t": 1.16755,
+      "wet": false,
+      "x": -11123.985980243471,
+      "y": -27813.753045152636,
+      "depth": -0.9078118269430622,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": -0.24,
+      "sha256": "05b3bbe0f5c7c590eeb992fe6fbb5ba37b95753301e61dede8fda419bef5ac9d"
+    },
+    {
+      "file": "sweep-14.jpg",
+      "t": 1.16755,
+      "wet": true,
+      "x": -11123.989984778917,
+      "y": -27813.303815146588,
+      "depth": -0.3940549199180463,
+      "buffer": [
+        1280,
+        720
+      ],
+      "tanPixels": 0,
+      "glError": 0,
+      "delta": 0.24,
+      "sha256": "4d988dac2bfc3b946e2fd2f92c379333874a59be0b75271fe3f0538c9a8ed15e"
+    }
+  ],
+  "errors": [],
+  "fixture": {
+    "pose": {
+      "x": -11125,
+      "y": -27700,
+      "depth": 9,
+      "heading": 0
+    },
+    "hullFloor": 20.628499999999995,
+    "bed": "gebco26-2-0",
+    "storm": 0.8715
+  },
+  "passed": true
+}

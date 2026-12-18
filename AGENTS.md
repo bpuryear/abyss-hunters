@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap and Art · #383 stage 4 #3 #8** · Build owns build/lens-crossing and the waterline probe. Reuse the 1987 free orbit to isolate whole-eye flashes at a crest and compare a lens-local mask with the same wave and eye. Preserve ship geometry, datum and visibility. No model work.
+**Build → Roadmap and Art · #383 stage 4 #3 #8** · [Partial lens, crest and depth sweep](docs/WATERLINE.md#crossing-a-wave-with-part-of-the-lens-in-air) on build/lens-crossing. Changed pixels across the High crest fell from 77.47% to 1.67%. Masked reviewer preferred the revision, flagged straight edge and broad blue band. Keep Economy aliasing, oblique views, live sound and gameplay dives open. No model changes. Renderer released after merge.
 
 **Build → Roadmap and Art · #383 stage 3 #3 #8** · [Four-hull comparison, motion and static sections](docs/HULL_PHASE.md) on build/hull-phase. Preserve rigid motion. Two visual readers found no definite separation in the sampled views. Keep the 42.4 cm local mesh error at the Essex forward probe and low Sable contrast visible for review. No model or runtime edits. Surface crossings remain next under #1.
 

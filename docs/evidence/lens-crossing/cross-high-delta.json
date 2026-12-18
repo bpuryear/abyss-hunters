@@ -1,0 +1,206 @@
+[
+  {
+    "start": "rise-37.jpg",
+    "end": "rise-38.jpg",
+    "original": {
+      "meanRGB": 8.015,
+      "changedPercent": 11.69
+    },
+    "revised": {
+      "meanRGB": 8.015,
+      "changedPercent": 11.69
+    }
+  },
+  {
+    "start": "rise-38.jpg",
+    "end": "rise-41.jpg",
+    "original": {
+      "meanRGB": 10.524,
+      "changedPercent": 17.35
+    },
+    "revised": {
+      "meanRGB": 10.524,
+      "changedPercent": 17.35
+    }
+  },
+  {
+    "start": "rise-41.jpg",
+    "end": "rise-41-t2.jpg",
+    "original": {
+      "meanRGB": 44.114,
+      "changedPercent": 93.86
+    },
+    "revised": {
+      "meanRGB": 44.114,
+      "changedPercent": 93.86
+    }
+  },
+  {
+    "start": "rise-41-t2.jpg",
+    "end": "rise-42.jpg",
+    "original": {
+      "meanRGB": 43.37,
+      "changedPercent": 93.4
+    },
+    "revised": {
+      "meanRGB": 43.37,
+      "changedPercent": 93.4
+    }
+  },
+  {
+    "start": "rise-42.jpg",
+    "end": "rise-43.jpg",
+    "original": {
+      "meanRGB": 11.677,
+      "changedPercent": 21.66
+    },
+    "revised": {
+      "meanRGB": 11.679,
+      "changedPercent": 21.67
+    }
+  },
+  {
+    "start": "rise-43.jpg",
+    "end": "rise-43-t1.1666666666666667.jpg",
+    "original": {
+      "meanRGB": 15.703,
+      "changedPercent": 27.87
+    },
+    "revised": {
+      "meanRGB": 29.719,
+      "changedPercent": 53.56
+    }
+  },
+  {
+    "start": "rise-43-t1.1666666666666667.jpg",
+    "end": "rise-43-t1.166.jpg",
+    "original": {
+      "meanRGB": 0.79,
+      "changedPercent": 0.12
+    },
+    "revised": {
+      "meanRGB": 2.363,
+      "changedPercent": 3.21
+    }
+  },
+  {
+    "start": "rise-43-t1.166.jpg",
+    "end": "rise-43-t1.1674.jpg",
+    "original": {
+      "meanRGB": 0.977,
+      "changedPercent": 0.12
+    },
+    "revised": {
+      "meanRGB": 4.018,
+      "changedPercent": 6.35
+    }
+  },
+  {
+    "start": "rise-43-t1.1674.jpg",
+    "end": "rise-43-t1.1677.jpg",
+    "original": {
+      "meanRGB": 38.131,
+      "changedPercent": 77.47
+    },
+    "revised": {
+      "meanRGB": 1.571,
+      "changedPercent": 1.67
+    }
+  },
+  {
+    "start": "rise-43-t1.1677.jpg",
+    "end": "rise-43-t1.169.jpg",
+    "original": {
+      "meanRGB": 1.415,
+      "changedPercent": 0.62
+    },
+    "revised": {
+      "meanRGB": 4.147,
+      "changedPercent": 5.9
+    }
+  },
+  {
+    "start": "rise-43-t1.169.jpg",
+    "end": "rise-43-t1.2083333333333333.jpg",
+    "original": {
+      "meanRGB": 12.318,
+      "changedPercent": 21.28
+    },
+    "revised": {
+      "meanRGB": 15.645,
+      "changedPercent": 33.22
+    }
+  },
+  {
+    "start": "rise-43-t1.2083333333333333.jpg",
+    "end": "rise-43-t2.jpg",
+    "original": {
+      "meanRGB": 19.261,
+      "changedPercent": 35.97
+    },
+    "revised": {
+      "meanRGB": 19.259,
+      "changedPercent": 35.97
+    }
+  },
+  {
+    "start": "rise-43-t2.jpg",
+    "end": "rise-43-t4.jpg",
+    "original": {
+      "meanRGB": 41.923,
+      "changedPercent": 91.01
+    },
+    "revised": {
+      "meanRGB": 41.923,
+      "changedPercent": 91.01
+    }
+  },
+  {
+    "start": "rise-43-t4.jpg",
+    "end": "rise-44.jpg",
+    "original": {
+      "meanRGB": 37.659,
+      "changedPercent": 79.05
+    },
+    "revised": {
+      "meanRGB": 37.659,
+      "changedPercent": 79.05
+    }
+  },
+  {
+    "start": "rise-44.jpg",
+    "end": "rise-45.jpg",
+    "original": {
+      "meanRGB": 15.964,
+      "changedPercent": 28.25
+    },
+    "revised": {
+      "meanRGB": 15.964,
+      "changedPercent": 28.25
+    }
+  },
+  {
+    "start": "rise-45.jpg",
+    "end": "rise-46.jpg",
+    "original": {
+      "meanRGB": 15.107,
+      "changedPercent": 24.47
+    },
+    "revised": {
+      "meanRGB": 15.107,
+      "changedPercent": 24.47
+    }
+  },
+  {
+    "start": "rise-46.jpg",
+    "end": "rise-60.jpg",
+    "original": {
+      "meanRGB": 28.208,
+      "changedPercent": 58.99
+    },
+    "revised": {
+      "meanRGB": 28.208,
+      "changedPercent": 58.99
+    }
+  }
+]

@@ -274,6 +274,7 @@ const common = `
 uniform float t, storm, speed, water, sink, aerial, extent;
 uniform bool regionalSea,wetEye;
 uniform bool scenicSea;
+uniform vec4 lensPlane;
 varying vec3 p;
 uniform sampler2D noiseField;
 float n(vec2 v){
@@ -412,7 +413,9 @@ void main(){
  // Keep the displaced mesh and buoyancy phases intact. Suppress the smallest
  // reflected facets first, before the nonlinear Fresnel and sunlight terms.
  float unresolved=0.;
- if((fastWater||aerial>1.)&&!wetEye){
+ // Local XY maps to world XZ, so the underside is the front face.
+ bool wetFace=lensPlane.w>0.?gl_FrontFacing:wetEye;
+ if((fastWater||aerial>1.)&&!wetFace){
    float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
    unresolved=smoothstep(.15,1.35,footprint);
    ripple*=1.-.78*unresolved;
@@ -424,7 +427,7 @@ void main(){
  float f=pow(1.-abs(dot(N,d)),4.);
  vec3 c;
  #ifndef DEEP_VIEW
- if(wetEye){
+ if(wetFace){
    vec3 haze=deep(d);
  #endif
    c=haze*(.72+.65*detail)+vec3(.12,.28,.3)*sink*pow(max(0.,dot(r,normalize(vec3(-.4,-.65,-.65)))),6.);
@@ -548,6 +551,12 @@ void main(){
    // Separate hazy open water from sky below the distant skyline.
    if((regionalSea||scenicSea)&&aerial<=1.)horizon=marineHaze(horizon,range);
    c=mix(c,horizon,smoothstep(190.,1900.,range));
+ }
+ // Limit the meniscus highlight to the clipped face, about two pixels.
+ if(lensPlane.w>0.){
+   float edge=gl_FragCoord.z;
+   float rim=1.-smoothstep(0.,min(.04,2.*fwidth(edge))+.000001,edge);
+   c=mix(c,vec3(.55,.78,.82),.24*rim);
  }
  #endif
  gl_FragColor=vec4(c,1.);
@@ -861,6 +870,7 @@ export function createOcean(canvas){
  uniforms.waterTint={value:new T.Vector4()}
  uniforms.fastWater={value:false}
  uniforms.adaptiveShelf={value:false}
+ uniforms.lensPlane={value:new T.Vector4(0,0,0,0)}
  uniforms.scenicSea={value:false}
  uniforms.regionalSea={value:false}
  uniforms.wetEye={value:false}
@@ -897,9 +907,11 @@ export function createOcean(canvas){
   vec3 d=normalize(p-cameraPosition);
   // Beyond the finite scenic grid, continue its haze to the horizon at
   // the ray's intersection with mean sea level. Leave ridge depth intact.
-  bool beyond=scenicSea&&!wetEye&&d.y<0.&&cameraPosition.y>water;
+  bool wet=wetEye;
+  if(lensPlane.w>0.)wet=dot(lensPlane.xyz,d)<0.;
+  bool beyond=scenicSea&&!wet&&d.y<0.&&cameraPosition.y>water;
   // Use the same horizontal solar projection as the surface below.
-  gl_FragColor=vec4(wetEye?deep(d):sky(beyond?vec3(d.x,0.,d.z):d),1.);
+  gl_FragColor=vec4(wet?deep(d):sky(beyond?vec3(d.x,0.,d.z):d),1.);
   if(beyond)gl_FragColor.rgb=marineHaze(gl_FragColor.rgb,(cameraPosition.y-water)/-d.y);
  }`)
  sky.renderOrder=2
@@ -1008,7 +1020,8 @@ export function createOcean(canvas){
  }
  }
  let boat=baseBoat
- const rain=squall(scene)
+ const rain=squall(scene,uniforms.lensPlane)
+ const forward=new T.Vector3(),wetSun=new T.Color(),wetFog=new T.Color()
  const models=new Map(),fires=new Map(),stock=new Map()
  let coast,coastKey,fish,dolphins
  function periodModel(c,id){
@@ -1420,16 +1433,25 @@ export function createOcean(canvas){
    }
    if(b?.plan)spar??=surveySpar(scene)
    spar?.(b?.plan?s.goal:null,locate,camera,surface-camera.position.y,t,localStorm(s.goal?.y),heading)
-   // Near a crest the normal 25 cm near plane can cut a hole in the
-   // water. Limit the shorter clip distance to the crossing itself.
-   // At millimetre gaps even 12.5 mm can expose the sky through a
-   // clipped wave. Shrink further only in the last 3.5 cm. The 1 mm
-   // floor limits the loss of distant depth precision during a crossing.
+   // Where the near plane crosses the water, let the displaced triangles
+   // clip against it. A ray starts in water if its near point is below
+   // the local surface. Share this boundary with sky, land and rain.
    const gap=Math.abs(camera.position.y-surface)
-   const near=gap<.45?Math.min(.0125,Math.max(.001,gap*.36)):.25
-   // Within 3 mm hold the drawn sheet outside the near plane on the
-   // correct side of the lens. The real eye and water datum stay fixed.
-   waterMesh.position.y=(submerged?1:-1)*Math.max(0,.003-gap)
+   const lens=gap<.2&&!group&&!underwater.visible
+   const plane=uniforms.lensPlane.value
+   const near=lens?.08:gap<.45?Math.min(.0125,Math.max(.001,gap*.36)):.25
+   if(lens){
+     const eye=camera.position
+     camera.getWorldDirection(forward)
+     const level=(x,z)=>depth+eyeWave({x:eye.x+near*(forward.x+x),z:eye.z+near*(forward.z+z)},
+       origin,uniforms.seaFrame.value,t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed)
+     const height=level(0,0)
+     const nx=(height-level(1,0))/near,nz=(height-level(0,1))/near
+     const offset=(eye.y-height)/near-nx*forward.x-nz*forward.z
+     plane.set(nx+offset*forward.x,1+offset*forward.y,nz+offset*forward.z,near)
+     if(!patch&&!submerged)patch=floor(s,eye.clone(),heading,depth,bed,surface+.2)
+   }else plane.set(0,0,0,0)
+   waterMesh.position.y=lens?0:(submerged?1:-1)*Math.max(0,.003-gap)
    if(camera.near!==near){
      camera.near=near
      camera.updateProjectionMatrix()
@@ -1440,8 +1462,8 @@ export function createOcean(canvas){
    uniforms.sink.value=sink
    if(coast)coast.visible=false
    sky.renderOrder=2
-   // A wet camera sees only the local floor and water beyond its edge.
-   if(region&&!submerged&&(!group||bed)){
+   // A crossing can expose the coast through the dry part of the lens.
+   if(region&&(!submerged||lens)&&(!group||bed)){
      // Free sailing changes geography without changing the period fleet.
      const area=bed?b.relief164:b.c.region
      const key=area+':'+b.index+':'+(bed?.id??'scenic')
@@ -1450,7 +1472,7 @@ export function createOcean(canvas){
          scene.remove(coast)
          coast.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
        }
-       coast=coastRange(area,b.index??0,bed,true)
+       coast=coastRange(area,b.index??0,bed,true,uniforms.lensPlane)
        // The compressed relief is scenery. Preserve depth within the ridge
        // mesh, then let the real-scale sea and vessels cover it at any range.
        const ridge=coast.children[0]
@@ -1479,43 +1501,42 @@ export function createOcean(canvas){
        if(bluewater)coast.position.y=camera.position.y+.052*(depth-camera.position.y)
      }
    }
-   snow.visible=submerged
+   snow.visible=submerged||lens
    uniforms.viewportH.value=height
    // Chart north is -Z. Project the origin into the same light-space
    // basis as the rotated camera offset in deep().
    uniforms.shaftOrigin.value.set(.6*(s.x??0)-.8*(s.y??0),-.83*(.8*(s.x??0)+.6*(s.y??0)))
    uniforms.lightAxis.value.set(-.8,.6).rotateAround(zero,-heading)
-   if(submerged)sun.position.set(8*uniforms.lightAxis.value.x,12,8*uniforms.lightAxis.value.y)
-   else sun.position.set(-8,10,-5)
-   // Attenuate incident light at the subject. Orbiting changes the
-   // observer's water column without dimming the scene lights with it.
-   sun.color.setHex(submerged?0x8ce8ff:0xffdfb3)
-   sun.intensity=submerged?4*optics.direct:3
-   rim.intensity=submerged?1.25*optics.diffuse:1.05
+   // A rigid hull may span both halves of the image. Ease its lighting
+   // and fog through the crossing without moving the subject or the eye.
+   const wet=lens?T.MathUtils.smoothstep(surface-camera.position.y,-near,near):Number(submerged)
+   const mix=T.MathUtils.lerp
+   const axis=uniforms.lightAxis.value
+   sun.position.set(mix(-8,8*axis.x,wet),mix(10,12,wet),mix(-5,8*axis.y,wet))
+   wetSun.setHex(0x8ce8ff)
+   wetSun.r*=1-.7*optics.filtered
+   sun.color.setHex(0xffdfb3).lerp(wetSun,wet)
+   sun.intensity=mix(3,4*optics.direct,wet)
+   rim.intensity=mix(1.05,1.25*optics.diffuse,wet)
    uniforms.waterTint.value.set(optics.red,optics.green,optics.blue,optics.shafts)
    ambient.groundColor.setHex(0x123248)
    ambient.color.setHex(0xbcfaff)
-   if(submerged){
-     sun.color.r*=1-.7*optics.filtered
-     ambient.groundColor.b+=optics.filtered*.08
-     ambient.color.r*=1-.65*optics.filtered
-     ambient.color.g*=1-.22*optics.filtered
-   }
-   ambient.intensity=submerged?2.5*optics.diffuse:2.5
-   scene.fog.color.setHex(submerged?0x0b5869:0xc1c8cd)
-   if(submerged){
-     scene.fog.color.r*=optics.red
-     scene.fog.color.g*=optics.green
-     scene.fog.color.b*=optics.blue
-   }
-   // The surface shader reaches complete horizon haze at 1900 metres.
-   // Use the same storm palette for ships before they leave the water grid.
-   if(bluewater&&!submerged){
+   ambient.groundColor.b+=wet*optics.filtered*.08
+   ambient.color.r*=1-.65*wet*optics.filtered
+   ambient.color.g*=1-.22*wet*optics.filtered
+   ambient.intensity=mix(2.5,2.5*optics.diffuse,wet)
+   scene.fog.color.setHex(0xc1c8cd)
+   if(bluewater){
      const haze=1-.47*uniforms.storm.value
      scene.fog.color.setRGB(.98*haze,.78*haze,.65*haze,T.SRGBColorSpace)
    }
-   // Maintain foreground contrast on the longer underwater orbit.
-   scene.fog.density=group?.00092/aerial:submerged?(bluewater&&!inWake?optics.haze:Math.max(.0036,optics.haze)):bluewater?.00115:.00072
+   wetFog.setHex(0x0b5869)
+   wetFog.r*=optics.red
+   wetFog.g*=optics.green
+   wetFog.b*=optics.blue
+   scene.fog.color.lerp(wetFog,wet)
+   const wetHaze=bluewater&&!inWake?optics.haze:Math.max(.0036,optics.haze)
+   scene.fog.density=group?.00092/aerial:mix(bluewater?.00115:.00072,wetHaze,wet)
    const inset=ownLow&&!transit&&render.followBoat?render.bridgeInset:0
    if(inset)camera.updateMatrixWorld()
    const rise=held?.rise??bridgeRise(camera,h,inset,own?.length??105,own?.beam??10,boat.position.y)
@@ -1544,7 +1565,7 @@ export function createOcean(canvas){
    kelp(patch,bed,camera,s.time+fraction,eco,light)
    gravel(patch,bed,camera,light)
    disturb(s,submerged&&boat.visible&&!inWake?history?.silt:null,bed,camera.position,depth,fraction,light)
-   rain(camera,t,s.storm,submerged,light)
+   rain(camera,t,s.storm,submerged&&!lens,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
    trail.draw(s,t,light,!submerged)
    const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)

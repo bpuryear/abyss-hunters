@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // One draw for windblown rain. Sample a camera-centred volume of a repeating
 // world field. Keeping seeds fixed in scene axes gives parallax during orbits.
-export function squall(scene){
+export function squall(scene,lensPlane={value:new T.Vector4(0,0,0,0)}){
   const count=8400
   const starts=new Float32Array(count*6),traits=new Float32Array(count*4)
   let seed=1987
@@ -15,14 +15,15 @@ export function squall(scene){
   const geometry=new T.BufferGeometry()
   geometry.setAttribute('position',new T.BufferAttribute(starts,3))
   geometry.setAttribute('traits',new T.BufferAttribute(traits,2))
-  const uniforms={clock:{value:0},density:{value:0},eye:{value:new T.Vector3()}}
+  const uniforms={lensPlane,clock:{value:0},density:{value:0},eye:{value:new T.Vector3()}}
   const material=new T.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms,
     vertexShader:`
       uniform float clock,density;
       uniform vec3 eye;
+      uniform vec4 lensPlane;
       attribute vec2 traits;
-      varying float opacity;
+      varying float opacity,air;
       void main(){
         float rate=.76+traits.x*.43;
         vec3 fall=vec3(5.5,-14.,-2.4)*rate;
@@ -35,11 +36,12 @@ export function squall(scene){
         vec3 wind=fall+vec3(1.87*cos(.89*clock),0.,1.07*cos(.67*clock));
         vec3 point=head-wind*traits.y*.027;
         opacity=density*fade*(.15+.21*traits.x)*(1.-.86*traits.y);
+        air=lensPlane.w>0.?dot(lensPlane.xyz,point):1.;
         gl_Position=projectionMatrix*viewMatrix*vec4(eye+point,1.);
       }`,
     fragmentShader:`
-      varying float opacity;
-      void main(){ gl_FragColor=vec4(.82,.9,.94,opacity); }`
+      varying float opacity,air;
+      void main(){ if(air<0.)discard; gl_FragColor=vec4(.82,.9,.94,opacity); }`
   })
   const streaks=new T.LineSegments(geometry,material)
   streaks.name='Squall'

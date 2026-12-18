@@ -73,3 +73,47 @@ Use `node tools/waterline.mjs --edge-before` to reproduce 30c1b76, then repeat w
 ### Integration with the new wave response
 
 [The new camera in #74](https://github.com/bpuryear/abyss-hunters/pull/74) deliberately keeps the eye underwater on the original follow path. In an isolated combination with cf4082c we used free orbit and 43 px instead. Preserve the latest per-release wake lift, the local crest decision after shake and the new lighting there. Both quality settings passed 16 samples each, including 1.1674 and 1.1678 s at full detail and 0.7514 and 0.7518 s in Economy. All 1,163 tests passed. The 15 normal gameplay poses retained their orders, times and headings. JPEG changes from the earlier #74 captures were confined to the left instrument area. The deeper views still lose some keel contrast.
+
+## Crossing a wave with part of the lens in air
+
+[#383 stage 4](https://github.com/bpuryear/abyss-hunters/issues/383) · [Crest comparison](evidence/lens-crossing/edge.jpg) · [Depth sweep](evidence/lens-crossing/sweep.jpg) · [Side by side clip](evidence/lens-crossing/sweep.mp4) · [Economy](evidence/lens-crossing/eco.jpg)
+
+The original free camera could show the seabed and Sable's stern in one frame and a sheet of reflected sky in the next. The two columns in the crest comparison are 1.1674 and 1.1677 seconds into the same 1987 shelf replay. The old whole-eye switch is above the revised view.
+
+### What changed in the replay
+
+Count a pixel as changed when at least one 8-bit channel differs by more than 24 levels between screenshots. Across the 0.3 ms bracket that fraction fell from **77.47% to 1.67%**. The mean absolute channel difference fell from 38.13 to 1.57. This is a check for an abrupt whole-frame switch, not a frame rate or a measure of physical accuracy.
+
+Across sweep frames 04 → 05 the changed fraction fell from 74.33% to 26.60%. In 05 → 06 it rose from 6.89% to 28.95% as the surface continued across the lens. At both ends of the sweep, beyond the lens range, the screenshots matched pixel for pixel. The scripted center immersion, eye position and depth matched in every pair.
+
+A masked Astra 6.3 reviewer preferred the revision in the crest pair and the sweep. The original switched scenes abruptly. The reviewer flagged a conspicuously straight diagonal boundary and broad blue band in revised frame 06. Those remain open under #383. The stills cannot rule out flicker between samples.
+
+### How the view crosses
+
+Within 20 cm of the local wave the camera clips the displaced sea at an 8 cm near plane. The visible side of each opaque water triangle determines reflection or underside shading. The waterline can sweep over the frame without translating the hull or the sea. The highlight follows the clipped edge. It uses the projected depth derivative to limit its width.
+
+For rays that miss the sheet, the renderer samples the existing triangle field at the center of the near plane and two adjacent points. That local slope separates air from water for the dome, shore, floor, rain and marine snow. The first trial left the coarse regional terrain visible across the seabed. The revised version excludes it on wet rays. Subject lighting and fog ease through the crossing. The center wet flag remains available to other systems. There is no second camera render or screen capture in the game.
+
+### Replay and limits
+
+The free orbit uses the Norwegian shelf at 9 m depth, heading zero and no propulsion. The crest replay uses the existing orbit, including its small camera sway. The sweep holds wave time constant and varies display depth by up to 24 cm in each direction, then takes larger steps through the same surface. This is a controlled rendering test. It does not simulate a full emergency dive. The clip plays the 15 sampled poses at five per second, original on the left. The sheets put the original on top.
+
+Both 18-frame crest checks passed. The original tan-sky detector found zero matching pixels on High and at most 96 of 14,400 in the Economy strip. The latter has a narrow, visibly stepped edge. The detector measures color and cannot prove what geometry a pixel came from. The earlier Essex quarter control still matched its pre-change PNG byte for byte.
+
+The geometric split uses a local plane for secondary effects. A steep wave spanning multiple triangles can differ from this estimate. The sampled stern orbit cannot establish every oblique view or hull clearance. The sound mix follows Sable's depth and has a 0.45 s weather fade. The renderer replay has no live audio. The tests do not establish how the crossing sounds or native Mac performance.
+
+[Original crest](evidence/lens-crossing/water-ref.json) · [Current crest](evidence/lens-crossing/cross-high.json) · [Crest differences](evidence/lens-crossing/cross-high-delta.json) · [Original sweep](evidence/lens-crossing/lens-ref-sweep.json) · [Current sweep](evidence/lens-crossing/cross-sweep.json) · [Sweep differences](evidence/lens-crossing/cross-sweep-delta.json) · [Economy crest](evidence/lens-crossing/cross-eco.json)
+
+Use a separate checkout of 4eba3be7 for the original crest and the current test driver for the other runs. The comparison requires Pillow and NumPy. Use the same Chromium build throughout.
+
+```sh
+# Original checkout
+OUT=/tmp/water-ref node tools/waterline.mjs
+# Current checkout
+OUT=/tmp/cross-high node tools/waterline.mjs
+ECO=1 OUT=/tmp/cross-eco node tools/waterline.mjs
+OUT=/tmp/lens-ref-sweep node tools/waterline.mjs --whole-eye --sweep
+OUT=/tmp/cross-sweep node tools/waterline.mjs --sweep
+python3 tools/waterline-delta.py /tmp/water-ref /tmp/cross-high
+python3 tools/waterline-delta.py /tmp/lens-ref-sweep /tmp/cross-sweep
+```

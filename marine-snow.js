@@ -11,7 +11,7 @@ export function marineSnow(uniforms){
   const material=new T.ShaderMaterial({
     uniforms,transparent:true,depthWrite:false,
     vertexShader:`
-      uniform vec4 seaFrame;
+      uniform vec4 seaFrame,lensPlane;
       uniform float t,water,sink,viewportH;
       varying float visibility;
       void main(){
@@ -43,6 +43,7 @@ export function marineSnow(uniforms){
         float footprint=max(2.,pixels);
         float coverage=pixels/footprint;
         visibility*=coverage*coverage;
+        if(lensPlane.w>0.&&dot(lensPlane.xyz,offset)>=0.)visibility=0.;
         gl_PointSize=footprint;
       }`,
     fragmentShader:`

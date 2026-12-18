@@ -15,7 +15,8 @@ function replace(source,key,value){
 const source=await readFile(process.env.OCEAN||'ocean.js','utf8')
 let ocean=replace(source,'uniform bool regionalSea,wetEye;', 'uniform int probe; uniform bool regionalSea,wetEye;')
 ocean=replace(ocean,'uniforms.regionalSea={','uniforms.probe=window.probe; uniforms.regionalSea={')
-ocean=replace(ocean,'gl_FragColor=vec4(wetEye?', 'if(probe==1){gl_FragColor=vec4(0.,0.,1.,1.);return;} gl_FragColor=vec4(wetEye?')
+const skyOutput=ocean.includes('gl_FragColor=vec4(wet?')?'gl_FragColor=vec4(wet?':'gl_FragColor=vec4(wetEye?'
+ocean=replace(ocean,skyOutput,'if(probe==1){gl_FragColor=vec4(0.,0.,1.,1.);return;} '+skyOutput)
 ocean=replace(ocean,'c=mix(c,horizon,smoothstep(190.,1900.,range));',`
    if(probe!=2)c=mix(c,horizon,smoothstep(190.,1900.,range));
    if(probe==1)c=vec3(0.,.5+.5*min(1.,range/4000.),0.);`)
@@ -38,9 +39,9 @@ ocean=replace(ocean,'renderer.render(scene,camera)',`
 const foot='gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.72,.56,.48),foot*.44);'
 let ridge=replace(await readFile('horizon.js','utf8'),foot,foot+`
       if(probe==1)gl_FragColor.rgb=vec3(.5+.5*min(1.,length(vViewPosition)/4000.),0.,0.);`)
-ridge=replace(ridge,'shader.fragmentShader=varyings+',`
+ridge=replace(ridge,'shader.fragmentShader=',`
     shader.uniforms.probe=window.probe
-    shader.fragmentShader='uniform int probe;'+varyings+`)
+    shader.fragmentShader='uniform int probe;'+`)
 const probe=`
 import {startEncounter} from './planner.js'
 import {step} from './sim.js'
