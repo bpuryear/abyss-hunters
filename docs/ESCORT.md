@@ -2343,3 +2343,20 @@ BUILD=/path/to/control/dist/Abyss.html OUT=results/wreck-old node tools/wreck-la
 OUT=results/wreck-new node tools/wreck-label.mjs
 node --test --test-concurrency=2 chart*.test.js report-events.test.js survey.test.js weapon-track.test.js
 ```
+
+## Can I identify the wreck when two symbols overlap?
+
+[#457](https://github.com/bpuryear/abyss-hunters/issues/457) · Continue Reid’s Intercept Kelda at 02:53. Select Tern, open Sable’s Weapons, then focus the map and press Minus three times. With both stations open, the contact symbols grouped after two steps at 1440×900/120% and three at 1920×1080/150%. Grouping used to hide the confirmed loss and leave the selected escort beside the impact.
+
+Two independent Astra readers each received one unlabelled full frame and were asked to use the plot alone. The [control reader](evidence/wreck-group/control.jpg) assumed Tern took the hit. The [revised reader](evidence/wreck-group/revised.jpg) identified Kelda as the likely victim and Tern as selected. Both would try the group. The revised reader was unsure whether clicking an individual line directly selects a ship. The whole group opens Names for a separate selection. Human first-use testing remains open.
+
+Reproduce with 4cca16d1 as the control and the current harness.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/group-old node tools/wreck-label.mjs --dense --baseline
+OUT=results/group-new node tools/wreck-label.mjs --dense
+node --test --test-concurrency=2 chart*.test.js report-events.test.js survey.test.js weapon-track.test.js
+```
+
+[Control](evidence/wreck-group/control.json) and [revision](evidence/wreck-group/new.json) passed at both sizes. In the revision, all six zoom steps retained the named wreck. Clicking the bottom line [opened both names](evidence/wreck-group/1920-names.jpg) with Tern still selected. After zooming back, the impact cleared at 02:59 and the expired wreck was absent at 03:12 and after Continue. Both paired journal hashes matched. Production and offline builds and 87 focused tests passed.

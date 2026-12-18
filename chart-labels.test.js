@@ -199,3 +199,16 @@ test('a crossing can use the top edge while a panel or heading tick blocks that 
   assert.ok(blocked[0]>274)
   assert.deepEqual(draw(0),blocked)
 })
+
+test('a public wreck stays identifiable beside the selected escort in a group',()=>{
+  for(const selected of ['Kelda','Tern',null]){
+    const mark=(id,x,priority=4)=>({x,y:240,priority:selected===id?2:priority,hit:{id,x,y:240},lines:[[id,'mono']]})
+    const wreck={...mark('Kelda',406,5),namedWreck:true,color:'#acaba2',lines:[['KELDA · WRECK','small']]}
+    const notes=[mark('Tern',400),wreck,mark('Traffic',410)].sort((a,b)=>a.priority-b.priority)
+    const [group]=groupMarkers(notes,1440,900,'sans')
+    assert.deepEqual(group.lines.map(l=>l[0]),selected==='Tern'?['3 names','Tern','KELDA · WRECK']:['3 names','KELDA · WRECK'])
+    assert.equal(group.lines.at(-1)[2],'#acaba2')
+    assert.deepEqual([...group.hit.ids].sort(),['Kelda','Tern','Traffic'])
+    for(const n of notes)assert.equal(n.hit.ids,group.hit.ids)
+  }
+})

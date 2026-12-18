@@ -8,9 +8,10 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/wreck-label',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const dense=process.argv.includes('--dense')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
+const report={dense,baseline,sha256:hash(body),browser:browser.version(),runs:[],errors:[],passed:false}
 await mkdir(out,{recursive:true})
 async function run(width,height,scale){
   const raw=await readFile('docs/evidence/withdrawal-credit/raider-out-end.json','utf8')
@@ -31,14 +32,15 @@ async function run(width,height,scale){
       return setTransform.apply(this,args)
     }
     proto.fillText=function(text,x,y,...args){
-      if(this.canvas.id==='map'&&/WRECK|KELDA|TERN|IMPACT|SABLE/.test(text))
+      if(this.canvas.id==='map'&&/WRECK|KELDA|TERN|IMPACT|SABLE| names/.test(text))
         window.plot.push({text,x,y,width:this.measureText(text).width})
       return fillText.call(this,text,x,y,...args)
     }
   })
   const pause='#top [data-act=pause]'
   async function advance(time){
-    while(await p.innerText('#clock')!==time){
+    for(let ticks=0;await p.innerText('#clock')!==time;ticks++){
+      assert.ok(ticks<20,'clock did not advance')
       if(await p.isVisible(pause+'.active'))await use(pause)
       await p.clock.fastForward(1000)
       assert.ok(await p.innerText('#clock')<=time)
@@ -52,7 +54,7 @@ async function run(width,height,scale){
     console.log(width,stage,labels.map(a=>a.text))
     const wrecks=labels.filter(a=>a.text.includes('WRECK'))
     const expired=time==='03:12'
-    assert.deepEqual(wrecks.map(a=>a.text),expired?[]:[baseline?'WRECK':'KELDA · WRECK'])
+    assert.deepEqual(wrecks.map(a=>a.text),expired?[]:[baseline&&!dense?'WRECK':'KELDA · WRECK'])
     assert.equal(labels.some(a=>a.text.includes('IMPACT')),time==='02:53')
     assert.ok(labels.some(a=>a.text.startsWith('TERN')))
     if(expired)assert.ok(!labels.some(a=>a.text.includes('KELDA')))
@@ -72,8 +74,40 @@ async function run(width,height,scale){
     await use('#unitList [data-unit=C06]')
     await use('#ownWeapons')
     await inspect('tern','02:53')
-    await use('#closeWeapons')
-    await use('#deskClose')
+    if(dense){
+      await p.focus('#map')
+      for(let i=1;i<=3;i++){
+        await p.keyboard.press('Minus')
+        await p.clock.runFor(80)
+        await shot('zoom'+i)
+        const labels=row['zoom'+i]=await p.evaluate(()=>window.plot)
+        console.log(width,i,labels.map(a=>a.text))
+        const grouped=i>=(width===1440?2:3)
+        const tern=labels.find(a=>a.text.startsWith('TERN'))
+        const wreck=labels.find(a=>a.text==='KELDA · WRECK')
+        assert.ok(tern&&labels.some(a=>a.text==='TORPEDO · IMPACT'))
+        assert.equal(!!wreck,!baseline||!grouped)
+        if(!grouped)continue
+        assert.ok(labels.some(a=>a.text==='2 names'&&a.x===tern.x&&Math.abs(tern.y-a.y-18)<.01))
+        if(wreck)assert.ok(wreck.x===tern.x&&Math.abs(wreck.y-tern.y-18)<.01)
+      }
+      // Check that the bottom row is also part of the Names hit area.
+      const bottom=row.zoom3.find(a=>baseline?a.text.startsWith('TERN'):a.text==='KELDA · WRECK')
+      const map=await p.locator('#map').boundingBox()
+      await p.mouse.click(map.x+bottom.x+bottom.width/2,map.y+bottom.y-5)
+      await p.clock.runFor(80)
+      await shot('names')
+      const rows=p.locator('#patrolDesk[data-page=Names] #unitList [data-unit]:visible')
+      row.names=await rows.evaluateAll(els=>els.map(el=>el.dataset.unit).sort())
+      assert.deepEqual(row.names,['C05','C06'])
+      assert.equal(await p.getAttribute('#unitList [data-unit=C06]','aria-pressed'),'true')
+      await p.keyboard.press('Escape')
+      await p.focus('#map')
+      for(let i=0;i<3;i++)await p.keyboard.press('Equal')
+      await p.clock.runFor(80)
+    }
+    if(await p.isVisible('#closeWeapons'))await use('#closeWeapons')
+    if(await p.isVisible('#deskClose'))await use('#deskClose')
     await advance('02:59')
     await inspect('clear','02:59')
     await advance('03:12')

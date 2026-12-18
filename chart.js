@@ -1099,9 +1099,9 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           hits.push(hit)
           // Keep the name on the public contact, independent of selection
           // and the shorter impact animation. Never recover an expired pose.
-          const named=v.loss===2&&v.role!=='Traffic'&&s.battle?.seen164?.[v.id]===true&&confirmedSunk(s,v.id)
+          const named=v.kind!=='site'&&v.loss===2&&v.role!=='Traffic'&&s.battle?.seen164?.[v.id]===true&&confirmedSunk(s,v.id)
           const caption=v.kind==='site'?'OFFLINE':named?callout+' · WRECK':'WRECK'
-          note(5,a,b,caption,small,ink,{hit})
+          note(named&&selected?2:5,a,b,caption,small,ink,{hit,namedWreck:named})
           continue
         }
         if(!mini&&Math.hypot(a-x,b-y)>75){

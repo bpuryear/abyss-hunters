@@ -190,7 +190,12 @@ export function groupMarkers(notes,w,h,font){
       if(n!==first)grouped.add(n)
     }
     const lines=[[ids.length+' names',font]]
-    if(first.priority<=2)lines.push(...first.lines)
+    // A selected escort can share the impact marker with a confirmed loss.
+    // Preserve the public wreck caption even when the group hides other names.
+    for(const n of cluster){
+      if(n.namedWreck)lines.push(...n.lines.map(([text,font])=>[text,font,n.color]))
+      else if(n===first&&n.priority<=2)lines.push(...n.lines)
+    }
     Object.assign(first,{lines,count:true,required:true,color:'#92e9cf'})
   }
   return grouped.size?notes.filter(n=>!grouped.has(n)):notes
