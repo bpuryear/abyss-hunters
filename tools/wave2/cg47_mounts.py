@@ -104,7 +104,7 @@ def gun(y, z, sign, limits):
     return _pose(start,limits[-1],y,z,sign,axis,18 if sign > 0 else 5)
 
 
-def launcher(y, z, sign, limits):
+def launcher(y, z, sign, limits, light_rounds=False):
     start = len(base.v)
     axis = 2.82
     post(0,0,-.04,1.87,.22,shade,16,.94)
@@ -129,9 +129,16 @@ def launcher(y, z, sign, limits):
             box(s*1.49,a,axis-.11,.37,.25,.22,shade)
 
         x = s*1.76
-        _turned(x,axis,[(-2.13,.145,None),(-2.05,.18,shade),(-1.89,.18,black),
-                        (1.49,.18,'364957'),(1.57,.18,shade),(1.96,.159,deck),
-                        (2.34,.102,black),(2.6,.021,ink)],8)
+        profile=[(-2.13,.145,None),(-2.05,.18,shade),(-1.89,.18,black)]
+        if light_rounds:
+            profile.extend([(-1.43,.18,steel),(-1.32,.18,'826352'),
+                            (1.38,.18,'b7c0bf'),(1.49,.18,'cba455'),
+                            (1.57,.18,shade),(1.96,.159,pale),
+                            (2.34,.102,white),(2.6,.021,white)])
+        else:
+            profile.extend([(1.49,.18,'364957'),(1.57,.18,shade),(1.96,.159,deck),
+                            (2.34,.102,black),(2.6,.021,ink)])
+        _turned(x,axis,profile,8)
         rod((x,-2.15,axis),(x,-2.12,axis),.126,ink,8)
         for i in range(4):
             t = (i+.5)*pi/2
@@ -142,5 +149,5 @@ def launcher(y, z, sign, limits):
                 def fin(offset):
                     return [(x+r*cos(t)-offset*sin(t), a, axis+r*sin(t)+offset*cos(t))
                             for a,r in outline]
-                loft([fin(-.018),fin(.018)],color)
+                loft([fin(-.018),fin(.018)],steel if light_rounds else color)
     return _pose(start,limits[-1],y,z,sign,axis,43)

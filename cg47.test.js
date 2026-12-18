@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {navalModel,pennantPin} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-for(const [model,label,count] of [['kynda','179',9],['kirov','092',10],['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
+for(const [model,label,count] of [['longbeach','CGN-9',6],['california','CGN-36',6],['virginia','CGN-38',6],['kynda','179',9],['kirov','092',10],['kiev','051',12],['forrestal','CV-59',6],['kittyhawk','CV-63',6],['cimarron','AO-59',13],['lst','LST-340',10],['essex','CV-12',16],['casablanca','CVE-55',5],['gato','SS-264',3],['b1','I-36',2],['viic','U-569',3],['tclass','P317',1],['flower','K166',6],['z36','Z25',7],['tribal','Tribal',7],['river','River',5],['kresta1','097',4],['kresta2','688',4],['ticonderoga','CG-47',4],['brooke','FFG-1',2],['garcia','FF-1040',2],['kidd','DDG-993',6],['adams','DDG-2',3],['knox','FF-1052',2],['type21','F169',4],['bristol','D23',6],['grisha','MPK-143',3],['petya','SKR-87',2],['leander','F72',4],['kashin','717',4],['belknap','CG-26',4],['leahy','CG-16',4]]){
 const unit={model}
 const {batteries,distant}=hulls[model]
 
@@ -98,6 +98,7 @@ test(label+' pennant detail and deck motion switch independently on the same shi
 }
 
 for(const [model,axes] of [
+  ['longbeach',[0,0,-1,1,-1,1]],['california',[0,0,0,0,-1,1]],['virginia',[0,0,0,0,-1,1]],
   ['kynda',[0,0,0,0,0,-1,-1,1,1]],
   ['kirov',[0,0,-1,-1,-1,-1,1,1,1,1]],
   ['kiev',[0,0,1,0,-1,-1,-1,-1,1,1,1,1]],
@@ -189,6 +190,9 @@ test('LST-340 presents the six canvas roofs to the camera from above',()=>{
 })
 
 for(const [model,mark,min,max,low,high,width,count] of [
+  ['longbeach','9',85,91,4.6,7.95,4,22],
+  ['california','36',69.5,75.5,3.85,7.25,3,44],
+  ['virginia','38',68,74,4.25,7.6,3,52],
   ['kiev','051',57,69,3,9,10,186],
   ['kynda','179',13,21,1.1,4.8,6,112],
   ['kirov','092',68,82,2.6,8.1,7,234]
@@ -226,4 +230,33 @@ for(const [model,mark,min,max,low,high,width,count] of [
       }
     }
   }
+})
+
+test('Long Beach keeps both Mk 10 top rings under their rotating heads at reduced detail',()=>{
+  const root=navalModel({model:'longbeach'})
+  root.userData.detail(false)
+  const {index,drawRange,attributes:{position:p}}=root.children[0].geometry
+  for(const {base:[,h,z],range:[first]} of hulls.longbeach.batteries.slice(0,2)){
+    const rim=new Set()
+    for(const i of index.array.subarray(0,drawRange.count)){
+      if(i>=first||Math.abs(p.getY(i)-h-2.307)>.001)continue
+      const x=p.getX(i),dz=p.getZ(i)-z
+      if(Math.abs(Math.hypot(x,dz)-1.046)<.001)
+        rim.add([x,dz].map(v=>Math.round(v*1000)).join())
+    }
+    assert.equal(rim.size,28)
+  }
+})
+
+test('surface paint does not blacken Virginia’s starboard flare at frame 0.66',()=>{
+  const {geometry:g}=navalModel({model:'virginia'}).children[0]
+  const {position:p,color:c,normal:n}=g.attributes
+  const reds=[]
+  for(let i=0;i<p.count;i++){
+    if(Math.abs(p.getX(i)-7.80)<.01&&Math.abs(p.getY(i)-6.83)<.01&&
+       Math.abs(p.getZ(i)+58.69)<.01&&n.getX(i)>.9&&n.getY(i)<-.15)
+      reds.push(c.getX(i))
+  }
+  assert.equal(reds.length,2)
+  assert.ok(Math.min(...reds)>.12&&Math.abs(reds[0]-reds[1])<.06,reds.join(', '))
 })

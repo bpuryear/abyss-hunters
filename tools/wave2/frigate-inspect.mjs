@@ -2,6 +2,7 @@
 // node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
 // node tools/wave2/frigate-inspect.mjs kirov.glb kirov.glb Inspect.html kirov
 // node tools/wave2/frigate-inspect.mjs kynda.glb kynda.glb Inspect.html kynda
+// node tools/wave2/frigate-inspect.mjs --cgn longbeach.glb california.glb virginia.glb Inspect.html
 // Original GLBs and all viewer code travel together for file:// review.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
@@ -17,17 +18,22 @@ import {readFile,writeFile} from 'node:fs/promises'
 // Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
-const [first,second,output,group]=process.argv.slice(2)
+const args=process.argv.slice(2)
+const cgn=args[0]==='--cgn'
+if(cgn&&args.length!==5)throw Error('Expected --cgn longbeach.glb california.glb virginia.glb Inspect.html')
+const [first,second,output,group]=cgn?[args[1],args[2],args[4]]:args
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
 const guided=group==='guided',kresta=group==='kresta'
-const kirov=group==='kirov',kynda=group==='kynda',cruiser=guided||kresta||kirov||kynda
+const kirov=group==='kirov',kynda=group==='kynda',cruiser=cgn||guided||kresta||kirov||kynda
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
 const kiev=group==='kiev',jetCarriers=jets||kiev
 const largeShips=flattops||auxiliaries||jetCarriers||kirov
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=kynda?
+const [left,right,leftId,rightId]=cgn?
+  ['USS Long Beach','USS California','CGN-9','CGN-36']:
+  kynda?
   ['Groznyy',null,'179']:
   kirov?
   ['Kirov',null,'092']:
@@ -58,7 +64,9 @@ const [left,right,leftId,rightId]=kynda?
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
 const single=right===null
-const data=await Promise.all((single?[first]:[first,second]).map(path=>readFile(path,'base64')))
+const files=cgn?args.slice(1,4):single?[first]:[first,second]
+const ids=['first','second','third'].slice(0,files.length)
+const data=await Promise.all(files.map(path=>readFile(path,'base64')))
 const license=await readFile('node_modules/three/LICENSE','utf8')
 const {outputFiles}=await build({stdin:{resolveDir:process.cwd(),contents:`
 import * as T from 'three'
@@ -87,8 +95,8 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=${jetCarriers ? .035 : .015}
 shadow.camera.up.set(0,0,1)
-const shadowLength=${jetCarriers?190:largeShips?150:pacific?60:boats?48:tender?110:cruiser?86:74}
-const shadowWidth=${jetCarriers?90:kirov?51:32}
+const shadowLength=${jetCarriers?190:largeShips?150:pacific?60:boats?48:cgn?122:tender?110:cruiser?86:74}
+const shadowWidth=${jetCarriers?90:kirov?51:cgn?43:32}
 Object.assign(shadow.camera,{left:-shadowWidth,right:shadowWidth,bottom:-shadowLength,top:shadowLength,
   near:${jetCarriers?90:largeShips?32:55},far:${jetCarriers?490:260}})
 shadow.camera.updateProjectionMatrix()
@@ -108,8 +116,8 @@ if(boats){
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
 const tender=${tender},wartime=${wartime}
 const convoy=${convoy},flattops=${flattops},auxiliaries=${auxiliaries}
-const jets=${jets},kiev=${kiev},kirov=${kirov},kynda=${kynda}
-const poses=boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?{}:wartime?{
+const jets=${jets},kiev=${kiev},kirov=${kirov},kynda=${kynda},cgn=${cgn}
+const poses=cgn||boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?{}:wartime?{
  'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
  'Profile':[[0,11,0],[1,.05,0],true]
 }:tender?{
@@ -130,6 +138,29 @@ const poses=boats||convoy||flattops||auxiliaries||jets||kiev||kirov||kynda?{}:wa
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+// Retain the selected station across hull changes. Long Beach carries both
+// launchers forward and mounts its 5-inch guns abreast.
+function cgnViews(){
+  const lb=ship===0,ca=ship===1
+  poses['Bow quarter']=[[0,10,lb?-17:-14],camera.aspect<1?[.28,.72,-1]:[1,.43,-.85],true]
+  poses.Profile=[[0,lb?18:15,0],[1,.045,0],true]
+  poses['Port quarter']=[[0,10,lb?16:13],[-1,.45,.83],true]
+  poses.Overhead=[[0,7,0],[-.0001,1,0],true]
+  poses['Hull number']=[lb?[6,6.2,-87.7]:ca?[5.3,5.55,-72.5]:[5.4,6,-71],[15,1,-4]]
+  poses['Forward SAM']=[lb?[0,11,-69]:ca?[0,9,-54.1]:[0,9.5,-45],[11,7,-10]]
+  poses['Forward gun']=lb?[[-4.76,11,33],[-12,6,-10]]:[[0,8.5,ca?-39:-28],[-14,7,-10]]
+  poses.Bridge=[lb?[0,28,-10]:[0,14,ca?-15:-14],[23,7,-27]]
+  poses.Foremast=[lb?[0,43,11]:ca?[0,29,1]:[0,33,-3],[38,10,-29]]
+  poses.Ensign=lb?[[10,39.9,13],[8.6,1,1]]:ca?[[-7,25,2.8],[-7,1,1]]:[[9,38.2,1.6],[7,1,1]]
+  poses['After mast']=[lb?[0,30,58]:[0,30,ca?23:19],[-34,9,26]]
+  const [beam,height,aft]=lb?[9.19,15.85,52]:ca?[7.06,14.7,12.4]:[7.65,17.2,7.5]
+  poses['Port Phalanx']=[[-beam,height,aft],[-7,3.5,6]]
+  poses['Starboard Phalanx']=[[beam,height,aft],[7,3.5,-6]]
+  poses['Aft gun']=lb?[[4.76,11,33],[12,6,10]]:[[0,8.5,ca?56:47],[14,7,10]]
+  poses['Aft SAM']=lb?[[0,13,-42],[-11,7,-10]]:[[0,ca?8.6:9.5,ca?68:61],[-11,7,10]]
+  poses.ASROC=ship===2?[[2.55,10,-18],[14,9,-6]]:[[0,lb?12.3:8,lb?18.94:-20.6],[13,8,lb?5:-5]]
+  poses.Stern=[lb?[0,7,91]:[0,6.5,ca?79:75],lb?[-30,34,28]:[-20,25,18]]
+}
 function kyndaViews(){
   poses['Bow quarter']=[[0,7,-10],camera.aspect<1?[.27,.72,-1]:[1,.43,-.83],true]
   poses.Profile=[[0,13,0],[1,.045,0],true]
@@ -227,7 +258,8 @@ function auxiliaryViews(){
   poses.Ensign=ship?[[0,18,38.5],[5,1,1.5]]:[[0,11.2,85],[7,1,1.5]]
   poses.Stern=ship?[[0,4,39],[-19,8,22]]:[[0,5,65],[-32,12,36]]
 }
-if(kynda)kyndaViews()
+if(cgn)cgnViews()
+else if(kynda)kyndaViews()
 else if(kirov)kirovViews()
 else if(kiev)kievViews()
 else if(jets)jetViews()
@@ -363,7 +395,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(kynda){
+  if(cgn){
+    cgnViews()
+  }else if(kynda){
     kyndaViews()
   }else if(kirov){
     kirovViews()
@@ -426,7 +460,12 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of kynda?[
+    for(const [xs,ys,zs] of cgn?[
+      [[-11.2,11.2],[-9,11],ship?[-91,91]:[-110,110]],
+      [[-10,10],[11,21],ship?[-45,45]:[-48,65]],
+      [[-10,10],[21,ship?49:59],ship?[-20,30]:[-22,20]],
+      [[-8,8],[21,40],ship?[15,30]:[47,65]]
+    ]:kynda?[
       [[-7.9,7.9],[-6,9],[-71.35,71.35]],[[-8,8],[9,17],[-52,46]],[[-6,6],[17,35],[-20,13]]
     ]:kirov?[
       [[-14.25,14.25],[-11,16],[-126,126]],[[-13,13],[16,31],[-40,56]],[[-10,10],[31,57],[-23,48]]
@@ -530,7 +569,13 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(flattops||auxiliaries){
+    if(cgn){
+      const labels=ship===0?
+        {'Forward SAM':'Bow Mk 10','Aft SAM':'Upper Mk 10','Forward gun':'Port 5-inch','Aft gun':'Starboard 5-inch'}:
+        ship===1?{'Forward SAM':'Forward Mk 13','Aft SAM':'Aft Mk 13'}:
+        {'Forward SAM':'Forward Mk 26','Aft SAM':'Aft Mk 26',ASROC:'Harpoon'}
+      for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
+    }else if(flattops||auxiliaries){
       const labels=auxiliaries?
         ship?{Main:'Bow 40 mm'}:{Main:'Stern 5-inch',Mast:'Funnel'}:
         ship?{Main:'Stern 5-inch'}:{Main:'Twin 5-inch',Mast:'Mast & stack'}
@@ -553,7 +598,7 @@ function inspect(ships){
       const labels=ship?{'B gun':'Bridge','X gun':'Waist'}:{'Forward gun':'A gun','Aft gun':'Y gun'}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
-    if(steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets)preset(selected)
+    if(cgn||steam||royal||coastal||sonar||guided||kresta||tender||wartime||convoy||boats||flattops||auxiliaries||jets)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -581,12 +626,12 @@ function inspect(ships){
     dirty=false
   })
 }
-Promise.all((${single}?['first']:['first','second']).map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
+Promise.all(${JSON.stringify(ids)}.map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
 `},bundle:true,minify:true,write:false,format:'iife'})
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${single?left+' '+leftId:left+' &amp; '+right}</title>
+<title>Project Abyss · ${cgn?'Long Beach, California &amp; Virginia':single?left+' '+leftId:left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -617,17 +662,24 @@ header strong{display:none}
 header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
+${cgn?`@media(max-width:1180px){small{display:none}}
+@media(max-width:760px){
+header strong{display:none}
+header,#ships{width:100%}
+#ships button{font-size:15px;flex:1;padding:7px 3px}
+#ships span{display:block;margin:3px 0 0;font-size:11px}
+#angles button{font-size:12px;padding:7px 6px}}`:''}
 </style>
 <header><strong>ABYSS　/　${jetCarriers||kirov||kynda?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 ${single?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}
+${cgn?'<button disabled aria-pressed="false">USS Virginia <span>CGN-38</span></button>':''}
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading ${single?left:'both '+(auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
+<main id="stage"><span id="status" role="status">Loading ${cgn?'three cruisers':single?left:'both '+(auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
-<script type="application/octet-stream" id="first">${data[0]}</script>
-${single?'':`<script type="application/octet-stream" id="second">${data[1]}</script>`}
+${ids.map((id,i)=>`<script type="application/octet-stream" id="${id}">${data[i]}</script>`).join('\n')}
 <script>${outputFiles[0].text.replaceAll('</script','<\\/script')}</script>
 <pre hidden>${license}</pre></html>`)

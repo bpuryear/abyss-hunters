@@ -21,6 +21,7 @@ def sheer(u):
     return Z+rise*max(0,(u-.43)/.57)**1.85
 
 def shell():
+    paint_faces=set()
     rows=[]
     frames=[(-1,stern),(-.987,stern+.049),(-.94,.55*stern+.434),
             (-.83,.41*stern+.58),(-.68,.19*stern+.8),(-.53,.09*stern+.91),
@@ -46,7 +47,7 @@ def shell():
         rows.append(q)
         if last:
             palette=[pale,random.choice(['86979f','85969e','889aa2']),shade,black,'303740','a35446',red,'813e37','763937']
-            join(last,q,['455c61' if guided else deck]+palette+['623233']+palette[::-1])
+            join(last,q,['586267' if nuclear else '455c61' if guided else deck]+palette+['623233']+palette[::-1])
             for s in sides:
                 a,b0=[(s*r[0][0],*r[0][1:]) for r in (last,q)]
                 rail(a,b0,.83 if u>-.65 else .49)
@@ -55,6 +56,7 @@ def shell():
                     for t,r in [(i,j),(i,j+h),(i+w,j+h),(i+w,j)]:
                         x,yy,zz=V(last[1]).lerp(V(last[2]),r).lerp(V(q[1]).lerp(V(q[2]),r),t)
                         p.append((s*(x+gap),yy,zz))
+                    if nuclear:paint_faces.add(len(base.f))
                     add(p[::s],c)
                 for i in range(max(1,int((y-a[1])/3.25))):
                     t=random.uniform(.03,.94)
@@ -90,7 +92,9 @@ def shell():
             a=tau*i/5
             rod((x,-L*.87,-D*.71),(x+cos(a)*1.86,-L*.87-.33,-D*.71+sin(a)*1.86),.46,'927d59',6,.54)
         box(x*.85,-L*.916,-D*.96,.55,4.26,D*.83,red,.21,dy=-.74)
-        for u in [-.91,-.84,.67,.84]:
+        # Leave both landing rectangles and Virginia's transfer lane clear.
+        stations=(.84,) if nuclear else (-.91,-.84,.67,.84)
+        for u in stations:
             y=L*u
             z=sheer(u)
             x=s*B*(.32 if u>.8 else .48)
@@ -100,230 +104,32 @@ def shell():
                 post(x,y+j*.61,z+.71,.32,.11,steel)
     if guided:
         from guided import ends
-        ends(rows,number,Z,sheer)
-        return
-    if key=='ticonderoga':return
-    for s in sides:
-        post(s*1.13,L*.794,Z+.83,.56,1.15,steel)
-        for u in [-.84,-.73,.589,.702]:
-            x=s*B*(.5 if u>.68 else .62)
-            y=L*u
-            z=sheer(u)
-            box(x,y,z-.11,.89,1.5,.62,steel,.14,shade)
-            box(x,y,z+.49,1.04,1.76,.14,ash,.15,deck)
-        rod((s*B*.74,-.69*L,Z),(s*B*.74,-.69*L,Z+4.74),.071,shade,4,.41)
-        rod((s*1.13,L*.794,Z+1.74),(s*.65,L*.938,Z+rise*.84),.13,black)
-
-def wall(x,y,z,l,h,c):
-    add([(x,y+i*l/2,z+j*h) for i,j in [(-1,0),(1,0),(1,1),(-1,1)]][::1 if x>0 else -1],c)
-
-def island(a,b,z,w,h,cut=.8):
-    """Deckhouse with shadow under the overhang and grouped service bays."""
-    box(0,(a+b)/2,z,w,b-a,h-.16,steel,cut,shade)
-    box(0,(a+b)/2,z+h-.39,w+.08,b-a+.08,.21,shade,cut)
-    box(0,(a+b)/2,z+h-.19,w+.38,b-a+.38,.19,pale,cut,deck)
-    for s in sides:
-        x=s*w/2
-        for level in range(max(1,round(h/3))):
-            zz=z+level*3
-            count=int((b-a-2*cut)/3.15)
-            for i in range(count):
-                y=a+cut+(i+.5)*(b-a-2*cut)/count
-                variant=(i+level*2+int(b)+random.choice([0,0,1,3]))%6
-                if variant==0:
-                    wall(x+s*.035,y,zz+.18,1.07,2.04,deck)
-                    wall(x+s*.064,y,zz+.27,.89,1.87,ash)
-                    wall(x+s*.093,y,zz+1.38,.48,.4,glass)
-                    rod((x+s*.12,y+1,zz+1.36),(x+s*.29,y+1,zz+1.36),.43,orange)
-                    rod((x+s*.27,y+1,zz+1.36),(x+s*.31,y+1,zz+1.36),.24,steel)
-                elif variant in (1,2):
-                    wall(x+s*.033,y,zz+.62,2.82,1.72,deck)
-                    for j in range(6):wall(x+s*.075,y,zz+.68+j*.278,2.74,.104,ash)
-                elif variant==3:
-                    for j in [-1,0,1]:wall(x+s*.066,y+j*.9,zz+1.48,.53,.48,glass)
-                elif variant==4:
-                    box(x,y,zz+.47,.41,1.87,1.2,ash,.1,shade)
-                    rod((x+s*.1,y+1.22,zz),(x+s*.1,y+1.22,zz+2.58),.088,pale,4)
-            if level:rod((x,a+cut,zz),(x,b-cut,zz),.076,pale,4)
-        if b-a>10:rail((x,a+cut,z+h),(x,b-cut,z+h))
-
-def landing(y,z,r):
-    circle(0,y,z+.028,r,.19,white)
-    for s in sides:
-        stripe(s*1.37,y-2.7,z+.036,s*1.37,y+2.7,.29,gold)
-        stripe(s*(r+.66),y-r,z+.04,s*(r+.66),y+r,.13,pale)
-    stripe(-1.37,y,z+.039,1.37,y,.29,gold)
-
-def fairing(y,z,w):
-    if z<Z+2:
-        z=Z+rise*max(0,(y/L-.43)/.57)**1.85
-    post(0,y,z-.42,w*.62,.83,shade,12)
-    if abs(y)>L*.63 or y<0 and key=='longbeach':
-        box(0,y,z+.4,w,w*1.18,w*.56,ash,w*.22,steel,dy=-.28,t=.72)
-    else:
-        post(0,y,z+.4,w*.48,.67,steel,10)
-        box(0,y,z+1.07,w*1.18,w*.72,w*.39,ash,.36,shade,t=.88)
-        box(0,y,z+1.07+w*.39,w*.82,w*.49,.36,pale,.33,steel)
-    if z==Z:
-        for s in sides:
-            stripe(s*w*.83,y-3.5,z+.028,s*w*.83,y+3.5,.11,shade)
-
-def lookout(x,y,z,r):
-    post(x,y,z,r*.79,1.95,steel,10,.78)
-    post(x,y,z+1.41,r,.35,shade,10)
-    (rounded if key=='ticonderoga' else oval)(x,y,z+1.95+r*.6,r,r,1.19*r,'d3d6d1')
-
-def deckwork(y,z,w):
-    box(0,y,z,w,3.31,.47,steel,.31,shade)
-    for i in range(8):
-        box(0,y-1.23+i*.35,z+.47,w-.44,.21,.13,ash)
-    for s in sides:
-        x=s*(w/2+.38)
-        rod((x,y-1.82,z),(x,y-1.82,z+3.43),.086,steel,5,.53)
-        rod((x,y-1.82,z+.97),(x,y+1.74,z+.97),.085,pale,4)
-        post(x,y+1.74,z,.086,.97,steel,4)
-
-def stores(y,z,x,n):
-    for s in sides:
-        box(s*x,y,z,1.4,n*1.21,.42,shade,.17)
-        for i in range(n):
-            yy=y+(i-(n-1)/2)*1.21
-            rod((s*(x-.74),yy,z+.91),(s*(x+.74),yy,z+.91),.49,pale,8)
-            for j in sides:
-                a=s*x+j*.45
-                rod((a,yy,z+.91),(a+.084,yy,z+.91),.51,shade,8)
-
-def spar(y,z,h,style):
-    c=black if style=='dark' else shade
-    box(0,y,z,4.5,5.3,h*.42,steel,.79,deck,dy=-.85,t=.53)
-    rod((0,y-.71,z+h*.37),(0,y-1.5,z+h),.76,c,7,.39)
-    post(0,y-1.5,z+h,.144,4.74,deck,5,.46)
-    for t,d in [(.42,3.47),(.63,5.43),(.89,7.62)]:
-        yy=y-1.5*t
-        zz=z+h*t
-        box(0,yy,zz,d*2,1,.26,c)
-        box(0,yy,zz,2.7,3.83,.35,steel,.33,deck)
-        for s in sides:
-            rod((0,yy,zz-2),(s*d,yy,zz),.12,c,4)
-            post(s*(d-.2),yy,zz,.068,2.27,ash,4)
-            rod((s*d,yy,zz),(0,y-1.5,z+h+1),.046,deck,3)
-            if t==.63:
-                oval(s*2.2,yy,zz+.98,.83,.83,1.01,white,8)
-        if t==.89:
-            for i in range(-5,6):
-                post(i*1.23,yy,zz,.055,1.1,c,4)
-            rod((-d,yy,zz+1.1),(d,yy,zz+1.1),.072,c,4)
-    for s in sides:
-        x=s*2.18
-        rod((x,y+1.9,z),(s*.17,y-1.48,z+h*.81),.135,c,5,.64)
-        rod((s*5.17,y-1,z+h*.63),(x,y+1.9,z),.042,deck,3)
-        for i in range(3):
-            rod((s*(3.1+i*.52),y-1.33,z+h*.89),(s*(2.1+i*.33),y+1,z),.035,black,3)
-        if style=='dark':
-            post(s*.87,y-.95,z+h*.4,.68,1.96,black,8)
-        if style=='yard':
-            post(s*2.7,y-.64,z+h*.42,.29,1.43,steel,6)
-            oval(s*2.7,y-.64,z+h*.42+1.44,.5,.5,.51,pale,6)
-    if style!='yard':
-        box(0,y-.61,z+h,6.6,.55,3.31,c)
-        for j in range(4):box(0,y-.61,z+h+j*1.08,6.73,.74,.126,steel)
-        for i in range(-5,6):box(i*.61,y-.61,z+h,.123,.71,3.43,steel)
-
-def passage(a,b,z,w):
-    island(a,b,z,w,3)
-    for s in sides:
-        boat(s*(w/2+1.62),(a+b)/2,z)
-        x=s*(w/2+1)
-        rod((x,a,z),(x,a,z+4.1),.17,ash)
-        rod((x,a,z+4.1),(x,b,z+4.1),.17,ash)
-        rod((x,b,z),(x,b,z+4.1),.17,ash)
+        ends(rows,number,Z,sheer,paint_faces if nuclear else None)
+    return paint_faces
 
 def ticonderoga():
     import cg47
     return cg47.draw(sheer(55/L),Z)
 
-def longbeach():
-    island(-64,52,Z,15,3)
-    island(4,29,Z+3,13.3,6)
-    bridge(26,Z+9,14)
-    box(0,16,Z+9,17.8,19.3,11.7,steel,1,deck)
-    box(0,16,Z+11,18.2,19.72,.32,shade,.94)
-    island(9,21,Z+20.7,10.36,3)
-    spar(10,Z+23.7,10.2,'yard')
-    mast(-44,Z+6,17.2,3.2)
-    island(-57,-35,Z+3,10.18,3)
-    island(30,41,Z+3,8.3,3)
-    for s in sides:
-        rail((s*8.54,7.5,Z+20.7),(s*8.54,24.5,Z+20.7))
-        boat(s*6,-17,Z+3)
-        boat(s*6,-27,Z+3)
-        for y in [13,20]:oval(s*6.5,y,Z+22,1.26,1.26,1.64)
-        for y in [3,-9,-32]:post(s*6.1,y,Z+3,.14,6.75,ash,5,.43)
-    stores(37,Z+3,6.3,6)
-    deckwork(-4,Z+3,8)
-    deckwork(46,Z+3,6)
-    deckwork(-37,Z+6,4)
-    for s in sides:
-        lookout(s*3.19,18,Z+23.7,1.28)
-        lookout(s*3.13,-50,Z+6,.91)
-        for j in range(4):
-            wall(s*8.94,16,Z+12.6+j*1.69,16.33,.13,'758a94')
-        rod((s*3.42,10,Z+24),(s*2.11,-44,Z+18),.047,deck,3)
-    for y in [61,78]:fairing(y,Z,5)
-    fairing(-52,Z+6,5)
-    landing(-90,Z,6)
-    return -6.77,8,Z+20.7
-
-def virginia():
-    island(2,34,Z,14.68,6)
-    island(6,23,Z+6,10.4,3)
-    bridge(26,Z+6,12.2)
-    spar(14,Z+9,17.9,'yard')
-    island(-35,-11,Z,13.76,6)
-    spar(-18,Z+6,15.4,'yard')
-    passage(-11,2,Z,11.9)
-    stores(10,Z+6,6.4,5)
-    lookout(2.88,20,Z+9,1.34)
-    lookout(-3.51,-27,Z+6,1.09)
-    deckwork(8,Z+9,5.24)
-    deckwork(-32,Z+6,6.13)
-    stores(-24,Z+6,5.79,6)
-    fairing(-28,Z+6,4.21)
-    for y in [43,57,-43,-58]:fairing(y,Z,4.4)
-    for s in sides:
-        box(s*4.44,-75,Z,3.37,9.72,2,ash,.47,steel)
-    for y in [-70,-83]:stripe(-6,y,Z+.04,6,y,.22,white)
-    return -4.55,7,Z+9
-
-def california():
-    island(1,31,Z,14.39,3)
-    island(9,29,Z+3,11.72,3)
-    bridge(24,Z+6,11.9)
-    island(7,19,Z+6,8,3)
-    spar(13,Z+9,18.9,'steel')
-    passage(-12,1,Z,11.65)
-    island(-39,-12,Z,13.23,3)
-    island(-32,-14,Z+3,10.57,3)
-    island(-27,-15,Z+6,7.89,3)
-    spar(-20,Z+9,15.43,'yard')
-    stores(-21,Z+3,5.96,6)
-    lookout(2.35,-25,Z+9,1.31)
-    lookout(-2.35,17,Z+9,1.22)
-    deckwork(-35,Z+3,5.81)
-    deckwork(5,Z+3,8.47)
-    stores(15,Z+3,6.48,5)
-    for y in [38,48,57,-48,-59]:fairing(y,Z,4.56)
-    landing(-75,Z,5.46)
-    return -3.38,8,Z+9
-
 selected=sys.argv[sys.argv.index('--')+2:]
 for key in lines:
     if selected and key not in selected:continue
-    guided=key in ('belknap','leahy')
+    nuclear=key in ('longbeach','california','virginia')
+    guided=key!='ticonderoga'
     length,beam,D,Z,stern,rise,rake,number=lines[key]
     L,B=length/2,beam/2
     begin(key,length)
-    shell()
+    paint_faces=shell()
+    if nuclear:
+        from nuclear_mounts import finish_ship
+        if key=='longbeach':
+            from cgn9 import draw
+        elif key=='california':
+            from cgn36 import draw
+        else:
+            from cgn38 import draw
+        finish_ship(draw,Z,sheer,paint_faces)
+        continue
     if guided:
         from guided import finish_ship
         if key=='belknap':
@@ -336,8 +142,3 @@ for key in lines:
         limits,mounts=ticonderoga()
         finish(-6.78,19,30.24,(limits,mounts))
         continue
-    x,y,z=dict(longbeach=longbeach,virginia=virginia,california=california)[key]()
-    post(x,y,z,.093,5.81,ash,5,.58)
-    rod((x,y,z+4.68),(x*.58,y+2.27,z),.046,shade,3)
-    post(x,y,z+5.81,.136,.17,gold)
-    finish(x,y,z+5.74)
