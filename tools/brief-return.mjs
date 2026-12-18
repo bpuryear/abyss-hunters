@@ -6,12 +6,13 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/brief-return',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const exits=process.argv.includes('--exits')
 const evade=process.argv.includes('--evade')
 const frameControl=process.argv.includes('--frame-control')
 const prior=process.argv.includes('--prior')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={evade,frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={evade,exits,frameControl,prior,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 // #102. Read Battle orders without spending the seven-second decision window.
 const incoming=(await readFile('docs/evidence/incoming-watch/close.json','utf8')).trim()
@@ -111,10 +112,22 @@ async function check(width,height,scale){
     assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
     await p.screenshot({path:out+'/'+width+'-'+mode+'.jpg',quality:89})
     if(!prior&&!baseline&&['paused','impact'].includes(mode))await checkFrame(p,row)
+    if(exits){
+      const before=await p.innerText('#panel')
+      await p.keyboard.press('q')
+      row.routes=await p.innerText('#passageReview')
+      assert.match(row.routes,/Keep or Esc · Battle orders, paused/)
+      await p.clock.fastForward(3000)
+      assert.equal(await p.innerText('#clock'),time)
+      await p.keyboard.press('Escape')
+      assert.equal(await p.innerText('#panel'),before)
+      assert.ok(await p.isVisible('#panel [data-act=briefExits]:focus'))
+      await p.keyboard.press('Shift+Tab')
+    }
     if(evade){
       const choice='#panel [data-act=evadeBriefing]'
       assert.match(await p.innerText('.battleAlert'),/Evade within 7s.*Time stays paused in Battle orders/)
-      await p.keyboard.press('Tab')
+      if(!exits)await p.keyboard.press('Tab')
       assert.ok(await p.isVisible(choice+':focus'))
       await use(choice)
       await p.keyboard.press('Enter')

@@ -2550,7 +2550,7 @@ function singleOrders(){
       <dl class="warInstructions">
         <dt>Objective</dt><dd>${briefingObjective(s,direct)}</dd>
         <dt>Weapons</dt><dd>${warInventory(b,false,remainingPatrolTargets(s))}</dd>
-        <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
+        <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold.${exitShortcut()==='Compare exits'?' <button data-act="briefExits" aria-keyshortcuts="Q">Compare exits [Q]</button>':''}</dd>
       </dl>
       ${lines.map(line=>'<p>'+line+'</p>').join('')}`
     }
@@ -3146,6 +3146,10 @@ const actions={
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
   },
+  briefExits:()=>{
+    if(document.hidden||!panel.open||!panel.querySelector('[data-act=briefExits]')||s.result||exitShortcut()!=='Compare exits')return
+    actions.switchLane(true)
+  },
   reviewBreach:()=>{
     if(document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
     if(act('declinePatch').hidden||!battleAdvice(s).alert?.reviewBreach)return
@@ -3324,8 +3328,9 @@ const actions={
   reviewCrew:(deck='main')=>{
     if(!panel.open||!$('passageReview')||!needsPassageReview(s))return
     const scroll=panel.scrollTop
+    const fromBrief=!!$('passageReview').backToOrders
     const back=()=>{
-      actions.switchLane()
+      actions.switchLane(fromBrief)
       panel.scrollTop=scroll
       const button=act('reviewCrew')||panel.querySelector('[data-act=close]')
       button.focus({preventScroll:true})
@@ -3580,7 +3585,7 @@ const actions={
       receipt.focus({preventScroll:true})
     }
   },
-  switchLane:()=>{
+  switchLane:(fromBrief=false)=>{
     if(isPilot(s.battle?.duty)){
       if(bookingDue(s))offerPilot()
       return
@@ -3600,7 +3605,11 @@ const actions={
     if(!needsPassageReview(s)){order(s,manualOrders(s)?'selectExit':'divert');refresh();return}
     const comparison=comparePassages(s)
     if(!comparison)return
-    showPage('compareExits',passageMarkup(s,comparison,{paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
+    showPage('compareExits',passageMarkup(s,comparison,{fromBrief,paused,seeking,rate,reset:recentHoldLoss(s,review)}),'')
+    if(fromBrief)$('passageReview').backToOrders=()=>{
+      actions.brief()
+      panel.querySelector('[data-act=briefExits]')?.focus()
+    }
     $('passageReview').draft={statement:comparison.statement,guidedTrack:comparison.guidedTrack,sameCourse:manualOrders(s)&&!s.battle.guided,goal:comparison.goal,current:comparison.current.projection,waypoint:null,proposed:comparison.alternate.projection}
     refresh()
     const confirm=act('confirmPassage')
@@ -3741,7 +3750,7 @@ function settleSheet(action){
 // Keep nested navigation on the current dialog content. Replacing the
 // sheet also drops its return path, including when a repair is accepted.
 function returnFromCrew(){
-  const back=panel.querySelector('[data-act=confirmWithdraw]')?.backToOrders||$('damageSheet')?.backToRoutes||panel.querySelector('[data-confirm-bay]')?.backToCrew
+  const back=panel.querySelector('[data-act=confirmWithdraw]')?.backToOrders||$('passageReview')?.backToOrders||$('damageSheet')?.backToRoutes||panel.querySelector('[data-confirm-bay]')?.backToCrew
   if(!back)return false
   back()
   return true
@@ -3942,6 +3951,11 @@ document.onkeydown=e=>{
   }
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
   if((e.target===$('priority')||e.target===$('readShip')||e.target===$('sightLink'))&&e.code!=='Escape')return
+  if(panel.open&&e.code==='KeyQ'&&!e.shiftKey&&panel.querySelector('[data-act=briefExits]')){
+    e.preventDefault()
+    if(!e.repeat)actions.briefExits()
+    return
+  }
   if(s?.single&&e.code==='KeyD'&&!e.repeat){
     if(panel.open&&$('passageReview')&&act('reviewCrew')){
       e.preventDefault()

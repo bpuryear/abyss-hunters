@@ -475,6 +475,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   & dt{color:#9cdbce;font-weight:600}
   & dd{margin:0}
   & dd:first-of-type{font-weight:700;color:#fff}
+  & [data-act=briefExits]{
+    margin:0;padding:.2em .55em;font:inherit;font-weight:600;
+    background:#203f4c;border:1px solid #83b7c4;color:#edfafa;
+    &:hover{background:#315362}
+  }
   &.battleBrief #patrolHelp{background:#192f3c;border-color:#648f96;color:#dfedef}
   &.battleBrief #patrolHelp summary:hover{background:#28434f}
   @media(min-width:1152px){
@@ -506,4 +511,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   }
   &.battleBrief > [data-act=resumeBriefing], & #passageReview footer button[data-act=bookExit]{border-color:#8ed8c9;color:#a6eada}
   & :is(button,summary,.routeReadings):focus-visible{outline:2px solid #ffcf88;outline-offset:-3px}
+}
+
+/* The forecast occupies the same chart edge as the Orders desk. */
+#game:has(+ #panel.warStation[open][data-screen=compareExits]) #patrolDesk[data-page=Orders]{
+  visibility:hidden
 }

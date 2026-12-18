@@ -175,7 +175,7 @@ function earlyBookingClose(s){
   return otherwise?'Booking closed · Fjord arrived '+patrolUTC(s,g.arrivedAt)+' UTC':''
 }
 
-export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrack,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset}={}){
+export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrack,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset,fromBrief=false}={}){
   if(statement)s={...s,deadline}
   // Before the radio notice the journal bound is not a public deadline.
   const career=s.battle.career
@@ -317,7 +317,9 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   const command=held?'Auto helm · '+String(heading).padStart(3,'0')+'° · Order '+speed+' kn':'Switching sets Auto helm to '+speed+'&nbsp;kn'
   // Selecting another exit cancels Next event. Keeping or booking does not.
   const auto=canGuideReturn(s)
-  const resume=career&&exits
+  const resume=fromBrief
+    ? 'Keep or Esc · Battle orders, paused<br>Other choices '+(paused?'stay paused':'resume '+(seeking?'patrol':rate+'×'))
+    : career&&exits
     ? !paused&&seeking
       ? `Select ${alternate.lane.title}${auto?' or Auto':''} resumes 1×<br>${offer?'Keep, Book':'Keep'} or Esc resumes Next event at ${rate}×`
       : `All choices ${paused?'stay paused':'resume '+rate+'×'} · Esc keeps ${current.lane.title}`

@@ -7,12 +7,13 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/crew-brief',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const exits=process.argv.includes('--exits')
 const direct=process.argv.includes('--break-off')
 const prior=process.argv.includes('--prior')
 const clockTest=process.argv.includes('--clock')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={direct,prior,clockTest,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={exits,direct,prior,clockTest,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 const saves={early:'escort-choice/early-before',late:'escort-choice/withdraw-before',hunt:'watch-hunt/before'}
 async function check(name,width,height,scale){
@@ -63,6 +64,30 @@ async function check(name,width,height,scale){
         }
       }
       await shot(stage)
+      if(exits&&stage==='before'){
+        await p.keyboard.press('q')
+        row.destination=await p.getAttribute('#panel','data-screen')
+        assert.equal(row.destination,baseline?'battleOrders':'compareExits')
+        if(!baseline){
+          const review='#passageReview'
+          assert.ok(!await p.isVisible('#patrolDesk'))
+          row.routes=await p.innerText(review)
+          assert.match(row.routes,/Keep or Esc · Battle orders, paused/)
+          assert.match(row.routes,/East/)
+          assert.match(row.routes,/West/)
+          assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+          await shot('routes')
+          await p.keyboard.press('Escape')
+          assert.equal(await p.innerText('#panel'),text)
+          const compare='#panel [data-act=briefExits]'
+          assert.ok(await p.isVisible(compare+':focus'))
+          await use(compare)
+          assert.equal(await p.innerText(review),row.routes)
+          await use(review+' [data-act=close]')
+          assert.equal(await p.innerText('#panel'),text)
+          assert.ok(await p.isVisible(compare+':focus'))
+        }
+      }
       await p.keyboard.press('Escape')
       assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
       await use('#deskClose')
@@ -82,6 +107,20 @@ async function check(name,width,height,scale){
       }
     }
     await read('before')
+    if(exits&&!baseline&&name==='early'){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      await p.keyboard.press('q')
+      await use('#passageReview [data-act=confirmPassage]')
+      assert.ok(!await p.isVisible('#panel'))
+      assert.ok(await p.isVisible(leave))
+      await use('#patrolDesk [data-act=brief]')
+      row.switched=await p.innerText('#panel')
+      assert.match(row.switched,/West exit circle/)
+      assert.match(row.switched,/Target Kelda · Preparing/)
+      await p.keyboard.press('Escape')
+      await use('#deskClose')
+    }
     if(clockTest){
       const pause=p.locator('#top [data-act=pause]')
       const inspect=()=>pause.evaluate(el=>{
@@ -159,6 +198,7 @@ async function check(name,width,height,scale){
     const saved=await p.evaluate(k=>localStorage.getItem(k),captainKey)
     const {state:restored,inputs}=loadCaptain({getItem:()=>saved}).replay
     assert.deepEqual(inputs.filter(([,key])=>key==='breakOff'),[[s.time,'breakOff',null]])
+    if(exits)assert.deepEqual(inputs.filter(([,key])=>key==='selectExit'),!baseline&&name==='early'?[[s.time,'selectExit',null]]:[])
     const helm=v=>[v.targetHeading,v.targetSpeed,v.targetDepth,v.battle.guided]
     assert.deepEqual(helm(restored),helm(s))
     row.saved=hash(saved)

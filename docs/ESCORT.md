@@ -3260,3 +3260,22 @@ npm run build && npm run offline
 OUT=results/hunt-credit-test node tools/crew-brief.mjs --break-off
 node --test live-brief.test.js launch-panel.test.js crew-handoff.test.js flight-watch.test.js incoming-watch.test.js
 ```
+
+### Can I compare exits before breaking off?
+
+#397 #2 #102 #6 · Battle orders advertised Q even though keyboard handling stopped at the open dialog. In the [d7b437d4 control](evidence/brief-exits/control.json), Q left all six captains in Battle orders. The Return row now offers Compare exits [Q] only when the chart can show that comparison. The button and Q open the same forecast. Keep or Escape restores the held briefing with focus on Compare exits. The next Escape returns to Orders. Selecting West explicitly changes the route. Break off remains a separate decision.
+
+The first laptop trial left [a strip of Orders](evidence/brief-exits/overlap.jpg) behind the comparison. The desk now [steps out of view](evidence/brief-exits/clear.jpg) while the forecast is open. Two Astra 6.3 readers saw separate trial stills. One found both ways to compare from [Battle orders](evidence/brief-exits/orders.jpg) and identified the three-second danger. The other distinguished East from proposed West and found Keep and Escape in [the forecast](evidence/brief-exits/compare.jpg), but questioned whether Escape restarted time. The footer now explicitly says “Keep or Esc · Battle orders, paused”.
+
+A third reader saw only the [revised forecast](evidence/brief-exits/paused.jpg) and expected Escape to preserve the three seconds. They hesitated over Keep East exit, reading it as a possible order. Flag this for Roadmap. These were untimed readings, with no human or speech test.
+
+```sh
+npm run build && npm run offline
+OUT=results/q3-check node tools/crew-brief.mjs --exits --break-off
+OUT=results/q3-clock node tools/brief-return.mjs --evade --exits
+node --test *passage*.test.js live-brief.test.js crew-handoff.test.js
+```
+
+For the control, use the d7b437d4 offline file with the current crew-brief command, set BUILD to that file and add --baseline.
+
+132 focused tests passed. At 1440×900 (120%) and 1920×1080 (150%), all six [escort and hunt checks](evidence/brief-exits/check.json) reached Compare exits, including the [desktop helicopter hunt](evidence/brief-exits/hunt.jpg). The four Keep paths matched the control saves. The two deliberate West selections each recorded one exit change, preserved the prepared round and left Break off available. All six later withdrawals recorded once and restored helm, stock and briefing after reload. Six [incoming checks](evidence/brief-exits/clock.json) held the clock during review and retained the previous Evade saves across 1×, 4× and simulated tab hiding.
