@@ -1,0 +1,88 @@
+rommel 289 frames clear {'House1': 0.22100019454956055, 'House2': 0.22099971771240234, 'House3': 0.6799993515014648, 'Barrel1': 1.9907135241600542, 'Barrel2': 1.9907110685002367, 'Barrel3': 0.31200198335936086}
+rommel 0.0000029418332713421005
+ℹ tests 472
+ℹ pass 472
+ℹ fail 0
+ℹ skipped 0
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+bridge depth draws 1 hull casts true receives true
+bridge wing [
+  [ -0.10269543618515947, 0.10231765654511556, 0.9869172553441831 ],
+  [ 0.06736498183629866, 0.1211547443258189, 0.9864895954794664 ],
+  [ -0.29796626745660454, -0.021291818310254708, 0.9889466134882259 ],
+  [ 0.1592686647158143, -0.6851725921939692, 0.9855076151015186 ]
+]
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+single depth draws 1 hull casts true receives true
+single station 2 bounds [
+  -0.3750106988576132,
+  0.37189904619067576,
+  -0.6540848946152605,
+  0.6904717178629199
+]
+mk42 depth draws 1 hull casts true receives true
+mk42 station 0 bounds [
+  -0.6866793177948909,
+  0.4149276498866433,
+  -0.3077978398810073,
+  0.6496496182610187
+]
+mk42b depth draws 1 hull casts true receives true
+mk42b station 1 bounds [
+  -0.6136705431112478,
+  0.3761105878057223,
+  -0.3445182402940505,
+  0.4659117803050703
+]
+returned depth draws 0 hull casts false receives false
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+singleReload depth draws 1 hull casts true receives true
+singleReload station 2 bounds [
+  -0.37461237400017006,
+  0.36963581645478927,
+  -0.6946895473064677,
+  0.6487727314201092
+]
+distant depth draws 0 hull casts false receives false
+bridge depth draws 1 hull casts true receives true
+bridge wing [
+  [ -0.10269543618515947, 0.10231765654511556, 0.9869172553441831 ],
+  [ 0.06736498183629866, 0.1211547443258189, 0.9864895954794664 ],
+  [ -0.29796626745660454, -0.021291818310254708, 0.9889466134882259 ],
+  [ 0.1592686647258143, -0.6851725921939692, 0.9855076151015186 ]
+]
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+Fleet review e15a886ede71c1967821ed2ab17aeddafa6aaf19 /dev/shm/latest
+ℹ tests 455
+ℹ pass 455
+ℹ fail 0
+ℹ skipped 0
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+Mk 42 forward, Keep angle
+underway 4 2 true [ '-0.689', '0.411', '-0.332', '0.614' ]
+underway 5 3 true [ '-0.698', '0.393', '-0.404', '0.489' ]
+underway 6 4 true [ '-0.641', '0.384', '-0.395', '0.444' ]
+underway 7 5 true [ '-0.490', '0.371', '-0.360', '0.454' ]
+underway 8 6 true [ '-0.381', '0.363', '-0.314', '0.501' ]
+underway 9 7 true [ '-0.373', '0.366', '-0.320', '0.497' ]
+Complete suite
+ℹ tests 2251
+ℹ pass 2250
+ℹ fail 1
+ℹ skipped 0
+✖ Moss · without launching, the clear East estimate matches the completed hold (134.005015ms)

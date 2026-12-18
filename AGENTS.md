@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Rommel D187](docs/ROMMEL.md) on art/rommel-187 follows #466. Carry the 64th transit record, German ensign, bridge camera and three stations together. Advance the fleet preview count to 64 when taking the stack. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Kresta galleries](docs/KRESTA_WATCH.md) on art/kresta-watch follow #465. Take the two packed records with the rig counts, catalogue, AK-725 indices and AK-630 camera shadows. The new groups follow each cruiser’s original four. Build owns contact selection, engagement state and merge.
 
 **Art → Build · #215 #397** · [Kiev’s starboard gallery](docs/KIEV_GALLERY.md) on art/kiev-gallery follows #464. Keep the packed hull and the AK-630 aft pair camera with its close shadow. The prior inspection loop remains in place. Build owns engagements and merge.

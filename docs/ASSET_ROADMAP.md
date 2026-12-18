@@ -10,9 +10,9 @@ The [Mk 26](RAIL_WATCH.md), [Sea Cat](SEA_CAT.md) and [Bristol Sea Dart](SEA_DAR
 
 The art branch now covers the five [Mk 10 stations](MK10.md), three [single-arm launchers](SINGLE_ARM.md) and five [gun and launcher views on Adams and Knox](STEAM_WATCH.md). Keep the CPU cost and the blind review loss at distance visible. Verify native GPU frame time on the same patrol before widening the close shadow pass.
 
-### West German destroyer candidate
+### West German destroyers
 
-Compare the 1986 Lütjens-class **Rommel D187** with the existing Adams model before selecting reusable pieces. The 1 September 1986 National Archives photographs of Northern Wedding ’86 show a [starboard silhouette](https://catalog.archives.gov/id/6423042) with two separate funnels, an open mast, a low stern mount and a box between the funnels. The [bow view from Iowa](https://catalog.archives.gov/id/6423053) resolves the projecting wing, pale forward gunhouse, white D187 and small shield forward of the number. Check the identity at broadside with the number hidden. Find a dated port view before mirroring boats or bridge fittings. Keep later RAM installations out of this study. Verify ownership with Build before adding a transit slot.
+[Rommel D187](ROMMEL.md) joins the 1987 art register as the 64th transit model. A reviewer distinguished the 1986 Type 103B fit from Adams with the hull numbers covered. Next compare warm and cool grey steel, deck contrast and foam at the waterline against the same patrol views. Obtain a dated port view of the boat bays before building a second 103B. Check each sister’s refit date, aerials and bridge fittings individually. Keep later RAM installations out of the 1987 lineup.
 
 ### Soviet escorts and cruisers
 
