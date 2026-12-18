@@ -1,3 +1,6 @@
+import {crewCalls} from './crew-call.js'
+import {evadeTimeLeft} from './incoming-watch.js'
+import {patchOffer} from './patch.js'
 import {exitDistance} from './arrival-status.js'
 import {manualOrders} from './helm-action.js'
 import {bookExit,exitOffer} from './return-pilot.js'
@@ -175,12 +178,24 @@ function earlyBookingClose(s){
   return otherwise?'Booking closed · Fjord arrived '+patrolUTC(s,g.arrivedAt)+' UTC':''
 }
 
+// Choosing a route can resume the clock without answering the crew.
+function routeWarning(s){
+  const patch=patchOffer(s)
+  if(patch)return 'Breach · '+Math.min(patch.left,s.deadline-s.time)+' s to decide. Exit orders leave the repair pending.'
+  const {call,incoming,escort}=crewCalls(s)
+  if(!call?.[2])return ''
+  if(call===incoming)return 'Incoming torpedo · '+evadeTimeLeft(s)+' s left. Exit orders do not trigger Evade.'
+  if(call===escort)return call[0]+'. Exit orders do not trigger Break off.'
+  return ''
+}
+
 export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrack,speed,heading,limit,lossAt,crew},{paused=true,seeking=false,rate=1,reset,fromBrief=false}={}){
   if(statement)s={...s,deadline}
   // Before the radio notice the journal bound is not a public deadline.
   const career=s.battle.career
   const provisional=career&&!career.ferry&&!career.legacy&&!statement
   const war=career?.war
+  const danger=war&&routeWarning(s)
   const hunt=war&&s.battle.flight?.phase==='hunt'
   const pursuit=hunt&&(s.battle.flight.withdrawn
     ? 'Helicopter still hunting. Hold fire until port, whichever exit you select.'
@@ -331,6 +346,7 @@ export function passageMarkup(s,{statement,deadline,current,alternate,guidedTrac
   return `<section id="passageReview">
     <div class="routeReadings" role="region" aria-label="Exit forecasts">
     <header>${reviewTime(s,provisional)}${horizon}${held&&!s.battle.career?' · mm:ss':''}${cap}</header>
+    ${danger?'<p class="late routeDanger">'+danger+'</p>':''}
     ${hunt?'<p class="holdNote">'+pursuit+(incompleteAssignment(s.battle)?' Returning now leaves the assignment incomplete.':'')+'</p>':''}
     ${reset?`<p class="holdCost">${clock(reset.time)} · ${reset.gate} · ${reset.seconds} s lost<br>${reset.detail}. ${reset.route||s.goal.name!==reset.gate?'':'Stay inside for '+s.goal.hold+' uninterrupted seconds once clear.'}</p>`:''}
     ${lossAt?'<p class="late">Flooding · loss at '+clock(lossAt)+(war?' elapsed':'')+' on current orders.</p>':''}

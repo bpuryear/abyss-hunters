@@ -116,6 +116,19 @@ async function check(width,height,scale){
       const before=await p.innerText('#panel')
       await p.keyboard.press('q')
       row.routes=await p.innerText('#passageReview')
+      await p.screenshot({path:out+'/'+width+'-'+mode+'-routes.jpg',quality:89})
+      if(evade&&!baseline){
+        assert.match(row.routes,/Incoming torpedo · 7 s left\. Exit orders do not trigger Evade/)
+        row.overflow=await p.locator('#passageReview .routeReadings').evaluate(el=>
+          [el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight])
+        assert.deepEqual(row.overflow,[0,0])
+        row.clear=await p.evaluate(()=>{
+          const box=id=>document.getElementById(id).getBoundingClientRect()
+          return box('helm').right<=box('hint').left&&box('hint').right<=box('panel').left&&
+            Math.abs(box('stage').right-box('panel').left)<=1
+        })
+        assert.ok(row.clear)
+      }
       assert.match(row.routes,/Keep or Esc · Battle orders, paused/)
       await p.clock.fastForward(3000)
       assert.equal(await p.innerText('#clock'),time)

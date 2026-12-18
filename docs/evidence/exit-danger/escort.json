@@ -1,0 +1,183 @@
+{
+  "exits": true,
+  "direct": true,
+  "prior": false,
+  "clockTest": false,
+  "baseline": false,
+  "sha256": "1025636fde4cd9dcd1fc564d25b61a670ad58027f7ea4b55d72063f43fc64198",
+  "runs": [
+    {
+      "name": "early",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 60,
+      "save": "a76b61743f0403e050cd09161a3bd6768e9a0853ccacce8b7e9c8fbfcaef4670",
+      "clock": "01:00",
+      "before": {
+        "crew": "Depth charges · 46s",
+        "cost": "Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept.",
+        "offered": true,
+        "text": "Battle orders\nDepth charges · 46s · Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:01:00 UTC\nElapsed 01:00 · Return deadline · 23 h 59 min remaining\n\nDepth charges · 46s. Exit orders do not trigger Break off.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.10 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.64 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "switched": "Battle orders\nDepth charges · 46s · Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "receipt": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSable clear · Hold fire until port. Helm unchanged.\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Sable clear",
+        "cost": "Hold fire until port. Helm unchanged.",
+        "offered": false,
+        "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSable clear · Hold fire until port. Helm unchanged.\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": null
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 132 s left\nDamaged · 00:52 · Hold fire until port\nKelda · Single · Break off cancelled preparation. Round retained.",
+      "saved": "d61022d81af4047e284e3726a708b722090da82470aca8753b569a04f0e5710b"
+    },
+    {
+      "name": "late",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 103,
+      "save": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "clock": "01:43",
+      "before": {
+        "crew": "Depth charges · 3s",
+        "cost": "Charges in the water. Break off prevents damage. Helm unchanged.",
+        "offered": true,
+        "text": "Battle orders\nDepth charges · 3s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:01:43 UTC\nElapsed 01:43 · Return deadline · 23 h 58 min 17 s remaining\n\nDepth charges · 3s. Exit orders do not trigger Break off.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.88 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.52 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Battle orders\nBreaking off · 3s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Breaking off · 3s to burst",
+        "cost": "Depth charges in the water. Hold fire until port.",
+        "offered": false,
+        "text": "Battle orders\nBreaking off · 3s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "hold"
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 89 s left\nDamaged · 00:52 · Hold fire until port",
+      "saved": "1d5746f76a21d513d08052a09a4db1c366b0e31ea1736b9c869dac9e7f61b95d"
+    },
+    {
+      "name": "hunt",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "time": 144,
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "clock": "02:24",
+      "before": {
+        "crew": "Fleet · Helicopter hunting submarines",
+        "cost": "Break off for port? You steer home. Hunt continues either way. Cancels preparation. Round kept.",
+        "offered": true,
+        "text": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:02:24 UTC\nElapsed 02:24 · Return deadline · 23 h 57 min 36 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.76 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.45 km\n\nTern 06:43:13–06:45:39 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Sable · Breaking off",
+        "cost": "Helicopter still hunting. Hold fire until port. Steer to East exit.",
+        "offered": false,
+        "text": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "hold"
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 48 s left\nDamaged · 00:52 · Hold fire until port\nKelda · Single · Break off cancelled preparation. Round retained.",
+      "saved": "6fef7279a6f73100a151d61b82803a39505c2a2c4dfa85a2e06ee4b1801e47c9"
+    },
+    {
+      "name": "early",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 60,
+      "save": "a76b61743f0403e050cd09161a3bd6768e9a0853ccacce8b7e9c8fbfcaef4670",
+      "clock": "01:00",
+      "before": {
+        "crew": "Depth charges · 46s",
+        "cost": "Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept.",
+        "offered": true,
+        "text": "Battle orders\nDepth charges · 46s · Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:01:00 UTC\nElapsed 01:00 · Return deadline · 23 h 59 min remaining\n\nDepth charges · 46s. Exit orders do not trigger Break off.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n6.10 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.64 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "switched": "Battle orders\nDepth charges · 46s · Break off stops the escort attack. Helm unchanged. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "receipt": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSable clear · Hold fire until port. Helm unchanged.\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Sable clear",
+        "cost": "Hold fire until port. Helm unchanged.",
+        "offered": false,
+        "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:01:00 UTC · Intercept Kelda\n\nReturn deadline · 23 h 59 min remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the West exit circle for 12 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSable clear · Hold fire until port. Helm unchanged.\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": null
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 132 s left\nDamaged · 00:52 · Hold fire until port\nKelda · Single · Break off cancelled preparation. Round retained.",
+      "saved": "d61022d81af4047e284e3726a708b722090da82470aca8753b569a04f0e5710b"
+    },
+    {
+      "name": "late",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 103,
+      "save": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "clock": "01:43",
+      "before": {
+        "crew": "Depth charges · 3s",
+        "cost": "Charges in the water. Break off prevents damage. Helm unchanged.",
+        "offered": true,
+        "text": "Battle orders\nDepth charges · 3s · Charges in the water. Break off prevents damage. Helm unchanged. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:01:43 UTC\nElapsed 01:43 · Return deadline · 23 h 58 min 17 s remaining\n\nDepth charges · 3s. Exit orders do not trigger Break off.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.88 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.52 km\n\nNo traffic\n\nConvoy timing uncertain\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Battle orders\nBreaking off · 3s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Breaking off · 3s to burst",
+        "cost": "Depth charges in the water. Hold fire until port.",
+        "offered": false,
+        "text": "Battle orders\nBreaking off · 3s to burst · Depth charges in the water. Hold fire until port.\n\nCommander Reid · HMS Sable\n18 June · 06:01:43 UTC · Intercept Kelda\n\nReturn deadline · 23 h 58 min 17 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSonar report in 8 s\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "hold"
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 89 s left\nDamaged · 00:52 · Hold fire until port",
+      "saved": "1d5746f76a21d513d08052a09a4db1c366b0e31ea1736b9c869dac9e7f61b95d"
+    },
+    {
+      "name": "hunt",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "time": 144,
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "clock": "02:24",
+      "before": {
+        "crew": "Fleet · Helicopter hunting submarines",
+        "cost": "Break off for port? You steer home. Hunt continues either way. Cancels preparation. Round kept.",
+        "offered": true,
+        "text": "Battle orders\nFleet · Helicopter hunting submarines · Break off for port? You steer home. Hunt continues either way. Cancels preparation. Round kept. Time stays paused in Battle orders.\nBreak off · No launches until port\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nSink Kelda · Break off leaves order incomplete · No tonnage for damage\nWeapons\n5 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nSingle torpedo · Target Kelda · Preparing · 4 s left\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "danger"
+      },
+      "destination": "compareExits",
+      "routes": "Paused · 18 June · 06:02:24 UTC\nElapsed 02:24 · Return deadline · 23 h 57 min 36 s remaining\n\nHelicopter hunt · Switching exits keeps you on patrol under pursuit. Only Break off stops new attacks by Sable until port. Returning now leaves the assignment incomplete.\n\nExit\tNow\tIf you book East\nEast · selected\t210 s\t90 s\nWest\t12 s\t210 s\nBook before 06:06 UTC or Fjord’s arrival, whichever comes first.\nBooking fixes both waits. Helm stays manual. You can switch, but only book once.\n\nCurrent orders reach neither exit before the deadline.\n\nEast exit\n5.76 km\n\nTraffic 06:13:30–06:15:04 UTC\n\nWest exit\n7.45 km\n\nTern 06:43:13–06:45:39 UTC · no convoy now\n\nConvoy timing uncertain\n\nUnbooked waits swap if Fjord arrives alone before your wait begins.\n\nStripes mark traffic. Stay inside for the listed wait.\n\nSwitching keeps helm orders.\n\nKeep or Esc · Battle orders, paused\nOther choices stay paused\nKeep East exit\nSelect West exit\nBook East exit · 90 s",
+      "receipt": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "after": {
+        "crew": "Sable · Breaking off",
+        "cost": "Helicopter still hunting. Hold fire until port. Steer to East exit.",
+        "offered": false,
+        "text": "Battle orders\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\n\nCommander Reid · HMS Sable\n18 June · 06:02:24 UTC · Intercept Kelda\n\nReturn deadline · 23 h 57 min 36 s remaining\nObjective\nReturn · Hold fire\nWeapons\n5 torpedoes · 1 VLS round (Hold fire) · Heavy upgrade retained\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Compare exits [Q]\n\nKelda · Single · Break off cancelled preparation. Round retained.\n\nKelda · Damaged · 00:52 · No tonnage for damage\n\nIntercept Kelda incomplete.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+        "tone": "hold"
+      },
+      "weapons": "Sable · Weapons\nClose\nObjective · Return\n5 torpedoes · 1 VLS round\nSelected · Kelda\nTrack · 48 s left\nDamaged · 00:52 · Hold fire until port\nKelda · Single · Break off cancelled preparation. Round retained.",
+      "saved": "6fef7279a6f73100a151d61b82803a39505c2a2c4dfa85a2e06ee4b1801e47c9"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

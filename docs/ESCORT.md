@@ -3279,3 +3279,22 @@ node --test *passage*.test.js live-brief.test.js crew-handoff.test.js
 For the control, use the d7b437d4 offline file with the current crew-brief command, set BUILD to that file and add --baseline.
 
 132 focused tests passed. At 1440×900 (120%) and 1920×1080 (150%), all six [escort and hunt checks](evidence/brief-exits/check.json) reached Compare exits, including the [desktop helicopter hunt](evidence/brief-exits/hunt.jpg). The four Keep paths matched the control saves. The two deliberate West selections each recorded one exit change, preserved the prepared round and left Break off available. All six later withdrawals recorded once and restored helm, stock and briefing after reload. Six [incoming checks](evidence/brief-exits/clock.json) held the clock during review and retained the previous Evade saves across 1×, 4× and simulated tab hiding.
+
+### Does selecting West evade the torpedo?
+
+#397 #2 #102 #6 · At 02:27 the crew gives Sable seven seconds to evade. Selecting West from the briefing forecast resumes 4×, leaving 1.75 seconds of play at that rate. Neither changing nor booking an exit answers the crew. Escape returns to the held briefing. Shift+Tab reaches Evade. In the escort attack the separate decision is Break off. During a fresh breach the repair timer leads.
+
+The [original](evidence/exit-danger/before.jpg) carried the warning on the dimmed chart. The [first trial](evidence/exit-danger/trial.jpg) put it above the exit table but pushed the helm explanation below the fold. A wider forecast and separate hint offset [covered the depth gauge](evidence/exit-danger/helm.jpg). Sharing a single width between the chart and panel cleared the gauge but exposed [a collision with the periscope controls](evidence/exit-danger/mast.jpg). The [laptop forecast](evidence/exit-danger/incoming.jpg) hides that inactive row while the timed forecast is open. The proposed label and helm are clear. The dimmed crew card still overlaps the West circle itself.
+
+The warning follows the published crew decision. A possible torpedo shows no action countdown. Tests change the exit or book it, advance to one second left, evade and verify a miss. They also check the three-second escort response and a one-second repair choice overlapping a helicopter hunt.
+
+Three independent Astra 6.3 readers each saw one laptop frame. Original, first trial and final readers all chose Escape then Evade, named the seven-second window and understood the 4× restart. No measured prediction gain. The reason for retaining the change is that the active dialog now carries the warning without requiring the captain to read through the backdrop. No human timing or speech result.
+
+```sh
+npm run build && npm run offline
+OUT=results/qd5-evade node tools/brief-return.mjs --evade --exits
+OUT=results/qd5-escort node tools/crew-brief.mjs --exits --break-off
+node --test live-brief.test.js incoming-watch.test.js crew-handoff.test.js *passage*.test.js patch*.test.js
+```
+
+174 focused tests passed. At 1440×900 (120%) and 1920×1080 (150%), six [Evade returns](evidence/exit-danger/evade.json) matched [control saves](evidence/exit-danger/control.json), with zero reading overflow and separate chart, key and helm bounds. See [desktop](evidence/exit-danger/desktop.jpg). All six [escort and hunt runs](evidence/exit-danger/escort.json) matched the [prior exit checks](evidence/brief-exits/check.json) on saved hashes, including [three seconds before the depth charges](evidence/exit-danger/charges.jpg).

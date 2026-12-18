@@ -72,6 +72,7 @@ async function check(name,width,height,scale){
           const review='#passageReview'
           assert.ok(!await p.isVisible('#patrolDesk'))
           row.routes=await p.innerText(review)
+          if(name!=='hunt')assert.ok(row.routes.includes(crew+'. Exit orders do not trigger Break off.'))
           assert.match(row.routes,/Keep or Esc · Battle orders, paused/)
           assert.match(row.routes,/East/)
           assert.match(row.routes,/West/)

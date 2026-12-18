@@ -1,3 +1,4 @@
+import {comparePassages,passageMarkup} from './passage-review.js'
 import {warHint} from './captain-flow.js'
 import {weaponTrack} from './weapon-track.js'
 import {battleAdvice,briefingObjective} from './launch-panel.js'
@@ -66,6 +67,33 @@ function savedBattle(file){
   const raw=readFileSync(new URL('./docs/evidence/'+file+'.json',import.meta.url),'utf8')
   return loadCaptain({getItem:()=>raw}).replay.state
 }
+const routes=s=>passageMarkup(s,comparePassages(s))
+
+test('exit orders leave the incoming decision live until Sable actually evades',()=>{
+  const s=savedBattle('incoming-watch/continue-before')
+  assert.doesNotMatch(routes(s),/routeDanger|trigger Evade/)
+  const close=savedBattle('incoming-watch/close')
+  for(const choice of ['selectExit','bookExit']){
+    const state=structuredClone(close)
+    assert.ok(order(state,choice))
+    assert.match(routes(state),/Incoming torpedo · 7 s left/)
+    while(state.time<153){step(state);respond(state)}
+    assert.match(routes(state),/Incoming torpedo · 1 s left/)
+    assert.ok(order(state,'evade'))
+    assert.doesNotMatch(routes(state),/routeDanger/)
+    step(state);respond(state)
+    assert.equal(state.battle.incoming.phase,'miss')
+  }
+})
+
+test('changing exit leaves the escort countdown live until Break off',()=>{
+  const s=savedBattle('escort-choice/withdraw-before')
+  assert.ok(order(s,'selectExit'))
+  assert.match(routes(s),/Depth charges · 3s\. Exit orders do not trigger Break off/)
+  assert.ok(order(s,'breakOff'))
+  assert.doesNotMatch(routes(s),/routeDanger/)
+})
+
 const titlePreview=state=>warHint({career:{name:'Reid'},replay:{state}})
 function briefing(s){
   const {alert,lines}=battleAdvice(s)
@@ -130,7 +158,9 @@ test('patch decision precedes a hunt without concealing the helicopter',()=>{
   assert.match(lines.join(' '),/Helicopter hunting.*patch decision first/)
   assert.doesNotMatch(briefing(s),/Break off/)
   assert.equal(lines.filter(line=>line==='Sonar report in 2 s').length,1)
+  assert.match(routes(s),/Breach · 1 s to decide.*Helicopter hunt/s)
   assert.ok(order(s,'patch'))
+  assert.doesNotMatch(routes(s),/routeDanger/)
   assert.equal(battleAdvice(s).alert.action,'breakOff')
   assert.match(briefing(s),/Sonar report in 2 s.*Drive patch · 30 s/)
   until(146)

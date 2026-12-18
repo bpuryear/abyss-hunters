@@ -81,12 +81,16 @@ function evadeOrder(s,hold=0){
   return action+target.name+' update in Contacts '+(last?'within '+last+'s':'now')+' or the order cancels.'
 }
 
+export function evadeTimeLeft(s){
+  return s.battle.incoming.confirmed+24-s.time
+}
+
 export function incomingCall(s){
   const r=s.battle.incoming
   if(!r)return
   if(r.phase==='possible')return ['Sonar · Possible torpedo','Unconfirmed. Keep watch.']
   if(r.phase==='confirmed'&&!r.evaded)
-    return ['Incoming torpedo · Sable','Evade within '+(r.confirmed+24-s.time)+'s to avoid damage. Helm unchanged.'+(s.battle.pending?' Launched weapon continues.':evadeOrder(s)),true]
+    return ['Incoming torpedo · Sable','Evade within '+evadeTimeLeft(s)+'s to avoid damage. Helm unchanged.'+(s.battle.pending?' Launched weapon continues.':evadeOrder(s)),true]
   if(r.phase==='ended'&&s.time-r.at<8)return ['Warning ended','No incoming torpedo confirmed.']
   const hold=launchHold(s)
   if(hold){
