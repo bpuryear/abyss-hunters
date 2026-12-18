@@ -21,7 +21,7 @@ const report={sha256:createHash('sha256').update(body).digest('hex'),errors:[]}
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
 try{
   for(const [name,raw] of Object.entries({queued,limited})){
-    const p=await browser.newPage({viewport:{width:1152,height:720},storageState:{cookies:[],origins:[
+    const p=await browser.newPage({viewport:{width:1440,height:900},storageState:{cookies:[],origins:[
       {origin:new URL(url).origin,localStorage:[{name:'abyss.single.1',value:raw}]}
     ]}})
     p.on('pageerror',e=>report.errors.push(e.message))
@@ -31,9 +31,10 @@ try{
     await p.waitForSelector('#game.patrolShell [data-act=pause].active')
     const button=p.locator('[data-helm-edit=speed]'),slider=p.locator('#speed')
     const reading=report[name]={time:await p.innerText('#clock'),label:await button.getAttribute('aria-label'),
-      value:await slider.getAttribute('aria-valuetext'),disabled:await button.isDisabled()}
+      help:await button.getAttribute('aria-description'),value:await slider.getAttribute('aria-valuetext'),disabled:await button.isDisabled()}
     console.log(reading)
     assert.equal(reading.disabled,name==='queued')
+    assert.match(reading.help,reading.disabled?/locked during repair/:/applies it immediately/)
     assert.equal(await slider.isDisabled(),reading.disabled)
     if(name==='queued'){
       assert.equal(reading.time,'04:59')

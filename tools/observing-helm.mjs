@@ -74,7 +74,9 @@ async function play(width,height,scale,seed=4){
   await use('#unitList [data-unit=C06]')
   if(await p.isVisible('#patrolDesk'))await press('Escape')
   await tick(1200)
-  await press('Space')
+  // Escape returns focus to Contacts. Space there reopens the desk.
+  run.returnFocus=await p.evaluate(()=>document.activeElement.id)
+  await use('[data-act=pause]')
   await tick(1000)
   run.start=await read()
   assert.match(run.start.view,/Tern/)

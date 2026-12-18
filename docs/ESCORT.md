@@ -1081,3 +1081,17 @@ Systems supplies the severity through the shared water reading. In the second ru
 An independent Astra reader recognized both trends in the first draft and questioned whether “Pump max 4 kn” referred to boat speed. The revised warning says “Pumps limit speed to 4 kn.” The same reader was unsure how to set course and speed. This comparison covers alert comprehension, with human testing and native M2 timing still open.
 
 Run `node --test patrol-task.test.js` for the timed recovery and `npm run offline` followed by `node tools/critical-water.mjs` for chart and exterior. For the [baseline](evidence/critical-water/before.json), set BUILD to the offline HTML built at 27ecf2b3 and pass `--baseline`. The [current run](evidence/critical-water/after.json) checks the same saved captains with mouse at 1440×900 and 120% text and keyboard at 1920×1080 and 100%. Both are muted software WebGL runs.
+
+## How do I steer Sable?
+
+A reader could identify Sable during the critical water comparison but couldn’t see how to steer. The instruments now invite the player to **Select a dial** beside Sable’s name. The cue disappears during editing. The whole dial opens the existing controls. Heading and depth take confirmation. Selecting a speed issues an order immediately. Screen reader descriptions distinguish those actions and explain repair and trim locks.
+
+[Exterior at 120%](evidence/dial-cue/120-exterior.jpg) · [Chart at 150%](evidence/dial-cue/150-chart.jpg) · [Crew heading obscured in the first draft](evidence/dial-cue/overlap.jpg)
+
+A fresh Astra reader spotted a second problem in the first draft. The periscope controls covered the cause of the damage with one second left to decide. In the exterior view with the desk closed the crew prompt now clears the periscope controls by 9 CSS pixels in the three tested layouts. A second reader identified the depth charge hit on Sable, the actual 5 knots against 9 ordered, the cost of patching and which instruments to click. They still wondered how to enter a value and whether pause freezes the patch window. These are image readings. Human play, spoken output and M2 performance remain unverified.
+
+After `npm run offline` run the following browser checks.
+
+- `node tools/dial-cue.mjs` restores [Reid at 02:23](evidence/patch-water/before.json). [Six views](evidence/dial-cue/report.json) cover 1440×900 at 120% and 1920×1080 at 100% and 150%. Opening and cancelling each dial leaves the patch countdown, clock, orders and save unchanged. Center still receives pointer input. At 150% only 4.36 CSS pixels separate the cue from Center.
+- `node tools/observing-helm.mjs` follows Tern while [Sable turns](evidence/dial-cue/tern.json). Escape from Contacts returns focus to the Contacts button. Space there correctly reopens Contacts, which left an older test waiting at 00:00 on both builds. The test now uses the clock control to resume and keeps the same expected journal.
+- `node tools/admiralty-helm.mjs` exercises [orders and reload](evidence/dial-cue/orders.json). `node tools/helm-locks.mjs` checks [locked and limited speed](evidence/dial-cue/locks.json).

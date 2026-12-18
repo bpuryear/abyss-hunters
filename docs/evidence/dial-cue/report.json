@@ -1,0 +1,141 @@
+{
+  "sha256": "f0c1eb7e65b4af48c72454688a86e0912b16a159a98f36a6af697e2d40fcbb20",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "pointer": true,
+      "view": "chart",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": 39.546875
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "pointer": true,
+      "view": "exterior",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": null,
+        "mastGap": 9
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "pointer": false,
+      "view": "chart",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": 27.03125
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "pointer": false,
+      "view": "exterior",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": null,
+        "mastGap": 9
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "pointer": true,
+      "view": "chart",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": 4.359375
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "pointer": true,
+      "view": "exterior",
+      "start": {
+        "clock": "02:23",
+        "task": "Depth charges hit Sable · Drive · Decide in 1s",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "info": {
+        "mode": "SABLE · MANUAL",
+        "cue": "\"Select a dial\"",
+        "visible": "visible",
+        "clearance": null,
+        "mastGap": 9
+      }
+    }
+  ],
+  "errors": []
+}

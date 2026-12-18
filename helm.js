@@ -119,7 +119,7 @@ function panel(d) {
 export function mountHelm(container,command,{navigation,inWatch}){
   container.classList.add('helm-bank')
   container.innerHTML=`<div class="compass">${gyro()}</div>${instruments.map(panel).join('')}
-    <div class="helmIdentity"><span></span></div>
+    <div class="helmIdentity" data-cue="Select a dial"><span></span></div>
     <section class="damage-panel">
       <div class="dial-head"><span>Sable · Hull</span><span class="actual" id="hull"></span></div>
       <div class="integrity"><div></div></div>
@@ -246,6 +246,12 @@ export function mountHelm(container,command,{navigation,inWatch}){
       if(container.classList.contains('compact')){
         updateGauge(svg,reading,value,max,key)
         control.update(reading,value,limit)
+      }
+      if(trigger.disabled!==blocked||!trigger.hasAttribute('aria-description')){
+        const help=blocked?(key==='speed'?'Speed locked during repair':'Depth locked by trim damage'):
+          key==='speed'?'Open Sable’s speed orders. Choosing a speed applies it immediately.':
+          'Open Sable’s '+key+' control. Confirm the order or press Escape to cancel.'
+        trigger.setAttribute('aria-description',help)
       }
       trigger.disabled=blocked
       if(blocked&&editor===trigger)closeEditor()

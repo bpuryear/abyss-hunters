@@ -63,7 +63,11 @@
     letter-spacing:.1em;text-shadow:0 1px 3px #000
   }
   & .helmIdentity::before{content:'';width:23px;height:3px;background:#e9c889}
-  & .helmIdentity::after{content:'';flex:1;height:1px;background:#b9cacd88}
+  & .helmIdentity::after{
+    content:attr(data-cue);padding-left:6px;border-left:1px solid #839da4;color:#abdfd7;white-space:nowrap;letter-spacing:.02em;
+    text-transform:none;font:500 clamp(14px,.875rem,17px)/1 var(--condensed)
+  }
+  &[data-editor] .helmIdentity::after{visibility:hidden}
   & #speedControls>:not(.speedBells){display:none}
   & .speedBells{
     display:grid;background:#0c191f;border:1px solid #43585e;
@@ -106,6 +110,5 @@
     background:var(--hud);letter-spacing:.05em
   }
   & .helmIdentity::before{width:15px}
-  & .helmIdentity::after{display:none}
   & .instrument:has([data-helm-edit][aria-expanded=true]) .control-line{bottom:calc(100% + 44px)}
 }

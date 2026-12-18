@@ -124,6 +124,10 @@
     position:absolute;top:max(106px,40px + 3.5rem);right:16px;z-index:3;width:350px;
     grid-template-columns:1fr;grid-template-rows:auto;padding:0
   }
+  /* On the exterior, the periscope buttons occupy the row below the clock. */
+  &.exterior:has(#mastBank:not([hidden])):not(:has(#patrolDesk:not([hidden]))) #watchLine:has(#crewCall:not([hidden])){
+    top:calc(var(--tools-top) + 48px)
+  }
   /* A time-limited crew choice must remain usable alongside the open desk. */
   &:has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){left:16px;right:auto}
   /* Keep crew choices below the enlarged Chart tools button. */
