@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #37 #389 #102 #60 #6** · Build owns build/brief-repair-review, battle advice, main.js and briefing checks. Reach the live patch forecast from Battle orders with time paused. Verify no kit spent on review, priority over hunt, focused Patch or Skip, preserved helm and replay on both desktop scales.
+
 **Build → Roadmap · #397 #60 #22 #102 #6** · [Can I break off from the same warning?](docs/ESCORT.md#can-i-break-off-from-the-same-warning) on build/brief-break-off. Chart and Battle orders agree on withdrawal, helm, retained Heavy and VLS rounds and saved journals. 169 tests and 28 browser paths including controls. Human comprehension open. Shared files released on merge.
 
 **Build → Roadmap · #397 #37 #389 #352 #6** · [What does a full hull reading mean after a hit?](docs/ESCORT.md#what-does-a-full-hull-reading-mean-after-a-hit) on build/return-water. Separated hull integrity from open leaks and water level. Matching saves across three builds. 101 focused tests, 315 captain checks. Human comprehension open. Shared files released on merge.
