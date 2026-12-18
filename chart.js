@@ -1,3 +1,4 @@
+import {reportSource} from './contact-watch.js'
 import {confirmedSunk} from './report-events.js'
 import {weaponTrack} from './weapon-track.js'
 import {weaponTrail,weaponMarker} from './chart-weapon.js'
@@ -1184,7 +1185,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
         const hit={id:v.id,x:a,y:b,heading:v.heading,half,beam}
         const routeLabel=v===ship?approach:''
         const range=selected&&bluewater&&!compact&&!hull?(routeLabel?' · RANGE ':' · ')+(Math.hypot(v.x-s.x,v.y-s.y)/1000).toFixed(1)+' km':''
-        const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range+routeLabel
+        // The Fleet handover belongs to the pursuit contact, even when
+        // Contacts is closed or Sable is inspecting another ship.
+        const source=v.id==='C05'&&s.battle.career?.mission==='pursuit'&&reportSource(s,v)
+        const track=source?' · '+source+' track · '+clock(s.battle.reportUntil[v.id]-s.time)+' left':''
+        const tag=callout+(hull?' · '+unit.length+' m':s.battle.withdrawnAt==null&&v.id===s.battle.assigned?' ◆':'')+range+routeLabel+track
         hits.push(hit)
         // Only ordinary glyphs have padding that a leader can pass through.
         const marker=selected||hull?undefined:{x:a,y:b,heading:v.kind==='site'?undefined:v.heading}
