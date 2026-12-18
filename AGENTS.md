@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #60 #22 #102 #6** · Build owns build/hunt-during-pass, crew-call.js, flight-watch.js and paired checks. Keep the published hunt visible through a torpedo warning without moving Evade. Compare chart, Battle orders, Continue, Watch and restored journals before and after the pass at both desktop scales.
+
 **Build → Roadmap · #397 #22 #60 #385** · [Can I launch when Evade ends?](docs/ESCORT.md#can-i-launch-when-evade-ends) on build/evade-withdraw. Fixed false release at 02:59 after breaking off during the hunt. Four paired paths matched saves. Six more browser paths and 341 focused tests passed. One reader mistook the damage timestamp for a countdown. Human checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #385** · [Did the heavy torpedo leave Sable?](docs/ESCORT.md#did-the-heavy-torpedo-leave-sable) on build/retained-round. Watch weapon search now finds cancellation alongside preparation. Eight withdrawal runs matched four control saves. Ten additional browser paths and 325 tests passed. A fresh reader understood the retained heavy torpedo but questioned whether hold fire was enforced. Human checks open. Shared files released on merge.
