@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #60 #102 #385 #22** · Build owns build/escort-brief, patch-ui.js, crew-call.js, launch-panel.js, live-brief.test.js and tools/crew-brief.mjs. Compare chart and Battle orders at the escort and helicopter decisions, after Break off and after Continue. Preserve unconfirmed intent, timers, focus, stock and replay.
+**Build claim · #397 #60 #102 #385 #22** · Build owns build/escort-brief, escort-response.js, escort-choice.test.js, patch-ui.js, crew-call.js, launch-panel.js, live-brief.test.js and tools/crew-brief.mjs. Compare chart and Battle orders at the escort and helicopter decisions, after Break off and after Continue. Preserve unconfirmed intent, timers, focus, stock and replay.
 
 **Build → Roadmap · #102 #397 #385** · [Alert priority](docs/ESCORT.md#what-does-sable-need-first) on build/brief-priority. Confirmed danger and launch restrictions precede the return deadline. Paused Evade now names the chart. Eight matched restores, two late decisions and 85 tests passed. Launch and miss saves unchanged. Independent reader preferred the first revision and caught the missing chart cue. Human and speech checks remain open. Shared files released on merge.
 
