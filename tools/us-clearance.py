@@ -1,4 +1,4 @@
-"""Check both US rig scenes in Blender at every baked frame."""
+"""Check US or British rig scenes in Blender at every baked frame."""
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -7,7 +7,18 @@ import bpy
 from mathutils.bvhtree import BVHTree
 
 
-def check(ship, count):
+# Each bearing skirt and sleeve has its own local bounds in metres.
+# Order matches the Blender hierarchy, including both outboard galleries.
+limits_by_ship={
+    'perry':[(.23,1.20),(1.01,.46)],
+    'spruance':[(.49,1.16)]*2+[(1.01,.46)]*2,
+    'type42':[(.51,1.69),(.22,.79)]+[(.31,.48)]*2,
+    'type22':[(.62,1.14)]*2+[(.31,.48)]*2,
+}
+
+
+def check(ship):
+    count=len(limits_by_ship[ship])
     bpy.ops.wm.open_mainfile(filepath=str(folder/(ship+'-rig.blend')))
     scene=bpy.context.scene
     hull=scene.objects[ship+'Hull']
@@ -22,13 +33,7 @@ def check(ship, count):
     # Each pair permits its own bearing and the root of its own sleeve.
     # Bounds are in mesh-local metres and include the adjoining bevel.
     allowances={}
-    for i in range(1,count+1):
-        if i>count//2:
-            skirt,root=1.01,.46
-        elif ship=='perry':
-            skirt,root=.23,1.20
-        else:
-            skirt,root=.49,1.16
+    for i,(skirt,root) in enumerate(limits_by_ship[ship],1):
         allowances['House'+str(i)]=skirt
         allowances['Barrel'+str(i)]=root
     trees={}
@@ -57,6 +62,7 @@ def check(ship, count):
     print(ship, "289 frames clear", limits)
 
 
-folder=Path(sys.argv[sys.argv.index('--')+1]).resolve()
-check('perry',2)
-check('spruance',4)
+args=sys.argv[sys.argv.index('--')+1:]
+folder=Path(args[0]).resolve()
+for name in args[1:] or ['perry','spruance']:
+    check(name)

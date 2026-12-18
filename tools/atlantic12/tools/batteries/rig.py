@@ -4,6 +4,23 @@ from math import radians
 from mathutils import Vector as V
 
 
+def place(builder,artist,x,y,z,dx,dy,keys):
+    """Author facing local +Y, place at one of the four cardinal headings."""
+    v,limits,mounts=builder.v,builder.limits,builder.mounts
+    start=len(v)
+    artist.draw(builder)
+    assert len(limits)==3*len(mounts)+2 and start<limits[-2]<limits[-1]<len(v)
+    for i in range(start,len(v)):
+        a,b,c=v[i]
+        v[i]=(x+dy*a+dx*b,y-dx*a+dy*b,z+c)
+    limits.append(len(v))
+    a,b,h=builder.pivots[-1]
+    entry=dict(base=[x,z,-y],joint=[dy*a+dx*b,h,dx*a-dy*b],
+               keys=[[t,yaw,(dx or dy)*pitch] for t,yaw,pitch in keys])
+    if dx:entry['side']=dx
+    mounts.append(entry)
+
+
 def separate(ob,part,name,pivot):
     # Copy the finished paint, UVs and split normals into a rigid part.
     data=ob.data.copy()

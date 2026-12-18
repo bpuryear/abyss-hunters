@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import {navalModel} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-// Directions in Three. Positive Z is the stern, positive X is starboard.
+// Rest direction and minimum reach in metres in Three. Positive Z is the stern, positive X is starboard.
 for(const [model,axes] of Object.entries({
-  perry:[[0,1],[0,1]],
-  spruance:[[0,-1],[0,1],[1,0],[-1,0]]
+  perry:[[0,1,5],[0,1,2]],
+  spruance:[[0,-1,5],[0,1,5],[1,0,2],[-1,0,2]],
+  type42:[[0,-1,5],[0,-1,3],[1,0,3],[-1,0,3]],
+  type22:[[0,-1,1.3],[0,1,1.3],[1,0,3],[-1,0,3]]
 })){
-  test(model+' main and Phalanx groups lift from their own deck bearings',()=>{
+  test(model+' deck assemblies lift from their own deck bearings',()=>{
     const {batteries}=hulls[model]
     const root=navalModel({model})
     assert.equal(root.children.length,1)
@@ -22,11 +24,11 @@ for(const [model,axes] of Object.entries({
       .equals(Buffer.from(b.buffer,b.byteOffset,b.byteLength))
     const tips=batteries.map(({range:[start,barrel,end],base},i)=>{
       assert.ok(start<barrel&&barrel<end&&end<=position.count)
-      const [x,z]=axes[i]
+      const [x,z,reach]=axes[i]
       const distance=v=>x*(position.getX(v)-base[0])+z*(position.getZ(v)-base[2])
       let tip=barrel
       for(let v=barrel+1;v<end;v++)if(distance(v)>distance(tip))tip=v
-      assert.ok(distance(tip)>(i<axes.length/2?5:2))
+      assert.ok(distance(tip)>reach)
       return tip
     })
     pose(4)

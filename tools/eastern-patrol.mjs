@@ -1,5 +1,5 @@
 // BUILD=dist/Abyss.html OUT=results/eastern-patrol node tools/eastern-patrol.mjs
-// Pass perry spruance as CLI arguments to select the US pair.
+// Pass perry spruance or type42 type22 to select the US or UK pair.
 // Set BASELINE to a previous report.json to compare journals and camera poses.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -216,7 +216,7 @@ async function patrol(model){
     await tick(1200)
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:-2000})
     const atFour=await shot('gallery',true)
-    assert.equal(atFour.aa.length,model==='perry'?1:model==='spruance'?2:4)
+    assert.equal(atFour.aa.length,({perry:1,spruance:2,type42:2,type22:2})[model]??4)
     assert.equal(atFour.aa.length,initial.aa.length)
     for(const [i,h] of atFour.aa.flat().entries())assert.notEqual(h,initial.aa.flat()[i])
   }
