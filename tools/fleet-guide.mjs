@@ -19,6 +19,8 @@ const plates=[
 // Recognition cues describe the review models, including inferred fittings.
 const cues={
   ugra:'Project 1886 · PB-20 Tobol 914 · Four twin AK-725 57 mm AA mounts, two stepped forward and two abreast aft.',
+  grisha:'Project 1124 · MPK-143 347 · Osa-M launcher forward, twin AK-725 aft and an AK-630 on a raised platform just ahead of it.',
+  petya:'Petya II · Project 159A · SKR-87 421 · Twin AK-726 guns fore and aft, split radar screen and mine rails on the quarterdeck.',
   adams:'DDG-2 · Two Mk 42 guns, twin-arm Mk 11 launcher and two raked stacks.',
   knox:'FF-1052 · Mk 42 gun, combined mast and funnel, landing guides and inferred Mk 25 Sea Sparrow launcher.',
   kidd:'DDG-993 · Two Mk 45 guns, two Mk 26 launchers and Phalanx domes on opposite corners.',
@@ -56,11 +58,13 @@ assert.equal(data.length,63)
 const fleet=Object.values(models)
 const armed=fleet.filter(m=>m.distantMounts)
 assert.equal(fleet.filter(m=>m.rig!=='static').length,36)
-assert.equal(armed.length,16)
-assert.equal(armed.filter(m=>m.rig==='mixed').length,9)
-assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),65)
+assert.equal(fleet.filter(m=>m.rig==='cloth').length,14)
+assert.equal(armed.length,18)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,11)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),70)
+assert.deepEqual(fleet.filter(m=>m.scanners).map(m=>m.scanners).sort(),[1,2,2])
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({ugra:4,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6})){
+for(const [id,count] of Object.entries({ugra:4,grisha:3,petya:2,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>

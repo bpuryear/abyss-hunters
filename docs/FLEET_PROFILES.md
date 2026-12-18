@@ -6,7 +6,7 @@ The plates use the Profile camera in the inspection viewer. Each ship fills its 
 
 In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
 
-Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Sixteen ships carry 65 articulated mounts between them. Nine of those ships also fly animated flags.
+Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Eighteen ships carry 70 articulated mounts between them. Eleven of those ships also fly animated flags.
 
 To check these nine refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships and both Royal Navy escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
@@ -51,6 +51,7 @@ The photographs show Amazon in 1986 and Bristol in 1982. The 1987 Bristol model 
 
 | Compare | Recognition check |
 | --- | --- |
+| [Grisha III and Petya II](https://github.com/bpuryear/abyss-hunters/blob/5d506329/docs/COASTAL_PAIR.md) | On 347 look for Osa-M ahead of a raised forecastle, a twin 57 mm aft and a smaller AK-630 on the higher platform. On 421 compare the twin AK-726 mounts either side of the open lattice mast and the long low deck. Both carry period Soviet ensigns. |
 | [Brooke and Garcia](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/OCEAN_ESCORTS.md) | Both measure 126.3 × 13.5 m. Find Brooke’s single Mk 13 arm ahead of the short hangar. Garcia carries a second enclosed gun and a longer hangar. Check the rectangular radar against Garcia’s open reflector. The reference photographs bracket 1987. |
 | [Kidd](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/KIDD.md) | Look for white Phalanx domes on opposite corners of the bridge and hangar. The [December 1987 view](https://upload.wikimedia.org/wikipedia/commons/2/21/USS_Kidd_%28DDG-993%29_returning_to_Norfolk_in_December_1987.JPEG) shows dark bow digits. The transverse canisters follow sister ship Chandler and remain uncertain. |
 | [Charles F. Adams and Knox](https://github.com/bpuryear/abyss-hunters/blob/10459e7d/docs/STEAM_ESCORTS.md) | Adams has two raked stacks, a tripod mast and twin Mk 11 guides aft. Knox combines mast and funnel above a boat well. Look aft for landing guides and a closed Mk 25 Sea Sparrow launcher. Its fit follows the 1985 overhead view. |

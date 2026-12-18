@@ -71,6 +71,8 @@ try{
     knox:['Mk 42','Mk 25','U.S. ensign'],
     brooke:['Mk 30','Mk 13','U.S. ensign'],
     garcia:['Mk 30 · Bow','Mk 30 · Aft','U.S. ensign'],
+    grisha:['Osa-M','AK-725','AK-630','Soviet ensign'],
+    petya:['AK-726 · Bow','AK-726 · Aft','Soviet ensign'],
     ugra:['AK-725 · Bow','AK-725 · Upper','AK-725 · Port','AK-725 · Stbd','Radar']
   }
   // Compare the centre of the inspection view, excluding the clock and control overlays.
@@ -110,7 +112,7 @@ try{
   async function scaleTrial(suffix){
     await p.check('#scale')
     let pixels
-    for(const id of ['nimitz','perry','ugra','type21','bristol','typhoon','u27']){
+    for(const id of ['nimitz','perry','ugra','grisha','petya','type21','bristol','typhoon','u27']){
       await ship.selectOption(id)
       await shot(id+'-scale'+suffix)
       const bar=await p.locator('#bar').boundingBox()

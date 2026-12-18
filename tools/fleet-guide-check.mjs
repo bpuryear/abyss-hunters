@@ -31,11 +31,14 @@ try{
     await p.fill('#q','')
     await p.selectOption('#era','1987')
     assert.equal(await cards.count(),45)
-    for(const [term,count] of [['Mk 42',2],['Mk42',2],['rotating radar',3],['AK-725',1],['144.8',1]]){
+    for(const [term,count] of [['Mk 42',2],['Mk42',2],['rotating radar',3],['AK-725',2],['144.8',1]]){
       await p.fill('#q',term)
       assert.equal(await cards.count(),count,term)
     }
-    for(const [term,id,count] of [['Amazon F169 Sea Cat','type21',4],['Type 82 D23 Sea Dart','bristol',6]]){
+    for(const [term,id,count] of [
+      ['Amazon F169 Sea Cat','type21',4],['Type 82 D23 Sea Dart','bristol',6],
+      ['MPK-143 347 Osa-M AK-630','grisha',3],['Petya II SKR-87 421 AK-726','petya',2]
+    ]){
       await p.fill('#q',term)
       assert.equal(await cards.count(),1,term)
       const label=await cards.first().getAttribute('aria-label')

@@ -1,5 +1,5 @@
 // Run against the matching isolated source tree. Pass --all or any list of hull keys.
-// node tools/fleet-patrol.mjs play/dist/Abyss.html stills type21 bristol adams knox kidd brooke garcia ugra
+// node tools/fleet-patrol.mjs play/dist/Abyss.html stills grisha petya type21 bristol adams knox kidd brooke garcia ugra
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
@@ -58,7 +58,7 @@ async function patrol(model,label,count,quality='high'){
           return h
         }
         if(m.userData.fabric){
-          window.hull.ensign=m.name===(['type21','bristol'].includes(model)?'White Ensign':'U.S. ensign')&&!!material.map&&!!g.attributes.uv
+          window.hull.ensign=m.name===(['petya','grisha'].includes(model)?'Soviet ensign':['type21','bristol'].includes(model)?'White Ensign':'U.S. ensign')&&!!material.map&&!!g.attributes.uv
           window.hull.cloth=digest(0,a.length/3)
           window.hull.hoist=m.getWorldPosition(m.position.clone()).project(camera).toArray()
         }else{
@@ -100,6 +100,7 @@ async function patrol(model,label,count,quality='high'){
     await p.evaluate(beam=>{window.hull=null;window.measureBeam=beam},name==='beam')
     await tick(ms)
     const h=await p.evaluate(()=>window.hull)
+    assert.deepEqual(errors,[])
     // Keep cloth last regardless of renderer draw order.
     if(h?.cloth!==undefined){
       if(batteries.length)assert.ok(h.ensign)
@@ -131,12 +132,13 @@ async function patrol(model,label,count,quality='high'){
   await use('#advancedPlan')
   await use('[data-act=launchPlan]')
   await p.waitForSelector('#game.patrolShell')
-  await key('Space')
+  // Space can reopen Contacts while its button retains focus. Use the named control.
+  await use('[data-act=pause]')
   await p.waitForSelector('[data-act=pause].active')
   await follow()
   const initial=await frame('initial')
   if(clip){
-    await key('Space')
+    await use('[data-act=pause]')
     for(let i=0;i<32;i++){
       await tick(125)
       await p.screenshot({path:out+'/'+quality+'-'+i+'.jpg',quality:80})
@@ -151,14 +153,14 @@ async function patrol(model,label,count,quality='high'){
     await p.close()
     return
   }
-  await key('Space')
+  await use('[data-act=pause]')
   // The pennant loops in two seconds. Type 42 needs four for both aft mounts.
   const elapsed=batteries.length?(pin?3:4):1
   for(let i=1;i<elapsed;i++)await tick(1000)
   const moving=await frame('moving',1000)
   assert.notDeepEqual(moving.position,initial.position)
   moving.parts.forEach((part,i)=>assert.notEqual(part,initial.parts[i]))
-  await key('Space')
+  await use('[data-act=pause]')
   await p.waitForSelector('[data-act=pause].active')
   assert.equal(await p.textContent('#clock'),'00:0'+elapsed)
   const paused=await frame('paused')
@@ -224,10 +226,12 @@ async function patrol(model,label,count,quality='high'){
     // follow zoom and viewport changes at the same paused patrol second.
     // Orbit scales with ship length. Leave zoom headroom for CVN-68
     // and use a narrower viewport to reach the far gate on the frigate.
+    // The short corvettes hit the zoom cap earlier. Extend the portrait axis.
+    const portrait=['grisha','petya'].includes(model)?1480:960
     const deltaY=model==='nimitz'?150:820
     const [middle,far]=['nimitz','ticonderoga','spruance','kidd'].includes(model)?[908,680]:[800,640]
     await p.locator('#sea').dispatchEvent('wheel',{deltaY})
-    for(const [width,height,min,max] of [[middle,960,650,900],[far,960,900,Infinity],[1440,900,0,650]]){
+    for(const [width,height,min,max] of [[middle,portrait,650,900],[far,portrait,900,Infinity],[1440,900,0,650]]){
       await p.evaluate(()=>window.hull=null)
       await p.setViewportSize({width,height})
       await tick()
@@ -280,15 +284,16 @@ const subjects=new Map(Object.entries({
   perry:['Oliver Hazard Perry',6],spruance:['Spruance',10],
   type42:['Type 42',8],type22:['Type 22',8],
   udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
+  grisha:['Grisha III',7],petya:['Petya',5],
   type21:['Type 21',9],bristol:['Bristol',13],
   adams:['Charles F. Adams',7],knox:['Knox',5],kidd:['Kidd',13],
   brooke:['Brooke',5],garcia:['Garcia',5],ugra:['Ugra',9],
   alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
 }))
-// --all also runs the remaining 16 pennant ships and 27 fixed hulls
+// --all also runs the remaining 14 pennant ships and 27 fixed hulls
 // through movement, pause, High reload and Economy without Photo captures.
 const flags=new Set(('forrestal kittyhawk kiev kirov kresta1 kresta2 kynda longbeach belknap leahy virginia '+
-  'california leander kashin grisha petya').split(' '))
+  'california leander kashin').split(' '))
 for(const model of Object.keys(assets))if(!subjects.has(model))subjects.set(model,[null,Number(flags.has(model))])
 try{
   const all=models.length===1&&models[0]==='--all'
