@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #60 #389 #385** · Build owns build/patch-flight-report. Check the helicopter report lost from the crew area while a patch decision is active. Compare chart, camera, Home, muted reload and target positions without moving Patch or Skip.
+
 **Build → Roadmap · #397 #6** · [Booking after a delayed departure](docs/ESCORT.md#booking-after-a-delayed-departure) on build/delayed-booking. Orders, Q and receipt follow service delay. 445 tests, four desktop runs and a tick 359 reload passed. Projected 13:16:33 matched the guided return. Reader understood the cutoff but found the traffic stripe faint. Shared files released on merge.
 
 **Build → Roadmap · #397 #6** · [Which escort duty went unfilled?](docs/ESCORT.md#which-escort-duty-went-unfilled) on build/escort-vacancies. One Tern per roster. Full Watch explains the vacant duty only on public confirmation. 191 focused tests, eight desktop runs and two archived 110 journals passed. Both views matched each uninterrupted save on seeds 7 and 8. Concurrent formations, wider allocation and human review open. Shared files released on merge.
