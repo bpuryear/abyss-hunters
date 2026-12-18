@@ -3502,3 +3502,18 @@ node --test --test-concurrency=3 patrol-task.test.js speed-limit.test.js patch*.
 ```
 
 For both controls together run the same script with BUILD pointing to the 64bd3b7f offline file and a separate OUT.
+
+### Is Evade still committed after Continue?
+
+#397 #6 #37 #22 · Wolf seed 7, Hunt Petrel. At 02:37 Sable has a damaged drive, 8% water and one second to act. From the same journal either order Evade or leave the warning unanswered. Compare uninterrupted 1× with Save and leave, reload, Continue, then T twice for 4×. Assist on, muted offline chart, no event camera.
+
+| At 02:37 | Restored chart | At 02:38 | Saved journal |
+|---|---|---|---|
+| [Evade accepted](evidence/last-second/1440-evade-reload-decision.json) | [45 s launch hold](evidence/last-second/1440-evade-reload-restored.jpg) | [Miss, 44 s left](evidence/last-second/1440-evade-reload-outcome.jpg) | [Miss](evidence/last-second/1440-evade-reload-outcome.json) |
+| [No order](evidence/last-second/1440-wait-reload-decision.json) | [One second to decide](evidence/last-second/1440-wait-reload-restored.jpg) | [Hit, 18 s to patch Trim](evidence/last-second/1440-wait-reload-outcome.jpg) | [Hit](evidence/last-second/1440-wait-reload-outcome.json) |
+
+[Eight runs](evidence/last-second/report.json) matched crew text, helm, Watch and final journal bytes within each choice. The 4× hit stopped automatically at 02:38 even with a full second of browser time supplied. At 1× the test paused manually on the hit. The 4× miss ran for 250 ms before manual pause. The two choices produce different journals. This pairs acceleration with reload and cannot isolate their individual effects.
+
+One Astra reader per choice at 1440×900/120% pointer and 1920×1080/150% keyboard. Both [unanswered](evidence/last-second/1920-wait-reload-restored.jpg) readers would press Evade. Both [accepted](evidence/last-second/1920-evade-reload-restored.jpg) readers understood the launch hold but questioned who steers. Evade leaves the helm unchanged. No human timing or hardware result.
+
+Run `npm run offline && node tools/last-second.mjs`. The script reconstructs the start using tools/wolf-hunt-journal.mjs and saves captures and journals under results/last-second.
