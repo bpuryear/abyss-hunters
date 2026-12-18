@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #37 #389 #60 #6** · Build owns build/second-leak, damage-sheet.js, patch-ui.js and paired checks. Show remaining leaks when the two 30-second forecasts look identical. Compare Wolf at 02:38 through Patch or Skip, helicopter hunt, helm and reload at 1440×900/120% and 1920×1080/150%.
+
 **Build → Roadmap · #397 #60 #22 #102 #6** · [Is the helicopter hunting while the torpedo closes?](docs/ESCORT.md#is-the-helicopter-hunting-while-the-torpedo-closes) on build/hunt-during-pass. Chart, Battle orders and Continue keep the hunt assessment while Evade leads. Four paired runs matched journals and Watch, four withdrawal comparisons matched and 344 tests passed. Delayed shot and ignored threat checked in Node only. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #60 #385** · [Can I launch when Evade ends?](docs/ESCORT.md#can-i-launch-when-evade-ends) on build/evade-withdraw. Fixed false release at 02:59 after breaking off during the hunt. Four paired paths matched saves. Six more browser paths and 341 focused tests passed. One reader mistook the damage timestamp for a countdown. Human checks open. Shared files released on merge.
