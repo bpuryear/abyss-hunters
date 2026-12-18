@@ -1,5 +1,6 @@
 // node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
-// Both original GLBs and all viewer code travel together for file:// review.
+// node tools/wave2/frigate-inspect.mjs kiev.glb kiev.glb Inspect.html kiev
+// Original GLBs and all viewer code travel together for file:// review.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
@@ -21,9 +22,12 @@ const cruiser=guided||kresta
 const tender=group==='tender',wartime=group==='wartime'
 const pacific=group==='pacific',flattops=group==='flattops'
 const jets=group==='jets',auxiliaries=group==='auxiliaries'
-const largeShips=flattops||auxiliaries||jets
+const kiev=group==='kiev',jetCarriers=jets||kiev
+const largeShips=flattops||auxiliaries||jetCarriers
 const convoy=group==='convoy',boats=group==='boats'||pacific
-const [left,right,leftId,rightId]=jets?
+const [left,right,leftId,rightId]=kiev?
+  ['Kiev',null,'051']:
+  jets?
   ['USS Forrestal','USS Kitty Hawk','CV-59','CV-63']:
   auxiliaries?
   ['USS Mississinewa','USS LST-340','AO-59 · 1944','Tinian · 1944']:
@@ -47,7 +51,7 @@ const [left,right,leftId,rightId]=jets?
   royal?['HMS Amazon','HMS Bristol','F169','D23']:
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
-const data=await Promise.all([first,second].map(path=>readFile(path,'base64')))
+const data=await Promise.all((kiev?[first]:[first,second]).map(path=>readFile(path,'base64')))
 const license=await readFile('node_modules/three/LICENSE','utf8')
 const {outputFiles}=await build({stdin:{resolveDir:process.cwd(),contents:`
 import * as T from 'three'
@@ -68,18 +72,18 @@ controls.addEventListener('change',()=>dirty=true)
 
 scene.add(new T.HemisphereLight(0xd4e8ff,0x958e86,1.55))
 const sun=new T.DirectionalLight(0xffefd6,2.45)
-sun.position.set(${jets?'160,240,-110':'85,120,-76'})
+sun.position.set(${jetCarriers?'160,240,-110':'85,120,-76'})
 sun.castShadow=true
 // Align the long edge of the shadow map with the keel.
 const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
   matchMedia('(pointer:coarse)').matches?2048:4096)
 shadow.mapSize.set(size/2,size)
-shadow.normalBias=${jets ? .035 : .015}
+shadow.normalBias=${jetCarriers ? .035 : .015}
 shadow.camera.up.set(0,0,1)
-const shadowLength=${jets?190:largeShips?150:pacific?60:boats?48:tender?110:cruiser?86:74}
-const shadowWidth=${jets?90:32}
+const shadowLength=${jetCarriers?190:largeShips?150:pacific?60:boats?48:tender?110:cruiser?86:74}
+const shadowWidth=${jetCarriers?90:32}
 Object.assign(shadow.camera,{left:-shadowWidth,right:shadowWidth,bottom:-shadowLength,top:shadowLength,
-  near:${jets?90:largeShips?32:55},far:${jets?490:260}})
+  near:${jetCarriers?90:largeShips?32:55},far:${jetCarriers?490:260}})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
 const fill=new T.DirectionalLight(0xaedcff,${cruiser||tender||largeShips?1.88:1.5})
@@ -97,8 +101,8 @@ if(boats){
 // Close-ups use metres in glTF coordinates (starboard, up, aft).
 const tender=${tender},wartime=${wartime}
 const convoy=${convoy},flattops=${flattops},auxiliaries=${auxiliaries}
-const jets=${jets}
-const poses=boats||convoy||flattops||auxiliaries||jets?{}:wartime?{
+const jets=${jets},kiev=${kiev}
+const poses=boats||convoy||flattops||auxiliaries||jets||kiev?{}:wartime?{
  'Bow quarter':[[0,7,-10],[1,.34,-.76],true],
  'Profile':[[0,11,0],[1,.05,0],true]
 }:tender?{
@@ -119,6 +123,22 @@ const poses=boats||convoy||flattops||auxiliaries||jets?{}:wartime?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function kievViews(){
+  poses['Bow quarter']=[[0,14,-22],camera.aspect<1?[-.29,.72,-1]:[-1,.54,-.92],true]
+  poses.Profile=[[0,20,0],[1,.045,0],true]
+  poses.Overhead=[[-4,16,0],[-.0001,1,0],true]
+  poses['Flight deck']=[[-9,16,47],[-94,100,47]]
+  poses.Helicopter=[[-11.4,18.5,61],[-21,10,-14]]
+  poses['Yak-38']=[[8.5,18,96],[18,9,13]]
+  poses.Bridge=[[8,29,-27],[32,10,-31]]
+  poses.Radar=[[8,47,-13],[39,14,-28]]
+  poses.Bazalt=[[0,18,-67],[40,39,-17]]
+  poses['M-11']=[[0,19,-94],[17,8,-11]]
+  poses['Bow gun']=[[0,18,-110],[13,6,-10]]
+  poses['Stern lane']=[[-6,16,99],[-14,29,85]]
+  poses['AK-630']=[[18.6,13.4,-74],[5.6,2.2,-4.4]]
+  poses['Hull number']=[[15,6.2,-63],[24,2,-4]]
+}
 function jetViews(){
   const deck=ship?19.4:19.2
   poses['Bow quarter']=[[0,15,-24],camera.aspect<1?[.26,.72,-1]:[1,.53,-.89],true]
@@ -165,7 +185,8 @@ function auxiliaryViews(){
   poses.Ensign=ship?[[0,18,38.5],[5,1,1.5]]:[[0,11.2,85],[7,1,1.5]]
   poses.Stern=ship?[[0,4,39],[-19,8,22]]:[[0,5,65],[-32,12,36]]
 }
-if(jets)jetViews()
+if(kiev)kievViews()
+else if(jets)jetViews()
 else if(auxiliaries)auxiliaryViews()
 else if(flattops)carrierViews()
 function pacificViews(){
@@ -298,7 +319,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(jets){
+  if(kiev){
+    kievViews()
+  }else if(jets){
     jetViews()
   }else if(auxiliaries){
     auxiliaryViews()
@@ -355,7 +378,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of jets?[
+    for(const [xs,ys,zs] of kiev?[
+      [[-37,25],[-11,22],[-136.5,136.5]],[[0,17],[22,65],[-40,44]]
+    ]:jets?[
       [[-47,42],[-12,26],[-164,164]],[[14,39],[20,75],ship?[-12,47]:[-34,28]]
     ]:auxiliaries?(ship?[
       [[-8,8],[-5,12],[-51,51]],[[-6,6],[12,24],[17,42]]
@@ -504,12 +529,12 @@ function inspect(ships){
     dirty=false
   })
 }
-Promise.all(['first','second'].map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
+Promise.all((kiev?['first']:['first','second']).map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
 `},bundle:true,minify:true,write:false,format:'iife'})
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · ${left} &amp; ${right}</title>
+<title>Project Abyss · ${kiev?'Kiev 051':left+' &amp; '+right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -541,16 +566,16 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　${jets?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
-<nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jets?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
+<header><strong>ABYSS　/　${jetCarriers?'1987':pacific||largeShips?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
+<nav id="ships" aria-label="${auxiliaries?'Auxiliary':flattops||jetCarriers?'Carrier':boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
-<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
+${kiev?'':`<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>`}
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both ${auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts'}…</span></main>
+<main id="stage"><span id="status" role="status">Loading ${kiev?'Kiev':'both '+(auxiliaries?'auxiliaries':flattops||jets?'carriers':boats?'submarines':tender?'tenders':cruiser?'cruisers':'escorts')}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="first">${data[0]}</script>
-<script type="application/octet-stream" id="second">${data[1]}</script>
+${kiev?'':`<script type="application/octet-stream" id="second">${data[1]}</script>`}
 <script>${outputFiles[0].text.replaceAll('</script','<\\/script')}</script>
 <pre hidden>${license}</pre></html>`)

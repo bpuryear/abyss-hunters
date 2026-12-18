@@ -9,6 +9,7 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'kiev':[(.40,.57),(.32,.31),(.32,.31),(.40,.57)]+[(.93,.53)]*8,
     'forrestal':[(.31,.331)]*3+[(1.01,.45)]*3,
     'kittyhawk':[(.31,.331)]*3+[(1.01,.45)]*3,
     'cimarron':[(.33,.15)]+([(.18,.10)]*2+[(.28,.12)]*2+[(.13,.05)]*2)*2,
@@ -59,11 +60,15 @@ def check(ship):
     if ship in ('forrestal','kittyhawk'):
         assert elevator and elevator.parent==hull
         parts.append(elevator)
+    if ship=='kiev':
+        scanner=scene.objects['Scanner1']
+        assert scanner.parent==hull
+        parts.append(scanner)
     assert len(parts)==len(scene.objects)
     faces={o:[p.vertices[:] for p in o.data.polygons] for o in parts}
     # Each pair permits its own bearing and the root of its own sleeve.
     # Bounds are in mesh-local metres and include the adjoining bevel.
-    allowances={}
+    allowances={'Scanner1':.161} if ship=='kiev' else {}
     for i,(skirt,root) in enumerate(limits_by_ship[ship],1):
         allowances['House'+str(i)]=skirt
         allowances['Barrel'+str(i)]=root

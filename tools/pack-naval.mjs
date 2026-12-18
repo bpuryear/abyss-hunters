@@ -52,7 +52,7 @@ for(const unit of navalRegister){
     pieces.get(r).expandByPoint(pt.fromBufferAttribute(p,i))
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
-  const carrier=['nimitz','forrestal','kittyhawk'].includes(unit.model)
+  const carrier=['nimitz','forrestal','kittyhawk','kiev'].includes(unit.model)
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
   const boat=['viic','tclass','gato','b1'].includes(unit.model)
   const flattop=unit.model==='essex'||unit.model==='casablanca'
@@ -81,7 +81,9 @@ for(const unit of navalRegister){
   // The two halves of a painted 3 each fall below the fitting cutoff.
   // Keep every stroke on both sides, including the smaller quarter numbers.
   // AO-59 carries a small bow number. LST-340 carries two sizes side by side.
-  const marks=mesh.userData.lift?
+  const marks=unit.model==='kiev'?[-1,1].map(side=>
+    new Box3(new Vector3(side*14-3,3,-69),new Vector3(side*14+3,9,-57))
+      .applyMatrix4(mesh.matrixWorld.clone().invert())):mesh.userData.lift?
     [new Box3(new Vector3(-8,19,-161),new Vector3(8,20,-143))
       .applyMatrix4(mesh.matrixWorld.clone().invert())]:support?[unit.model==='lst'?
     new Box3(new Vector3(-9,3.4,-40),new Vector3(9,6.5,-30)):
@@ -103,7 +105,7 @@ for(const unit of navalRegister){
   ].map(box=>box.applyMatrix4(mesh.matrixWorld.clone().invert())):[]
   // The fixed spindles below the carrier's rotating housings are shorter
   // than the hull cutoff. Keep the whole connected seat at each pivot.
-  const seats=mesh.userData.lift?JSON.parse(mesh.userData.batteries).map(({base})=>{
+  const seats=mesh.userData.lift||unit.model==='kiev'?JSON.parse(mesh.userData.batteries).map(({base})=>{
     const bottom=new Vector3(...base)
     return new Box3(bottom,bottom.clone().add(new Vector3(0,1.1,0)))
       .applyMatrix4(mesh.matrixWorld.clone().invert())

@@ -21,11 +21,11 @@ for(const unit of flaggedHulls){
   const {scene,animations}=await loader.parseAsync(Uint8Array.from(readFileSync(file)).buffer,'')
   const cloth=scene.children.find(c=>c.morphTargetInfluences)
   assert.equal(animations.length,1)
-  const mounts={forrestal:6,kittyhawk:6,cimarron:13,lst:10,essex:16,casablanca:5,gato:3,b1:2,viic:3,tclass:1,flower:6,z36:7,tribal:7,river:5,kresta1:4,kresta2:4,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
-  const scanner=unit.model==='emory'||unit.model==='yellowstone'
+  const mounts={kiev:12,forrestal:6,kittyhawk:6,cimarron:13,lst:10,essex:16,casablanca:5,gato:3,b1:2,viic:3,tclass:1,flower:6,z36:7,tribal:7,river:5,kresta1:4,kresta2:4,belknap:4,leahy:4,leander:4,kashin:4,grisha:3,petya:2,type21:4,bristol:6,ticonderoga:4,nimitz:6,kidd:6,adams:3,knox:2,brooke:2,garcia:2}[unit.model]??0
+  const scanner=unit.model==='kiev'||unit.model==='emory'||unit.model==='yellowstone'
   const duration=mounts||scanner?12:2
   assert.equal(animations[0].duration,duration)
-  if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,scanner?1:mounts*2)
+  if(duration===12)assert.equal(animations[0].tracks.filter(t=>t.name.endsWith('.quaternion')).length,mounts*2+Number(scanner))
   assert.equal(cloth.morphTargetInfluences.length,15)
   const game=navalModel(unit),flag=game.children[1]
   assert.ok(flag.position.distanceTo(cloth.position)<1e-4)

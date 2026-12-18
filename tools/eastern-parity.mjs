@@ -15,8 +15,8 @@ for(const model of models){
   assert.equal(animations.length,1)
   const [clip]=animations
   assert.equal(clip.duration,12)
-  const {batteries,lift}=hulls[model]
-  assert.equal(clip.tracks.length,2*batteries.length+Number(!!lift))
+  const {batteries,lift,scanners=[]}=hulls[model]
+  assert.equal(clip.tracks.length,2*batteries.length+Number(!!lift)+scanners.length)
   const player=new AnimationMixer(scene)
   const action=player.clipAction(clip).setLoop(LoopOnce,1)
   action.clampWhenFinished=true
@@ -30,6 +30,7 @@ for(const model of models){
   // Vertex splits can change after the pivots are recentered. A UV seam
   // may duplicate a point, so match on both position and surface normal.
   const groups=batteries.map(({range},k)=>({range,names:['House'+(k+1),'Barrel'+(k+1)]}))
+  for(const [i,{range}] of scanners.entries())groups.push({range,names:['Scanner'+(i+1)]})
   if(lift)groups.push({range:lift.range,names:['Elevator']})
   for(const {range,names} of groups){
     for(const [j,name] of names.entries()){
