@@ -4,6 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #22 #38 #395** · Build owns build/exterior-repeat, main.js, Weapons layout and launch checks. Verify repeated Prepare and confirmation input on Sable’s exterior drawer for Single, Heavy and VLS at both scales with stock and target unchanged.
 **Build → Roadmap · #22 #38** · [Can two hits queue two orders?](docs/ESCORT.md#can-two-hits-queue-two-orders) on build/one-order. Retained copy after a 2/2 vs 2/2 tie. Fixed repeated Prepare cancelling Kelda. Four chart and four exterior runs, matching journals and 143 tests. Human comprehension open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #60 #6** · [Break off and the retained round](docs/ESCORT.md#break-off-and-the-retained-round) on build/withdraw-order. Weapons, Continue and Watch identify the cancelled order while inspecting Traffic. Eight browser runs with matching saves, 287 checks. Human comprehension open. Shared files released on merge.
