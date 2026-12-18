@@ -140,7 +140,7 @@ export function incompleteAssignment(b){
 
 export function returnProgress(s){
   const earned=s.battle.plan.seconds
-  return earned?'Stay in circle · '+earned+' / '+s.goal.hold+' s':''
+  return earned?'Leaving circle resets hold · '+earned+' / '+s.goal.hold+' s':''
 }
 
 export function careerTask(s,closureTime=clock,returnCue){

@@ -16,8 +16,10 @@ const crossing=process.argv.includes('--crossing')
 const trafficControl=process.argv.includes('--traffic-control')
 const compare=process.argv.includes('--compare')
 const held=process.argv.includes('--held')
-const returning=held||compare||process.argv.includes('--return')
+const leaving=process.argv.includes('--leave-circle')
+const returning=leaving||held||compare||process.argv.includes('--return')
 const baseline=process.argv.includes('--baseline')
+const holdCue=baseline||process.argv.includes('--prior-hold')?'Stay in circle':'Leaving circle resets hold'
 const genericReport=baseline||trafficControl||process.argv.includes('--station-control')
 const observation=seconds=>(genericReport?'Report':'Sonar report')+' in '+seconds+' s'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -35,11 +37,18 @@ function journal(west,pending,booked){
     order(state,'guide')
     record(inputs,state,'guide')
     assert.ok(state.battle.guided)
-    while(state.time<1500&&!state.result&&(crossing?state.time<(booked?900:943):state.battle.plan.seconds!==state.goal.hold-1)){
+    if(leaving){
+      while(state.time<1000&&!state.result){step(state);respond(state)}
+      for(const [key,value] of [['heading',90],['speed',28]]){
+        record(inputs,state,key,value)
+        order(state,key,value)
+      }
+    }
+    while(state.time<1500&&!state.result&&(leaving?state.time<1050:crossing?state.time<(booked?900:943):state.battle.plan.seconds!==state.goal.hold-1)){
       step(state)
       respond(state)
     }
-    assert.equal(state.battle.plan.seconds,crossing?0:state.goal.hold-1)
+    assert.equal(state.battle.plan.seconds,leaving?107:crossing?0:state.goal.hold-1)
     if(compare){
       state.battle.selected='P8'
       record(inputs,state,'select','P8')
@@ -317,7 +326,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       }
       await p.clock.fastForward(1000)
       row.credited=await p.innerText('#patrolTaskNow')
-      assert.match(row.credited,/Stay in circle · 1 \/ 210 s/)
+      assert.ok(row.credited.includes(holdCue+' · 1 / 210 s'))
       assert.equal(await p.innerText('#nextChange'),observation(11))
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
       await shot('credited')
@@ -329,7 +338,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
       assert.equal(row.clock,clock(s.time))
       assert.ok(await p.isVisible('[data-act=pause].active'))
       assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),raw)
-      const credit='Stay in circle · '+s.battle.plan.seconds+' / '+s.goal.hold+' s'
+      const credit=holdCue+' · '+s.battle.plan.seconds+' / '+s.goal.hold+' s'
       console.log(row.task,row.next)
       if(!baseline){
         assert.match(row.hint,/Intercept Kelda incomplete/)
@@ -372,7 +381,7 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
           if(action==='close')assert.equal(task,row.task)
           else{
             assert.ok(task.includes(west?'East exit':'West exit'))
-            assert.ok(!task.includes('Stay in circle'))
+            assert.ok(!task.includes(holdCue))
             if(!baseline){
               const reset=west?'East exit circle · 0 / 12 s':'West exit circle · 0 / 210 s'
               assert.ok(task.includes('Or return · Hold '+reset))
@@ -440,8 +449,8 @@ async function run(width,height,scale,west,pending,damage=false,booked=false,fli
 // Book East but nearly complete West. Comparing, saving and resuming must
 // preserve the active hold until the player actually selects another exit.
 async function heldReturn(width,height,scale,switching){
-  const raw=journal(true,true,true)
-  const id=width+'-'+(switching?'switch':'keep')
+  const raw=journal(true,true,!leaving)
+  const id=width+'-'+(leaving?'leave':switching?'switch':'keep')
   const row={id,scale,original:hash(raw)}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -470,12 +479,49 @@ async function heldReturn(width,height,scale,switching){
     await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await p.focus('#continueCareer')
     row.hint=await p.innerText('#menuHint')
+    if(leaving){
+      const credit=holdCue+' · 107 / 210 s'
+      assert.ok(row.hint.includes(credit))
+      await use('#continueCareer')
+      row.before=await read()
+      assert.ok(row.before.task.includes(credit))
+      await shot('inside')
+      await use('#top [data-act=pause]')
+      await p.clock.fastForward(1000)
+      if(!await p.isVisible('#top [data-act=pause].active'))await use('#top [data-act=pause]')
+      row.after=await read()
+      await shot('outside')
+      assert.equal(row.after.clock,clock(1051))
+      assert.match(row.after.task,/West exit circle · 0 \/ 210 s/)
+      assert.equal(row.after.job,'Sonar report in 11 s')
+      assert.deepEqual(row.after.helm,row.before.helm)
+      await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await stored()
+      row.saved=hash(saved)
+      const restored=loadCaptain({getItem:()=>saved}).replay.state
+      assert.equal(restored.battle.plan.seconds,0)
+      assert.ok(Math.hypot(restored.x-restored.goal.x,restored.y-restored.goal.y)>restored.goal.radius)
+      await p.reload()
+      await use('#continueCareer')
+      assert.deepEqual(await read(),row.after)
+      return
+    }
     assert.match(row.hint,/West exit selected\nEast exit booked for Sable/)
-    assert.match(row.hint,/Stay in circle · 209 \/ 210 s/)
+    assert.ok(row.hint.includes(holdCue+' · 209 / 210 s'))
     if(!baseline)assert.match(row.hint,/209 \/ 210 s to end patrol via West exit/)
     await shot('start')
     await use('#continueCareer')
     row.before=await read()
+    await shot('holding')
+    assert.ok(row.before.task.includes(holdCue))
+    assert.ok(await p.locator('#patrolTaskNow').evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return r.bottom<document.querySelector('#chartTools').getBoundingClientRect().top&&
+        el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1
+    }))
     assert.match(row.before.task,/West exit.*209 \/ 210 s/)
     assert.equal(row.before.clock,'19:12')
     assert.equal(row.before.job,'Sonar report in 12 s')
@@ -540,7 +586,7 @@ async function heldReturn(width,height,scale,switching){
     }
     if(switching){
       assert.match(row.reloadHint,/East exit selected and booked for Sable/)
-      assert.doesNotMatch(row.reloadHint,/Stay in circle/)
+      assert.ok(!row.reloadHint.includes(holdCue))
     }else{
       assert.equal(row.reloadHint,row.hint)
       assert.equal(row.reloadOrders,row.orders)
@@ -574,6 +620,7 @@ try{
       if(size[0]===1920)for(const kind of ['vls','single'])await run(...size,false,true,false,false,{kind,age:1})
       continue
     }
+    if(leaving){await heldReturn(...size,false);continue}
     if(held){for(const change of [false,true])await heldReturn(...size,change);continue}
     if(crossing){await run(...size,true,true);await run(...size,true,true,false,true);continue}
     if(process.argv.includes('--outgoing')){
