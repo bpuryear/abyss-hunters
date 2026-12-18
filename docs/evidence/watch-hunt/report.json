@@ -1,0 +1,1281 @@
+{
+  "baseline": false,
+  "build": "28445f785ba4a5d82453de4a25055512822f7a48019e092dfdda5fbf03f6f43c",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "hunt",
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "view": "chart",
+      "before": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "open": {
+        "side": "left",
+        "time": 144,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 291.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 224.734375,
+            "right": 1230.015625,
+            "bottom": 255.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 224.734375,
+            "right": 1365.421875,
+            "bottom": 255.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 143,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 291.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 224.734375,
+            "right": 1230.015625,
+            "bottom": 255.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 224.734375,
+            "right": 1365.421875,
+            "bottom": 255.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 291.734375,
+          "overlap": 62907.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 224.734375,
+            "right": 1230.015625,
+            "bottom": 255.734375,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 224.734375,
+            "right": 1365.421875,
+            "bottom": 255.734375,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 143,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 291.734375,
+          "overlap": 7728.578125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 62.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 224.734375,
+            "right": 1230.015625,
+            "bottom": 255.734375,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 224.734375,
+            "right": 1365.421875,
+            "bottom": 255.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 108.1875,
+          "right": 1424,
+          "bottom": 291.734375,
+          "overlap": 62907.03125,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 185.734375,
+            "right": 1414,
+            "bottom": 216.734375,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 224.734375,
+            "right": 1230.015625,
+            "bottom": 255.734375,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 224.734375,
+            "right": 1365.421875,
+            "bottom": 255.734375,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "ordered": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "ownSystems",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      },
+      "saved": "0825d0ce3ae1e5ad4042ea753bddb9e5cfe311ebf52806d76e2d37fb813ff64f",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "external",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "options": {
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "hunt",
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "view": "sea",
+      "before": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "open": {
+        "side": "left",
+        "time": 144,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 323.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 217.734375,
+            "right": 1414,
+            "bottom": 248.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 256.734375,
+            "right": 1230.015625,
+            "bottom": 287.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 256.734375,
+            "right": 1365.421875,
+            "bottom": 287.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 143,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 704
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 323.734375,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 217.734375,
+            "right": 1414,
+            "bottom": 248.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 256.734375,
+            "right": 1230.015625,
+            "bottom": 287.734375,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 256.734375,
+            "right": 1365.421875,
+            "bottom": 287.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 323.734375,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 217.734375,
+            "right": 1414,
+            "bottom": 248.734375,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 256.734375,
+            "right": 1230.015625,
+            "bottom": 287.734375,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 256.734375,
+            "right": 1365.421875,
+            "bottom": 287.734375,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 143,
+        "panel": {
+          "left": 323,
+          "top": 112,
+          "right": 1117,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 323.734375,
+          "overlap": 7892.515625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 3402.23876953125,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 217.734375,
+            "right": 1414,
+            "bottom": 248.734375,
+            "overlap": 62.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 256.734375,
+            "right": 1230.015625,
+            "bottom": 287.734375,
+            "overlap": 930,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 256.734375,
+            "right": 1365.421875,
+            "bottom": 287.734375,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 954,
+          "top": 112,
+          "right": 1430,
+          "bottom": 796
+        },
+        "crew": {
+          "left": 1074,
+          "top": 140.1875,
+          "right": 1424,
+          "bottom": 323.734375,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 754.40625,
+          "right": 404.796875,
+          "bottom": 884,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1114.984375,
+            "top": 217.734375,
+            "right": 1414,
+            "bottom": 248.734375,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1087,
+            "top": 256.734375,
+            "right": 1230.015625,
+            "bottom": 287.734375,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1238.015625,
+            "top": 256.734375,
+            "right": 1365.421875,
+            "bottom": 287.734375,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "ordered": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "ownSystems",
+        "exterior": true,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      },
+      "saved": "0825d0ce3ae1e5ad4042ea753bddb9e5cfe311ebf52806d76e2d37fb813ff64f",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "external",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "hunt",
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "view": "chart",
+      "before": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "open": {
+        "side": "left",
+        "time": 144,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 308.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 241.546875,
+            "right": 1710.015625,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 241.546875,
+            "right": 1845.421875,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 143,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 308.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 241.546875,
+            "right": 1710.015625,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 241.546875,
+            "right": 1845.421875,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 308.546875,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 241.546875,
+            "right": 1710.015625,
+            "bottom": 272.546875,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 241.546875,
+            "right": 1845.421875,
+            "bottom": 272.546875,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 143,
+        "panel": {
+          "left": 563,
+          "top": 112,
+          "right": 1357,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 308.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 241.546875,
+            "right": 1710.015625,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 241.546875,
+            "right": 1845.421875,
+            "bottom": 272.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 125,
+          "right": 1904,
+          "bottom": 308.546875,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 202.546875,
+            "right": 1894,
+            "bottom": 233.546875,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 241.546875,
+            "right": 1710.015625,
+            "bottom": 272.546875,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 241.546875,
+            "right": 1845.421875,
+            "bottom": 272.546875,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": false,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "ordered": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "ownSystems",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      },
+      "saved": "0825d0ce3ae1e5ad4042ea753bddb9e5cfe311ebf52806d76e2d37fb813ff64f",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "external",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "options": {
+        "scale": 150,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "fixture": "hunt",
+      "save": "20e62460697fa746fe78a442679f212a8b1cd0f7e7b6acc715b2675ae1d15ab7",
+      "view": "sea",
+      "before": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "open": {
+        "side": "left",
+        "time": 144,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 334.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 228.546875,
+            "right": 1894,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 267.546875,
+            "right": 1710.015625,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 267.546875,
+            "right": 1845.421875,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "hint": "\"Close Watch to respond while paused\"",
+      "review": {
+        "side": "left",
+        "time": 143,
+        "panel": {
+          "left": 10,
+          "top": 144,
+          "right": 486,
+          "bottom": 884
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 334.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 228.546875,
+            "right": 1894,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 267.546875,
+            "right": 1710.015625,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 267.546875,
+            "right": 1845.421875,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "move": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 334.546875,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 228.546875,
+            "right": 1894,
+            "bottom": 259.546875,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 267.546875,
+            "right": 1710.015625,
+            "bottom": 298.546875,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 267.546875,
+            "right": 1845.421875,
+            "bottom": 298.546875,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "expand": {
+        "side": "wide",
+        "time": 143,
+        "panel": {
+          "left": 563,
+          "top": 112,
+          "right": 1357,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 334.546875,
+          "overlap": 0,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 228.546875,
+            "right": 1894,
+            "bottom": 259.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 267.546875,
+            "right": 1710.015625,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 267.546875,
+            "right": 1845.421875,
+            "bottom": 298.546875,
+            "overlap": 0,
+            "visible": true
+          }
+        ]
+      },
+      "compact": {
+        "side": "right",
+        "time": 143,
+        "panel": {
+          "left": 1434,
+          "top": 112,
+          "right": 1910,
+          "bottom": 976
+        },
+        "crew": {
+          "left": 1554,
+          "top": 151,
+          "right": 1904,
+          "bottom": 334.546875,
+          "overlap": 64241.40625,
+          "visible": true
+        },
+        "helm": {
+          "left": 16,
+          "top": 932,
+          "right": 412,
+          "bottom": 1064,
+          "overlap": 0,
+          "visible": true
+        },
+        "buttons": [
+          {
+            "label": "Break off · End attacks this patrol",
+            "left": 1594.984375,
+            "top": 228.546875,
+            "right": 1894,
+            "bottom": 259.546875,
+            "overlap": 9269.484375,
+            "visible": true
+          },
+          {
+            "label": "View helicopter",
+            "left": 1567,
+            "top": 267.546875,
+            "right": 1710.015625,
+            "bottom": 298.546875,
+            "overlap": 4433.484375,
+            "visible": true
+          },
+          {
+            "label": "Compare exits",
+            "left": 1718.015625,
+            "top": 267.546875,
+            "right": 1845.421875,
+            "bottom": 298.546875,
+            "overlap": 3949.59375,
+            "visible": true
+          }
+        ]
+      },
+      "after": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "watchHistory",
+        "exterior": true,
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits"
+      },
+      "ordered": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "ownSystems",
+        "exterior": true,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      },
+      "saved": "0825d0ce3ae1e5ad4042ea753bddb9e5cfe311ebf52806d76e2d37fb813ff64f",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:24 UTC\nSable · Breaking off · Helicopter still hunting. Hold fire until port. Steer to East exit.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 36 s remaining",
+      "restored": {
+        "clock": "02:24",
+        "paused": true,
+        "focus": "external",
+        "exterior": false,
+        "crew": "Sable · Breaking off\nHelicopter still hunting. Hold fire until port. Steer to East exit.\nView helicopter"
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}
