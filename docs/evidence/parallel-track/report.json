@@ -1,0 +1,44 @@
+{
+  "sha256": "5957b4a965d678ee37d0561c12feb8b54db344e996b69aec62d09f3d94a58236",
+  "fixture": "41bd048489d96c29a6ec62286fbeab362fde1a98a112c28df76475236cbb0bea",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-0",
+      "scale": 120,
+      "orders": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:35 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 25 s remaining\nObjective\nSink Petrel\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 13 s left · Prepare a round in Sable’s Weapons. Available now · Single. Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "note": "Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.",
+      "track": "Your torpedo running · Track expired\n00:27 to report",
+      "running": "88c6db10b0d8bf988f3bf1072d51889de945be6ff7f2c45d8ff03249c257f930",
+      "impact": "7b072919430f922827ec761f92be1afa793d40daad8aa9487ed7424a3f7e6823"
+    },
+    {
+      "id": "1440-1",
+      "scale": 120,
+      "orders": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:35 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 25 s remaining\nObjective\nSink Petrel\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 13 s left · Prepare a round in Sable’s Weapons. Available now · Single. Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "note": "Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.",
+      "track": "Your torpedo · Petrel\n00:27 to report\nTrack weapon [W]",
+      "running": "9940c478916ee632b14b4e2bc3567f3b51244d2676db934432ba28dd60c4aa8a",
+      "impact": "a003c59bd35f6ae90905c045b4e4a04e44405bc09573f597bc92581987b19c3f"
+    },
+    {
+      "id": "1920-0",
+      "scale": 150,
+      "orders": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:35 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 25 s remaining\nObjective\nSink Petrel\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 13 s left · Prepare a round in Sable’s Weapons. Available now · Single. Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "note": "Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.",
+      "track": "Your torpedo running · Track expired\n00:27 to report",
+      "running": "88c6db10b0d8bf988f3bf1072d51889de945be6ff7f2c45d8ff03249c257f930",
+      "impact": "7b072919430f922827ec761f92be1afa793d40daad8aa9487ed7424a3f7e6823"
+    },
+    {
+      "id": "1920-1",
+      "scale": 150,
+      "orders": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:03:35 UTC · Hunt Petrel\n\nReturn deadline · 23 h 56 min 25 s remaining\nObjective\nSink Petrel\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 13 s left · Prepare a round in Sable’s Weapons. Available now · Single. Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "note": "Use Contacts to update Petrel now (12 s) to keep tracking. Preparation can run alongside it.",
+      "track": "Your torpedo · Petrel\n00:27 to report\nTrack weapon [W]",
+      "running": "9940c478916ee632b14b4e2bc3567f3b51244d2676db934432ba28dd60c4aa8a",
+      "impact": "a003c59bd35f6ae90905c045b4e4a04e44405bc09573f597bc92581987b19c3f"
+    }
+  ],
+  "passed": true
+}

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol} from './captain-patrol.js'
 import {step,order} from './sim.js'
 import {respond} from './combat-watch.js'
-import {preparedSummary,updateLaunch} from './launch-panel.js'
+import {battleAdvice,preparedSummary,updateLaunch} from './launch-panel.js'
 
 function panel(s,scoping=false,key,paused=true,view){
   const fields={}
@@ -758,4 +758,43 @@ for(const kind of ['single','heavy','vls'])test(kind+' advertises the launch cam
   b.selected='C05'
   assert.ok(order(s,'fire'))
   assert.doesNotMatch(read('follow').tubeNote.textContent,prediction)
+})
+
+for(const update of [false,true])test('Wolf · track retention alongside Single, update '+update,()=>{
+  const s=startCareerPatrol('wolf'),b=s.battle
+  const until=t=>{while(s.time<t){step(s);respond(s)}}
+  const orders=()=>battleAdvice(s).lines.join(' ')
+  for(const t of [12,24,36,48]){
+    assert.ok(order(s,'survey','Sonar'))
+    until(t)
+  }
+  assert.match(orders(),/Select Petrel in Contacts/)
+  b.selected='C05'
+  assert.match(orders(),/Kelda · Track · 144 s left · Prepare/)
+  until(189)
+  assert.match(orders(),/Kelda · Track · 3 s left · Track too short/)
+  b.selected=null
+  assert.match(orders(),/Petrel · Track · 39 s left · Select Petrel/)
+  assert.equal(b.selected,null)
+  b.selected='C04'
+  until(203)
+  assert.doesNotMatch(orders(),/alongside/)
+  until(204)
+  assert.match(orders(),/alongside/)
+  until(215)
+  const note=panel(s).tubeNote.textContent
+  assert.match(note,/update Petrel now .*12 s.*alongside/)
+  assert.ok(orders().includes(note))
+  assert.ok(order(s,'prepare','single'))
+  if(update)assert.ok(order(s,'updateContact','C04'))
+  until(216)
+  assert.ok(panel(s).updateContact.disabled)
+  assert.doesNotMatch(orders(),/alongside/)
+  until(219)
+  assert.ok(order(s,'fire'))
+  assert.equal(b.pending,255)
+  until(228)
+  assert.equal(b.reportUntil.C04,update?407:undefined)
+  until(255)
+  assert.equal(s.contacts.find(v=>v.id==='C04').loss,1)
 })

@@ -8,12 +8,32 @@ import {clock} from '../operations.js'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 // --camera compares follow and skip with the frozen chart journals.
 // --film samples the two seconds between warning and impact at 10 Hz.
+const parallel=process.argv.includes('--parallel')
 const film=process.argv.includes('--film')
 const camera=film||process.argv.includes('--camera')
 const reference=camera&&JSON.parse(await readFile('docs/evidence/second-hunt/report.json','utf8'))
-const raw=await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
+async function trackCheckpoint(){
+  const {startCareerPatrol}=await import('../captain-patrol.js')
+  const {order,step}=await import('../sim.js')
+  const {respond}=await import('../combat-watch.js')
+  const {saveWar}=await import('../captain-save.js')
+  const s=startCareerPatrol('wolf'),inputs=[[0,'ocean207-2',0,'manual']]
+  while(s.time<215){
+    if(s.time<48&&s.time%12===0){
+      inputs.push([s.time,'survey','Sonar'])
+      assert.ok(order(s,'survey','Sonar'))
+    }
+    step(s);respond(s)
+  }
+  s.battle.selected='C04'
+  inputs.push([215,'select','C04'])
+  const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
+  assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
+  return store.raw
+}
+const raw=parallel?await trackCheckpoint():await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||(process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
+const out=process.env.OUT||(parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -101,6 +121,35 @@ async function play(width,height,scale,delay,mode='chart'){
     await p.goto(url)
     await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await use('#continueCareer')
+    if(parallel){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      row.orders=await text('#panel')
+      await shot('orders')
+      await p.keyboard.press('Escape')
+      await close()
+      await use('#contactToggle')
+      await use('#ownWeapons')
+      row.note=await text('#tubeNote')
+      await shot('contact')
+      assert.match(row.note,/update Petrel now .*12 s.*alongside/)
+      assert.ok(row.orders.includes(row.note))
+      if(delay)await act('updateContact')
+      await act('prepareSingle')
+      await advance(219)
+      await act('fire')
+      await close()
+      await advance(228)
+      row.track=await text('#wakeRun')
+      await shot('track')
+      const {state}=await store('running')
+      assert.equal(state.battle.pending,255)
+      assert.equal(state.battle.reportUntil.C04,delay?407:undefined)
+      await advance(255)
+      const result=await store('impact')
+      assert.equal(result.state.contacts.find(v=>v.id==='C04').loss,1)
+      return
+    }
     if(camera){
       assert.equal(hash(raw),prior.warning)
       assert.deepEqual(await capture('restored',88),prior.restored)
@@ -248,7 +297,8 @@ async function play(width,height,scale,delay,mode='chart'){
 try{
   if(film)await play(1440,900,120,4,'follow')
   else for(const size of [[1440,900,120],[1920,1080,150]]){
-    if(process.argv.includes('--orders'))await play(...size,0)
+    if(parallel)for(const update of [0,1])await play(...size,update)
+    else if(process.argv.includes('--orders'))await play(...size,0)
     else if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
     else for(const delay of [0,4])await play(...size,delay)
   }

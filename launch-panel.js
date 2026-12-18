@@ -48,6 +48,13 @@ function sightingStatus(s){
     'Sable’s Kelda sighting is unsent. Select Kelda in Contacts to send it to Fleet.'
 }
 
+// Updating a public track and preparing a round use different crew.
+function updateWindow(s,v){
+  const left=s.battle.reportUntil?.[v.id]-s.time
+  if(s.battle.observation||left<=updateSeconds||left>2*updateSeconds||!canUpdate(s,v))return ''
+  return 'Use Contacts to update '+v.name+(left===updateSeconds+1?' now':'')+' ('+updateSeconds+' s) to keep tracking. Preparation can run alongside it.'
+}
+
 // The opening Fleet report is usable without a survey. It cannot be sent
 // back as Sable's observation, even after the captain selects Kelda.
 function idleOrders(s,released,scoping,scopeKey){
@@ -60,14 +67,20 @@ function idleOrders(s,released,scoping,scopeKey){
   const fleet=kelda&&card?.station==='Fleet'
   const usable=v=>v&&(available(s,v)||available(s,v,'vls'))
   const live=ship=>ship&&targets[ship.id]&&current(ship.id)&&usable(ship)
-  const v=live(selected)?selected:live(kelda)?kelda:s.contacts.find(live)
+  const objective=warOrders[b.career.mission]?.id
+  const priority=s.contacts.find(ship=>ship.id===objective)
+  const candidates=[priority,kelda,s.contacts.find(ship=>ship.id==='C04')].filter(live)
+  const roundsFor=ship=>Object.keys(names).filter(kind=>available(s,ship,kind)&&reportCovers(s,ship,prepSeconds[kind]))
+  // Keep the captain's selection. Otherwise prefer a report long enough
+  // to prepare a stocked round, with the assignment first among ties.
+  const v=live(selected)?selected:candidates.find(ship=>roundsFor(ship).length)??candidates[0]
   if(selected&&selected!==v&&current(selected.id)){
     const source=reportSource(s,selected)
     if(source)lines.push('Selected · '+selected.name+' · '+source)
   }
   if(usable(v)){
     const left=b.reportUntil[v.id]-s.time
-    const fits=Object.keys(names).filter(kind=>available(s,v,kind)&&reportCovers(s,v,prepSeconds[kind]))
+    const fits=roundsFor(v)
     const lens=scoping&&fits.includes('vls')
     const rounds=fits.filter(kind=>!lens||kind!=='vls').map(kind=>names[kind])
     let next='Track too short. Request a new report after expiry in Contacts.'
@@ -76,7 +89,7 @@ function idleOrders(s,released,scoping,scopeKey){
       const list=new Intl.ListFormat('en-GB',{type:'disjunction'}).format(rounds)
       const prepare=list?'Prepare a round in Sable’s Weapons. Available now · '+list+'. ':''
       const leave=lens?'Leave lens ['+scopeKey+'] to prepare VLS in Weapons. ':''
-      next=prepare+leave+'Resume time once preparation starts.'
+      next=prepare+leave+(updateWindow(s,v)||'Resume time once preparation starts.')
     }
     lines.push((fleet&&v===kelda?'Fleet · ':'')+v.name+' · Track · '+left+' s left · '+next)
   }else if(!released)lines.push(...weaponBrief(s))
@@ -438,6 +451,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const trackLine=orderTrack(s,prep,target,hold,!fire.disabled)
   $('orderTrack').hidden=!trackLine
   text($('orderTrack'),trackLine)
+  const updateAdvice=v&&updateWindow(s,v)
   let note
   if(flight)note=weaponName(b.committedKind)+(b.committedKind==='vls'?' in flight':' in water')+(paused?' · Resume time for report':'')
   else if(hold){
@@ -478,7 +492,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note=contactStatus(s,v)
   else if(!target||!eligible)note=!target||b.ammo?'Outside orders · Hold fire':'No compatible rounds'
-  else if(left<=24&&!job&&left>updateSeconds)note='Use Contacts to update this track before it expires.'
+  else if(updateAdvice)note=updateAdvice
   // A survey cannot reacquire the same ship until its current report expires.
   // Test timing before lens restrictions, which only change where VLS can be prepared.
   else if(!trackFits)note=job?'Track too short · Watch busy · '+(job.until-s.time)+' s':
