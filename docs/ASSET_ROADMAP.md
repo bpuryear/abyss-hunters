@@ -34,6 +34,8 @@ The [Kresta gallery pass](KRESTA_WATCH.md) animated the original 27 AK-630s. The
 
 [Yumashev 688](YUMASHEV_BRIDGE.md) now has grouped bridge lights, rounded aerial covers and a furnished forecastle. Both detail levels retain the twelve raft cradles and all eight lids. The new mesh costs 1,820 more triangles at distance.
 
+**Next Soviet escort comparison** · Check the starboard boat on Yumashev against [US Navy, 1 May 1982](https://commons.wikimedia.org/wiki/File:AdmiralYumashev1982a.jpg). In the 2400 × 2332 original, inspect x 370–550 and y 1130–1350 for the pale crown, dark lower hull, open support and lifting arm. Compare a covered option against the glazed cabin under both lighting conditions. The photo shows pennant 657. The cover on 688 in 1987 remains unconfirmed. Keep the port boat and gun pivots unchanged in the comparison.
+
 The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on both Yumashev installations. Check distant shimmer on a native GPU. At Quarter, isolate the distant contact above the horizon and separate side foam from the bow spray. Require a dated photograph before placing the small saluting guns.
 
 [Kirov’s forward galleries](KIROV_GALLERIES.md) now carry enclosed sloping sides and two raft banks. Use the AK-630 pair angle to compare the new foundations and the stepped apron under way. Test a grazing light angle and a closer quarter framing at roughly 70% viewport width. Check native GPU cost.
@@ -54,7 +56,9 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 [Long Beach’s after boats](CGN9_BOATS.md) follow the 1989 overhead. A whaler hangs below each launcher gallery and a larger open launch sits at an angle on the starboard deck. Confirm the exact boat types and derrick rig if better imagery surfaces.
 
-**Next CGN-9 comparison** · Separate the bridge launches from the aft boats. Check the height of the white cabin, green starboard lower hull, paired gantry and changing occupancy against the [dated bridge photographs](CGN9_BOATS.md#next-comparison). Keep the varied loadouts tied to their dates. Check the bare after-house walls at player height. Use the [1987 helicopter view](https://commons.wikimedia.org/wiki/File:DN-ST-88-01860-SH-2_Sea_Sprite_lands_aboard_USS_Long_Beach_(CGN-9),_1987.jpg) for the stern numeral, segmented safety nets and capped deck cylinders.
+[Long Beach’s bridge galleries](CGN9_GANTRIES.md) now carry five boats under the former radar arrays. The starboard gantry has a single lower launch. The port stack is an inference from other dates. Use **Port gallery** and **Starboard gallery** in the model comparison to check the davits, cabin colors and winch drums.
+
+**Next CGN-9 comparison** · Check the bare after-house walls at player height. Use the [1987 helicopter view](https://commons.wikimedia.org/wiki/File:DN-ST-88-01860-SH-2_Sea_Sprite_lands_aboard_USS_Long_Beach_(CGN-9),_1987.jpg) for the stern numeral, segmented safety nets and capped deck cylinders.
 
 ### Register groups
 
