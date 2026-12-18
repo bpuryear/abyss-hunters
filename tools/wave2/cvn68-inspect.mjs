@@ -1,9 +1,12 @@
-// node tools/wave2/cvn68-inspect.mjs source.glb out.html
+// node tools/wave2/cvn68-inspect.mjs source.glb out.html [kidd]
 // The original GLB and all viewer code travel together for file:// review.
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
-const [source,output]=process.argv.slice(2)
+const [source,output,model='nimitz']=process.argv.slice(2)
+if(!['nimitz','kidd'].includes(model))throw Error('Unknown model '+model)
+const kidd=model==='kidd'
+const title=kidd?'USS Kidd':'USS Nimitz'
 const data=await readFile(source,'base64')
 const license=await readFile('node_modules/three/LICENSE','utf8')
 const {outputFiles}=await build({stdin:{resolveDir:process.cwd(),contents:`
@@ -33,7 +36,7 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=.035
 shadow.camera.up.set(0,0,1)
-Object.assign(shadow.camera,{left:-90,right:90,bottom:-190,top:190,near:90,far:490})
+Object.assign(shadow.camera,${kidd}?{left:-50,right:50,bottom:-101,top:101,near:135,far:450}:{left:-90,right:90,bottom:-190,top:190,near:90,far:490})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
 const fill=new T.DirectionalLight(0xaedcff,1.5)
@@ -42,7 +45,22 @@ scene.add(fill)
 
 // Station views use eye offsets in metres. Whole-ship views fit the hull
 // envelope and the island separately so the high mast doesn't pad both ends.
-const poses={
+const kidd=${kidd}
+const poses=kidd?{
+ 'Profile':[[0,17,0],[1,.055,0],true],
+ 'Port quarter':[[0,13,7],[-1,.38,.72],true],
+ 'Overhead':[[0,9,0],[-.0001,1,0],true],
+ 'Bow':[[0,10,-9],[1,.38,-.74],true],
+ 'Mk 45':[[0,9,-51.6],[16,6,-10]],
+ 'Mk 26':[[0,9,-36],[-14,7,-11]],
+ 'Bridge':[[0,17,-25],[-25,11,-30]],
+ 'Fore Phalanx':[[6.24,20.7,-22],[10,5,10]],
+ 'Masts':[[0,31,-6],[-61,12,-41]],
+ 'Waist':[[0,14,-1],[15,26,11]],
+ 'Boats':[[0,13,15],[-30,9,12]],
+ 'Aft Phalanx':[[-6.24,19,30],[-10,4,7]],
+ 'Flight deck':[[0,9,46],[-29,22,20]]
+}:{
  'Profile':[[0,22,0],[1,.045,0],true],
  'Port quarter':[[0,15,10],[-1,.53,.72],true],
  'Overhead':[[0,20,0],[-.0001,1,0],true],
@@ -68,9 +86,11 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of [
+    for(const [xs,ys,zs] of (kidd?[
+      [[-9,9],[-8,10],[-86,86]],[[-11,11],[9,24],[-34,34]],[[-11,11],[20,51],[-14,26]]
+    ]:[
       [[-47,47],[-11,26],[-167,167]],[[14,39],[20,78],[0,60]]
-    ])for(const x of xs)for(const y of ys)for(const z of zs){
+    ]))for(const x of xs)for(const y of ys)for(const z of zs){
       const p=new T.Vector3(x,y,z).sub(controls.target)
       const extent=Math.max(Math.abs(p.dot(right))/camera.aspect,Math.abs(p.dot(up)))
       distance=Math.max(distance,p.dot(back)+1.08*extent/slope)
@@ -103,7 +123,7 @@ function load(g){
   scene.add(g.scene)
   const mixer=new T.AnimationMixer(g.scene)
   const clip=g.animations[0]
-  if(!clip)throw Error('Expected an animated carrier GLB')
+  if(!clip)throw Error('Expected an animated GLB')
   mixer.clipAction(clip).play()
   const duration=clip.duration,seek=$('seek'),play=$('play')
   seek.max=duration
@@ -137,7 +157,7 @@ new GLTFLoader().parseAsync(bytes.buffer,'').then(load).catch(e=>{$('status').te
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · USS Nimitz</title>
+<title>Project Abyss · ${title}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -162,8 +182,8 @@ header,footer{gap:8px;padding:6px 3vw}nav{padding-top:6px;gap:4px}
 output{font-size:11px}}
 @media(max-height:500px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:start}button{white-space:nowrap}}
 </style>
-<header><strong>ABYSS　/　CVN-68</strong><h1>USS Nimitz</h1><small>1987　·　Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status">Loading the carrier…</span></main>
+<header><strong>ABYSS　/　${kidd?'DDG-993':'CVN-68'}</strong><h1>${title}</h1><small>1987　·　Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
+<main id="stage"><span id="status">Loading the ship…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button id="play">Pause</button><input aria-label="Clip time in seconds" type="range" id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="glb">${data}</script>

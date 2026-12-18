@@ -9,6 +9,7 @@ from mathutils.bvhtree import BVHTree
 
 # Each bearing skirt and sleeve has its own local bounds in metres.
 limits_by_ship={
+    'kidd':[(.49,1.17),(.53,.56),(.53,.56),(.49,1.17),(1.01,.45),(1.01,.45)],
     'brooke':[(.43,1.17),(.69,.32)],
     'garcia':[(.43,1.17),(.43,1.17)],
     'nimitz':[(1.01,.45),(.31,.331),(1.01,.45),(.31,.331),(.31,.331),(1.01,.45)],
@@ -37,6 +38,9 @@ def check(ship):
         allowances['Barrel'+str(i)]=root
     trees={}
     limits={}
+    # Beam mounts elevate about local Y, centreline mounts about X.
+    beam={b for b in parts[2::2] if any(c.data_path=="rotation_euler" and c.array_index==1
+                                       for c in b.animation_data.action.fcurves)}
     for frame in range(289):
         scene.frame_set(frame)
         for ob in parts:
@@ -53,7 +57,7 @@ def check(ship):
             for f in set(j for i,j in hits):
                 for j in faces[b][f]:
                     v=b.data.vertices[j].co
-                    extent=v.z if a==hull else (v.xz.length if ship=='nimitz' else v.yz.length)
+                    extent=v.z if a==hull else (v.xz.length if b in beam else v.yz.length)
                     assert extent<=allowances[b.name],(info,extent)
                     limits[b.name]=max(extent,limits.get(b.name,0))
     # Coplanar bearings may touch only at some samples due to rounding.

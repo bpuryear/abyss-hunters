@@ -1,5 +1,5 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
-// MODEL=garcia or MODEL=brooke selects an escort. Add BEFORE=1 for the parent build.
+// MODEL=garcia, MODEL=brooke or MODEL=kidd selects an escort. Add BEFORE=1 for the parent build.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
@@ -8,20 +8,22 @@ import {chromium} from 'playwright-core'
 
 const [file,out,model=process.env.MODEL??'ticonderoga']=process.argv.slice(2)
 const body=await readFile(file)
-const escort=['garcia','brooke'].includes(model)
+const kidd=model==='kidd'
+const escort=['garcia','brooke','kidd'].includes(model)
 const before=process.env.BEFORE==='1'
 assert.ok(escort||['nimitz','ticonderoga'].includes(model))
 if(escort){
   const {crossingHull}=await import('../../naval-register.js')
   assert.deepEqual(crossingHull('transit-'+model),{
-    model,name:model==='garcia'?'Garcia':'Brooke',nation:'US',length:126.3,beam:13.5,
+    model,name:kidd?'Kidd':model==='garcia'?'Garcia':'Brooke',nation:'US',
+    length:kidd?171.6:126.3,beam:kidd?16.8:13.5,
     kind:'ship',year:1987,role:'Escort',shape:'escort'
   })
 }
 const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
 if(escort){
-  assert.equal(ranges.length,before?0:4)
+  assert.equal(ranges.length,before?0:kidd?12:4)
   let previous=0
   for(const [start,end] of ranges){
     assert.ok(start>=previous&&start<end&&end<=asset.vertices)
@@ -131,7 +133,7 @@ try{
     await p.selectOption('#orbit',angle)
     if(angle==='beam'||(escort&&angle==='quarter')){
       await tick()
-      await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort?-480:-360})
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:angle==='quarter'?-180:escort&&!kidd?-480:-360})
     }
     assert.deepEqual((await frame(angle)).parts,moving.parts)
   }
