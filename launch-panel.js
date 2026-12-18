@@ -8,7 +8,7 @@ import {contactStatus,recordedOutcome} from './contact-status.js'
 import {confirmedSunk} from './report-events.js'
 import {weaponTrack} from './weapon-track.js'
 import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from './captain-watch.js'
-import {targets,warOrders,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
+import {targets,warOrders,vlsRule,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
 import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
@@ -378,9 +378,9 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const inventory=!v&&!prep&&!flight&&!withdrawn
   // Only the public orders and confirmed losses can rule out a round here.
   // A saved preference remains in the journal even if it no longer applies.
-  const noSurface=inventory&&!remainingTargets.includes('C05')
+  const noSurface=!remainingTargets.includes('C05')
   const noTargets=inventory&&!remainingTargets.length
-  const choice=(noTargets||noSurface&&b.choice==='vls')?null:b.choice
+  const choice=(noTargets||inventory&&noSurface&&b.choice==='vls')?null:b.choice
   const weapons=$('ownWeapons')
   // The boat cannot fire again even when an earlier shot is still running.
   // The flight strip and drawer keep reporting that shot separately.
@@ -422,14 +422,15 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     else button.removeAttribute('aria-describedby')
     if(inventory)button.setAttribute('aria-pressed',String(chosen))
     else button.removeAttribute('aria-pressed')
-    button.title=noSurface&&kind==='vls'&&!b.vlsSpent?'No eligible surface target':roundCost(kind,b)
+    button.title=roundCost(kind,b)
     let caption=(inventory?'Choose ':'Prepare ')+names[kind]+'\n'+prepSeconds[kind]+' s prep'
     if(kind==='heavy'&&b.career.heavySpent)caption='Heavy spent'
     if(kind==='vls'){
       if(b.vlsSpent)caption='VLS spent'
-      else if(noSurface)caption='VLS · No surface target'
-      else if(!offered)caption=v?.kind==='sub'?'VLS · Surface only':'VLS · Hold fire'
+      else if(v?.id==='C05'&&v.kind==='sub'&&!noSurface)caption='VLS · Surface only'
+      else if(noSurface||!offered)caption='VLS · '+vlsRule(b,remainingTargets,'Only target')
       else caption+=' · 1 left'
+      if(!offered)button.title=caption
     }
     const action=scoping&&kind==='vls'&&offered&&enough?'Leave lens for VLS ['+scopeKey+']':
       offered&&!enough?names[kind]+' · Need >'+prepSeconds[kind]+'\u00a0s':caption
@@ -487,7 +488,7 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
     note=(outcome||'Sable')+' · Hold fire until port'
   }
   else if(noTargets)note='No eligible targets · No weapon prepared.'
-  else if(noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
+  else if(inventory&&noSurface&&!choice)note=b.ammo?'Petrel · Torpedoes only. Select a live contact.':'No compatible rounds for Petrel'
   else if(inventory)note=magazineAdvice(s,choice,scoping)
   else if(v.role==='Traffic')note='Protected traffic · Hold fire'
   else if(v.loss===2)note=contactStatus(s,v)

@@ -222,7 +222,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     }
     await use('[data-war=wolf]')
     run.orders=await p.innerText('#panel')
-    assert.match(run.orders,shots?/VLS unavailable against submarines/i:/VLS · Surface only/i)
+    assert.match(run.orders,shots===2?/VLS · Kelda sunk/i:shots?/VLS · Kelda under repair/i:/VLS · Kelda only/i)
     if(!shots)assert.match(run.orders,/Sinking Kelda earns tonnage only/i)
     else assert.doesNotMatch(run.orders,/Sinking Kelda earns tonnage only/i)
     if(shots===2)assert.match(run.orders,/Kelda confirmed sunk/i)

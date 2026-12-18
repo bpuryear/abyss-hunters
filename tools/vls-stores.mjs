@@ -161,7 +161,7 @@ async function play({branch,fired,inputs,time,returning,first},width,height,scal
     await use('[data-war=wolf]')
     run.orders=await p.innerText('#panel')
     assert.match(run.orders,/6 torpedoes/)
-    assert.match(await p.innerText('#verticalOrder'),fired?/unavailable against submarines/i:/Can damage Kelda/i)
+    assert.match(await p.innerText('#verticalOrder'),fired?/Kelda under repair/i:/Can damage Kelda/i)
     if(!baseline)assert.match(run.orders,/1 VLS round/)
     assert.equal(await p.locator('[data-war=pursuit]').count(),Number(!fired))
     assert.equal(await p.locator('[data-war=raider]').count(),0)
@@ -182,7 +182,7 @@ async function play({branch,fired,inputs,time,returning,first},width,height,scal
       assert.equal(await p.getAttribute(action,'aria-pressed'),'true')
       run.cost=await p.innerText('#launchCost')
       if(!baseline)assert.match(run.cost,/Final patrol/)
-    }else assert.match(await p.innerText(action),/No surface target/i)
+    }else assert.match(await p.innerText(action),/Only target under repair/i)
     run.inventory=await p.innerText('#weaponDrawer')
     if(!baseline)assert.match(run.inventory,/1 VLS round/)
     assert.equal(await p.innerText('#clock'),'00:00')
@@ -190,7 +190,7 @@ async function play({branch,fired,inputs,time,returning,first},width,height,scal
     run.overflow=await p.locator('#weaponDrawer, #tubePanel, #tubeNote, #launchCost:visible, [data-act=prepareVls]:visible').evaluateAll(nodes=>
       nodes.map(el=>({id:el.id||el.dataset.act,x:el.scrollWidth-el.clientWidth,y:el.scrollHeight-el.clientHeight})))
     for(const box of run.overflow)assert.ok(box.x<=1&&box.y<=1,JSON.stringify(box))
-    assert.match(await p.innerText('#vlsLimit'),fired?/No surface target/i:/Kelda only/i)
+    assert.match(await p.innerText('#vlsLimit'),fired?/Kelda under repair/i:/Kelda only/i)
     await slot('inventory')
   }catch(e){await shot('failure');throw e}
   finally{await p.close()}

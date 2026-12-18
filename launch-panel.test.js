@@ -484,7 +484,7 @@ test('magazine follows the public roster, including a saved VLS preference from 
   const s=startCareerPatrol('wolf',true,7,false,false,false,false,['C05'])
   assert.ok(order(s,'chooseRound','vls'))
   const ui=panel(s,true)
-  assert.equal(ui.prepareVls.textContent,'VLS · No surface target')
+  assert.equal(ui.prepareVls.textContent,'VLS · Only target sunk')
   assert.ok(ui.prepareVls.disabled)
   assert.equal(ui.ownWeapons.lastElementChild.textContent,'Standby')
   assert.match(ui.tubeNote.textContent,/Petrel · Torpedoes only/)
@@ -517,7 +517,7 @@ test('after a confirmed Heavy hit on Kelda, VLS stays aboard without a surface t
   assert.ok(b.career.engagements.some(e=>e.id==='C05'&&e.sunkAt===s.time))
   issue('select',null)
   const ui=panel(s)
-  assert.equal(ui.prepareVls.textContent,'VLS · No surface target')
+  assert.equal(ui.prepareVls.textContent,'VLS · No eligible target')
   assert.match(ui.tubeStatus.textContent,/5 torpedoes · 1 VLS round/)
   assert.ok(ui.prepareVls.disabled&&ui.prepareHeavy.disabled&&!ui.prepareSingle.disabled)
 })
@@ -533,7 +533,7 @@ test('objective and ammunition follow the public confirmation clock, never the i
   s.time=42
   const after=panel(s)
   assert.equal(after.weaponObjective.textContent,'Objective · Kelda sunk')
-  assert.equal(after.vlsLimit.textContent,' (No surface target)')
+  assert.equal(after.vlsLimit.textContent,' (No eligible target)')
   assert.equal(after.tubeStatus.textContent,before.tubeStatus.textContent)
   s.battle.vlsSpent=true
   assert.equal(panel(s).vlsLimit.textContent,'')
@@ -797,4 +797,29 @@ for(const update of [false,true])test('Wolf · track retention alongside Single,
   assert.equal(b.reportUntil.C04,update?407:undefined)
   until(255)
   assert.equal(s.contacts.find(v=>v.id==='C04').loss,1)
+})
+
+for(const outcome of ['sunk','under repair','available'])test('VLS eligibility with Petrel selected and Tern reported · '+outcome,()=>{
+  const repair=outcome==='under repair'
+  const s=startCareerPatrol('wolf',true,7,false,false,false,false,outcome==='sunk'?['C05']:[],false,true,
+    repair?{repairs:['C05'],delay:0,ammo:5,stock:[3,2,1],card:0}:undefined)
+  const b=s.battle
+  for(const id of ['C04','C06']){
+    b.seen164[id]=true
+    b.reportUntil??={}
+    b.reportUntil[id]=180
+  }
+  b.selected='C04'
+  const ui=panel(s)
+  const rule=outcome==='available'?'Kelda only':'Kelda '+outcome
+  assert.equal(ui.vlsLimit.textContent,' ('+rule+')')
+  assert.ok(ui.prepareVls.disabled&&!ui.prepareSingle.disabled)
+  assert.equal(ui.prepareVls.textContent,'VLS · '+(outcome==='available'?rule:'Only target '+outcome))
+  assert.equal(ui.prepareVls.title,ui.prepareVls.textContent)
+  assert.equal(panel(s,true).prepareVls.textContent,ui.prepareVls.textContent)
+  b.selected='C06'
+  assert.equal(panel(s).vlsLimit.textContent,ui.vlsLimit.textContent)
+  assert.ok(panel(s).prepareVls.disabled)
+  b.selected=null
+  assert.equal(panel(s).prepareVls.disabled,outcome!=='available')
 })

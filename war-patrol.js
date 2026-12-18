@@ -78,9 +78,19 @@ export function heavyStore(spent,ammo){
 
 export const vlsStock=b=>b.vlsSpent?'0 VLS rounds':'1 VLS round'
 
+// Use the public roster, never the inspected hull or the hidden loss state.
+// Older journals can exclude Kelda even when she is still afloat.
+export function vlsRule(b,remaining,subject='Kelda'){
+  if(holdingFire(b))return 'Hold fire'
+  if(remaining.includes('C05'))return 'Kelda only'
+  if(b.career.sunk.includes('C05'))return subject+' sunk'
+  if(b.career.service?.repairs.includes('C05'))return subject+' under repair'
+  return 'No eligible target'
+}
+
 export function vlsLimit(b,remaining){
   if(b.vlsSpent||!remaining)return ''
-  return ' ('+(holdingFire(b)?'Hold fire':remaining.includes('C05')?'Kelda only':'No surface target')+')'
+  return ' ('+vlsRule(b,remaining)+')'
 }
 
 export function warInventory(b,planning=false,remaining){

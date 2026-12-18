@@ -18,6 +18,7 @@ async function run(name,expected,width,height,scale){
   const first=loadCaptain({getItem:()=>raw})
   assert.equal(first.reports.length,1)
   assert.ok(first.reports[0].exit)
+  const rule=expected.includes('Kelda')?'Kelda only':first.reports[0].sunk.includes('C05')?'Kelda sunk':'Kelda under repair'
   const row={name,width,height,scale,initial:hash(raw)}
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
@@ -70,7 +71,7 @@ async function run(name,expected,width,height,scale){
       assert.equal(row.singleEnabled,expected.length>0)
       assert.equal(row.heavyEnabled,expected.length>0&&!first.reports[0].heavySpent)
       assert.match(row.weapons,/1 VLS round/)
-      if(!row.vlsEnabled)assert.match(row.weapons,/VLS · No surface target/)
+      if(!row.vlsEnabled)assert.equal(await round('Vls').innerText(),'VLS · '+rule.replace('Kelda','Only target'))
       if(!expected.length)assert.match(row.weapons,/No eligible targets/)
       assert.equal(await p.locator('#weaponDrawer').evaluate(el=>el.scrollHeight-el.clientHeight),0)
     }
@@ -99,9 +100,10 @@ async function run(name,expected,width,height,scale){
       assert.equal(row.briefFocus,'brief')
       assert.ok(row.weapons.includes('Objective · '+row.objective),row.weapons)
       assert.ok(row.weapons.includes(row.stock.match(/1 VLS round \([^)]+\)/)[0]),row.weapons)
-      assert.ok(row.stock.includes(row.vlsEnabled?'1 VLS round (Kelda only)':'1 VLS round (No surface target)'),row.stock)
+      assert.ok(row.stock.includes('1 VLS round ('+rule+')'),row.stock)
+      assert.ok(row.vls.startsWith('VLS · '+rule),row.vls)
       for(const text of [row.brief,row.orders,row.instructions]){
-        for(const ship of ['Petrel','Kelda'])assert.equal(text.includes(ship),expected.includes(ship),text)
+        for(const ship of ['Petrel','Kelda'])assert.equal(text.replace('('+rule+')','').includes(ship),expected.includes(ship),text)
         if(!expected.length)assert.match(text,/No listed targets · Weapons cannot fire/)
         assert.doesNotMatch(text,/Patrol complete/)
       }

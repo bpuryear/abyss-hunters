@@ -53,7 +53,7 @@ async function check(name,width,height,scale){
     assert.equal(row.drawerOverflow,0)
     assert.ok(row.weapons.includes('Objective · '+row.objective),row.weapons)
     assert.ok(row.weapons.includes(row.stock.match(/1 VLS round \([^)]+\)/)[0]),row.weapons)
-    assert.match(row.stock,/1 VLS round \((No surface target|Hold fire)\)/)
+    assert.match(row.stock,/1 VLS round \((No eligible target|Kelda sunk|Kelda under repair|Hold fire)\)/)
     if(name==='withdraw')assert.match(row.brief,/Helicopter still hunting/)
     if(['abort','hold'].includes(name))assert.doesNotMatch(row.brief,/still hunting|still incoming/)
     assert.equal(row.overflow,0)

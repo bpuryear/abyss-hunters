@@ -1,0 +1,20 @@
+{
+  "sha256": "a25ea31f4b2f52270ea2a40e89767e78483320a39e88cdab39dc892bc7c9ff13",
+  "fixture": "2fa966fc36ebcb92360873c9034de409534cc29974f7d1df434d25ba47650164",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-0",
+      "scale": 120,
+      "orders": "Battle orders\n\nCommander Lynn · HMS Sable\n19 June · 06:00:48 UTC · Hunt Petrel\n\nReturn deadline · 23 h 59 min 12 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda sunk) · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 180 s left · Select Petrel in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "ready": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda sunk)\nTarget · Petrel\nTrack · 176 s left\nSingle · Ready to launch · Chart stays open · Launch keeps time paused\nLaunch uses 1 torpedo · A hit would leave Petrel damaged and afloat\nStand down · Keep round\nLaunch · Petrel"
+    },
+    {
+      "id": "1920-0",
+      "scale": 150,
+      "orders": "Battle orders\n\nCommander Lynn · HMS Sable\n19 June · 06:00:48 UTC · Hunt Petrel\n\nReturn deadline · 23 h 59 min 12 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (Kelda sunk) · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nPetrel · Track · 180 s left · Select Petrel in Contacts to prepare a round in Weapons. Resume time once preparation starts.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 4×",
+      "ready": "Sable · Weapons\nClose\nObjective · Sink Petrel\n5 torpedoes · 1 VLS round (Kelda sunk)\nTarget · Petrel\nTrack · 176 s left\nSingle · Ready to launch · Chart stays open · Launch keeps time paused\nLaunch uses 1 torpedo · A hit would leave Petrel damaged and afloat\nStand down · Keep round\nLaunch · Petrel"
+    }
+  ],
+  "passed": true
+}
