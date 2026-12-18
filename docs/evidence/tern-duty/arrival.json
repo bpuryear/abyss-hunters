@@ -1,0 +1,35 @@
+{
+  "sha256": "c603decf1361ffa7f387c46f7916c2a2bd85a3fdb48a8dc94608b94c67d1d5d2",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "observer",
+      "width": 1440,
+      "height": 900,
+      "before": "OBSERVING · TERNVIEW 309° NWCAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "after": "OBSERVING · TERNVIEW 308° NWCAMERA\nReturn to Sable [Home]\nAt anchor · Length 123 m",
+      "arrival": [
+        "Tern weighing anchor for West exit.",
+        "Kelda · Damaged.",
+        "No depth-charge response detected.",
+        "Kelda and Tern · At anchor."
+      ],
+      "restored": true
+    },
+    {
+      "name": "chart",
+      "width": 1920,
+      "height": 1080,
+      "arrival": [
+        "Tern weighing anchor for West exit.",
+        "Kelda · Damaged.",
+        "No depth-charge response detected.",
+        "Kelda and Tern · At anchor."
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "date": "18 June 1984 · 06:08:25 UTC",
+  "passed": true
+}

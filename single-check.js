@@ -26,7 +26,7 @@ const maxInputs=16384,maxBytes=768*1024
 const automaticOffset=50
 // Same opening as 103. Only new wartime draws retire confirmed losses.
 // Earlier crews can have recorded selections of those renewed tracks.
-const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112
+const warSurveyVersion=105,passageVersion=106,responseVersion=107,flightVersion=108,incomingVersion=109,serviceVersion=110,reliefVersion=111,commitmentVersion=112,dutyVersion=113
 const dial=['heading','depth','speed']
 const simple=['guide','divert','fire','patch','declinePatch','repair','pump']
 
@@ -118,7 +118,7 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(!Number.isInteger(storedVersion))return null
     const war=warMissions.includes(mission)
     const relief=storedVersion===reliefVersion
-    const exclusive=storedVersion===commitmentVersion
+    const exclusive=storedVersion===commitmentVersion||storedVersion===dutyVersion
     const current=storedVersion===serviceVersion||relief||exclusive
     if(service&&!current)return null
     const incoming=current||storedVersion===incomingVersion
@@ -156,9 +156,10 @@ export function decodeBattle(raw,mission,larkSailing=false,morrowWindow=false,li
     if(ordinary&&isWatch(seed))return null
     const state=mission?startCareerPatrol(mission,larkSailing,seed,morrowWindow,linden,freePier,volunteerPier,sunk,heavySpent,passage,service,relief):startEncounter(seed,!!(code%2),Math.floor(code/2),planned,offshore,helm)
     if(relief&&!state.battle.passage?.releaseAt)return null
-    if(exclusive&&!state.battle.passage?.exclusiveEscort)return null
+    if(exclusive&&!state.battle.passage?.escortDuty)return null
     // Earlier transports could send the escort to an exit while it was still responding.
-    if(!exclusive&&state.battle.passage)delete state.battle.passage.exclusiveEscort
+    if(storedVersion===commitmentVersion)state.battle.passage.escortDuty='launch'
+    if(!exclusive&&state.battle.passage)delete state.battle.passage.escortDuty
     if(storedVersion===incomingVersion)state.battle.career.legacyStores=true
     if(war&&!incoming)delete state.battle.incoming
     if(war&&!flight)delete state.battle.flight
@@ -223,7 +224,8 @@ function packetFor(s,time,inputs){
   const storedVersion=s.battle.wake?.automatic===true&&!s.battle.wake.legacyStart?version+automaticOffset:version
   const c=s.battle.career
   // A vacant station after a loss still belongs to the new schedule.
-  const warVersion=s.battle.passage?.exclusiveEscort?commitmentVersion:s.battle.passage?.releaseAt?reliefVersion:c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
+  const duty=s.battle.passage?.escortDuty
+  const warVersion=duty==='impact'?dutyVersion:duty?commitmentVersion:s.battle.passage?.releaseAt?reliefVersion:c?.legacyStores?incomingVersion:Object.hasOwn(s.battle,'incoming')?serviceVersion:Object.hasOwn(s.battle,'flight')?flightVersion:Object.hasOwn(s.battle,'response')?responseVersion:Object.hasOwn(s.battle,'passage')?passageVersion:warSurveyVersion
   const packet=[c?.war&&!c.legacySurvey?warVersion:storedVersion,s.battle.c.seed,time,inputs]
   packet.push(battleCheck(packet,c?.service))
   return JSON.stringify(packet)

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397** · Build owns build/tern-availability, including breakwater.js and single-check.js. Compare identical launches bracketing the group arrival, with chart, exterior and archived journal checks.
+**Build → Roadmap · #397** · [Escort duty at impact](docs/ESCORT.md#escort-duty-at-impact) on build/tern-availability. New transport journals 113 check duty on a surviving hit. Arrival wins ties. 272 targeted tests and 16 browser runs passed. Older 112 replay retained. Warning intervals remain scripted and four reports at the same time still need a human read. Shared files released on merge.
 
 **Build → Roadmap · #397** · [One commitment for Tern](docs/ESCORT.md#one-commitment-for-tern) on build/tern-commitment. New transport journals 112 prevent concurrent response and crossing. Early withdrawal avoids this crossing. Late withdrawal reaches West at 43:45 on seed 7. 254 targeted tests and six browser runs passed. Trigger and warning interval remain scripted. Shared files released on merge.
 

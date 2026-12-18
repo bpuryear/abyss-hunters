@@ -125,7 +125,7 @@ for(const [kind,label] of [['single','Single torpedo'],['heavy','Heavy torpedo']
     assert.equal(ui.fire.textContent,'Report in 00:'+(kind==='vls'?24:36))
     assert.equal(ui.ownWeapons.lastElementChild.textContent,kind==='vls'?'In flight':'In water')
     assert.equal(order(s,'fire'),false)
-    assert.deepEqual(s.log.filter(line=>line.includes(' launched')),[label+' launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.'])
+    assert.deepEqual(s.log.filter(line=>line.includes(' launched')),[label+' launched · Kelda.'])
     assert.equal(b.report,s.log[0])
     assert.equal(s.logTimes[0],s.time)
     assert.ok(!b.weapon.hit)

@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],112)
+    assert.equal(JSON.parse(raw)[0],113)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -111,4 +111,89 @@ test('105 preserves the original independent courses and re-encodes exactly',()=
   assert.equal(unit(state,'C06').heading,240)
   assert.ok(!Object.hasOwn(state.battle,'passage'))
   assert.equal(encodeBattle(state,inputs),raw)
+})
+
+for(const kind of ['single','vls'])for(const impact of [504,505,506]){
+  test(kind+' · escort duty on impact at '+impact+' around arrival at 505',()=>{
+    const {s,issue,tick,reload}=patrol(7,'raider')
+    const b=s.battle
+    issue('speed',0)
+    const fire=impact-(kind==='single'?36:24)
+    const prepare=fire-(kind==='single'?4:8)
+    while(s.time<impact){
+      if([408,420,432,444].includes(s.time))issue('survey','Sonar')
+      if(s.time===prepare){issue('select','C05');issue('prepare',kind)}
+      if(s.time===fire){
+        issue('fire')
+        assert.equal(b.career.engagements[0].orderId,b.weapon.id)
+        assert.equal(b.career.engagements[0].enemyAt,undefined)
+        assert.doesNotMatch(b.report,/counterstrike/i)
+        reload()
+      }
+      tick()
+    }
+    assert.equal(unit(s,'C05').loss,1)
+    if(impact<505){
+      assert.equal(b.passage.phase,'interrupted')
+      assert.equal(b.response.warning,impact)
+      assert.equal(b.response.due,fire+90)
+      assert.ok(!b.sweep)
+    }else{
+      assert.equal(b.passage.arrived,505)
+      assert.equal(b.response,null)
+      assert.ok(b.sweep)
+      assert.equal(b.career.engagements[0].enemyAt,undefined)
+      assert.equal(s.log.filter(line=>line==='No depth-charge response detected.').length,1)
+      assert.equal(order(s,'breakOff'),false)
+    }
+    reload()
+    while(s.time<=fire+90)tick()
+    assert.equal(b.lastOwn>=0,impact<505)
+    reload()
+  })
+}
+
+test('112 preserves the old response after anchoring and re-encodes exactly',()=>{
+  const raw='[112,7,508,[[0,"ocean207-2",0,"manual"],[0,"speed",0],[420,"survey","Sonar"],[432,"survey","Sonar"],[444,"survey","Sonar"],[456,"survey","Sonar"],[468,"select","C05"],[468,"prepare","single"],[472,"fire",null]],3695809123]'
+  const {state,inputs}=decodeBattle(raw,'raider')
+  assert.equal(state.battle.passage.arrived,505)
+  assert.equal(state.battle.response.due,562)
+  assert.equal(encodeBattle(state,inputs),raw)
+})
+
+test('an unseen escort keeps the same crossing without disclosing its name or berth',()=>{
+  function arrival(identify){
+    const {s,issue,tick,reload}=patrol(7,'raider')
+    issue('speed',0)
+    while(s.time<505){
+      if(s.time===408||identify&&s.time===420)issue('survey','Sonar')
+      if(s.time===465){issue('select','C05');issue('prepare','single')}
+      if(s.time===469)issue('fire')
+      tick()
+    }
+    reload()
+    return s
+  }
+  const known=arrival(true),hidden=arrival(false)
+  assert.deepEqual(hidden.battle.sweep,known.battle.sweep)
+  assert.equal(watchView(hidden).battle.sweep,null)
+  assert.ok(known.log.includes('Tern weighing anchor for West exit.'))
+  assert.ok(hidden.log.includes('Unidentified vessel inbound · West exit.'))
+  assert.ok(hidden.log.includes('Kelda · At anchor.'))
+  assert.doesNotMatch(hidden.log.join(' '),/Tern|weighing anchor/)
+})
+
+test('a first impact sinking never invents a prevented attack',()=>{
+  const {s,issue,tick,reload}=patrol(7,'raider')
+  issue('survey','Sonar')
+  while(s.time<12)tick()
+  issue('select','C05')
+  issue('prepare','heavy')
+  while(s.time<36)tick()
+  issue('fire')
+  while(s.time<72)tick()
+  assert.equal(s.battle.secured,72)
+  assert.equal(s.battle.response,null)
+  assert.doesNotMatch(s.log.join(' '),/counterstrike|depth charges/i)
+  reload()
 })

@@ -71,7 +71,7 @@ export function updateCrossing(s){
     // An existing crossing keeps priority. Otherwise the escort can take
     // a new station only after resolving the incident. Breaking off before
     // the splash ends the incident without sending Tern to either exit.
-    const response=b.passage?.exclusiveEscort&&b.response
+    const response=b.passage?.escortDuty&&b.response
     if(response&&!response.outcome)return
     const released=response?.at===s.time&&response.outcome!=='clear'
     if(v.loss||!released&&!s.contacts.some(c=>c.hit===s.time))return
@@ -95,6 +95,8 @@ export function updateCrossing(s){
     }
   }else if(!pass.announced){
     pass.announced=true
+    if(b.passage?.escortDuty==='impact'&&v.atAnchor&&b.seen164?.[v.id])
+      return name+' weighing anchor for '+gate.name+'.'
     return name+' inbound · '+gate.name+'.'
   }
 }

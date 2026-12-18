@@ -184,7 +184,7 @@ export function commit(s,report){
     b.wake?.automatic?'Crew acknowledged · '+v.name+' · Pending.':
     (v.kind==='site'?periodOrder(b.c):'Torpedo')+' committed · '+v.name+'.'
   if(b.career?.war&&!v.loss){
-    if(v.kind==='sub'&&Object.hasOwn(b,'incoming')){
+    if(Object.hasOwn(b,'incoming')&&(v.kind==='sub'||b.passage?.escortDuty==='impact')){
       b.career.engagements.push({id:v.id,orderId:b.weapon.id})
       log(s,report,message,'departure')
       return true

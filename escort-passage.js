@@ -10,7 +10,7 @@ export function assignPassage(contacts,seed,second){
   const {x,y,heading,speed}=lead
   Object.assign(escort,{x:x-320,y:y+640,heading,speed})
   const east=seed%2===1?1900:2200
-  return {id:'Kelda group',exclusiveEscort:true,assignment:second?'19-jun-passage':'18-jun-passage',
+  return {id:'Kelda group',escortDuty:'impact',assignment:second?'19-jun-passage':'18-jun-passage',
     members:[lead.id,escort.id],departed:0,phase:'under way',
     bend:x+300,destination:{x:x+east,y:y+(second?-410:490)}}
 }

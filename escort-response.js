@@ -1,11 +1,20 @@
 // The crew hears one response after the transport survives a hit.
-// This fictional decision clock uses public events only. Camera, helm,
-// report lifetime and the escort's private route never enter the result.
+// Arrival and earlier assignments resolve on the world clock, independent
+// of selection, report lifetime and camera. Never announce an unseen berth.
 const committedWindow=18
 export function warnEscort(s,report){
   const b=s.battle
   if(b.response!==null)return
   const event=b.career.engagements.find(e=>e.id==='C05')
+  if(event&&b.passage?.escortDuty==='impact'){
+    // Arrival resolves before impact, including on the same second. A
+    // berthed escort can still take up a later exit crossing.
+    if(b.passage.phase==='arrived'){
+      report(s,'No depth-charge response detected.')
+      return
+    }
+    event.enemyAt=s.time+(b.weapon.type==='vls'?66:54)
+  }
   if(event?.enemyAt>s.time){
     const r=b.response={id:'escort-'+s.time,warning:s.time,due:event.enemyAt}
     // A crossing that began on a previous incident owns the escort.

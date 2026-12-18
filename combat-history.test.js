@@ -44,9 +44,10 @@ function sortie(){
   until(16)
   issue('fire')
   until(106)
-  // The counterstrike and automatic patch produce four simultaneous reports.
+  // The crossing starts alongside the counterstrike and automatic patch.
   const incident=s.log.filter((_,i)=>s.logTimes[i]===106)
-  assert.equal(incident.length,4)
+  assert.equal(incident.length,5)
+  assert.equal(incident.filter(line=>line.includes('inbound · West exit')).length,1)
   reconsiderAndFire(136)
   for(const time of [144,156,168]){
     until(time)
@@ -75,7 +76,7 @@ test('full Watch keeps dated combat and crew reports after the 32-line log rolls
   assert.deepEqual(times,[...times].sort((a,b)=>b-a))
   const at=t=>lines.filter((_,i)=>times[i]===t)
   assert.deepEqual(at(106),incident)
-  assert.ok(at(16).includes('Single torpedo launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.'))
+  assert.ok(at(16).includes('Single torpedo launched · Kelda.'))
   assert.ok(at(52).includes('Kelda · Damaged.'))
   assert.ok(at(52).includes('Escort responding · Depth charges expected. Break off or continue the attack.'))
   assert.deepEqual(at(88),['Splash · Depth charges in the water.'])

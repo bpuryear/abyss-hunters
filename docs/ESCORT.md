@@ -675,3 +675,25 @@ On seed 7 the previous rules announced a West crossing at 00:52 while the same e
 The early withdrawal rule is a gameplay choice. Ending the incident before the splash costs the rest of the patrol's attacks and avoids drawing Tern to an exit. Civilian traffic can still block the route. A later separate impact can still draw the escort. The simulated late withdrawal reached West at 43:45 and cleared at 46:12. The early branch had no Tern crossing at 46:12. Those times are from the simulation test, beyond the browser check.
 
 Run `node --test escort-choice.test.js escort-passage.test.js` for the matched older journal, release timing, both long withdrawals and a follow-up before, on or after the response tick. Run `npm run offline` and `OUT=/tmp/tern node tools/escort-choice.mjs` for [six muted browser runs](evidence/tern-commitment/report.json). Each chart and exterior pair produced matching saves and restored the same helm. The exterior used keyboard at 1920×1080 and the chart used pointer at 1440×900. The branch journals are [early](evidence/tern-commitment/early-after.json), [late](evidence/tern-commitment/withdraw-after.json) and [continue](evidence/tern-commitment/continue-after.json). The trigger and warning interval are still scripted. Human comprehension, wider fleet behavior and M2 performance remain open.
+
+## Escort duty at impact
+
+For new Kelda group journals (113), Watch records Sable's launch with the round and target. A surviving hit can start a separate warning. The escort's original duty ends on arrival, even if a later incident sends it toward an exit. An existing crossing keeps priority. A first hit that sinks the assignment no longer credits prevention of an attack that never started. Older journals retain the rules at departure. [Tests](../escort-passage.test.js) include a version 112 patrol that still produces a warning after anchoring and re-encodes exactly.
+
+The comparison uses Reid, 18 June 1984, seed 7, with Sable stopped. Reports arrive before a torpedo or VLS launch. Change the launch second so the impact falls either side of arrival. Arrival resolves first on a tie.
+
+| Elapsed at impact | Crew hears | Tern |
+| --- | --- | --- |
+| 08:24 | Escort responding | Still on escort duty. No crossing during the response. |
+| 08:25 | No depth-charge response detected | Arrives, then takes a West crossing. |
+| 08:26 | No depth-charge response detected | Previously arrived. Takes a West crossing. |
+
+The interval once an attack begins is still scripted. This change makes availability conditional and removes advance knowledge of a response. The silent branch still has traffic and a possible exit obstruction. Identifying Tern changes what Watch reports. It does not change the crossing.
+
+Run `node --test escort-passage.test.js escort-choice.test.js combat-history.test.js` for the six boundaries, unidentified escort, single-hit sinking, older journals and report order. The earlier crossing change moved an inbound report to the breach second. The rollover test expected four lines. It now checks all five including one crossing report and compares the complete chronology after Continue.
+
+[First wording](evidence/tern-duty/draft.jpg) · [Revised observer log](evidence/tern-duty/watch.jpg) · [Chart log](evidence/tern-duty/chart.jpg) · [Before](evidence/tern-duty/before.json) · [After](evidence/tern-duty/after.json)
+
+One independent Astra 6.3 reader of the draft could not tell whether Tern arrived or left. A fresh reader of the revision identified Tern weighing anchor for West, Kelda damaged and no detected depth-charge response. They still had to infer sequence from four lines with the same timestamp. The log uses newest first. This remains a human comprehension question.
+
+After `npm run offline`, run `node tools/escort-clock.mjs --at-anchor` for the [two arrival runs](evidence/tern-duty/arrival.json), `node tools/launch-call.mjs` for [eight launches and cancellations](evidence/tern-duty/launch.json) and `node tools/escort-choice.mjs` for [six response decisions](evidence/tern-duty/choice.json). Use a separate OUT directory for each. All 16 scripted desktop runs shared one offline build. Saves matched between chart and exterior per decision. The 272 targeted tests and Vite build passed. Native M2 performance remains unmeasured.

@@ -53,7 +53,7 @@ async function play(kind,weapon,time,width,height,scale,cancel=false){
     assert.equal(launches.length,cancel?0:1)
     if(cancel)assert.ok(run.lines.includes('Preparation cancelled. Round retained.'))
     else{
-      assert.equal(run.lines[0],weapon+' launched · Kelda. Sink Kelda within 90 s to prevent a counterstrike.')
+      assert.equal(run.lines[0],weapon+' launched · Kelda.')
       await p.keyboard.press('/')
       await p.keyboard.type('launched Kelda')
       await p.keyboard.press('Enter')

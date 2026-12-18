@@ -13,6 +13,8 @@ import {clock} from '../operations.js'
 
 const legacy=process.argv.includes('--legacy')
 const relief=legacy||process.argv.includes('--relief')
+const atAnchor=process.argv.includes('--at-anchor')
+assert.ok(!atAnchor||!relief)
 const film=process.argv.includes('--film')
 const out=process.env.OUT||(relief?'results/petrel-clock':'results/escort-clock'),url='http://localhost/play'
 await mkdir(out,{recursive:true})
@@ -39,14 +41,21 @@ function save(){
   return storage.raw
 }
 issue('speed',0)
-const reports=relief?[12,24,36]:[420,432,444,456]
+const reports=relief?[12,24,36]:atAnchor?[408,420,432,444]:[420,432,444,456]
 while(s.time<arrival-1){
   if(reports.includes(s.time))issue('survey','Sonar')
+  if(atAnchor&&s.time===465){issue('select','C05');issue('prepare','single')}
+  if(atAnchor&&s.time===469)issue('fire')
   if(s.time===arrival-25)issue('select','C06')
   tick()
 }
 const raw=save()
 tick()
+if(atAnchor){
+  assert.equal(s.battle.response,null)
+  assert.ok(s.battle.sweep)
+  assert.equal(s.battle.career.engagements[0].enemyAt,undefined)
+}
 const expected=save()
 report.date=campaignStamp(s,true)
 await writeFile(out+'/before.json',raw+'\n')
@@ -55,7 +64,7 @@ async function play(exterior){
   const name=exterior?'observer':'chart',width=exterior?1440:1920,height=exterior?900:1080
   const recordVideo=film?{dir:out,size:{width,height}}:undefined
   const p=await browser.newPage({recordVideo,viewport:{width,height},offline:true,storageState:{cookies:[],origins:[{origin:new URL(url).origin,localStorage:[
-    {name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale:exterior?120:100})}
+    {name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale:exterior?120:100,followHits:!atAnchor})}
   ]}]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   p.setDefaultTimeout(60000)
@@ -101,6 +110,12 @@ async function play(exterior){
     run.arrival=await p.locator('#allLog [data-time="'+arrival+'"]').allInnerTexts()
     console.log(name,run.arrival)
     assert.equal(run.arrival.filter(v=>v.includes(expectedLine)).length,legacy?0:1)
+    if(atAnchor){
+      assert.ok(run.arrival.includes('Tern weighing anchor for West exit.'))
+      assert.equal(run.arrival.filter(v=>v.includes('No depth-charge response detected.')).length,1)
+      assert.ok(run.arrival.some(v=>v.includes('Kelda · Damaged.')))
+      assert.doesNotMatch(await p.innerText('#allLog'),/counterstrike|Escort responding/i)
+    }
     await shot('watch')
     await press('Escape')
     await press('Escape')

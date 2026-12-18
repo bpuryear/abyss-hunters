@@ -73,7 +73,7 @@ test('one VLS round per departure survives cancellation and replay without spend
   assert.equal(b.committedKind,'vls')
   assert.equal(b.pending,s.time+24)
   assert.equal(b.wake.run.span,8)
-  assert.equal(b.career.engagements[0].enemyAt,s.time+90)
+  assert.equal(b.career.engagements[0].enemyAt,undefined)
   assert.equal(b.ammo,6)
   assert.deepEqual(b.wake.stock,stock)
   assert.equal(b.career.heavySpent,false)

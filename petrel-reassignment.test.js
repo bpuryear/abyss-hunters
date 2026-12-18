@@ -47,7 +47,7 @@ for(const history of ['damaged','sunk','no-fire']){
     if(history==='no-fire'){
       assert.deepEqual(b.passage.members,['C05','C06'])
       assert.equal(b.flight.phase,'scheduled')
-      checkSave(port,s,opening(),112)
+      checkSave(port,s,opening(),113)
     }else{
       assert.equal(state.battle.passage,null)
       assert.equal(state.battle.flight,null)

@@ -42,7 +42,7 @@ function patrol(fireAt=16){
   until(fireAt)
   issue('fire')
   assert.equal(b.pending,fireAt+36)
-  assert.equal(b.career.engagements[0].enemyAt,fireAt+90)
+  assert.equal(b.career.engagements[0].enemyAt,undefined)
   return {s,b,until,issue,reload,inputs}
 }
 
@@ -62,7 +62,7 @@ test('Tern serves one response before sailing for an exit, except on a preserved
   assert.deepEqual(inputs,old.inputs)
   assert.deepEqual(b.response,old.state.battle.response)
   assert.equal(b.passage.interrupted,52)
-  assert.equal(JSON.parse(encodeBattle(s,inputs))[0],112)
+  assert.equal(JSON.parse(encodeBattle(s,inputs))[0],113)
   until(105)
   assert.ok(!b.sweep)
   assert.ok(!s.log.some(line=>line.includes('inbound ·')))
