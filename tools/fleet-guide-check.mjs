@@ -35,6 +35,13 @@ try{
       await p.fill('#q',term)
       assert.equal(await cards.count(),count,term)
     }
+    for(const [term,id,count] of [['Amazon F169 Sea Cat','type21',4],['Type 82 D23 Sea Dart','bristol',6]]){
+      await p.fill('#q',term)
+      assert.equal(await cards.count(),1,term)
+      const label=await cards.first().getAttribute('aria-label')
+      assert.ok(label.startsWith('Compare '+models[id].name+' ·'),term)
+      assert.ok(label.includes(count+' mounts · Flag'),term)
+    }
     for(const name of ['Ugra','Knox','Kidd']){
       await p.fill('#q',name)
       assert.equal(await cards.count(),1)

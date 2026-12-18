@@ -1,0 +1,28 @@
+Blender 4.3.2 · 289 poses per interface · 12 s at 24 fps, both endpoints
+
+Before  70 mounts, 39015 interface samples, 38682 full contacts, 8761 losses
+After  70 mounts, 39015 interface samples, 38682 full contacts, 0 losses
+
+               Reduced triangles     Lost full contacts
+Ship              Before   After      Before   After
+perry              14292   14412         376       0
+spruance           20784   20984         578       0
+type42             16681   18137         867       0
+type22             15465   17017        1738       0
+udaloy             16981   17029           0       0
+sovremenny         17749   17797           0       0
+ugra               15110   15110           0       0
+nimitz             37706   38270        1734       0
+ticonderoga        16806   16950         578       0
+type21             15870   16558         578       0
+bristol            19998   21094         578       0
+kidd               21146   21458        1156       0
+knox               13610   13698         289       0
+garcia             12560   12560           0       0
+brooke             12858   13358         289       0
+adams              17604   17604           0       0
+Total             285220  292036        8761       0
+
+Perry had 333 samples with no intersection in the full model.
+131 hull/train and 202 hull/scanner. These are excluded from losses.
+Triangle overlap alone cannot distinguish containment or coplanar contact from separation.

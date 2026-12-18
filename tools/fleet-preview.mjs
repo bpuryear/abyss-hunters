@@ -1,13 +1,14 @@
 // #215. Build a disposable playback tree from reviewed commits, even in a
 // sparse checkout. Do not replace a live register or update any Git refs.
 import assert from 'node:assert/strict'
+import {seatBearings} from './fleet-bearings.mjs'
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,realpathSync,symlinkSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 
-const base='422ddaa568c6ce57f4e1f6a68737afbe586a32d1'
+const base='9c3f1e672ed4cb045bd2779f1b50104fd65bc754'
 const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
-const wave='10459e7d2123c939a39610acbaa4fadf33b98452' // #406 → #410 → #412 → #414
+const wave='934c76a566551126875b6acadd43d57d16d9bdb4' // #406 → #410 → #412 → #414 → #415
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
 const escort='a9dbd4f9dc3adfbdfa9a972061fc7e0e2f007366' // #407 → #408
@@ -81,7 +82,7 @@ archive(base,...[
 symlinkSync(modules,join(out,'node_modules'),'dir')
 patch(wave,'index.html','main.js','ocean.js','weathering.js','naval-register.js',
   'naval-register.test.js','four-eras-reload.test.js','models/pennant.js','models/pennant.json',
-  'models/ensign.js','models/packed.js','cg47.test.js','cvn68.test.js')
+  'models/ensign.js','models/packed.js','cg47.test.js','cvn68.test.js','white-ensign.test.js')
 // Ugra's corrected length also changes the register and scheduler.
 // Keep its original crossing interval so old patrols resume intact.
 patch(escort,'naval-register.js','naval-register.test.js','traffic.js')
@@ -104,7 +105,7 @@ write(naval,block(cloth,'import {pennant}','import *')+
   screw.replace('// Build',block(cloth,'export const pennantPin','// Build')+'// Build')
     .replace('  root.add(',block(deck,'  if(asset.batteries)','  root.add(')+'  root.add(')
     .replace(block(screw,'  root.userData.detail=','  return root'),
-      block(cloth,'  const cloth=','  return root')))
+      block(cloth,'  const british=','  return root')))
 // Nimitz keeps complete mount groups at 650–900 m. The escorts keep
 // the scanner lattice and the submarines keep their complete screws.
 const carrier=read(wave,packer),radar=read(escort,packer),subs=read(north,packer)
@@ -117,9 +118,18 @@ const retain=block(subs,'    const rotor=','    const batch=')+
 write(packer,subs.replace('{navalRegister}','{navalRegister,waveTwo}')
   .replace(block(subs,'  const cutoff=','  const large='),cutoff)
   .replace(block(subs,'    const rotor=','    const batch='),retain)
+  .replace('>cutoff?large:small','>limit?large:small')
   .replace('const batch=rotor||','const batch=rotor||keep||scanner||')
   .replace('  entries[unit.model]=',pin+'  entries[unit.model]='))
+// The animator and the index order for the near and distant views are
+// independent. Apply the same final index pass to the source records and
+// to fresh exports. The second route must reproduce the first byte for byte.
+for(const hull of Object.values(fleet))seatBearings(hull)
 write('models/naval.json',JSON.stringify(fleet,null,1)+'\n')
+write('tools/fleet-bearings.mjs',readFileSync(new URL('./fleet-bearings.mjs',import.meta.url)))
+const packSource=readFileSync(join(out,packer),'utf8')
+write(packer,"import {seatBearings} from './fleet-bearings.mjs'\n"+packSource.replace(
+  "writeFileSync('models/naval.json'", "for(const hull of Object.values(entries))seatBearings(hull)\nwriteFileSync('models/naval.json'"))
 if(rebuild){
   // Each Blender entry point needs its own revision of the US drawing
   // helpers. The wave script accepts smooth faces, the escorts tag rigs.
@@ -136,8 +146,9 @@ if(rebuild){
   }
   author(wave,'wave',[
     ['wave2/decks'],['wave2/cruisers'],['wave2/northern'],['wave2/escorts'],
-    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox'],
-    ['wave2/inshore'],['wave2/animate',join(dest,'animated')]
+    ['wave2/inshore'],
+    ['wave2/cg47-clearance','ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','type21','bristol'],
+    ['wave2/animate',join(dest,'animated')]
   ])
   author(north,'north',[['eras/iceboats']])
   author(escort,'escort',[
@@ -153,6 +164,8 @@ if(rebuild){
   node(packer,dest,...new Set([...ids('pin'),...ids('screws'),...ids('batteries')]))
   assert(packed.equals(readFileSync(join(out,'models/naval.json'))),'repacked hulls differ')
   assert(readFileSync(join(out,'models/pennant.json')).equals(readFileSync(join(dest,'animated/pennant.json'))))
+  execFileSync('blender',['-b','--factory-startup','-t','2','--python-exit-code','1',
+    '-P',resolve('tools/fleet-contact.py'),'--',join(out,'models/naval.json')],{stdio:'inherit'})
   node('tools/wave2/check.mjs',join(dest,'animated'))
   node('tools/northern-parity.mjs',dest)
   node('tools/eastern-parity.mjs',dest,...ids('batteries'))

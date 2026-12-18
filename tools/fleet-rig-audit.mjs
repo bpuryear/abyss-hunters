@@ -11,12 +11,14 @@ const {weatherHull}=await import(file('weathering.js'))
 const {default:hulls}=await import(file('models/naval.json'),{with:{type:'json'}})
 const turns={alfa:[6],kilo:[4],resolution:[3],typhoon:[-3,3]}
 // #408 (a9dbd4f9) adds Ugra's scanner and four twin gun mounts.
-// #414 (10459e7d) includes Brooke/Garcia and Kidd before Adams/Knox.
+// #415 (934c76a5) adds the RN pair to the five US escort refits.
 const sweeps={perry:[-1,-2],spruance:[-2,-1],ugra:[-1]}
 const sides={ticonderoga:[0,0,0,0],perry:[0,0],spruance:[0,0,1,-1],type42:[0,0,1,-1],type22:[0,0,1,-1],
   udaloy:[0,0,1,1,-1,-1],sovremenny:[0,0,1,1,-1,-1],nimitz:[-1,-1,-1,1,1,1],
-  ugra:[0,0,0,0],brooke:[0,0],garcia:[0,0],kidd:[0,0,0,0,1,-1],adams:[0,0,0],knox:[0,0]}
-const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox']
+  ugra:[0,0,0,0],brooke:[0,0],garcia:[0,0],kidd:[0,0,0,0,1,-1],adams:[0,0,0],knox:[0,0],
+  type21:[0,0,-1,1],bristol:[0,0,-1,1,-1,1]}
+const royal=['type21','bristol']
+const ensigns=['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox',...royal]
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const vector=(attr,i)=>new Vector3().fromBufferAttribute(attr,i)
 
@@ -95,7 +97,7 @@ function audit(unit){
   assert.equal(geometry.groups.length,0)
   assert.equal(material.defines.ABYSS_NORTHERN,screws?1:undefined)
   assert.equal(material.defines.ABYSS_GALLERY,pin?1:undefined)
-  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox'].includes(id)?1:undefined)
+  if(pin)assert.equal(material.defines.ABYSS_ATLANTIC,['kidd','adams','knox',...royal].includes(id)?1:undefined)
   assert.equal(material.defines.SUB_FINISH,unit.kind==='sub'?1:undefined)
   const shader={...ShaderLib.standard,uniforms:{}}
   material.onBeforeCompile(shader)
@@ -117,7 +119,7 @@ function audit(unit){
   assert.deepEqual([...yardScars.value],[0,0,0])
   if(pin){
     const ensign=ensigns.includes(id)
-    assert.equal(cloth.name,ensign?'U.S. ensign':'Yard pennant')
+    assert.equal(cloth.name,royal.includes(id)?'White Ensign':ensign?'U.S. ensign':'Yard pennant')
     assert.equal(!!cloth.material.map,ensign)
     assert.equal(cloth.geometry.hasAttribute('uv'),ensign)
     const fabric={...ShaderLib.standard,uniforms:{}}
@@ -287,5 +289,5 @@ const result={choices:Object.keys(models).length,animated:navalRegister.length-c
   batteries,mounts:Object.values(sides).flat().length,mixed,
   radar:Object.values(models).filter(m=>m.scanners).length,
   scanners:Object.values(models).reduce((n,m)=>n+(m.scanners??0),0)}
-assert.deepEqual(result,{choices:63,animated:36,cloth:25,screws:4,shafts:5,batteries:14,mounts:55,mixed:7,radar:3,scanners:5})
+assert.deepEqual(result,{choices:63,animated:36,cloth:25,screws:4,shafts:5,batteries:16,mounts:65,mixed:9,radar:3,scanners:5})
 console.log(JSON.stringify({...result,models},null,1))

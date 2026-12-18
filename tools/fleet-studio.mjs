@@ -46,7 +46,11 @@ const guns={
 // Packed order. Each view specifies eye offsets outboard, up and toward
 // the nearest end, then optional barrel lead and drop below the pivot.
 // Look along the twin guides so their separation survives the swing.
+const singleAA=[['20 mm · Port',4.7,2.1,3.8],['20 mm · Stbd',4.7,2.1,3.8]]
 const closeViews={
+  type21:[['Mk 8',12,6,9,1.4,.65],['Sea Cat',4.6,4,10],...singleAA],
+  bristol:[['Mk 8',12,6,9,1.4,.65],['Sea Dart',12,7,10,0,.36],
+    ['Twin 30 mm · Port',6.2,3.7,-6.3],['Twin 30 mm · Stbd',6.2,3.7,-6.3],...singleAA],
   kidd:[['Mk 45 · Bow',13,4.7,7,1.8],['Mk 26 · Bow',6,6.4,12,0,.39],
     ['Mk 26 · Aft',6,6.4,12,0,.39],['Mk 45 · Aft',13,4.7,7,1.8],
     ['Phalanx · Stbd',9,3.24,4.86],['Phalanx · Port',9,3.24,4.86]],
@@ -120,7 +124,7 @@ function change(){
     const [x,h,z]=m.base,sign=m.side||1,d=m.side?7:14
     if(closeViews[id]){
       const [title,across,up,along,lead=0,drop=0]=closeViews[id][i]
-      const end=Math.sign(z),outboard=Math.sign(x)||1
+      const end=Math.sign(z)||1,outboard=Math.sign(x)||1
       preset(title,[x,h+m.joint[1]-drop,z+end*lead],
         [outboard*across,up,end*along],Math.max(across,along),1.45)
       continue

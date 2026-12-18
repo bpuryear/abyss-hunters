@@ -26,6 +26,8 @@ const cues={
   garcia:'FF-1040 · Two enclosed Mk 30 guns, fixed ASROC, open reflector and longer hangar.',
   perry:'Mk 75 gun and Phalanx. The missile launcher stays fixed.',
   spruance:'Two Mk 45 guns and two Phalanx mounts. Missile launchers stay fixed.',
+  type21:'HMS Amazon · F169 · Two tall grey masts, swept funnel and four MM38 boxes. Mk 8 gun forward, Sea Cat aft and two single 20 mm guns.',
+  bristol:'HMS Bristol · Type 82 · D23 · Dark mainmast, three funnels and two cream domes. Mk 8 gun forward, twin Sea Dart aft, two twin 30 mm and two single 20 mm guns.',
   type42:'Glasgow · Mk 8 gun, Sea Dart launcher and two twin light guns.',
   type22:'Broadsword · Two Sea Wolf launchers and two twin light guns.',
   udaloy:'Two AK-100 guns and four outboard AK-630 mounts.',
@@ -51,8 +53,14 @@ for(const [sheet,ids] of plates.entries()){
 }
 assert.deepEqual(data.map(d=>d.id).sort(),Object.keys(models).sort())
 assert.equal(data.length,63)
+const fleet=Object.values(models)
+const armed=fleet.filter(m=>m.distantMounts)
+assert.equal(fleet.filter(m=>m.rig!=='static').length,36)
+assert.equal(armed.length,16)
+assert.equal(armed.filter(m=>m.rig==='mixed').length,9)
+assert.equal(armed.reduce((n,m)=>n+m.distantMounts.length,0),65)
 assert.deepEqual([models.ugra.length,models.ugra.beam,models.ugra.scanners],[144.8,18.1,1])
-for(const [id,count] of Object.entries({ugra:4,adams:3,knox:2,kidd:6,brooke:2,garcia:2})){
+for(const [id,count] of Object.entries({ugra:4,adams:3,knox:2,kidd:6,brooke:2,garcia:2,type21:4,bristol:6})){
   assert.equal(models[id].distantMounts.length,count,id)
 }
 await writeFile(process.argv[2],String.raw`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PROJECT ABYSS • Fleet recognition</title>

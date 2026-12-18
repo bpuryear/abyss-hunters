@@ -1,5 +1,5 @@
 // Run against the matching isolated source tree. Pass --all or any list of hull keys.
-// node tools/fleet-patrol.mjs play/dist/Abyss.html stills adams knox kidd brooke garcia ugra
+// node tools/fleet-patrol.mjs play/dist/Abyss.html stills type21 bristol adams knox kidd brooke garcia ugra
 import assert from 'node:assert/strict'
 import {mkdir,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
@@ -58,7 +58,7 @@ async function patrol(model,label,count,quality='high'){
           return h
         }
         if(m.userData.fabric){
-          window.hull.ensign=m.name==='U.S. ensign'&&!!material.map&&!!g.attributes.uv
+          window.hull.ensign=m.name===(['type21','bristol'].includes(model)?'White Ensign':'U.S. ensign')&&!!material.map&&!!g.attributes.uv
           window.hull.cloth=digest(0,a.length/3)
           window.hull.hoist=m.getWorldPosition(m.position.clone()).project(camera).toArray()
         }else{
@@ -280,14 +280,15 @@ const subjects=new Map(Object.entries({
   perry:['Oliver Hazard Perry',6],spruance:['Spruance',10],
   type42:['Type 42',8],type22:['Type 22',8],
   udaloy:['Udaloy I',12],sovremenny:['Sovremenny',12],
+  type21:['Type 21',9],bristol:['Bristol',13],
   adams:['Charles F. Adams',7],knox:['Knox',5],kidd:['Kidd',13],
   brooke:['Brooke',5],garcia:['Garcia',5],ugra:['Ugra',9],
   alfa:['Alfa',1],kilo:['Kilo',1],typhoon:['Typhoon',2],resolution:['Resolution',1]
 }))
-// --all also runs the remaining 18 pennant ships and 27 fixed hulls
+// --all also runs the remaining 16 pennant ships and 27 fixed hulls
 // through movement, pause, High reload and Economy without Photo captures.
 const flags=new Set(('forrestal kittyhawk kiev kirov kresta1 kresta2 kynda longbeach belknap leahy virginia '+
-  'california leander type21 bristol kashin grisha petya').split(' '))
+  'california leander kashin grisha petya').split(' '))
 for(const model of Object.keys(assets))if(!subjects.has(model))subjects.set(model,[null,Number(flags.has(model))])
 try{
   const all=models.length===1&&models[0]==='--all'

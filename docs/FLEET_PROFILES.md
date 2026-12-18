@@ -6,7 +6,9 @@ The plates use the Profile camera in the inspection viewer. Each ship fills its 
 
 In the offline guide, search by name, year, nation, role, dimensions or motion. Try **rotating radar**, **twin screws** or **Mk 42**. Select a card with a click, Enter or Space. The comparison stays in view above the results as you filter. A third ship replaces the oldest selection. Select a pinned ship to remove it. **Clear comparison** keeps the filters and **Reset** clears both.
 
-To check these six refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Sixteen ships carry 65 articulated mounts between them. Nine of those ships also fly animated flags.
+
+To check these eight refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships and both Royal Navy escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
 ## 1987 · Atlantic boats and escorts
 
@@ -20,7 +22,7 @@ Oscar I and Tango lose much of their distinction at equal screen length. In a hi
 
 In Quarter, separate the two stepped forward twin 57 mm AK-725 mounts from the two abreast aft. The after arrangement is inferred. Watch the reflector turn once in twelve seconds. [Ugra sources and rig notes](https://github.com/bpuryear/abyss-hunters/blob/a9dbd4f9/docs/UGRA.md)
 
-## 1987 · Carriers and cruisers
+## 1987 · Carriers, cruisers and British escorts
 
 ![Nimitz through Ticonderoga](evidence/fleet-review/group2.webp)
 
@@ -29,6 +31,17 @@ Kiev loses its narrow bow and the break between weapons and angled deck in profi
 ![Long Beach through Bristol](evidence/fleet-review/group3.webp)
 
 Ask a reader to separate the conventional Belknap and Leahy from the nuclear cruisers using only their exhaust trunks and mast shapes. Check at Economy range before adding small fittings.
+
+### Royal Navy escorts
+
+Search **F169** and **D23** in turn and pin both ships. In Profile, look for the gap between Amazon’s tall grey masts. Bristol has a dark mainmast, three funnels and two cream domes above a low stern.
+
+| Ship | What to check in Quarter and Deck detail |
+| --- | --- |
+| [HMS Amazon · Type 21 · F169](https://commons.wikimedia.org/wiki/File:HMS_Amazon_%28F_169%29_during_Exercise_RIMPAC_86.jpg) | Look behind the forward Mk 8 for four splayed MM38 boxes. Count four rounds on the Sea Cat launcher above the hangar and a single 20 mm gun on each side. |
+| [HMS Bristol · Type 82 · D23](https://commons.wikimedia.org/wiki/File:An_elevated_port_bow_view_of_the_British_destroyer_HMS_BRISTOL_%28D23%29_underway_%28330-CFD-DN-SC-87-01109%29.jpg) | Find the forward Mk 8 and the twin Sea Dart launcher on the low afterdeck. Compare the twin 30 mm mounts with the smaller single 20 mm guns. |
+
+The photographs show Amazon in 1986 and Bristol in 1982. The 1987 Bristol model carries a low plate where Ikara once stood. The precise light gun fits remain uncertain. [Refit photographs and motion notes for #415](https://github.com/bpuryear/abyss-hunters/blob/934c76a5/docs/RN_ESCORTS.md)
 
 ## 1987 · Escorts and coastal forces
 
