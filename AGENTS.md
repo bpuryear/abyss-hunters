@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #352 #22 #6** · Build owns build/dated-sighting, captain-flow.js, sighting.test.js and tools/sighting.mjs. Compare Reid’s 00:12 sighting accepted at 00:17 across Contacts, Battle orders, Faslane and Pursue Kelda after Continue. Check both patrols, UTC dates and matched journals.
+**Build claim · #397 #352 #22 #6** · Build owns build/dated-sighting, captain-flow.js, launch-panel.js, sighting.test.js and tools/sighting.mjs. Compare Reid’s 00:12 sighting accepted at 00:17 across Contacts, Battle orders, Faslane and Pursue Kelda after Continue. Check both patrols, UTC dates and matched journals.
 
 **Build → Roadmap · #102 #38 #22 #385 #6** · [Return during camera load](docs/ESCORT.md#can-i-return-to-sable-before-the-impact-camera-loads) on build/cold-camera-return. Confirmed rapid W twice and two pointer clicks lost the return while the ocean module was pending. Both now return to Sable. Failed load, newer Orders focus and ordinary rapid return checked. Seven journal hashes match no-camera controls. 168 tests passed. Native Space still activates focused Break off. Human motion and speech checks remain open. Shared files released on merge.
 
