@@ -11,7 +11,7 @@ const cruiser='6cf08418fa6905d44b178fa391b198ed1b0206da' // #218 → #405
 const wave='934c76a566551126875b6acadd43d57d16d9bdb4' // #406 → #410 → #412 → #414 → #415
 const north='0e43e600c9227d6240ea4fa3703290cdba21cc87' // #393
 const channel='0a05159a917423b9ab23e9279562e7bf6c11c77f' // #394 → #396 → #398
-const escort='a9dbd4f9dc3adfbdfa9a972061fc7e0e2f007366' // #407 → #408
+const escort='66e9e613db6d3035fcd76f9c576b7c6c528af06e' // #407 → #408 → Perry upper yard
 const rebuild=process.argv[3]==='--blender'
 assert(process.argv.length===(rebuild?4:3),'node tools/fleet-preview.mjs NEW_DIRECTORY [--blender]')
 const out=resolve(process.argv[2])
@@ -87,7 +87,7 @@ patch(wave,'index.html','main.js','ocean.js','weathering.js','naval-register.js'
 // Keep its original crossing interval so old patrols resume intact.
 patch(escort,'naval-register.js','naval-register.test.js','traffic.js')
 patch(north,'models/transit-screws.js','northern-four.test.js','tools/check-naval.mjs')
-patch(escort,'models/deck-batteries.js','eastern-batteries.test.js','us-batteries.test.js','tools/pack-mesh.mjs')
+patch(escort,'models/deck-batteries.js','eastern-batteries.test.js','us-batteries.test.js','fleet-bearings.test.js','tools/pack-mesh.mjs')
 apply(git('diff','-U1',cruiser,wave,'--','tools/pack-mesh.mjs'))
 
 // Retain the northern shader and optional selective packer. Insert the

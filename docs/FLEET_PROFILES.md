@@ -8,13 +8,15 @@ In the offline guide, search by name, year, nation, role, dimensions or motion. 
 
 Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Sixteen ships carry 65 articulated mounts between them. Nine of those ships also fly animated flags.
 
-To check these eight refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships and both Royal Navy escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+To check these nine refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships and both Royal Navy escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
 ## 1987 · Atlantic boats and escorts
 
 ![Los Angeles through Type 22](evidence/fleet-review/group0.webp)
 
 Oscar I and Tango lose much of their distinction at equal screen length. In a high quarter view check the missile shoulders on Oscar against the casing vents on Tango.
+
+**Oliver Hazard Perry · FFG-7.** On the tall mainmast, find the narrow horizontal scanner. The open reflector rotates below it on the shorter forward tower. Look for the boat on the port side and three grilles near the uptake. The precise 1987 fit is uncertain. [Period views and comparison](https://github.com/bpuryear/abyss-hunters/blob/638f442d/docs/PERRY_YARD.md)
 
 ![Udaloy I through Edenton](evidence/fleet-review/group1.webp)
 

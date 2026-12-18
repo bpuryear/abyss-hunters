@@ -24,7 +24,7 @@ const cues={
   kidd:'DDG-993 · Two Mk 45 guns, two Mk 26 launchers and Phalanx domes on opposite corners.',
   brooke:'FFG-1 · Mk 30 gun, fixed ASROC and a single-arm Mk 13 launcher ahead of the short hangar.',
   garcia:'FF-1040 · Two enclosed Mk 30 guns, fixed ASROC, open reflector and longer hangar.',
-  perry:'Mk 75 gun and Phalanx. The missile launcher stays fixed.',
+  perry:'FFG-7 · High surface scanner, open reflector, port boat, Mk 75 gun and Phalanx. The missile launcher stays fixed.',
   spruance:'Two Mk 45 guns and two Phalanx mounts. Missile launchers stay fixed.',
   type21:'HMS Amazon · F169 · Two tall grey masts, swept funnel and four MM38 boxes. Mk 8 gun forward, Sea Cat aft and two single 20 mm guns.',
   bristol:'HMS Bristol · Type 82 · D23 · Dark mainmast, three funnels and two cream domes. Mk 8 gun forward, twin Sea Dart aft, two twin 30 mm and two single 20 mm guns.',

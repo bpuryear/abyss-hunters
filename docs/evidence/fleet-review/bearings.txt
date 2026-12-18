@@ -1,3 +1,4 @@
+Baseline and first correction · 22a73d57
 Blender 4.3.2 · 289 poses per interface · 12 s at 24 fps, both endpoints
 
 Before  70 mounts, 39015 interface samples, 38682 full contacts, 8761 losses
@@ -23,6 +24,13 @@ brooke             12858   13358         289       0
 adams              17604   17604           0       0
 Total             285220  292036        8761       0
 
-Perry had 333 samples with no intersection in the full model.
-131 hull/train and 202 hull/scanner. These are excluded from losses.
+In this earlier sweep Perry had 333 samples with no intersection in the full model.
+131 hull/train and 202 hull/scanner. These were excluded from losses.
 Triangle overlap alone cannot distinguish containment or coplanar contact from separation.
+
+#416 · 66e9e613 in the combined build, 14,220 reduced triangles on Perry
+70 mounts, 39015 interface samples, 38884 full contacts, 0 losses
+Perry Mk 75 full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry Mk 75 distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner full seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm
+Perry surface scanner distant seam: 0/289 poses outside 0.1 mm, max error 0.0010 mm

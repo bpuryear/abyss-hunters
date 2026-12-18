@@ -129,6 +129,11 @@ function change(){
         [outboard*across,up,end*along],Math.max(across,along),1.45)
       continue
     }
+    // Above the stay that crosses the after firing arc in the beam view.
+    if(id==='perry'&&i===0){
+      preset('Mk 75',[x,h+1.15,z+1],[3,7,11],14,1.45)
+      continue
+    }
     const gun=guns[id][i]
     const side=m.side?(m.side>0?'Stbd':'Port'):''
     if(id==='nimitz'){
