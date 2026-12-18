@@ -69,7 +69,13 @@ try{
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   // Hash local vertices passed to the renderer, independent of heading or camera.
-  await p.addInitScript(({ranges,model})=>{
+  // Both the upper hoist and the aftermost gun must clear the Photo toolbar.
+  const landmarks=[]
+  if(support&&!before){
+    const aft=asset.batteries.reduce((a,b)=>a.base[2]>b.base[2]?a:b)
+    landmarks.push(asset.pin.slice(0,3),aft.base.map((v,i)=>v+aft.joint[i]))
+  }
+  await p.addInitScript(({ranges,model,landmarks})=>{
     const events=window.__THREE_DEVTOOLS__=new EventTarget()
     events.addEventListener('observe',({detail:r})=>{
       if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
@@ -98,11 +104,13 @@ try{
         }else{
           window.ship.triangles=r.info.render.triangles-triangles
           window.ship.mounts=ranges.map(digest)
+          window.ship.landmarks=landmarks.map(point=>
+            ship.localToWorld(ship.position.clone().fromArray(point)).project(camera).toArray())
         }
         return result
       }
     })
-  },{ranges,model})
+  },{ranges,model,landmarks})
   const start=new Date('2026-01-01')
   await p.clock.install({time:start})
   await p.goto(url)
@@ -129,6 +137,11 @@ try{
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.deepEqual(errors,[])
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
+    if(landmarks.length&&(name==='detail'||name==='recovered')){
+      console.log('hoist and after gun',s.landmarks)
+      for(const [x,y,z] of s.landmarks)
+        assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
+    }
     assert.equal(s.cloth===null,far||((tender||wartime)&&before))
     if(escort&&!far&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')

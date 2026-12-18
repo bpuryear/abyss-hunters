@@ -1210,7 +1210,12 @@ export function createOcean(canvas){
    camera.position.setFromSphericalCoords(viewRadius,inclination,az+yaw+focusAngle+motion.azimuth)
    camera.position.add(origin)
    if(pin){
-     detailPoint.set(pin[0],pin[1]-.2*pin[3],pin[2]+.45*pin[3]).applyAxisAngle(up,focusAngle)
+     // Frame the after mount as well as the flag. LST-340 flies hers
+     // high on the mast, while the oiler flies hers from the stern.
+     if(unit.model==='lst')detailPoint.set(0,13.4,39.7)
+     else if(unit.model==='cimarron')detailPoint.set(0,10.4,80.6)
+     else detailPoint.set(pin[0],pin[1]-.2*pin[3],pin[2]+.45*pin[3])
+     detailPoint.applyAxisAngle(up,focusAngle)
      camera.position.add(detailPoint)
      detailPoint.add(origin)
    }else camera.position.y+=liftCamera
