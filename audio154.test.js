@@ -86,3 +86,13 @@ test('unchanged targets do not suppress repeated cue envelopes or real-time crea
   assert.deepEqual(voices.slice(4),[6,6.14])
   assert.equal(commands.filter(c=>!c.frequency).length,0)
 })
+
+test('escort splash, muffled miss and breach have distinct cue timing',t=>{
+  const {mix,context,voices}=mixer(t)
+  for(const [name,at,offsets] of [['chargeSplash',1,[.01]],['chargeMiss',3,[.01,.24]],['breach',6,[0,.036]]]){
+    voices.length=0
+    context.currentTime=at
+    mix.cue(name)
+    assert.deepEqual(voices,offsets.map(delay=>at+delay))
+  }
+})

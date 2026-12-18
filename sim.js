@@ -1,3 +1,4 @@
+import {breakOff} from './escort-response.js'
 import {updateContact,chooseRound,localSighting} from './contact-watch.js'
 import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
@@ -142,6 +143,7 @@ export function order(s,key,value) {
     return true
   }
   if(key==='volunteerSurvey')return value==null&&canVolunteer(s)&&replaySurveyOrder(s)
+  if(key==='breakOff')return value==null&&breakOff(s,report)
   if(key==='submitSighting'){
     const card=localSighting(s,value)
     if(!card||s.battle.career.sighting)return false

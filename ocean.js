@@ -605,8 +605,8 @@ function departureFoam(scene){
  }
 }
 
-function damagePlume(scene){
- const burstCount=1300,perBay=960,count=burstCount+3*perBay
+function damagePlume(scene,burstOnly=false){
+ const burstCount=1300,perBay=960,count=burstCount+(burstOnly?0:3*perBay)
  let seed=113
  const random=()=>((seed=seed*16807%2147483647)/2147483647)
  const points=new Float32Array(count*3),traits=new Float32Array(count*4)
@@ -716,6 +716,17 @@ function damagePlume(scene){
  plume.frustumCulled=false
  const light=new T.PointLight(0xb4e3ff,0,74,1.7)
  scene.add(plume,light)
+ // A detached cloud has no leaking compartments, hull flash or camera shake.
+ if(burstOnly)return (anchor,age,locate,water,height)=>{
+   plume.visible=!!anchor&&age>=0&&age<7
+   if(!plume.visible)return
+   locate(uniforms.impact.value,anchor)
+   // Spray is visible above the surface for the splash only. The shock
+   // cloud below Sable remains clipped at the waterline.
+   uniforms.level.value=anchor.depth===0?water+14:water
+   uniforms.age.value=age
+   uniforms.resolution.value=height*1.16
+ }
  // One draw call per vessel. Keep independent birth and sealing times
  // so a second leak never restarts the first stream.
  const opened=[null,null,null],closed=[null,null,null],offset=plumeOffsets
@@ -1090,6 +1101,7 @@ export function createOcean(canvas){
  },{passive:false})
  let spar
  const foam=departureFoam(scene)
+ let chargeCloud
  const trail=wakeTrail(scene,uniforms.front)
  const contacts=new Map()
  const eyePoint=new T.Vector3(),look=new T.Vector3()
@@ -1409,6 +1421,11 @@ export function createOcean(canvas){
      }
    }
    foam(b?.weapon?.type==='vls'?null:b,s.time+fraction,-(own?.length??85)/2,boat.position.y)
+   const response=b?.response
+   const charge=response?.burst??response?.splash
+   const age=s.time+fraction-charge?.time
+   if(charge&&age>=0&&age<7)chargeCloud??=damagePlume(scene,true)
+   chargeCloud?.(charge,age,locate,depth,height)
    let shake=0
    if(b||effects){
      effects??=[damagePlume(scene),damagePlume(scene)]
@@ -1669,6 +1686,7 @@ export function createOcean(canvas){
    transit=0;focusAngle=0;last=undefined;sunkAt=null;previousTime=-1;previousSubject=undefined
    target.set(0,0,0)
    foam(null,0,0)
+   chargeCloud?.(null)
    effects?.forEach(effect=>effect(null,null))
  }
  return render

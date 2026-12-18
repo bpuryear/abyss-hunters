@@ -52,3 +52,23 @@ Run `npm run offline`, `node tools/sighting.mjs` and then `node tools/sighting-r
 Run `node --test sighting.test.js report-events.test.js war-*.test.js` for both first assignments, duplicate and stale input, replay, expiry, rejected departures and terminal checks. No extra saved campaign fields are trusted. The journal recreates acceptance and the loader checks that the next assignment was actually offered.
 
 An independent Astra 6.3 reader could not tell whether the first brief's “three-minute report” described age or remaining life. A fresh reader of the revision identified the replaced assignment, expiry, undamaged return and incomplete intercept. They were uncertain about the Heavy upgrade and what happens after expiry. These are internal still readings. Human play, other intelligence requests, repeated campaigns, service delays, active escort responses and native M2 timing remain open.
+
+## Break off or continue
+
+On Intercept Kelda, a surviving transport can draw a response from Tern. Sable's crew offers **Break off · End attacks this patrol** in the same place that later offers damage control. Contacts still identifies traffic. Selecting a contact, moving the camera or steering toward East cannot dismiss the threat. Break off preserves the helm, cancels preparation without spending the round and leaves any shot already away in flight. Review the exit in Orders and steer home manually.
+
+In the recorded journal the hit at 00:52 stops assisted 4× play. The response uses a fictional deadline, independent of distance, heading or the camera.
+
+| Decision | Result |
+| --- | --- |
+| Break off at 01:00 | Sable clear immediately. No more attacks until port. |
+| Break off at 01:43, after the 01:28 splash | Near miss at 01:46. No new damage. |
+| Continue without sinking Kelda | One drive breach at 01:46. Decide within 18 seconds whether to spend one kit on a 30-second patch. |
+| Sink Kelda by 01:46 | Interrupt the response. A hit one second later cannot undo damage. |
+| Tern already committed to the Petrel crossing | No second response. |
+
+[Six replay checks and build digest](evidence/escort-choice/report.json) cover chart and pointer at 1440×900, 120% and exterior and keyboard at 1920×1080, 100%. All six restored. The last two player choices at 01:43 start from byte-identical saves. Both deliver [Tern's pending Sonar report](evidence/escort-choice/exterior-keys-continue-delivery.jpg) at 01:51. Compare the [warning](evidence/escort-choice/chart-pointer-withdraw-warning.jpg), [near miss](evidence/escort-choice/exterior-keys-withdraw-outcome.jpg) and [drive breach](evidence/escort-choice/exterior-keys-continue-outcome.jpg). The interruption and diversion cases are simulation tests.
+
+Run `node --test escort-choice.test.js audio154.test.js`, then `npm run offline`, `node tools/escort-choice.mjs` and `node tools/escort-film.mjs` with Chromium and Playwright FFmpeg installed. The films show the [previous journal rules](evidence/escort-choice/previous.mp4) and [late withdrawal](evidence/escort-choice/withdraw.mp4) on the same current renderer. Both are muted Linux recordings transcoded to H.264. Web Audio tests check scheduling only.
+
+An independent Astra reader understood the deadline and attack restriction but questioned whether East mattered. Removed the empty arrival line from the warning. Kelda near the helm and the competing report countdown still need uncoached review. No human readability result, listening verdict or M2 performance claim. Flight, incoming torpedo, further damage and port consequences remain open under #397, #60 and #37.

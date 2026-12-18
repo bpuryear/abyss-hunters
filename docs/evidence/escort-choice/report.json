@@ -1,0 +1,269 @@
+{
+  "sha256": "f0ec4f81dff582466373038deef63d040557cb6b97cd340a82dc738b71a74735",
+  "runs": [
+    {
+      "name": "chart-pointer-early",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "a76b61743f0403e050cd09161a3bd6768e9a0853ccacce8b7e9c8fbfcaef4670",
+      "assistedStop": 52,
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off to escape. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "saved": "293344ba0aba7d2e045d10fd5b674192469f0adaf53d80c2fd405e0bd2b6c284",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-withdraw",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s\nDepth charges in the water. Hold fire until port.",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "2a6982191b3d3d3b5a2b4486500551bf93ce22ae9dae27e0eab94ad2484e4e9b",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-continue",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "Sable · Manual",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "c2a43454981b753dbcec65560e8e9efb255579f475051172d39aeb31e7ae80fc",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-early",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "a76b61743f0403e050cd09161a3bd6768e9a0853ccacce8b7e9c8fbfcaef4670",
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off to escape. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "saved": "293344ba0aba7d2e045d10fd5b674192469f0adaf53d80c2fd405e0bd2b6c284",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-withdraw",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s\nDepth charges in the water. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "2a6982191b3d3d3b5a2b4486500551bf93ce22ae9dae27e0eab94ad2484e4e9b",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-continue",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 100,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "7eb44395a7c78b2ae659ca5b7ea8a98cc521316a2b958658bce033e56700eaa4",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off to avoid damage. Helm unchanged.\nBreak off · End attacks this patrol",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Sable · Drive · Decide in 18s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 952,
+          "width": 336,
+          "height": 112
+        }
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "c2a43454981b753dbcec65560e8e9efb255579f475051172d39aeb31e7ae80fc",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

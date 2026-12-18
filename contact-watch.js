@@ -30,6 +30,7 @@ export function reportCovers(s,v,seconds){
 }
 
 export function stocked(b,kind){
+  if(b.response?.withdrawn)return false
   if(kind==='vls')return !b.vlsSpent
   return b.ammo>0&&(kind==='single'||kind==='heavy'&&!b.career.heavySpent)
 }

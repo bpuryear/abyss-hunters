@@ -1,3 +1,4 @@
+import {escortTick,warnEscort} from './escort-response.js'
 import {advancePassage,interruptPassage} from './escort-passage.js'
 import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
@@ -116,7 +117,7 @@ export function available(s,v,kind='single'){
   const b=s.battle
   if(!v||v.role==='Traffic'||v.loss===2||b.pending||s.result)return false
   if(b.career?.war){
-    if(b.seen164[v.id]!==true||!warTarget(b.career.mission,v.id))return false
+    if(b.response?.withdrawn||b.seen164[v.id]!==true||!warTarget(b.career.mission,v.id))return false
     return stocked(b,kind)&&(kind!=='vls'||v.kind==='ship')
   }
   if(kind==='vls')return false
@@ -244,6 +245,7 @@ export function runTheatre(s,report,finish,random){
       v.loss=v.kind==='site'?2:Math.min(2,v.loss+stages)
       const endurance=vesselFor(b.c,v.id)?.resilience??2
       v.speed=v.loss===2?0:v.speed*(.2+.15*endurance)
+      if(v.id==='C05'&&v.loss===1)warnEscort(s,report)
       let prevented=false
       if(b.career?.war&&v.loss===2){
         const event=b.career.engagements.find(e=>e.id===v.id)
@@ -266,6 +268,7 @@ export function runTheatre(s,report,finish,random){
     if(message)log(s,report,message)
   }
   // Each exposed contact has one chance to retaliate. Resolve simultaneous impacts first.
+  escortTick(s,report)
   const retaliation=b.career?.war&&b.career.engagements.find(e=>e.enemyAt===s.time)
   if(retaliation||!b.patrol204&&!b.duty&&s.time>=b.enemyAt){
     const threats=s.contacts.filter(v=>['C04','C06'].includes(v.id)&&v.loss<2)

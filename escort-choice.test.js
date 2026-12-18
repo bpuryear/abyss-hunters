@@ -1,0 +1,284 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from './captain-patrol.js'
+import {order,step} from './sim.js'
+import {respond} from './combat-watch.js'
+import {record,encodeBattle,decodeBattle} from './single-check.js'
+import {warReport} from './war-patrol.js'
+import {available} from './breakwater.js'
+
+function patrol(fireAt=16){
+  const s=startCareerPatrol('raider',false,7)
+  const b=s.battle,inputs=[[0,'ocean207-2',0,'manual']]
+  function until(time){
+    while(s.time<time&&!s.result){
+      step(s)
+      if(!s.result)respond(s)
+    }
+    assert.equal(s.time,time)
+  }
+  function issue(key,value=null){
+    if(key==='select')b.selected=value
+    else {
+      const accepted=order(s,key,value)
+      if(key==='breakOff')assert.equal(accepted,true)
+      else assert.notEqual(accepted,false,key)
+    }
+    record(inputs,s,key,value)
+  }
+  function reload(){
+    const replay=decodeBattle(encodeBattle(s,inputs),'raider')
+    assert.deepEqual(replay.state,s)
+    assert.deepEqual(replay.inputs,inputs)
+  }
+  issue('survey','Sonar')
+  until(12)
+  assert.equal(b.seen164.C05,true)
+  issue('select','C05')
+  until(fireAt-4)
+  issue('prepare','single')
+  until(fireAt)
+  issue('fire')
+  assert.equal(b.pending,fireAt+36)
+  assert.equal(b.career.engagements[0].enemyAt,fireAt+90)
+  return {s,b,until,issue,reload,inputs}
+}
+
+function outcome(b,result,time){
+  assert.equal(b.response.outcome,result)
+  assert.equal(b.response.at,time)
+  assert.equal(b.career.engagements[0].enemyAt,undefined)
+}
+
+test('Break off opens on the damaging impact and locks weapons through return',()=>{
+  const {s,b,until,issue,reload,inputs}=patrol()
+  until(51)
+  assert.equal(order(s,'breakOff'),false)
+  assert.throws(()=>encodeBattle(s,[...inputs,[51,'breakOff',null]]))
+  until(52)
+  assert.deepEqual(warReport(s).damaged,['C05'])
+  reload()
+  issue('breakOff')
+  outcome(b,'clear',52)
+  assert.equal(order(s,'breakOff'),false)
+  assert.throws(()=>encodeBattle(s,[...inputs,[52,'breakOff',null]]))
+  reload()
+  until(180)
+  issue('survey','Sonar')
+  until(192)
+  assert.equal(b.seen164.C05,true)
+  issue('select','C05')
+  for(const kind of ['single','heavy','vls']){
+    assert.equal(available(s,s.contacts.find(v=>v.id==='C05'),kind),false)
+    assert.equal(order(s,'prepare',kind),false)
+  }
+  assert.equal(order(s,'fire'),false)
+  issue('guide')
+  while(!s.result&&s.time<2200)step(s)
+  assert.equal(s.result,'win')
+  assert.deepEqual(warReport(s).damaged,['C05'])
+  assert.deepEqual(warReport(s).sunk,[])
+  assert.equal(b.ammo,5)
+  assert.ok(b.lastOwn<0)
+  outcome(b,'clear',52)
+  reload()
+})
+
+for(const time of [87,88,105]){
+  test('Break off at '+time+' preserves helm and stores, and resolves once',()=>{
+    const {s,b,until,issue,reload}=patrol()
+    until(52)
+    issue('prepare','heavy')
+    until(time)
+    assert.equal(b.prepared.readyAt,76)
+    issue('heading',127)
+    issue('speed',12)
+    issue('depth',45)
+    const helm=()=>[s.x,s.y,s.heading,s.speed,s.depth,s.targetHeading,s.targetSpeed,s.targetDepth,b.guided]
+    const stores=()=>[b.ammo,b.career.heavySpent,b.vlsSpent,s.repairs]
+    const before=helm(),stock=stores(),own=structuredClone(b.own)
+    issue('breakOff')
+    assert.deepEqual(helm(),before)
+    assert.deepEqual(stores(),stock)
+    assert.equal(b.prepared,undefined)
+    assert.equal(order(s,'fire'),false)
+    assert.equal(order(s,'breakOff'),false)
+    if(time<88)outcome(b,'clear',time)
+    else assert.equal(b.career.engagements[0].enemyAt,106)
+    reload()
+    until(105)
+    if(time>=88)assert.equal(b.response.outcome,undefined)
+    until(106)
+    outcome(b,time<88?'clear':'miss',time<88?time:106)
+    until(150)
+    assert.ok(b.lastOwn<0)
+    assert.deepEqual(b.own,own)
+    assert.deepEqual(stores(),stock)
+    reload()
+  })
+}
+
+test('Continuing takes one breach at 106 and one kit to patch it',()=>{
+  const {s,b,until,issue,reload}=patrol()
+  until(105)
+  assert.ok(b.lastOwn<0)
+  reload()
+  until(106)
+  outcome(b,'hit',106)
+  assert.equal(order(s,'breakOff'),false)
+  assert.equal(b.lastOwn,106)
+  assert.equal(b.own.drive,1)
+  const kits=s.repairs
+  issue('patch')
+  until(135)
+  assert.equal(b.patch.remaining,1)
+  reload()
+  until(136)
+  assert.equal(b.patch.finished,136)
+  assert.equal(b.own.drive,0)
+  until(220)
+  assert.equal(b.lastOwn,106)
+  assert.equal(s.repairs,kits-1)
+  outcome(b,'hit',106)
+  reload()
+})
+
+for(const impact of [92,106,107]){
+  test('Follow-up impact at '+impact+' respects counterstrike ordering',()=>{
+    const {s,b,until,issue,reload}=patrol()
+    until(impact-40)
+    issue('prepare','single')
+    until(impact-36)
+    issue('fire')
+    until(impact-1)
+    reload()
+    until(impact)
+    assert.deepEqual(warReport(s).sunk,['C05'])
+    assert.equal(order(s,'breakOff'),false)
+    until(110)
+    outcome(b,impact<=106?'interrupted':'hit',Math.min(impact,106))
+    assert.equal(b.lastOwn===106,impact===107)
+    reload()
+  })
+}
+
+test('Losing the target report leaves the response clock running',()=>{
+  const {s,b,until,issue,reload}=patrol(166)
+  until(192)
+  assert.equal(b.selected,null)
+  assert.equal(b.seen164.C05,undefined)
+  until(202)
+  assert.deepEqual(warReport(s).damaged,['C05'])
+  reload()
+  issue('breakOff')
+  until(256)
+  outcome(b,'clear',202)
+  assert.ok(b.lastOwn<0)
+  assert.equal(b.seen164.C05,undefined)
+  reload()
+})
+
+test('Breaking off leaves a launched follow-up in flight',()=>{
+  const {s,b,until,issue,reload}=patrol()
+  until(52)
+  issue('prepare','single')
+  until(56)
+  issue('fire')
+  issue('breakOff')
+  assert.equal(b.pending,92)
+  assert.equal(b.ammo,4)
+  reload()
+  until(106)
+  assert.deepEqual(warReport(s).sunk,['C05'])
+  outcome(b,'clear',56)
+  assert.ok(b.lastOwn<0)
+  reload()
+})
+
+test('Sonar ordered at 99 reports after the near miss, even across reload',()=>{
+  const {b,until,issue,reload}=patrol()
+  until(99)
+  issue('survey','Sonar')
+  issue('breakOff')
+  until(105)
+  reload()
+  until(106)
+  outcome(b,'miss',106)
+  assert.equal(b.seen164.C06,undefined)
+  assert.equal(b.observation.until,111)
+  reload()
+  until(111)
+  assert.equal(b.reports166[0].id,'C06')
+  assert.equal(b.reports166[0].time,111)
+  assert.ok(b.lastOwn<0)
+  reload()
+})
+
+test('106 journals retain the original counterstrike without a new decision',()=>{
+  // Frozen at the selection in docs/evidence/sighting/sweep-initial.json.
+  const raw='[106,7,12,[[0,"ocean207-2",0,"manual"],[0,"survey","Sonar"],[12,"select","C05"]],1366458590]'
+  const {state:s,inputs}=decodeBattle(raw,'sweep')
+  assert.equal(encodeBattle(s,inputs),raw)
+  for(const [time,key,value] of [[12,'prepare','single'],[16,'fire',null]]){
+    while(s.time<time)step(s)
+    assert.equal(order(s,key,value),true)
+    record(inputs,s,key,value)
+  }
+  while(s.time<52)step(s)
+  assert.equal(s.battle.response,undefined)
+  assert.equal(order(s,'breakOff'),false)
+  while(s.time<106)step(s)
+  assert.equal(s.battle.lastOwn,106)
+  const next=encodeBattle(s,inputs)
+  assert.equal(JSON.parse(next)[0],106)
+  assert.deepEqual(decodeBattle(next,'sweep').state,s)
+})
+
+test('a crossing on the earlier Petrel incident keeps the escort committed',()=>{
+  const s=startCareerPatrol('sweep'),b=s.battle
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    if(key==='select')b.selected=value
+    else assert.notEqual(order(s,key,value),false)
+    record(inputs,s,key,value)
+  }
+  function wait(n){while(n--){step(s);respond(s)}}
+  while(!b.seen164.C04||!b.seen164.C05){issue('survey','Sonar');wait(12)}
+  issue('select','C04')
+  issue('prepare','heavy')
+  wait(24)
+  issue('fire')
+  wait(36)
+  assert.equal(b.passage.cause,'Tern reassigned')
+  assert.ok(b.sweep&&!b.sweep.done)
+  issue('select','C05')
+  issue('prepare','single')
+  wait(4)
+  issue('fire')
+  wait(36)
+  assert.equal(b.response.outcome,'diverted')
+  assert.equal(order(s,'breakOff'),false)
+  wait(60)
+  assert.ok(b.lastOwn<0)
+  assert.deepEqual(decodeBattle(encodeBattle(s,inputs),'sweep').state,s)
+})
+
+test('splash and harmless shock have separate anchored effects without a leak',()=>{
+  const {s,b,until,issue,reload}=patrol()
+  until(88)
+  assert.equal(b.cue,'chargeSplash')
+  assert.equal(b.response.splash.depth,0)
+  const splash={...b.response.splash},scar=b.impactAt
+  issue('breakOff')
+  until(106)
+  assert.equal(b.cue,'chargeMiss')
+  assert.equal(b.impactAt,scar)
+  const burst={...b.response.burst}
+  assert.equal(burst.time,106)
+  assert.ok(burst.depth>s.depth)
+  until(107)
+  assert.notEqual(b.cue,'chargeMiss')
+  assert.deepEqual(b.response.splash,splash)
+  assert.deepEqual(b.response.burst,burst)
+  reload()
+})

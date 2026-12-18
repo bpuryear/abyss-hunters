@@ -91,6 +91,10 @@ export function careerTask(s,closureTime=clock){
     // Launch warnings and confirmed losses remain public after the live report expires.
     const danger=counterstrikeTask(s)
     const home=s.goal.name+' · Hold '+s.goal.hold+' s'
+    if(b.response?.withdrawn){
+      const other=c.engagements.find(e=>e.id!=='C05'&&e.enemyAt>s.time)
+      return {task:'Return · Hold fire',routeOnly:true,deadline:other?'Counterstrike in '+clock(other.enemyAt-s.time):home}
+    }
     if(danger)return danger
     const sunk=c.engagements.filter(e=>e.sunkAt).map(e=>targets[e.id].name)
     if(sunk.length)return {task:sunk.join(' and ')+' sunk',routeOnly:true,deadline:home}

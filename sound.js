@@ -204,6 +204,15 @@ export function createSound() {
       note(master, 86, .32, .01, 2.2, 37, .044)
       note(pan(master, -.6), 117, .14, .18, 1.7, 48, .08)
       note(pan(master, .54), 92, .11, .37, 2.4, 51, .12)
+    } else if (name === 'chargeSplash') {
+      burst(master,540,.48,.37)
+      burst(master,1040,.25,.91)
+      note(master,175,.09,.01,.45,69)
+    } else if (name === 'chargeMiss') {
+      // Muffled off-hull shock. Reserve the tearing sound for a breach.
+      burst(master,118,1.55,1.22)
+      note(master,73,.24,.01,1.35,32)
+      note(pan(master,.5),104,.085,.24,1.6,47,.09)
     } else if (name === 'breach') {
       // Leave the alarm to the automatic hull-loss alert.
       burst(master, 870, 1.08, .29)

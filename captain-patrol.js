@@ -33,6 +33,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     s.contacts=s.contacts.filter(v=>!sunk.includes(v.id))
     b.career={mission,war:true,legacy:true,second:!!larkSailing,sunk:[...sunk],engagements:[],initialHeavySpent:heavySpent,heavySpent}
     if(escortClock){
+      b.response=null
       b.passage=assignPassage(s.contacts,seed,!!larkSailing)
       if(b.passage)placeFleet(s)
     }

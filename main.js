@@ -63,7 +63,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -1636,7 +1636,7 @@ function refresh(){
     if(crewNotice&&(!shell||crewNotice.incident!==b.lastOwn))crewNotice=undefined
     const expiry=s.single&&shell&&(crewNotice?.text||recentPatchExpiry(s,review))
     const prompt=s.single?updateCrew(s,projection,$,act,expiry):null
-    if(choice&&(!prompt||choice.disabled)){
+    if(choice&&(choice.hidden||choice.disabled||$('crewCall').hidden)){
       const fallback=!shell?act('pause'):$('patrolDesk').hidden?$('ownSystems'):$('deskClose')
       fallback.focus()
     }
@@ -3186,6 +3186,11 @@ const actions={
     })
   },
   patch:()=>{if(order(s,'patch')){stopReason='';crewSound('crewStart');processCrew()}refresh()},
+  breakOff:()=>{
+    if(!order(s,'breakOff'))return
+    crewSound('crewAck','Break off · Hold fire')
+    refresh()
+  },
   declinePatch:()=>{if(order(s,'declinePatch'))stopReason=patchSaved;refresh()},
   pump:()=>{order(s,'pump');refresh()},
   repair:()=>{
@@ -3915,6 +3920,9 @@ function tick(){
       acc=0
     }
     const supportEvent=priorJob>=0&&(s.battle.support.active<0||held!==suspended(s))
+    if(prefs.assist&&rate>1&&s.battle.response?.warning===s.time&&!s.battle.response.outcome){
+      cancelSeek();rate=1;paused=true;acc=0
+    }
     if(prefs.assist&&rate>1&&s.single&&(s.battle.lastOwn===s.time||finishing||supportEvent)){
       // Preserve the entire decision window after manually compressed play.
       if(s.battle.lastOwn===s.time){cancelSeek();rate=1}
