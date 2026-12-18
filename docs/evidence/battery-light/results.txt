@@ -1,0 +1,137 @@
+18 December 2026 · Linux, Three r180, Chromium with SwiftShader · 1440 by 900
+Parent d9e8e4c357fd63a8ebd06a10b9896e4430a030bf
+Art build 0611e78d489ee97825512198f7219c719acce667
+Live camera check 710d68d9ef8bd6701af1e92c8a3d1831485c4dc9
+Fleet review 9ce25e291701aa0cc76ebc1953e8ef7c833be826 /dev/shm/latest
+51224985 dist/Abyss.html
+b7de29d0fd6fad6e68b1c6b6c1e3b7f254b1d0808176d94b015bb22ddac556b9  dist/Abyss.html
+verify-focus
+ℹ fail 0
+ℹ pass 368
+ℹ tests 368
+verify-suite
+ℹ fail 1
+ℹ pass 2177
+ℹ tests 2178
+✖ Moss · without launching, the clear East estimate matches the completed hold (360.560812ms)
+seated-tests
+ℹ fail 0
+ℹ pass 383
+ℹ tests 383
+Parent suite
+ℹ fail 1
+ℹ pass 2176
+ℹ tests 2177
+✖ Moss · without launching, the clear East estimate matches the completed hold (394.659412ms)
+
+essex
+quarter frame identical to parent
+detail frame identical to parent
+Bofors frame identical to reviewed version
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 126459 [
+bofors depth draws 1 hull casts true receives true
+bofors station 11 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 28b0bb4946de6980f2b34cc1177295a26f43988163aeb3c0d7925d26c7a7eb9b
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 11 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+casablanca
+quarter frame identical to parent
+detail frame identical to parent
+Bofors frame identical to reviewed version
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 59359 [
+bofors depth draws 1 hull casts true receives true
+bofors station 4 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 9bb6e617d900f374545e08132c3336ce4396bdeec71943ff4cc68e6773bfa0f7
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 4 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+cimarron
+quarter frame identical to parent
+detail frame identical to parent
+Bofors frame identical to reviewed version
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 84157 [
+bofors depth draws 1 hull casts true receives true
+bofors station 9 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 483c1d0971bbfc6766d583248f1581eb725f3a38fa7d6f276c0420384a9d4c8f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 9 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+lst
+quarter frame identical to parent
+detail frame identical to parent
+Bofors frame identical to reviewed version
+Patrol journal identical to parent
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+bofors 00:03 / 05:30 82282 [
+bofors depth draws 1 hull casts true receives true
+bofors station 0 bounds [
+boforsZoom depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 7cdb2aa6ad37913ef109155b7cf6880eeeadefb9ede1e6ca5883f33ab6ec5405
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+boforsReload depth draws 1 hull casts true receives true
+boforsReload station 0 bounds [
+distant depth draws 0 hull casts false receives false
+boforsKept depth draws 0 hull casts false receives false
+
+High · Keep angle · sample, cumulative depth draws, bitwise pose match, first two vertex hashes
+live 0 1 true [ 1366008965, -565636508 ]
+live 1 2 true [ 1366008965, -565636508 ]
+live 2 3 true [ 1366008965, -565636508 ]
+live 3 4 true [ 1366008965, -565636508 ]
+live 4 5 true [ 1366008965, -565636508 ]
+live 5 6 true [ 1891614203, 1395034263 ]
+
+Combined LST-340 on main
+Bofors frame identical to art branch
+bofors depth draws 1 hull casts true receives true
+boforsZoom depth draws 0 hull casts true receives true
+journal 7cdb2aa6ad37913ef109155b7cf6880eeeadefb9ede1e6ca5883f33ab6ec5405
+boforsReload depth draws 1 hull casts true receives true
+boforsKept depth draws 0 hull casts false receives false

@@ -139,3 +139,40 @@ test('only the selected deck casts, and a camera change reuses the same map',()=
   check(actors[1],actors[1])
   check(null,null)
 })
+
+test('40 mm close-ups share the cruiser map without leaking its direction or scale',()=>{
+  const sun=new DirectionalLight(),draw=deckSun({shadowMap:{}},sun)
+  const {shadow}=sun,point=new Vector3(-25,6,115)
+  const actor=model=>{
+    const root=navalModel({model})
+    root.userData.naval=model
+    return root
+  }
+  const cruiser=actor('virginia')
+  draw(cruiser,point,'detail')
+  const wide=shadow.camera.projectionMatrix.clone()
+  for(const id of ['essex','casablanca','cimarron','lst']){
+    const ship=actor(id),[hull,flag]=ship.children
+    draw(ship,point,'detail')
+    assert.equal(sun.castShadow,false)
+    assert.equal(cruiser.children[0].castShadow,false)
+    shadow.needsUpdate=false
+    draw(ship,point,'bofors')
+    assert.ok(sun.castShadow&&hull.castShadow&&hull.receiveShadow&&shadow.needsUpdate)
+    assert.ok(!flag.castShadow&&!flag.receiveShadow)
+    assert.ok(shadow.camera.right<10&&shadow.camera.top<10)
+    assert.ok(!wide.equals(shadow.camera.projectionMatrix))
+    assert.ok(sun.position.clone().sub(point).normalize().distanceTo(new Vector3(-8,10,-5).normalize())<1e-6)
+    shadow.needsUpdate=false
+    draw(ship,point,'bofors')
+    assert.equal(shadow.needsUpdate,false)
+    ship.userData.animateDeck(3,8,0,true,0)
+    draw(ship,point,'bofors')
+    assert.ok(shadow.needsUpdate)
+    draw(cruiser,point,'detail')
+    assert.ok(!hull.castShadow&&!hull.receiveShadow)
+    assert.ok(wide.equals(shadow.camera.projectionMatrix))
+  }
+  draw(actor('ticonderoga'),point,'bofors')
+  assert.equal(sun.castShadow,false)
+})

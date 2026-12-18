@@ -62,22 +62,31 @@ export function deckSun(renderer,sun){
   renderer.shadowMap.type=T.PCFSoftShadowMap
   const shadow=sun.shadow
   shadow.mapSize.set(1024,1024)
-  Object.assign(shadow.camera,{left:-34,right:34,top:18,bottom:-18,near:1,far:216})
-  shadow.camera.updateProjectionMatrix()
-  shadow.bias=-.00022
-  shadow.normalBias=.057
+  Object.assign(shadow.camera,{near:1,far:216})
   shadow.intensity=.96
   shadow.autoUpdate=false
   // Match the disk in atmosphere.js and its reflection on the ocean.
   const axis=new T.Vector3(-.55,.16,-.9).setLength(108)
+  // Preserve the patrol key light on the small gun platforms. A grazing
+  // sun would put the whole outboard battery in the flight deck's shadow.
+  const patrol=new T.Vector3(-8,10,-5).setLength(108)
   const pose=new T.Matrix4()
   let previous,version
-  return (root,point)=>{
-    const hull=root?.visible&&Object.hasOwn(covers,root.userData.naval)?root.children[0]:null
+  return (root,point,view)=>{
+    const close=view==='bofors'&&!!boforsStations(root?.userData.naval)
+    const hull=root?.visible&&(close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
     sun.castShadow=!!hull
     if(hull){
       hull.castShadow=hull.receiveShadow=true
+      if(previous!==hull){
+        // Tighten the existing map for the seat, sights and rail shadows.
+        const w=close?9:34,h=close?7:18
+        Object.assign(shadow.camera,{left:-w,right:w,top:h,bottom:-h})
+        shadow.camera.updateProjectionMatrix()
+        shadow.normalBias=close ? .012 : .057
+        shadow.bias=close?-.00004:-.00022
+      }
       // Photo orbit changes the eye, not the world-space depth map.
       // Repaint when a mount moves in place, the hull rocks or focus changes.
       hull.updateWorldMatrix(true,false)
@@ -88,9 +97,9 @@ export function deckSun(renderer,sun){
         pose.copy(hull.matrixWorld)
         version=positions.version
       }
-      // The close camera follows the ship while the sun stays on the horizon.
+      // The close camera follows the ship while the light direction stays fixed.
       sun.target.position.copy(point)
-      sun.position.copy(point).add(axis)
+      sun.position.copy(point).add(close?patrol:axis)
     }else if(previous){
       sun.target.position.set(0,0,0)
     }
