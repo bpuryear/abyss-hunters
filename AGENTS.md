@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Kirov’s forward AK-630 galleries](docs/KIROV_GALLERIES.md) on art/kirov-galleries follow #477. Take the packed kirov record, forward skirt option, railing and cradle retention, Photo pair and local shadow together. Ten gun pivots and the scanner are unchanged. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Yumashev’s open screens](docs/YUMASHEV_SCREENS.md) on art/yumashev-reflectors follows #476. Carry the packed Kresta II hull, both detail tests, Blender geometry and three viewer cameras. Radar equipment is static. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Admiral Yumashev 688](docs/YUMASHEV_BRIDGE.md) on art/yumashev-bridge follows #475. Carry the Kresta II hull, Blender sources, inspector and both detail checks together. All eight motion anchors are unchanged. Build owns combat and merge.

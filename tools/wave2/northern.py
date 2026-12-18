@@ -58,6 +58,11 @@ def shell(step=None):
                     corner=start.lerp(end,(limit-start.y)/(end.y-start.y))
                     if u==.27:end=corner
                     else:start=corner
+                if orlan and u==.44:
+                    # Terminate both lifelines at the gallery walls.
+                    a,b=V(start),V(end)
+                    rail(start,a.lerp(b,(37.06-a.y)/(b.y-a.y)))
+                    start=a.lerp(b,(52.12-a.y)/(b.y-a.y))
                 rail(start,end)
                 def paint(a,b,width,depth,color):
                     p=[]

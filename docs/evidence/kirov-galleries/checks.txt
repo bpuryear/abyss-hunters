@@ -1,0 +1,90 @@
+Kirov af72ca54 against 88ddd20b
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Kirov 80242 43926 1414452
+Kirov 82182 46598 1455632
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+kirov [ '31.35', '63.08', '252.36' ] -10.3 142380 82182
+7c863af49faafdc8d92ff427628ff95bf32f547c
+7c863af49faafdc8d92ff427628ff95bf32f547c
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+Separate Yumashev generation with the same shared source
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 129321 73610
+7dffc9b96f011cf3642805c41d86f924e0816fe0
+7dffc9b96f011cf3642805c41d86f924e0816fe0
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+64 ships 2.4 pixels per metre {'id': 'kirov', 'triangles': 82182, 'distant': 46598, 'reductionPct': 43.2990192, 'side': 0.9931702, 'top': 1}
+kirov scanner 8112 vertices, 289 frames, max error 0.000005020254656792208
+kirov 0.000007360454176312786
+kirov 289 frames clear {'House1': 0.8000001907348633, 'House2': 0.8000001907348633, 'House3': 0.8000001907348633, 'House4': 0.8000001907348633, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.8000001907348633, 'House10': 0.8000001907348633, 'Scanner1': 0.22999954223632812, 'Barrel1': 2.2033614697943644, 'Barrel2': 2.2033614697943644, 'Barrel3': 0.3754639983541273, 'Barrel4': 0.3754639983541273, 'Barrel5': 0.3754639983541273, 'Barrel6': 0.3754639983541273, 'Barrel7': 0.3754639983541273, 'Barrel8': 0.3754639983541273, 'Barrel9': 0.3754639983541273, 'Barrel10': 0.3754639983541273}
+Blender 4.3.2
+Read blend: "/dev/shm/models/kirov-rig.blend"
+
+Blender quit
+{"model":"kirov","samples":7404758,"maxPosition":0.000005020254656792208,"maxNormal":0.0003125322373849951,"maxRest":0.0003060520270601326,"maxRotation":0.00002619892933585555}
+{"model":"kirov","node":"v24.22.3","frames":2160,"medianMs":0.11865799999941373,"p95Ms":0.2836749999996755}
+Inspection viewer
+Starboard forward AA
+resumed 3.14 / 12.00 s []
+New gallery tests and Moss against parent
+✖ Kirov keeps the sloped cheeks, forward aprons and raft banks near (184.80632ms)
+✖ Kirov keeps the sloped cheeks, forward aprons and raft banks distant (141.058544ms)
+✖ Kirov illuminates the moving pair and releases the shadow in Deck detail (49.415602ms)
+✖ Moss · without launching, the clear East estimate matches the completed hold (484.384217ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks near (830.499728ms)
+✔ Kirov keeps the sloped cheeks, forward aprons and raft banks distant (599.495575ms)
+✔ Kirov illuminates the moving pair and releases the shadow in Deck detail (173.402763ms)
+✔ Kirov crosses, moves and reloads from the original orders (1.330753ms)
+✔ Kirov keeps waterline, paint and one distant draw (43.919733ms)
+Branch
+✓ built in 25.20s
+ℹ tests 489
+ℹ pass 489
+ℹ fail 0
+ℹ tests 2268
+ℹ pass 2267
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+26bc9334762983ecc25b5bf9da051af9487701ca4dd3db6c658738f5f9a092f7  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 depth draws 0 hull casts false receives false
+returned depth draws 0 hull casts false receives false
+journal e8d0fe03ff9ccf1cc6c1f78a951969832b1e1674c53d079a41bee6b087cce270
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+distant depth draws 0 hull casts false receives false
+pairGallery 00:03 / 05:30 82182 [
+pairGallery depth draws 1 hull casts true receives true
+pairGallery [
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true
+Two runs at the selected camera
+44aa372a658529b4ddc25aa36990298276b027dc50980f080f730430f2eeffaa  pair/pairGallery.jpg
+71fd06119db2ab30531912cea9a66aaad0a9693c5eb63d8e706520a15b7f1fc6  pair/underway.jpg
+44aa372a658529b4ddc25aa36990298276b027dc50980f080f730430f2eeffaa  polish/pairGallery.jpg
+71fd06119db2ab30531912cea9a66aaad0a9693c5eb63d8e706520a15b7f1fc6  polish/underway.jpg
+Adapted preview
+Fleet review a2542c827a67e61b1115667733ed1b9dedb5c9ea
+✓ built in 26.17s
+ℹ tests 473
+ℹ pass 473
+ℹ fail 0
+pairGallery underway 00:04 2 true
+pairGallery underway 00:05 3 true
+pairGallery underway 00:06 4 true
+pairGallery underway 00:07 5 true
+pairGallery underway 00:08 6 true
+pairGallery underway 00:09 7 true

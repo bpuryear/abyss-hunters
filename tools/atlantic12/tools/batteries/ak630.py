@@ -2,7 +2,7 @@
 from math import cos, sin, tau
 
 
-def draw(b, pivot_y=0, worn=False):
+def draw(b, pivot_y=0, worn=False, shrouded=False):
     steel, pale, edge = '8797a2', 'a5b3bb', 'bdc7cb'
     seam, dark, iron = '53616d', '202a32', '38434c'
 
@@ -10,17 +10,20 @@ def draw(b, pivot_y=0, worn=False):
     lip = steel if worn else seam
     collar = seam if worn else iron
 
-    # Flared foundation with radial stiffeners between the two flanges.
+    # Kirov’s forward pair shows a clean pale skirt between flanges.
+    # Other fittings expose the radial stiffeners.
     circle = [(cos(i*tau/16), sin(i*tau/16)) for i in range(16)]
     foot = [(0, 1.22), (.023, 1.18), (.075, 1.18), (.075, 1.105), (.735, .838),
             (.735, .91), (.775, .91), (.775, .79), (.815, .79)]
+    skirt = edge if shrouded else steel
     b.loft([[(x*r, y*r, z) for x, y in circle] for z, r in foot],
-           [iron, steel, pale, steel, seam, pale, steel, dark], rounded=True)
-    for x, y in circle:
-        b.loft([[(x*r-y*t, y*r+x*t, z)
-                 for r, t in [(a, -.018), (a+.095, -.018),
-                              (a+.095, .018), (a, .018)]]
-                for z, a in [(.075, 1.064), (.735, .789)]], pale, caps=False)
+           [iron, steel, pale, skirt, seam, pale, steel, dark], rounded=True)
+    if not shrouded:
+        for x, y in circle:
+            b.loft([[(x*r-y*t, y*r+x*t, z)
+                     for r, t in [(a, -.018), (a+.095, -.018),
+                                  (a+.095, .018), (a, .018)]]
+                    for z, a in [(.075, 1.064), (.735, .789)]], pale, caps=False)
 
     b.train()
 

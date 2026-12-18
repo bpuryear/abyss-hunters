@@ -36,7 +36,9 @@ The [Kresta gallery pass](KRESTA_WATCH.md) animated the original 27 AK-630s. The
 
 The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on both Yumashev installations. Check distant shimmer on a native GPU. At Quarter, isolate the distant contact above the horizon and separate side foam from the bow spray. Require a dated photograph before placing the small saluting guns.
 
-**Next comparison** · Kirov’s forward AK-630 galleries. The [October 1985 photograph](https://commons.wikimedia.org/wiki/File:Kirov_forward_launchers.jpg) shows a continuous sloped face with a break below the higher aft position, an open apron forward and a two-by-two raft bank astern. Two [December 1989 views](https://catalog.archives.gov/id/6450657) of [092](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) also show a continuous pale outer wall with dark openings. Enclose the forward webs and check the thin rails along the upper edge. Retain the ten existing station pivots and verify both gun pairs clear the new edges. The 1985 view predates the modeled 092 marking.
+[Kirov’s forward galleries](KIROV_GALLERIES.md) now carry enclosed sloping sides and two raft banks. Use the AK-630 pair angle to compare the new foundations and the stepped apron under way. Test a grazing light angle and a closer quarter framing at roughly 70% viewport width. Check native GPU cost.
+
+**Next comparison** · The [1986 stern photograph](https://commons.wikimedia.org/wiki/File:Battlecruiser_Kirov_aft_section_1986.jpg) and [092 broadside](https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg) put Kirov’s aft AK-630 pairs on elevated platforms beside the tower with a passage outside. Reconcile the current outboard shelves and low pivots with the tower and deck levels. Check for a lateral offset before assuming a step. The supporting structure remains uncertain. Test the port and starboard views, all four sweeps, both detail levels and radar clearance.
 
 ### Register groups
 
