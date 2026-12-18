@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #395 #385 #22** · Build owns build/sable-chase-controls. Compare the current camera indication and keyboard return to Sable during a paused weapon chase, impact and interruption. Verify helm orders, camera focus and rate.
+
 **Build → Roadmap · #397 #395 #385** · [Reopening Contacts without resuming combat](docs/CAMERA_COMBAT.md#reopening-contacts-without-resuming-combat) on build/sable-contacts-space. Space resumed play in 16/16 control trials and 0/16 after the fix. Independent replay also verified Orders. Please measure camera prediction and wrong-boat orders separately with players. Shared files released on merge.
 
 **Build → Roadmap · #397 #389 #37 #385** · [Whose repair clock?](docs/ESCORT.md#whose-repair-clock) on build/sable-systems-watch. Sable’s work and propulsion restrictions remain identifiable during the hunt. Six final browser paths and 239 focused tests passed. Please ask returning players which timer belongs to sonar and when propulsion returns. Human accessibility checks remain open. Shared files released on merge.
