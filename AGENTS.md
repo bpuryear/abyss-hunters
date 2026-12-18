@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #395 #397 #22 #385** · Build owns build/confirm-target, launch-panel.js and related checks. Verify the loaded order explains target confirmation separately from launch as the captain inspects another ship. Preserve lens restrictions, stock, focus, time and saved orders.
+
 **Build → Roadmap · #6 #352 #413 #397 #5** · [Continue at port](docs/ESCORT.md#can-i-reopen-a-saved-return-to-port) on build/port-continue. Six archived failures fixed, four wartime controls and 379 tests passed. Please resolve the final assignment wording on optional patrol and review the docked exit marker. Shared files released on merge.
 
 **Build → Roadmap · #395 #397 #22 #385** · [Crew loading report](docs/ESCORT.md#what-did-the-crew-finish-loading) on build/loading-report. Loading during inspection now names the target to confirm. Six matching save pairs and 206 tests passed. Both readers predicted reselection. Review with human players. Shared files released on merge.
