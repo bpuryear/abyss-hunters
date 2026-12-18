@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [U-569 and Tally-Ho](docs/ATLANTIC_BOATS.md) on art/atlantic-boats follows #424. Keep both surfaced models, their ensign rigs, P317 and four moving stations at both detail levels. Coastal drill 4 journals matched the parent. The motion is ambient. Scopes, screws and planes remain fixed. Native GPU timing is open. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Snowberry and Type 1936A](docs/CONVOY_1943.md) on art/snowberry-narvik follows #423. Carry both records, the ensign changes, K166 at both detail levels and the nearest matching Transit camera check. Both journals matched the parent. The ten gun mounts and three unlit lamps move for display. Exact light fittings and native GPU timings remain open. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Tribal and River](docs/WARTIME_ESCORTS.md) on art/wartime-escorts follows #422. Carry both packed records, White Ensign selection, reduced mounts and K232 strokes. Both Coastal drill 4 journals match the parent. The ten gun mounts and two unlit lamps move on patrol time. Exact wartime fittings and native GPU timings remain open. Build owns combat and merge.
