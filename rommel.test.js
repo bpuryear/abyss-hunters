@@ -41,3 +41,27 @@ test('D187 bridge shadow reframes for both guns and releases on exit',()=>{
   draw(root,new Vector3(),'quarter')
   assert.ok(!hull.castShadow&&!hull.receiveShadow&&!sun.castShadow)
 })
+
+test('both D187 broadside markings and the smaller stern number survive the distant cut',()=>{
+  const root=navalModel(ship),g=root.children[0].geometry
+  const p=g.attributes.position
+  root.userData.detail(false)
+  const distant=new Set(g.index.array.subarray(0,g.drawRange.count))
+  const marks=[
+    ...[-1,1].map(s=>(x,y,z)=>s*x>5&&y>1.8&&y<4.1&&Math.abs(z+35)<3.3),
+    (x,y,z)=>z>66.62&&y>2&&y<4&&Math.abs(x)<2.1
+  ]
+  for(const inside of marks){
+    // Ignore mid-grey streaks crossing the marking, which disappear at distance.
+    const ink=[],paint=[]
+    for(let i=0;i<p.count;i++){
+      if(!inside(p.getX(i),p.getY(i),p.getZ(i)))continue
+      const light=g.attributes.color.getY(i)
+      if(light<.1)ink.push(i)
+      if(light>.6)paint.push(i)
+    }
+    assert.ok(paint.length>=80)
+    assert.equal(ink.length,paint.length)
+    for(const i of [...ink,...paint])assert.ok(distant.has(i),'missing vertex '+i)
+  }
+})

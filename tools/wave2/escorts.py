@@ -205,10 +205,10 @@ def shell():
                 chain((x,y,Z+1.21),b,L,Z)
             else:
                 rod((x,y,Z+1.21),b,.11,black,6)
-            for i in range(0 if key=='rommel' else 6):
-                u=(i+1)*.022+.023
-                rod((x-.14,y+u*(b[1]-y),Z+1.21+u*1.08),
-                    (x+.14,y+u*(b[1]-y),Z+1.21+u*1.08),.048,shade,4)
+                for i in range(6):
+                    u=(i+1)*.022+.023
+                    rod((x-.14,y+u*(b[1]-y),Z+1.21+u*1.08),
+                        (x+.14,y+u*(b[1]-y),Z+1.21+u*1.08),.048,shade,4)
             oval(*b,.56,.72,.19,ink,7)
             continue
         post(*a[:2],Z+.53,.55,.79,shade)
