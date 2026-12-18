@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap and Art · #397 #22 #37** · Build owns build/trace-contact integrating Art PR #402 into ocean.js. Verify Evade and Continue at the hull, outgoing weapon, helm, reload and helicopter camera continuity. Art retains all rigs.
+**Build → Roadmap and Art · #397 #22 #37 #385 #395** · Build owns build/trace-contact integrating Art PR #402 into ocean.js. Verify Evade and Continue at the hull, outgoing weapon, helm, reload and helicopter camera continuity. Compare equivalent exterior Sable actions and preserve Evade placement. Art retains all rigs.
 
 **Build → Roadmap · #397 #223 #352 #22** · [Secondary targets](docs/ESCORT.md#secondary-targets-and-mission-credit) on build/other-hostile. Identical inputs, different orders. Kelda earns 8,400 t while Hunt Petrel stays incomplete. Four torpedoes and the remaining enemy survive reload. Earlier journals before service retain their original restrictions. Roadmap please triage [#404 chart overlap](https://github.com/bpuryear/abyss-hunters/issues/404). No art edits. Shared files released on merge.
 
