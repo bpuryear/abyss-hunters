@@ -1,0 +1,252 @@
+{
+  "sha256": "ad2c3b8ac2e331a461111dcda0ea5c3638d55309e501cf00a130de49de6b92fc",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [
+          "Prepare Single\n4 s prep\nDamage on hit",
+          "Prepare Heavy\n24 s prep\nSink on hit",
+          "Prepare VLS\n8 s prep · 1 left · Damage on hit"
+        ],
+        "overflow": 0,
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits with Single sink Kelda. VLS can replace one. Heavy spends your only upgrade. Prep waits for resume. Launch manually.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "Single": {
+        "prepare": {
+          "x": 29,
+          "y": 550.875,
+          "width": 178.03125,
+          "height": 82.640625
+        },
+        "cancel": {
+          "x": 29,
+          "y": 485.046875,
+          "width": 362.796875,
+          "height": 40
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "Single · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 430.984375,
+            "width": 362.796875,
+            "height": 40
+          },
+          "restored": {
+            "x": 29,
+            "y": 485.046875,
+            "width": 362.796875,
+            "height": 40
+          }
+        }
+      },
+      "Heavy": {
+        "prepare": {
+          "x": 213.75,
+          "y": 550.875,
+          "width": 178.046875,
+          "height": 82.640625
+        },
+        "cancel": {
+          "x": 29,
+          "y": 485.046875,
+          "width": 362.796875,
+          "height": 40
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "Heavy · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 430.984375,
+            "width": 362.796875,
+            "height": 40
+          },
+          "restored": {
+            "x": 29,
+            "y": 485.046875,
+            "width": 362.796875,
+            "height": 40
+          }
+        }
+      },
+      "Vls": {
+        "prepare": {
+          "x": 29,
+          "y": 640.234375,
+          "width": 362.796875,
+          "height": 61.171875
+        },
+        "cancel": {
+          "x": 29,
+          "y": 485.046875,
+          "width": 362.796875,
+          "height": 40
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "VLS · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 430.984375,
+            "width": 362.796875,
+            "height": 40
+          },
+          "restored": {
+            "x": 29,
+            "y": 485.046875,
+            "width": 362.796875,
+            "height": 40
+          }
+        }
+      },
+      "orders": [
+        "single",
+        "cancel",
+        "heavy",
+        "cancel",
+        "vls",
+        "cancel"
+      ],
+      "hash": "3170b95eeb2ad258a1ea6745fea9902f61a646baeedcf18a1aee09216fdb60b2"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "selected": {
+        "time": "00:12",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "helm": "SABLE · MANUAL",
+        "rounds": [
+          "Prepare Single\n4 s prep\nDamage on hit",
+          "Prepare Heavy\n24 s prep\nSink on hit",
+          "Prepare VLS\n8 s prep · 1 left · Damage on hit"
+        ],
+        "overflow": 0,
+        "target": "Selected · Kelda · Secondary target",
+        "note": "Two hits with Single sink Kelda. VLS can replace one. Heavy spends your only upgrade. Prep waits for resume. Launch manually.",
+        "stock": "6 torpedoes · 1 VLS round",
+        "cost": ""
+      },
+      "Single": {
+        "prepare": {
+          "x": 29,
+          "y": 698.875,
+          "width": 180.796875,
+          "height": 99.28125
+        },
+        "cancel": {
+          "x": 29,
+          "y": 620.96875,
+          "width": 370,
+          "height": 44.796875
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "Single · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 522.59375,
+            "width": 370,
+            "height": 73.59375
+          },
+          "restored": {
+            "x": 29,
+            "y": 620.96875,
+            "width": 370,
+            "height": 44.796875
+          }
+        }
+      },
+      "Heavy": {
+        "prepare": {
+          "x": 218.1875,
+          "y": 698.875,
+          "width": 180.8125,
+          "height": 99.28125
+        },
+        "cancel": {
+          "x": 29,
+          "y": 620.96875,
+          "width": 370,
+          "height": 44.796875
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "Heavy · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 522.59375,
+            "width": 370,
+            "height": 73.59375
+          },
+          "restored": {
+            "x": 29,
+            "y": 620.96875,
+            "width": 370,
+            "height": 44.796875
+          }
+        }
+      },
+      "Vls": {
+        "prepare": {
+          "x": 29,
+          "y": 806.546875,
+          "width": 370,
+          "height": 72.453125
+        },
+        "cancel": {
+          "x": 29,
+          "y": 620.96875,
+          "width": 370,
+          "height": 44.796875
+        },
+        "overlap": 0,
+        "kept": true,
+        "note": "VLS · Paused with game · Manual launch",
+        "confirm": {
+          "back": {
+            "x": 29,
+            "y": 522.59375,
+            "width": 370,
+            "height": 73.59375
+          },
+          "restored": {
+            "x": 29,
+            "y": 620.96875,
+            "width": 370,
+            "height": 44.796875
+          }
+        }
+      },
+      "orders": [
+        "single",
+        "cancel",
+        "heavy",
+        "cancel",
+        "vls",
+        "cancel"
+      ],
+      "hash": "3170b95eeb2ad258a1ea6745fea9902f61a646baeedcf18a1aee09216fdb60b2"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

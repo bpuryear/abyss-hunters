@@ -73,6 +73,10 @@ async function play(width,height,scale){
     await use('#contactToggle')
     await use('[data-unit=C05]')
     await sample('selected')
+    if(process.argv.includes('--exterior-repeat')){
+      const {exteriorRepeat}=await import('./exterior-repeat.mjs')
+      return await exteriorRepeat(p,use,run,prefix,baseline)
+    }
     if(!baseline){
       assert.match(run.selected.note,/Two hits with Single sink Kelda. VLS can replace one.*Prep waits for resume. Launch manually/)
       assert.equal(run.selected.overflow,0)

@@ -523,11 +523,17 @@ $('ownWeapons').onclick=()=>$('boatCommand').hidden?desk.weapons():setWeapons($(
 $('closeWeapons').onclick=()=>setWeapons(false)
 function updateBoatCommand(active){
   const hub=$('boatCommand')
-  // The chart drawer grows down from the top. Keep Stand down above
-  // the old Prepare buttons. Exterior grows upwards from the helm.
-  const cancel=act('standDown')
-  const next=active&&!external?act('preparedContact'):null
-  if(cancel.nextElementSibling!==next)$('tubePanel').insertBefore(cancel,next)
+  // Keep the target above cancellation. On the bottom-anchored exterior
+  // put confirmation above the target so a repeat cannot cancel the order.
+  const back=act('preparedContact'),subject=$('weaponSubject'),cancel=act('standDown')
+  if(active){
+    if(subject.nextElementSibling!==cancel)subject.after(cancel)
+    if(external&&back.nextElementSibling!==subject)subject.before(back)
+    if(!external&&cancel.nextElementSibling!==back)cancel.after(back)
+  }else if(cancel.nextElementSibling||subject.nextElementSibling!==back){
+    subject.after(back)
+    $('tubePanel').append(cancel)
+  }
   $('ownWeapons').setAttribute('aria-controls',active?'weaponDrawer':'patrolDesk')
   if(active){
     if(hub.hidden){
