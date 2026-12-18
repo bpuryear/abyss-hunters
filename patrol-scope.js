@@ -1,3 +1,4 @@
+import {mountBook} from './sight-book.js'
 import {scopeDepth} from './mast-watch.js'
 import './patrol-scope.css'
 
@@ -19,6 +20,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
       </div>
     </section>`)
   const lens=$('lens'),bank=$('mastBank'),enter=$('scopeEnter'),toggle=$('mastToggle')
+  const book=mountBook($,{sea,state,order,refresh})
   const optics={yaw:0,zoom:1}
   let active=false,fromChart=false,drag
   function release(){
@@ -28,6 +30,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
   function close(restore=false){
     if(!active)return
     release()
+    book.clear()
     active=false
     sea().scope=null
     $('game').classList.remove('scoping')
@@ -43,20 +46,24 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     const m=s?.battle?.mast
     return scopeDepth(s)!==null&&!s.result&&m?.raising&&m.travel===4
   }
-  enter.onclick=async()=>{
+  enter.onclick=()=>{
     const s=state()
     if(!ready(s)||blocked())return
     fromChart=!exterior()
-    if(fromChart)await openSea()
-    if(s!==state()||!ready(s)||blocked()||!exterior())return
-    if(!sea().hasScope(s)){if(fromChart)chart();refresh();return}
-    sea().cancelOrbit()
-    sea().scope=optics
-    active=true
-    $('game').classList.add('scoping')
-    $('glass').hidden=false
+    function activate(){
+      if(s!==state()||!ready(s)||blocked()||!exterior())return
+      if(!sea().hasScope(s)){if(fromChart)chart();return}
+      sea().cancelOrbit()
+      sea().scope=optics
+      book.clear()
+      active=true
+      $('game').classList.add('scoping')
+      $('glass').hidden=false
+      $('scopeExit').focus({preventScroll:true})
+    }
+    if(fromChart)return openSea(activate)
+    activate()
     refresh()
-    $('scopeExit').focus({preventScroll:true})
   }
   $('scopeExit').onclick=leave
   toggle.onclick=()=>{
@@ -73,6 +80,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     if(active&&!ready(s))close(true)
     const d=scopeDepth(s)
     bank.hidden=d===null||!!s.result||blocked()||active
+    book.update(s,active)
     $('scopeExit').textContent='Leave lens ['+keys.scope+']'
     if(bank.hidden&&!active)return
     const m=s.battle.mast,up=m?.raising,t=m?.travel||0,deep=s.depth>d
@@ -89,6 +97,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
     enter.disabled=!!missing||!ready(s)
   }
   function adjust(yaw,zoom=0){
+    book.clear()
     optics.yaw=(optics.yaw+yaw+360)%360
     optics.zoom=Math.max(1,Math.min(6,optics.zoom+zoom))
   }
@@ -111,7 +120,7 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
   lens.onpointerup=lens.onpointercancel=lens.onlostpointercapture=()=>release()
   window.addEventListener('blur',release)
   function key(e,binding){
-    if(bank.hidden&&!active||e.target.closest('input,select,textarea,[contenteditable]'))return false
+    if(bank.hidden&&!active||e.code!=='Escape'&&e.target.closest('input,select,textarea,[contenteditable]'))return false
     if(e.code===binding.mast||e.code===binding.scope){
       if(!e.repeat){
         if(e.code===binding.mast)toggle.click()
@@ -130,9 +139,10 @@ export function mountScope($,{state,order,refresh,sea,openSea,chart,exterior,blo
   function reading(heading){
     if(!active)return
     const wash=sea().scopeWash
+    book.wash(wash)
     lens.classList.toggle('wash',wash)
     const label=(wash?'Wash · ':'Bearing ')+String(Math.round(heading+optics.yaw)%360).padStart(3,'0')+'° · '+optics.zoom+'×'
     if($('scopeReading').textContent!==label)$('scopeReading').textContent=label
   }
-  return {get active(){return active},close,update,reading,key,reset(){close();optics.yaw=0;optics.zoom=1}}
+  return {get active(){return active},close,update,reading,key,reset(){close();book.reset();optics.yaw=0;optics.zoom=1}}
 }

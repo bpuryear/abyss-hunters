@@ -66,7 +66,7 @@ function order(state,key,value){
   const accepted=key==='fire'&&state?.single
     ?tryCrewAction(state,inputs,()=>simulateOrder(state,key,value))
     :simulateOrder(state,key,value)
-  if(state?.single&&(!['fire','evade','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','mast','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
+  if(state?.single&&(!['fire','evade','breakOff','prepare','updateContact','submitSighting','chooseRound','bookExit','mast','markSight','labelSight','linkSight','survey','card','beat','selectExit','takeSupplies','takeMail','volunteerSurvey','waypoint','pumpFocus','northSlot','outerSlot','repairResume','cancelResume','takePilot','handover','withdraw','fileDiversion','arrivalWatch','bookWatch'].includes(key)||accepted))record(inputs,state,key,value)
   if(['guide','heading','divert','selectExit'].includes(key))plotting=false
   return accepted
 }
@@ -214,7 +214,7 @@ let flightCamera=false,wakeCamera=false,filmDetails=false,captionTimer
 let station=false,director=false,shot,previousFold=false
 const autoCamera=()=>prefs.followHits&&!prefs.reduceMotion
 const scope=mountScope($,{
-  state:()=>s,order,refresh,sea:()=>render,openSea:()=>actions.external(),
+  state:()=>s,order,refresh,sea:()=>render,openSea:activate=>actions.external(false,activate),
   chart:()=>view(false),exterior:()=>external,
   blocked:()=>photo||station||external&&!!(focusId||formation||flightCamera||inWake()||shot)
 })
@@ -3526,7 +3526,7 @@ const actions={
     view(false)
     refresh()
   },
-  external:async(opening=false)=>{
+  external:async(opening=false,activateLens)=>{
     leaveStation()
     const request=seaRequest={opening:opening||!render||seaRequest?.opening}
     try{
@@ -3552,9 +3552,12 @@ const actions={
       recentCourse.length=0
       render.sample(s)
       view(true)
+      // Install the lens before the first submission. An exterior frame
+      // behind the reticle would briefly show Sable through her own mast.
+      if(activateLens)activateLens()
       refresh()
       // Charge neither the import nor the initial scene submission to the player.
-      if(request.opening){
+      if(request.opening&&external){
         drawSea(performance.now()/1000,true)
         last=performance.now()
       }
@@ -3780,7 +3783,7 @@ document.onkeydown=e=>{
     return selectAssignment(choices[index])
   }
   // Native typeahead includes D (Drive), H (Helm) and T (Trim).
-  if((e.target===$('priority')||e.target===$('readShip'))&&e.code!=='Escape')return
+  if((e.target===$('priority')||e.target===$('readShip')||e.target===$('sightLink'))&&e.code!=='Escape')return
   if(s?.single&&e.code==='KeyD'&&!e.repeat){
     if(panel.open&&$('passageReview')&&act('reviewCrew')){
       e.preventDefault()
@@ -3812,6 +3815,11 @@ document.onkeydown=e=>{
     return
   }
   if(!s||panel.open||s.result)return
+  if(e.code==='Escape'&&!scope.active&&!$('sightBook').hidden&&$('weaponDrawer').hidden&&$('patrolDesk').hidden){
+    e.preventDefault()
+    if(!e.repeat)$('closeSights').click()
+    return
+  }
   if(!photo&&!station&&$('weaponDrawer').hidden&&$('patrolDesk').hidden&&!listening&&scope.key(e,prefs.keys)){
     e.preventDefault()
     return
@@ -3851,7 +3859,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#dismissTips, #patrolDesk, #boatCommand, [data-act=trackWeapon], [data-act=returnSable], #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#sightBook button, #mastBank button, #opticalControls button, #dismissTips, #patrolDesk, #boatCommand, [data-act=trackWeapon], [data-act=returnSable], #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

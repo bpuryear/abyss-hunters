@@ -19,6 +19,23 @@ s.depth=depth;s.storm=1;s.battle.mast={travel};render.followBoat=true
 if(pin)render.togglePin()
 render(s,window.tick??3,true,null,scope?0:220,3,false,true)
 return window.pose
+}
+window.pickFixture=()=>{
+  const patrol=startCareerPatrol('raider')
+  Object.assign(patrol.battle.convoy.members[0],{x:0,y:500,heading:90})
+  patrol.heading=350
+  patrol.battle.mast={travel:4,raising:true}
+  function check(yaw,depth,points){
+    render.scope={yaw,zoom:2,stabilize:true}
+    patrol.depth=depth
+    render(patrol,40,false,null,0,40,true,true)
+    return points.map(([x,y])=>render.scopePick(x/720-1,1-y/450)?render.scopeBearing:null)
+  }
+  return [
+    check(10,14,[[690,436],[720,436],[765,436],[720,480],[720,320]]),
+    check(190,14,[[720,436]]),
+    check(10,24,[[720,436]])
+  ]
 }`
 const bundle=await build({stdin:{contents:probe,resolveDir:process.cwd()},write:false,bundle:true,plugins:[{name:'probe',setup(b){b.onLoad({filter:/\/ocean\.js$/},()=>({contents:ocean}))}}]})
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -51,6 +68,7 @@ try{
    const view=await shoot({yaw:90,zoom:1},4,14)
    assert.equal(view.wash,wash)
  }
+ assert.deepEqual(await page.evaluate(()=>window.pickFixture()),[[359,0,1,null,null],[null],[null]])
  console.log('ok')
 }finally{await browser.close()}
 })()

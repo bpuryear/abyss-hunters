@@ -30,6 +30,7 @@ import {regions} from './regions.js'
 import {full,pumpLimit,openBay,condition,tickIntegrity} from './integrity.js'
 import {deploy,contest,fire} from './battle.js'
 import {orderMast,tickMast} from './mast-watch.js'
+import {orderSight} from './sight-notes.js'
 // Glass Tide. Each tick is one second. Only the chart's contacts are public tracks.
 import * as passage from './passage.js'
 
@@ -128,6 +129,7 @@ export function replaySurveyOrder(s){
 
 export function order(s,key,value) {
   if(key==='mast')return orderMast(s,value)
+  if(key==='markSight'||key==='labelSight'||key==='linkSight')return orderSight(s,key,value)
   if(key==='takeSupplies'){
     if(value!=null||!canTakeSupplies(s))return false
     if(s.battle.career.freePier){

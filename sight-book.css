@@ -1,0 +1,23 @@
+#sightBook{
+  position:absolute;left:16px;top:148px;z-index:3;width:min(21rem,calc(50vw - 34.5vh - 40px));
+  max-height:calc(100% - 360px);overflow:auto;padding:12px;
+  font:500 .94rem/1.25 var(--display);font-variant-numeric:tabular-nums;
+  background:#091923;color:#fff5e5;border-left:3px solid #92e9cf;
+  & header,& #sightPick:not([hidden]),& #sightActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  & header{font:600 1rem var(--display)}
+  & #sightPick{margin-top:8px;color:#92e9cf}
+  & #sightPages{margin-top:10px;border-top:1px solid #48626c;padding-top:10px}
+  & #sightEntry{font-weight:600;color:#ffcf88}
+  & #sightOrigin{margin-top:4px}
+  & #sightPrivacy{color:#bdd1d6;font-size:.875rem;margin:2px 0 10px}
+  & button,& select{background:#132c37;border:1px solid #60828b;color:#fff5e5;font:inherit;padding:6px 9px;min-width:40px;min-height:40px}
+  & button:enabled:hover,& button[aria-pressed=true]{border-color:#92e9cf;color:#92e9cf}
+  & #identifySight{flex:1}
+  & #sightCards:not([hidden]){display:grid;gap:4px;margin-top:8px}
+  & [data-label]{display:flex;align-items:center;justify-content:space-between}
+  & svg{width:44%;max-height:32px}
+  & label{display:block;margin-top:10px;color:#bdd1d6}
+  & select{display:block;width:100%;margin-top:4px}
+}
+#game:not(.scoping) #sightBook{width:min(21rem,28vw)}
+#game.photo #sightBook{display:none}

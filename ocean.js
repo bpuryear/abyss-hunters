@@ -1134,6 +1134,47 @@ export function createOcean(canvas){
  // Retain the last projection on cached, paused frames. Test the hull
  // only during the brief overlap of two public weapon events.
  const sight=new T.Raycaster(),hits=[]
+ // Keep the displayed frame through paused redraws. Only test triangles
+ // on a click, and expose the direction of the ray, never a model ID.
+ const scopeShips=new Set()
+ let scopeSurface
+ render.scopePick=(x,y)=>{
+   render.scopeBearing=null
+   if(!render.scope||render.scopeWash||!scopeSurface||!scopeShips.size||
+      !(Math.abs(x)<=1&&Math.abs(y)<=1))return false
+   const picker=new T.Raycaster()
+   picker.setFromCamera({x,y},opticsCamera)
+   const {ray}=picker
+   const plane=uniforms.lensPlane.value
+   if(plane.w>0&&ray.direction.dot(plane)<0)return false
+   let ship=false
+   function test(root){
+     root.traverseVisible(mesh=>{
+       if(!mesh.isMesh)return
+       const hit=picker.intersectObject(mesh,false).find(({face,point})=>{
+         const m=Array.isArray(mesh.material)?mesh.material[face.materialIndex]:mesh.material
+         return m.visible&&m.opacity>0&&Math.abs(point.clone().project(opticsCamera).z)<=1
+       })
+       if(hit){
+         picker.far=hit.distance
+         ship=scopeShips.has(root)
+       }
+     })
+   }
+   contacts.forEach(test)
+   if(ship&&coast?.visible)test(coast)
+   if(!ship)return false
+   // The sea mesh is displaced in the shader. Sample its actual wave
+   // heights along the sightline, including the hit at the waterline.
+   const point=new T.Vector3()
+   for(let d=picker.far;d>0;d-=2){
+     ray.at(d,point)
+     if(point.y<=scopeSurface(point))return false
+   }
+   const yaw=T.MathUtils.radToDeg(Math.atan2(ray.direction.x,-ray.direction.z))
+   render.scopeBearing=Math.round(displayed.heading+yaw+360)%360
+   return true
+ }
  const eyePoint=new T.Vector3(),look=new T.Vector3()
  const zero=new T.Vector2()
  const insert=new T.Group()
@@ -1389,6 +1430,9 @@ export function createOcean(canvas){
    if(scope)camera.position.y=eyeHeight
    let submerged=camera.position.y<surface
    render.scopeWash=!!scope&&submerged
+   scopeShips.clear()
+   scopeSurface=scope&&!submerged?point=>depth+eyeWave(point,origin,uniforms.seaFrame.value,
+     t,localStorm,waterMesh.geometry.parameters.widthSegments,!!bed):null
    const below=depth-camera.position.y
    underwater.visible=below>10 && depth-origin.y>14.3
    sky.visible=waterMesh.visible=!underwater.visible
@@ -1446,6 +1490,7 @@ export function createOcean(canvas){
        scene.add(m)
      }
      m.visible=true
+     if(scopeSurface&&kind==='ship')scopeShips.add(m)
      m.userData.setDamage?.(c.loss??0)
      if(m.userData.level)m.userData.level.value=c.depth||0
      locate(m.position,c)
@@ -1773,6 +1818,8 @@ export function createOcean(canvas){
  render.sample=s=>{trail.sample(s);turn.sample(s)}
  let kite
  render.reset=()=>{
+   scopeSurface=null
+   render.scopeBearing=null
    render.scope=null
    render.scopeWash=false
    kite?.dispose();kite=null
