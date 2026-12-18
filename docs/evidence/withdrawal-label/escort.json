@@ -1,0 +1,393 @@
+{
+  "warningCheck": true,
+  "prior": false,
+  "captions": true,
+  "control": false,
+  "sha256": "9ce94f0cc4ccc9ba4e5188441638e5a1eff7787767b075ba766dfcb57303e5c1",
+  "runs": [
+    {
+      "name": "chart-pointer-splash",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "8406f2371cb6a7c667b760b7bcb2c01101e524248ce8a4ec797c60a0f4c61a92",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:27 UTC\nDepth charges · 19s · Break off stops the escort attack. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 33 s remaining",
+      "warning": {
+        "time": 87,
+        "crew": "Depth charges · 19s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "target": {
+          "x": 1122.796875,
+          "y": 185.734375,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "splash": {
+        "time": 88,
+        "crew": "Depth charges · 18s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "target": {
+          "x": 1122.796875,
+          "y": 185.734375,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "caption": "Crew · Depth charges splashing",
+      "captionBox": {
+        "x": 565.7578125,
+        "y": 843.046875,
+        "width": 308.484375,
+        "height": 40.953125
+      },
+      "saved": "5008ae57bd57468f9416165afaaabb50c356209dde7672b9902d0e52ec9e5276",
+      "commitment": {
+        "crossing": null
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:28 UTC\nDepth charges · 18s · Charges in the water. Break off prevents damage. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 32 s remaining",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-early",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "f16139e28de30b7c95003879dded86f9ce04413b9a0ec8920c0a4ecc2519b893",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:00:51 UTC\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min 9 s remaining\nYour torpedo · Kelda · Report in 1 s\nKelda sighting · Unsent",
+      "assistedStop": 52,
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "target": {
+          "x": 1122.796875,
+          "y": 185.734375,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "saved": "526c47dce6c396bd7d4b63c774822b115bebbc703cfdf77bd2077552e39ecca0",
+      "commitment": {
+        "outcome": "clear",
+        "resolved": 60,
+        "crossing": null
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nSable clear · Hold fire until port. Helm unchanged.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min remaining",
+      "restored": true
+    },
+    {
+      "name": "chart-pointer-withdraw",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "5fe2737f64328f3b183c463fb732b1497989977b12aa00ba3583b98f4f4367ee",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nDepth charges · 3s · Charges in the water. Break off prevents damage. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 17 s remaining\nSonar report in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        },
+        "target": {
+          "x": 1122.796875,
+          "y": 185.734375,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s to burst\nDepth charges in the water. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 388.796875,
+          "height": 129.59375
+        }
+      },
+      "caption": "Crew · Depth charges missed Sable",
+      "captionBox": {
+        "x": 548.90625,
+        "y": 843.046875,
+        "width": 342.1875,
+        "height": 40.953125
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "545ac9988107775965fac01229978c640e73d1b9f1eb7086ed14e7b0c8f43caa",
+      "commitment": {
+        "outcome": "miss",
+        "resolved": 106,
+        "crossing": "alternate"
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nNear miss · No new damage · Depth charges passed. Hold fire until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 9 s remaining",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-splash",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "8406f2371cb6a7c667b760b7bcb2c01101e524248ce8a4ec797c60a0f4c61a92",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:27 UTC\nDepth charges · 19s · Break off stops the escort attack. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 33 s remaining",
+      "warning": {
+        "time": 87,
+        "crew": "Depth charges · 19s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "target": {
+          "x": 1602.796875,
+          "y": 228.546875,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "splash": {
+        "time": 88,
+        "crew": "Depth charges · 18s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "target": {
+          "x": 1602.796875,
+          "y": 228.546875,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "caption": "Crew · Depth charges splashing",
+      "captionBox": {
+        "x": 770.0859375,
+        "y": 1016.8125,
+        "width": 379.828125,
+        "height": 47.1875
+      },
+      "saved": "5008ae57bd57468f9416165afaaabb50c356209dde7672b9902d0e52ec9e5276",
+      "commitment": {
+        "crossing": null
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:28 UTC\nDepth charges · 18s · Charges in the water. Break off prevents damage. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 32 s remaining",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-early",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "f16139e28de30b7c95003879dded86f9ce04413b9a0ec8920c0a4ecc2519b893",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nDepth charges · 46s · Break off stops the escort attack. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min remaining",
+      "warning": {
+        "time": 60,
+        "crew": "Depth charges · 46s\nBreak off stops the escort attack. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "target": {
+          "x": 1602.796875,
+          "y": 228.546875,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "ordered": {
+        "time": 60,
+        "crew": "Sable clear\nHold fire until port. Helm unchanged.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        }
+      },
+      "saved": "526c47dce6c396bd7d4b63c774822b115bebbc703cfdf77bd2077552e39ecca0",
+      "commitment": {
+        "outcome": "clear",
+        "resolved": 60,
+        "crossing": null
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:00 UTC\nSable clear · Hold fire until port. Helm unchanged.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 59 min remaining",
+      "restored": true
+    },
+    {
+      "name": "exterior-keys-withdraw",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 150,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "5fe2737f64328f3b183c463fb732b1497989977b12aa00ba3583b98f4f4367ee",
+      "title": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:43 UTC\nDepth charges · 3s · Charges in the water. Break off prevents damage. Helm unchanged. Break off blocks new launches until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 17 s remaining\nSonar report in 8 s",
+      "warning": {
+        "time": 103,
+        "crew": "Depth charges · 3s\nCharges in the water. Break off prevents damage. Helm unchanged.\nBreak off · No launches until port",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        },
+        "target": {
+          "x": 1602.796875,
+          "y": 228.546875,
+          "width": 291.203125,
+          "height": 31
+        },
+        "reachable": true
+      },
+      "ordered": {
+        "time": 103,
+        "crew": "Breaking off · 3s to burst\nDepth charges in the water. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        }
+      },
+      "outcome": {
+        "time": 106,
+        "crew": "Near miss · No new damage\nDepth charges passed. Hold fire until port.",
+        "owner": "SABLE · MANUAL",
+        "box": {
+          "x": 16,
+          "y": 932,
+          "width": 396,
+          "height": 132
+        }
+      },
+      "caption": "Crew · Depth charges missed Sable",
+      "captionBox": {
+        "x": 749,
+        "y": 1016.8125,
+        "width": 422,
+        "height": 47.1875
+      },
+      "delivery": "Tern\n01:51\nSonar · Just in\n03:00 left",
+      "saved": "545ac9988107775965fac01229978c640e73d1b9f1eb7086ed14e7b0c8f43caa",
+      "commitment": {
+        "outcome": "miss",
+        "resolved": 106,
+        "crossing": "alternate"
+      },
+      "result": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:01:51 UTC\nNear miss · No new damage · Depth charges passed. Hold fire until port.\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 58 min 9 s remaining",
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

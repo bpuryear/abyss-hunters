@@ -85,7 +85,7 @@ async function run(width,height,scale,scenario,commands){
     row.ordered=await crew()
     const withdrawn=commands.includes('breakOff')
     if(withdrawn)assert.match(row.ordered,/still hunting.*Hold fire until port.*Steer to West exit/i)
-    else assert.match(row.ordered,/End attacks this patrol/)
+    else assert.match(row.ordered,/No launches until port/)
     assert.equal(await p.innerText('#clock'),'02:53')
     assert.ok(await p.isVisible('#top [data-act=pause].active'))
     await shot('ordered')

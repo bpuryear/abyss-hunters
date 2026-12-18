@@ -1884,3 +1884,19 @@ OUT=results/warning-urgent node tools/sighting.mjs --urgent
 ```
 
 At splash the [control](evidence/escort-warning/control.json) moved Break off 28 CSS pixels right and 17 down. In the [replay](evidence/escort-warning/report.json) the button kept its bounds and all nine sampled points on the 1440×900 chart at 120% and 1920×1080 exterior at 150%. This covers the pictured text and scales. Different wrapping could still move the button. Early withdrawal, splash and late withdrawal matched all six control save hashes after saving and restoring. The [urgent replay](evidence/escort-warning/urgent.json) matched eight [previous journal hashes](evidence/urgent-receipt/report.json) across Fleet submission and withdrawal. 178 focused tests passed.
+
+## Who stops firing when I break off?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [Previous button](evidence/escort-warning/outgoing.jpg) · [New button](evidence/withdrawal-label/round.jpg) · [Watch at sea](evidence/withdrawal-label/watch.jpg)
+
+Reid, 01:04. Fleet has accepted the Kelda report. Sable has a torpedo out with 36 seconds to its report and 42 seconds to the escort strike. “Break off · No launches until port” describes the cost to the player. The warning above it covers the immediate threat and the weapon already underway. At 02:28 the same order leaves the helicopter hunting. Continue states the launch restriction when the decision is available.
+
+Two independent Astra 6.3 readers each saw one unnamed still and predicted the consequences. The old label led one to expect both parties to stop attacking for the patrol. The new label led the other to expect their own launches to be blocked until port. Both expected the torpedo to continue and manual helm orders to stand. The second reader was unsure whether the escort might attack again. This is a small comprehension check. Human motion, speech and M2 performance remain untested.
+
+After `npm run build && npm run offline`, run each command from the repository root.
+
+- `node tools/sighting.mjs --urgent` checks the [outgoing weapon and Fleet receipt](evidence/withdrawal-label/urgent.json) by keyboard and pointer at 1440×900/120% and 1920×1080/150%. Save and Continue before issuing one withdrawal. Compare journal and withdrawnJournal with the [previous runs](evidence/escort-warning/urgent.json).
+- `node tools/escort-choice.mjs --warning` checks [early and late decisions and splash](evidence/withdrawal-label/escort.json) against the [previous saves](evidence/escort-warning/report.json).
+- `node tools/watch-decision.mjs --hunt` checks [Watch](evidence/withdrawal-label/watch.json) on chart and exterior at both settings. Close Watch, break off, save, reload and verify the hunt continues.
+
+All 14 browser runs passed. Six escort and eight urgent journal hashes matched the previous builds. The revised target is 291 CSS pixels wide, down from 299. Its bounds held across submission, Continue and splash within the tested scenarios. 178 focused tests passed.

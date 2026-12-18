@@ -431,6 +431,10 @@ async function play(width,height,scale,method,hunt=false){
       console.log(width,stage,run[stage])
       await shot(stage)
       assert.ok(box.clear&&receipt.visible)
+      if(!oldReceipt){
+        assert.equal(await p.innerText(stop),'Break off · No launches until port')
+        assert.match(crew, hunt?/Launched weapons continue/:/Weapons in flight continue/)
+      }
       if(stage!=='before'&&!oldReceipt){
         assert.equal(receipt.opacity,'1')
         assert.equal(receipt.align,'left')

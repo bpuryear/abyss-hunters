@@ -184,7 +184,7 @@ async function play(browser,choice,chart){
     if(compressed||baseline)assert.doesNotMatch(hint,/Depth charges/)
     else{
       assert.ok(hint.includes('Depth charges · '+(106-start)+'s'))
-      assert.match(hint,/Break off ends attacks this patrol/)
+      assert.match(hint,prior?/Break off ends attacks this patrol/:/Break off blocks new launches until port/)
       if(start===103)assert.match(hint,/Charges in the water[\s\S]*Sonar report in 8 s/)
       assert.doesNotMatch(hint,/hit Sable|Near miss|Drive patch/)
     }
@@ -207,7 +207,7 @@ async function play(browser,choice,chart){
     const warning=await sample('warning')
     assert.ok(warning.includes('Depth charges · '+(106-start)+'s'))
     assert.ok(await p.isVisible(button))
-    assert.equal(await p.innerText(button),'Break off · End attacks this patrol')
+    assert.equal(await p.innerText(button),prior?'Break off · End attacks this patrol':'Break off · No launches until port')
     assert.ok(await p.locator(button).evaluate(node=>{
       const {left,top,right,bottom}=node.getBoundingClientRect()
       return left>=0&&top>=0&&right<=innerWidth&&bottom<=innerHeight&&

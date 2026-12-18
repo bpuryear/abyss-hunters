@@ -83,7 +83,7 @@ async function play(chart,view,test){
       data.water=await p.textContent('#wet')
       data.receipt=await p.isVisible('#crewReceipt')?await p.innerText('#crewReceipt'):''
       assert.match(data.crew,/Helicopter hunting submarines/)
-      assert.match(data.crew,/Break off · End attacks this patrol/)
+      assert.match(data.crew,/Break off · No launches until port/)
       assert.match(data.crew,/Compare exits/)
       if(phase!=='held'&&phase!=='expired'){
         assert.match(data.crew,/Breach sealed in Drive/)

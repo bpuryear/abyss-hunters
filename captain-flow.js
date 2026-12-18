@@ -182,7 +182,7 @@ export function warHint({career,replay,reports}){
       continue
     }
     const cost=!decision?'':report===incoming?' Evade blocks fire '+evadeSeconds+'s.':
-      withdrawn?'':' Break off ends attacks this patrol.'
+      withdrawn?'':' Break off blocks new launches until port.'
     threats.push(title+' · '+detail+cost)
   }
   const holdExplained=escort&&b.response.withdrawn&&b.response.outcome!=='interrupted'||
