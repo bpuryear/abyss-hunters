@@ -53,7 +53,7 @@ for(const unit of navalRegister){
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
-  const largeEscort=['type21','bristol','leander','kashin','belknap','leahy'].includes(unit.model)
+  const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const cutoff=carrier?2.4:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
@@ -64,12 +64,22 @@ for(const unit of navalRegister){
   const movingLimit=unit.model==='leander' ? .2 : .3
   const stations=largeEscort||coastal?bearing.array.findIndex(v=>v>0):Infinity
   if(largeEscort||coastal)assert(stations>0)
+  // The forward launcher pedestal precedes the first moving range.
+  // Retain entire fittings crossing its centreline up to the bearing.
+  let pedestal
+  if(unit.model==='kresta1'||unit.model==='kresta2'){
+    const [{base}]=JSON.parse(mesh.userData.batteries)
+    const bottom=new Vector3(...base)
+    pedestal=new Box3(bottom,bottom.clone().add(new Vector3(0,.37,0)))
+      .applyMatrix4(mesh.matrixWorld.clone().invert())
+  }
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
     // Keep all six mounts intact in the 650–900 m band, where the
     // carrier uses the reduced hull but the bearings still animate.
-    const keep=carrier&&bearing.getX(idx[i])>0
+    const keep=(carrier&&bearing.getX(idx[i])>0)||
+      (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))
     const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
     const batch=keep||Math.max(size.x,size.y,size.z)>limit?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])

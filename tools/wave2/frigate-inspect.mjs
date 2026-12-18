@@ -3,12 +3,16 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
+// Append kresta for Vice-Admiral Drozd and Admiral Yumashev, in that order.
 // Append guided for belknap.glb and leahy.glb.
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const [first,second,output,group]=process.argv.slice(2)
 const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
-const guided=group==='guided'
-const [left,right,leftId,rightId]=guided?['USS Belknap','USS Leahy','CG-26','CG-16']:
+const guided=group==='guided',kresta=group==='kresta'
+const cruiser=guided||kresta
+const [left,right,leftId,rightId]=kresta?
+  ['Vice-Admiral Drozd','Admiral Yumashev','Kresta I · 097','Kresta II · 688']:
+  guided?['USS Belknap','USS Leahy','CG-26','CG-16']:
   sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
   coastal?['MPK-143','SKR-87','Grisha III · 347','Petya II · 421']:
   royal?['HMS Amazon','HMS Bristol','F169','D23']:
@@ -43,11 +47,11 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=.015
 shadow.camera.up.set(0,0,1)
-const shadowLength=${guided?86:74}
+const shadowLength=${cruiser?86:74}
 Object.assign(shadow.camera,{left:-32,right:32,bottom:-shadowLength,top:shadowLength,near:55,far:260})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
-const fill=new T.DirectionalLight(0xaedcff,${guided?1.88:1.5})
+const fill=new T.DirectionalLight(0xaedcff,${cruiser?1.88:1.5})
 fill.position.set(-80,34,52)
 scene.add(fill)
 
@@ -64,7 +68,7 @@ const poses={
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
-const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided}
+const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
 function guidedViews(){
   poses['Forward Mk 10']=[[0,ship?9:8.4,ship?-51:-42.5],[5,8,-14]]
@@ -77,10 +81,26 @@ function guidedViews(){
   poses['Aft mount']=ship?[[0,8.5,57],[-7,8,14]]:[[0,7.8,66.5],[-14,6,11]]
   poses.Stern=ship?[[0,5,68],[24,18,29]]:[[0,8.3,50],[31,29,37]]
 }
-if(guided){
+function krestaViews(){
+  // View the launch rails across their training arcs, clear of the hangar roof.
+  poses['Forward SAM']=[[0,ship?12:11,ship?-43:-46],[12,7,-9]]
+  poses.Bridge=ship?[[0,16,-20],[-29,6,-31]]:[[0,14,-20],[-22,9,-25]]
+  poses.Foremast=[[0,27,ship?-1:-6],[51,10,-31]]
+  poses['After mast']=[[0,22,ship?10:7],[-37,12,24]]
+  const height=ship?10.1:9.65,aft=ship?23:20
+  poses['Port AK-725']=[[-6,height,aft],[-9,4,6]]
+  poses['Starboard AK-725']=[[6,height,aft],[9,4,-6]]
+  poses['Aft SAM']=[[0,ship?12:11,ship?39:38],[-14,7,4]]
+  poses['Flight deck']=[[0,ship?9:7,60],[23,22,35]]
+}
+if(guided||kresta){
   for(const key of Object.keys(poses))if(!poses[key][2])delete poses[key]
   poses.Profile[0][1]=16
-  guidedViews()
+  if(kresta){
+    poses['Bow quarter']=[[0,10,-14],[1,.38,-.69],true]
+    poses['Port quarter']=[[0,10,14],[-1,.42,.69],true]
+    krestaViews()
+  }else guidedViews()
 }
 if(steam||royal){
   if(steam)poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
@@ -104,7 +124,9 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(guided){
+  if(kresta){
+    krestaViews()
+  }else if(guided){
     guidedViews()
   }else if(sonar){
     poses['Forward gun']=ship?[[0,6.8,-50],[11,5,-9]]:[[0,6.8,-33],[12,6,-10]]
@@ -145,7 +167,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of guided?[
+    for(const [xs,ys,zs] of kresta?[
+      [[-9,9],[-7,10],[-80,80]],[[-9,9],[10,18],[-48,43]],[[-8,8],[18,42],[-20,22]]
+    ]:guided?[
       [[-9,9],[-7,10],[-84,84]],[[-9,9],[10,18],[-36,42]],[[-7,7],[18,41],[-19,30]]
     ]:sonar?[
       [[-8,8],[-7,9],ship?[-72,72]:[-57,57]],[[-8,8],[9,16],[-32,34]],[[-6,6],[16,36],[-18,24]]
@@ -215,7 +239,7 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(steam||royal||coastal||sonar||guided)preset(selected)
+    if(steam||royal||coastal||sonar||guided||kresta)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -259,7 +283,7 @@ strong{font:600 13px monospace;letter-spacing:.14em;color:#e8b96d}
 #ships button{font:18px Georgia}
 #ships span{font:12px monospace;letter-spacing:.05em;margin-left:6px}
 small{margin-left:auto;color:#b4c8d2}
-main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,${guided?'#758c96,#405765 62%,#192c38':'#485a65,#1c2b36 62%,#101e27'})}
+main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,${cruiser?'#758c96,#405765 62%,#192c38':'#485a65,#1c2b36 62%,#101e27'})}
 canvas{display:block;position:absolute;inset:0}
 #status{position:absolute;z-index:1;left:5%;top:5%}
 nav{display:flex;justify-content:center;flex-wrap:wrap;padding:12px 2vw 0;gap:6px}
@@ -281,12 +305,12 @@ header,#ships{justify-content:center;width:100%}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
 <header><strong>ABYSS　/　1980s</strong>
-<nav id="ships" aria-label="${guided?'Cruiser':'Escort'}">
+<nav id="ships" aria-label="${cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
-<main id="stage"><span id="status" role="status">Loading both ${guided?'cruisers':'escorts'}…</span></main>
+<main id="stage"><span id="status" role="status">Loading both ${cruiser?'cruisers':'escorts'}…</span></main>
 <nav id="angles" aria-label="Camera"></nav>
 <footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
 <script type="application/octet-stream" id="first">${data[0]}</script>
