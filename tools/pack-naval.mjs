@@ -145,8 +145,12 @@ for(const unit of navalRegister){
     // Keep the ladder, clipped ledges and the three outboard raft rows.
     const local=mesh.matrixWorld.clone().invert()
     galleries.push(new Box3(new Vector3(-4,10,54),new Vector3(4,20.2,69)).applyMatrix4(local))
+    galleries.push(new Box3(new Vector3(-10.93,12,-1),new Vector3(-6.7,14,5)).applyMatrix4(local))
     // Preserve the whalers’ knees, davits and motor trunks at distance.
     for(const side of [-1,1]){
+      // Keep the launch lights, winch and the short supports under the
+      // upper port berth. The little blocks still drop with distance.
+      galleries.push(new Box3(new Vector3(side*9.47-1.59,10.3,-13.1),new Vector3(side*9.47+1.59,15.84,-6)).applyMatrix4(local))
       galleries.push(new Box3(new Vector3(side*8.5-.9,6.72,59),new Vector3(side*8.5+.9,10.7,69.3)).applyMatrix4(local))
       galleries.push(new Box3(new Vector3(side*9.3-1.6,6.7,50),new Vector3(side*9.3+1.6,11,58.5)).applyMatrix4(local))
     }

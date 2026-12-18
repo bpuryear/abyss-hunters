@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {DirectionalLight,Raycaster,Vector3} from 'three'
+import {DirectionalLight,Raycaster,Triangle,Vector3} from 'three'
 import {deckSun,navalModel,phalanxMount} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
@@ -97,5 +97,45 @@ for(const near of [true,false]){
     assert.ok(heights(3.16,40.00)[0]>12.37,'inside bow rail')
     assert.ok(heights(5.96,39.45)[0]>12.37,'outside bow rail')
     assert.ok(heights(-4.94,41.69)[0]<10.4,'port side clear')
+  })
+}
+
+for(const near of [true,false]){
+  test('Long Beach carries five bridge boats with the upper starboard berth clear '+(near?'near':'distant'),()=>{
+    const ship=navalModel(unit),[hull]=ship.children
+    ship.userData.detail(near)
+    for(const side of [-1,1]){
+      const probe=(height,z)=>new Raycaster(new Vector3(side*12,height,z),new Vector3(-side,0,0),0,4)
+        .intersectObject(hull)[0]
+      const reach=(height,z)=>probe(height,z)?.distance
+      const paint=(height,z)=>{
+        const {face:{a,b,c},barycoord}=probe(height,z)
+        return Triangle.getInterpolatedAttribute(hull.geometry.attributes.color,a,b,c,barycoord,new Vector3())
+      }
+      assert.ok(reach(10.24,2.23)<1.1,'working deck')
+      assert.ok(reach(11.91,2.23)<1.35,'lower open boat')
+      assert.equal(reach(14,2.23)<1.5,side===-1,'only port is stacked')
+      assert.ok(reach(16.9,2.23)<2.4,'gantry top')
+      assert.ok(reach(11.26,-9.59)<2.35,'winch beneath forward boat')
+      assert.ok(reach(14.37,-9.59)<1.4,'forward hull')
+      assert.ok(reach(15.01,-9.86)<1.72,'cabin')
+      // The bridge wing can hide the hatch in projection. Check the
+      // air gap at the top of the hatch in the actual packed geometry.
+      const gap=new Vector3(side*9.32,15.68,-10.12)
+      const surface=dy=>new Raycaster(gap,new Vector3(0,dy,0),0,.35).intersectObject(hull)[0].point.y
+      const clearance=surface(1)-surface(-1)
+      assert.ok(clearance>.21&&clearance<.23,'gap beneath bridge wing '+clearance)
+      const bilge=paint(13.85,-9.59),stripe=paint(14.09,-9.59)
+      assert.equal(bilge.y>bilge.z,side===1,'green bottom only to starboard')
+      assert.ok(stripe.length()>2*bilge.length(),'light boot stripe')
+      const cabin=paint(15.01,-9.14)
+      for(const pane of [-8.59,-9.86]){
+        assert.ok(paint(15.01,pane).length()<cabin.length()*.5,'two separate dark cabin windows')
+      }
+      for(const z of [-6.89,-12.29]){
+        assert.ok(reach(14.1,z)<1.1,'curved davit outside the gunwale')
+        assert.ok(reach(8.36,z)<2.55,'support down to main deck')
+      }
+    }
   })
 }

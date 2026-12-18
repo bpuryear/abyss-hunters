@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [CGN-9 bridge galleries](docs/CGN9_GANTRIES.md) on art/long-beach-gantries follow #486. Carry the longbeach record, deck cover, packer and cabin and gantry modules together. Keep the June 1989 starboard upper berth empty. The port load is inferred. Verify both beams with BOATS=bridge MODEL=longbeach. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Long Beach’s after boats](docs/CGN9_BOATS.md) on art/long-beach-boats follow #485. Carry the longbeach record, deck cover, distance filter and Blender boat modules together. Station ranges moved with the extra geometry. Keep the six original pivots and use BOATS=1 with MODEL=longbeach to recheck framing. The boats are secured for sea. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Long Beach’s stepped batteries](docs/LONG_BEACH.md) on art/long-beach-steps follow #484. Take the rebuilt hull, deck cover, station fingerprint, animation pivots and camera selectors together. On CGN-9 the side-tagged pair are Mk 30s. Photo selects the two aft Phalanxes by index. Keep the cruiser lighting from #484 when combining the fleet. Build owns engagements and merge.
