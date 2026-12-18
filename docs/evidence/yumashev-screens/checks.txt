@@ -1,0 +1,87 @@
+Yumashev 221e923b against 0d31cc29
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Yumashev 71366 41474 1407756
+Yumashev 73610 43438 1456236
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 129321 73610
+7dffc9b96f011cf3642805c41d86f924e0816fe0
+7dffc9b96f011cf3642805c41d86f924e0816fe0
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+kresta2 0.0000051428205724436214
+kresta2 289 frames clear {'House1': 0.3170003890991211, 'House2': 0.3170003890991211, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'Barrel1': 0.3030022128518311, 'Barrel2': 0.3030022128518311, 'Barrel3': 1.5793058367061419, 'Barrel4': 1.5793058367061419, 'Barrel5': 0.37546354194962883, 'Barrel6': 0.37546354194962883, 'Barrel7': 0.37546354194962883, 'Barrel8': 0.37546354194962883}
+Blender 4.3.2
+Read blend: "/dev/shm/models/kresta2-rig.blend"
+
+Blender quit
+{"model":"kresta2","samples":7437993,"maxPosition":0.0000022818903977552018,"maxNormal":0.00017127823167033466,"maxRest":0.00015307323575417602,"maxRotation":0.00002609519507271679}
+{"model":"kresta2","node":"v24.22.3","frames":2160,"medianMs":0.11344000000008236,"p95Ms":0.21120599999994738}
+Inspection viewer
+Bridge wing
+resumed 3.12 / 12.00 s []
+New open screen tests against parent
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+  AssertionError [ERR_ASSERTION]: opening at 20.44 m on side -1, rise -0.51
+  AssertionError [ERR_ASSERTION]: secondary wire at 20.44 m on side -1, rise -0.61
+New open screen tests against the first open trial
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: secondary wire at 20.44 m on side -1, rise -0.61
+✔ Yumashev keeps four open Grom screens with full rims near (467.527057ms)
+✔ Yumashev keeps four open Grom screens with full rims distant (234.801488ms)
+Branch
+✓ built in 19.38s
+ℹ tests 486
+ℹ pass 486
+ℹ fail 0
+ℹ tests 2265
+ℹ pass 2264
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Repeat, Moss
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+357805db44be155b012f6b491ce9febb81c04701d170d7c18da4b14b00e95b2e  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+bridge depth draws 1 hull casts true receives true
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 depth draws 1 hull casts true receives true
+ak725 depth draws 0 hull casts false receives false
+shtorm depth draws 1 hull casts true receives true
+shtormb depth draws 1 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+shtormReload depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+Adapted preview
+Fleet review 7318ab707ad919311bab75ee532ec0b85e431af6
+✓ built in 24.01s
+ℹ tests 470
+ℹ pass 470
+ℹ fail 0
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
