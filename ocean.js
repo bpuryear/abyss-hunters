@@ -1569,8 +1569,8 @@ export function createOcean(canvas){
      fish?.hide()
      dolphins?.hide()
    }
-   backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    shadeDeck(pin&&!light&&!submerged?contacts.get(focus.id):null,detailPoint)
+   backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }
  // Keep the displayed pose when the director hands off to free orbit.
