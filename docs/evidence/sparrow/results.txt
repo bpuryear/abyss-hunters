@@ -1,0 +1,92 @@
+Sea Sparrow on 1987 carriers | build 1e39b98f | control 626f419f | combined with 5a0eddcd
+Raw patrol and export measurements
+Blender and GLB checks
+nimitz 289 frames clear {'House1': 1.0, 'House2': 0.30900001525878906, 'House3': 1.0, 'House4': 0.30900001525878906, 'House5': 1.0, 'Barrel1': 0.449085580741019, 'Barrel2': 0.33000086833919084, 'Barrel3': 0.449085580741019, 'Barrel4': 0.33000093889373816, 'Barrel5': 0.449085580741019}
+forrestal 289 frames clear {'House1': 0.30900001525878906, 'House2': 0.30900001525878906, 'House3': 0.30900001525878906, 'House4': 1.0, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.33000093889373816, 'Barrel2': 0.33000086833919084, 'Barrel3': 0.33000093889373816, 'Barrel4': 0.449085580741019, 'Barrel5': 0.449085580741019, 'Barrel6': 0.449085580741019}
+kittyhawk 289 frames clear {'House1': 0.30900001525878906, 'House2': 0.30900001525878906, 'House3': 0.30900001525878906, 'House4': 1.0, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.33000093889373816, 'Barrel2': 0.33000086833919084, 'Barrel3': 0.33000093889373816, 'Barrel4': 0.44908375577587634, 'Barrel5': 0.449085580741019, 'Barrel6': 0.449085580741019}
+nimitz [ '84.17', '82.68', '333.13' ] -11.3 120248 70460
+forrestal [ '86.56', '79.70', '325.00' ] -10.5 147765 79840
+kittyhawk [ '84.20', '75.80', '323.91' ] -11.4 141536 76743
+nimitz 0.000007192280204593289
+forrestal 0.000007192280204593289
+kittyhawk 0.000007192280204593289
+{"model":"nimitz","samples":4088194,"maxPosition":0.000008319174677862772,"maxNormal":0.0004225704203525093,"maxRest":0.00041933357415969427,"maxRotation":0.000026262670625828328}
+{"model":"forrestal","samples":5693300,"maxPosition":0.000008295806136150676,"maxNormal":0.0004060133334513643,"maxRest":0.00040330711753315773,"maxRotation":0.0000260982083442722}
+{"model":"kittyhawk","samples":5700814,"maxPosition":0.000008258496212760786,"maxNormal":0.00031924605650650247,"maxRest":0.000314185374558588,"maxRotation":0.000026157381679051077}
+{"model":"nimitz","node":"v24.22.3","frames":2160,"medianMs":0.08808200000021316,"p95Ms":0.1815520000000106}
+{"model":"forrestal","node":"v24.22.3","frames":2160,"medianMs":0.10547799999949348,"p95Ms":0.21633399999973335}
+{"model":"kittyhawk","node":"v24.22.3","frames":2160,"medianMs":0.08867199999986042,"p95Ms":0.16529799999989336}
+Pack SHA-256 in two independent generations
+cacfd4876b5d5fec51ba8b38974cc97ceb3bd0242068db13cce2a0db15e5e0bf  models/naval.json
+cacfd4876b5d5fec51ba8b38974cc97ceb3bd0242068db13cce2a0db15e5e0bf  models/naval.json
+Full / reduced, silhouette at 2.4 px/m
+      "id": "nimitz",
+      "triangles": 70460,
+      "distant": 41390,
+      "reductionPct": 41.257451,
+      "side": 0.9969058,
+      "top": 0.9938209
+      "id": "forrestal",
+      "triangles": 79840,
+      "distant": 40704,
+      "reductionPct": 49.0180361,
+      "side": 0.9964061,
+      "top": 0.9927145
+      "id": "kittyhawk",
+      "triangles": 76743,
+      "distant": 40647,
+      "reductionPct": 47.0349087,
+      "side": 0.9965843,
+      "top": 0.9920092
+Photo and inspector
+ticonderoga detail [ -21.88, 32.46, -23.42 ] 16.52 m
+ticonderoga reopened [ -21.88, 32.46, -23.42 ] 16.52 m
+ticonderoga drag [ -18.8, 32.47, -28.34 ] 16.51 m
+ticonderoga wheel [ -26.16, 33.3, -25.12 ] 21.20 m
+ticonderoga returned [ -242.62, 50.65, -96.68 ] 249.71 m
+ticonderoga escape [ -21.88, 32.46, -23.42 ] 16.52 m
+ticonderoga matched [ -249.62, 56.35, -0.02 ] 244.93 m
+Nimitz kept launcher view 10.31 m
+nimitz detail [ 41.07, 62.16, 25.6 ] 16.49 m
+nimitz reopened [ 41.07, 62.16, 25.6 ] 16.49 m
+nimitz drag [ 42.22, 62.16, 31.29 ] 16.49 m
+nimitz wheel [ 45.35, 63, 23.89 ] 21.17 m
+nimitz returned [ 466.91, 94.86, -186.04 ] 492.99 m
+nimitz escape [ 41.07, 62.16, 25.6 ] 16.49 m
+nimitz matched [ -249.53, 56.71, 0.01 ] 277.35 m
+nimitz 5
+forrestal 6
+kittyhawk 6
+17 stations, play, pause, seek, recenter, mobile width, zero errors
+Journal SHA-256 per model and run
+nimitz old journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+nimitz first journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+nimitz trial journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+nimitz stand journal 061b3df4da3b0a001dc7cec0e3dbdfbb55aad0aad6a8f4fd7f5e1967b629c0b3
+forrestal old journal 4181337ad39444b9f88e398f08c9a29b01b52d56125ea3e9322ed7f69e03e9d4
+forrestal first journal 4181337ad39444b9f88e398f08c9a29b01b52d56125ea3e9322ed7f69e03e9d4
+forrestal trial journal 4181337ad39444b9f88e398f08c9a29b01b52d56125ea3e9322ed7f69e03e9d4
+forrestal stand journal 4181337ad39444b9f88e398f08c9a29b01b52d56125ea3e9322ed7f69e03e9d4
+kittyhawk old journal 82cb764ddefbac11deed55c10f1d248051374926e6c6066644b8feda03be77d9
+kittyhawk first journal 82cb764ddefbac11deed55c10f1d248051374926e6c6066644b8feda03be77d9
+kittyhawk trial journal 82cb764ddefbac11deed55c10f1d248051374926e6c6066644b8feda03be77d9
+kittyhawk stand journal 82cb764ddefbac11deed55c10f1d248051374926e6c6066644b8feda03be77d9
+old = parent art with trial camera, first = first pass, trial = final, stand = combined
+refocused
+ℹ tests 343
+ℹ pass 343
+ℹ fail 0
+fleet-tests
+ℹ tests 359
+ℹ pass 359
+ℹ fail 0
+latest-suite
+ℹ tests 2155
+ℹ pass 2154
+ℹ fail 1
+test at moss-hold.test.js:72:1
+control
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1

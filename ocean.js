@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,sparrowMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1026,7 +1026,7 @@ export function createOcean(canvas){
  scene.add(snow)
  const detailPoint=new T.Vector3()
  let deckDetail=false
- const poses={detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1192,7 +1192,8 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
-   if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)))deckDetail=false
+   const launcher=deckDetail==='sparrow'&&sparrowMount(unit)
+   if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)||(deckDetail==='sparrow'&&!launcher)))deckDetail=false
    const pin=deckDetail&&!group&&!inWake&&!sharedOrbit&&pennantPin(unit)
    const orbit=pin?rad*.155:bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
@@ -1213,7 +1214,10 @@ export function createOcean(canvas){
    if(pin){
      // Frame the after mount as well as the flag. LST-340 flies hers
      // high on the mast, while the oiler flies hers from the stern.
-     if(unit.model==='forrestal')detailPoint.set(29.5,17.2,-63)
+     if(launcher){
+       detailPoint.fromArray(launcher.base)
+       detailPoint.y+=launcher.joint[1]-.32
+     }else if(unit.model==='forrestal')detailPoint.set(29.5,17.2,-63)
      else if(unit.model==='kittyhawk')detailPoint.set(30,17.4,-66)
      else if(unit.model==='kiev')detailPoint.set(-11,18.5,60)
      else if(unit.model==='longbeach')detailPoint.set(0,11,-42)
@@ -1625,19 +1629,20 @@ export function createOcean(canvas){
    }
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.hasSparrow=unit=>!!sparrowMount(unit)
  render.onDeck=()=>deckDetail
  render.preset=(pose,submerged=false,unit=null)=>{
    if(pose==='free')deckDetail=false
    if(!Object.hasOwn(poses,pose))return
-   deckDetail=pose==='detail'
+   deckDetail=pose==='detail'||pose==='sparrow'?pose:false
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false
    ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
    // Mirror only the starting angle. Port and starboard then drag alike.
-   if(deckDetail&&pennantPin(unit)?.[0]<0)a=-a
+   if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
    // Leave the entire forward elevator in frame throughout travel.
-   if(deckDetail&&(unit?.model==='forrestal'||unit?.model==='kittyhawk')){
+   if(deckDetail==='detail'&&(unit?.model==='forrestal'||unit?.model==='kittyhawk')){
      a=1.98;e=.42;r=235
    }else if(deckDetail&&unit?.model==='kiev'){
      // Look across the Kamovs to the aft pair of parked Yaks.

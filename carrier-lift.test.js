@@ -52,14 +52,14 @@ for(const [name,cy,H] of [['forrestal',63,19.2],['kittyhawk',66,19.4]]){
   })
 }
 
-for(const model of ['forrestal','kittyhawk']){
-  test(model+' retains all six fixed bearing rims at reduced detail',()=>{
+for(const model of ['nimitz','forrestal','kittyhawk']){
+  test(model+' retains all fixed bearing rims at reduced detail',()=>{
     const root=navalModel({model})
     root.userData.detail(false)
     const {index,drawRange,attributes:{position:p}}=root.children[0].geometry
     const {batteries}=models[model]
-    for(const [n,{base:[x,y,z]}] of batteries.entries()){
-      const [height,radius,count]=n<3?[.31,1.01,12]:[1.01,.81,16]
+    for(const [n,{base:[x,y,z],joint}] of batteries.entries()){
+      const [height,radius,count]=joint[0]===0?[.304,.56,14]:[1.01,.81,16]
       const rim=new Set()
       for(const i of index.array.subarray(0,drawRange.count)){
         if(i>=batteries[n].range[0]||Math.abs(p.getY(i)-y-height)>.001)continue

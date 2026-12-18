@@ -152,37 +152,72 @@ def _phalanx(limits):
 
 
 def _sparrow(limits):
-    # Mk 29. The two four-cell packs elevate on a common transverse shaft.
-    h = 2.48
-    post(0,0,0,1.26,.17,steel,12,.93)
-    post(0,0,.17,1.01,.14,black,12)
+    # Vinson, 6 May 1986. Two smooth-sided banks above a narrow round
+    # column. Local +Y faces the breakaway covers, Z is up.
+    h=2.48
+    post(0,0,0,1.29,.123,shade,18)
+    post(0,0,.123,1.31,.038,'b25043',18)
+    post(0,0,.161,1.3,.102,steel,18,.96)
+    post(0,0,.263,.56,.041,deck,14)
     limits.append(len(base.v))
-    post(0,0,.30,1.07,.16,ash,12)
-    box(0,0,.46,.9,1.92,2.27,steel,.1,pale,t=.75)
+    post(0,0,.294,.503,.015,steel,16)
+    post(0,0,.308,.487,1.542,ash,16)
+    post(0,0,.89,.508,.069,steel,16)
+    post(0,0,1.75,.494,.088,shade,16)
+    box(0,-.09,1.815,.883,1.63,1.055,shade,.16,ash)
+    box(0,-.09,2.87,.89,1.66,.055,pale,.163)
     for s in sides:
-        box(0,.87*s,.75,.52,.15,1.27,shade,dy=-.14*s)
-        box(0,.9*s,.79,.46,.13,1.18,ash,dy=-.13*s)
+        box(0,.484*s,1.042,.38,.047,.536,shade)
+        box(0,.51*s,1.068,.338,.034,.484,ash)
     rod((-.49,0,h),(.49,0,h),.29,deck,10)
 
     limits.append(len(base.v))
     for s in sides:
-        x = 1.23*s
+        x=1.23*s
         rod((.45*s,0,h),(.59*s,0,h),.33,steel,10)
-        box(x,0,h-.705,1.42,4.05,1.41,ash,.04,pale)
-        for y in (-1.81,-.64,.64,1.81):
-            box(x,y,h-.735,1.48,.093,1.47,steel,top=ash)
-        for a in (-.35,.35):
-            box(x+a,0,h+.705,.056,4.03,.056,steel)
-            box(1.94*s,0,h+a,.093,4,.06,steel)
+        box(x,0,h-.71,1.42,4.02,1.42,ash,.035,pale)
+        # Longitudinal top spine, cast transverse keeper and vent cap.
+        box(x,0,h+.708,.139,3.85,.067,steel,top=ash)
+        box(x,.57,h+.707,1.46,.252,.083,ash,top=pale)
+        box(1.95*s,.57,h+.048,.072,.258,.744,ash,top=pale)
+        post(x,.57,h+.785,.106,.193,ash,8,1.42)
+        post(x,.57,h+.977,.185,.077,pale,8,.86)
+        # Small contrasting data plates and banks of horizontal louvers.
+        def label(y,z,w,b,d,color):
+            add([(s*(1.94+d),y+u,h+z+v) for u,v in
+                 [(-w,-b),(w,-b),(w,b),(-w,b)][::s]],color)
+        label(-1.51,-.417,.187,.118,.009,'c25846')
+        label(-1.087,-.417,.18,.118,.009,'e2e0d5')
+        label(-1.087,-.366,.16,.047,.013,'9c3c33')
+        for v in (-.4,.211):
+            label(-.544,v,.216,.156,.009,steel)
+            for i in (-1,0,1):
+                label(-.544,v+i*.071,.176,.014,.014,shade)
         for end in sides:
-            box(x,2.055*end,h-.73,1.46,.085,1.46,shade)
+            box(x,2.022*end,h-.726,1.451,.066,1.452,shade)
+            # Thin rim with a dark seam around each individual door.
             for a in (-.35,.35):
                 for b in (-.35,.35):
-                    # Recessed seals and pale end doors with small centre markings.
-                    for size,offset,color in ((.664,2.10,black),(.593,2.109,ash if end>0 else steel),
-                                              (.165,2.118,shade)):
-                        add([(x+a+i*size/2,offset*end,h+b+j*size/2)
-                             for i,j in ((1,-1),(-1,-1),(-1,1),(1,1))[::end]],color)
+                    def face(radius,y):
+                        return [(x+a+u*radius,y*end,h+b+v*radius)
+                                for u,v in [(1,-1),(-1,-1),(-1,1),(1,1)][::end]]
+                    add(face(.345,2.061),'e0ded3' if end>0 else steel)
+                    add(face(.314,2.069),deck)
+                    if end>0:
+                        # Shallow, convex seals. Smooth across the four
+                        # cheeks without softening the hard square frame.
+                        rings=[face(r,y) for r,y in
+                               [(.296,2.073),(.225,2.166),(.084,2.214)]]
+                        start=len(base.f)
+                        join(rings[0],rings[1],shade)
+                        join(rings[1],rings[2],steel)
+                        add(rings[2],steel)
+                        smooth.extend(range(start,len(base.f)))
+                    else:
+                        add(face(.288,2.076),ash)
+            for u in (-.683,.683):
+                for v in (-.36,.36):
+                    box(x+u,2.063*end,h+v-.024,.143,.062,.048,pale)
     return 0,h,12
 
 
@@ -217,36 +252,49 @@ def _shelf(s,x,y,z,l):
         rod((a,y-l+1.6,z+h),(a,y+l-1.6,z+h),.046,ash,4)
 
 
+def _island_shelf(x,y,z):
+    # Small gallery supported from the outer wall below the island bridge.
+    box(x-.36,y,z-.264,4.66,4.86,.264,ash,.47,deck)
+    for a in (-1.56,0,1.56):
+        rod((x-2.6,y+a,z-2.71),(x+1.67,y+a,z-.215),.177,shade,4)
+    for a in sides:
+        rail((x+1.5,y+a*2.31,z),(x-2.28,y+a*2.31,z),.78)
+    rail((x+1.83,y-2.02,z),(x+1.83,y+2.02,z),.78)
+
+
 def draw(H,L,flight):
-    limits,mounts = [],[]
-    z=H-4.9
-    for s,y,artists in [(-1,83,(_phalanx,_sparrow)),(-1,-65,(_phalanx,)),
-                        (1,102,(_sparrow,)),(1,-124,(_sparrow,_phalanx))]:
-        stations=[y+3.5,y-3.5] if len(artists)==2 else [y]
-        x=s*(max(s*flight((a+d)/L,s) for a in stations for d in range(-4,5))+3.8)
-        _shelf(s,s*x,y,z,4.55+abs(y-stations[0]))
-        for a,artist in zip(stations,artists):
-            circle(x,a,z+.015,2.19,.071,"cfb773")
-            start=len(base.v)
-            f,h,stow=artist(limits)
-            c,r=cos(radians(stow)),sin(radians(stow))
-            for i in range(start,len(base.v)):
-                u,v,w=base.v[i]
-                if i>=limits[-1]:
-                    v,w=f+(v-f)*c-(w-h)*r,h+(w-h)*c+(v-f)*r
-                base.v[i]=(x+s*v,a-s*u,z+w)
-            limits.append(len(base.v))
-            turn=s*(1 if a>0 else -1)
-            yaw,pitch=(27,11) if artist==_phalanx else (19,9)
-            # Stagger the readiness sweep. The two mounts on one shelf
-            # must not start, stop and reverse together.
-            i=len(mounts)
-            offset=(0,.92,.34,1.30,.53,1.18)[i]
-            yaw-=i%3*2
-            keys=[(0,0,0),(.3+offset,0,0),(2.55+offset,yaw,pitch),
-                  (4.12+offset,yaw,pitch),(8+offset,-yaw+4,4-pitch if stow else 4),
-                  (10+offset*.6,-yaw+4,4-pitch if stow else 4),(12,0,0)]
-            keys=[(round(t*24)/24,b,e) for t,b,e in keys]
-            mounts.append(dict(base=[x,z,-a],joint=[s*f,h,0],side=s,
-                               keys=[[t,turn*b,s*e] for t,b,e in keys]))
+    # CVN-68's 1983–84 conversion replaced three Mk 25s with two Mk 29s.
+    # The three Phalanx positions follow the 1986 bow and 1987 quarter views.
+    limits,mounts=[],[]
+    for i,(s,a,artist) in enumerate([
+        (-1,86,_phalanx),(-1,-132,_sparrow),(-1,-155,_phalanx),
+        (1,102,_sparrow),(1,-13,_phalanx)]):
+        if s==1 and artist==_phalanx:
+            x,z=33.9,H+5.08
+            _island_shelf(x,a,z)
+        else:
+            z=H-4.9
+            x=s*(max(s*flight((a+d)/L,s) for d in range(-4,5))+(4.75 if a==-132 else 3.8))
+            _shelf(s,s*x,a,z,4.55)
+        circle(x,a,z+.015,1.66 if artist==_phalanx else 2.19,.071,
+               'cfb773' if artist==_phalanx else 'b35845')
+        start=len(base.v)
+        f,h,stow=artist(limits)
+        c,r=cos(radians(stow)),sin(radians(stow))
+        for j in range(start,len(base.v)):
+            u,v,w=base.v[j]
+            if j>=limits[-1]:
+                v,w=f+(v-f)*c-(w-h)*r,h+(w-h)*c+(v-f)*r
+            base.v[j]=(x+s*v,a-s*u,z+w)
+        limits.append(len(base.v))
+        turn=s*(1 if a>0 else -1)
+        yaw,pitch=(27,11) if artist==_phalanx else (19,9)
+        offset=(0,.92,.34,1.30,1.18)[i]
+        yaw-=i%3*2
+        keys=[(0,0,0),(.3+offset,0,0),(2.55+offset,yaw,pitch),
+              (4.12+offset,yaw,pitch),(8+offset,-yaw+4,4-pitch if stow else 4),
+              (10+offset*.6,-yaw+4,4-pitch if stow else 4),(12,0,0)]
+        keys=[(round(t*24)/24,b,e) for t,b,e in keys]
+        mounts.append(dict(base=[x,z,-a],joint=[s*f,h,0],side=s,
+                           keys=[[t,turn*b,s*e] for t,b,e in keys]))
     return limits,mounts

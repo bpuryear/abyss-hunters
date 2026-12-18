@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
-import {pennantPin} from '../../models/naval.js'
+import {pennantPin,sparrowMount} from '../../models/naval.js'
 
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/Abyss.html'
@@ -36,7 +36,7 @@ try{
     const key=k=>p.keyboard.press(k)
     const tick=()=>p.clock.fastForward(1200)
     const angle=()=>p.inputValue('#orbit')
-    const hidden=()=>p.locator('#detailAngle').evaluate(o=>o.hidden)
+    const hidden=(id='#detailAngle')=>p.locator(id).evaluate(o=>o.hidden)
     const [x,y,z,size]=pennantPin({model})
     async function sample(label){
       await tick()
@@ -68,6 +68,27 @@ try{
     await key('p')
     const subject=await p.innerText('#subject')
     assert.equal(await hidden(),false)
+    assert.equal(await hidden('#sparrowAngle'),model!=='nimitz')
+    if(model==='nimitz'){
+      const {base,joint}=sparrowMount({model})
+      await p.selectOption('#orbit','sparrow')
+      await tick()
+      await use('[data-act=keepPhoto]')
+      await tick()
+      await key('p')
+      assert.equal(await angle(),'sparrow')
+      await tick()
+      const eye=await p.evaluate(()=>window.eye)
+      const distance=Math.hypot(...eye.map((v,i)=>v-base[i]-joint[i]))
+      assert.ok(distance>9&&distance<12)
+      console.log('Nimitz kept launcher view',distance.toFixed(2)+' m')
+      await use('[data-act=switchBoat]')
+      assert.equal(await hidden('#sparrowAngle'),true)
+      assert.equal(await angle(),'quarter')
+      for(let i=0;i<20&&await p.innerText('#subject')!==subject;i++)await use('[data-act=switchBoat]')
+      assert.equal(await p.innerText('#subject'),subject)
+      assert.equal(await hidden('#sparrowAngle'),false)
+    }
     await p.selectOption('#orbit','detail')
     const start=await sample('detail')
     assert.equal(Math.sign(start.yaw),side)
@@ -107,6 +128,7 @@ try{
     if(await p.isVisible('#patrolDesk'))await key('Escape')
     await key('p')
     assert.equal(await hidden(),true)
+    assert.equal(await hidden('#sparrowAngle'),true)
     assert.notEqual(await angle(),'detail')
     assert.ok((await sample('matched')).distance>60)
     await p.close()

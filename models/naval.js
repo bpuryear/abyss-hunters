@@ -8,6 +8,13 @@ import hulls from './naval.json' with {type:'json'}
 
 export const pennantPin=unit=>hulls[unit?.model]?.pin
 
+// Track the starboard forward launcher from the packed rig, so a change
+// to the sponson in Blender moves the inspection point as well.
+export function sparrowMount(unit){
+  if(!['nimitz','forrestal','kittyhawk'].includes(unit?.model))return
+  return hulls[unit.model].batteries.find(m=>m.side===1&&m.base[2]<0&&m.joint[0]===0)
+}
+
 // The battery animation updates the hull position buffer in place. Use that
 // same mesh for one close-up depth pass, without any duplicate pose work.
 export function deckSun(renderer,sun){

@@ -31,7 +31,7 @@ test('CVN-68 preserves every bearing and elevating section in the reduced hull',
   assert.equal(index.array.BYTES_PER_ELEMENT,4)
   assert.equal(flag.name,'U.S. ensign')
   assert.ok(distant<triangles*.6)
-  assert.deepEqual(batteries.map(b=>b.side),[-1,-1,-1,1,1,1])
+  assert.deepEqual(batteries.map(b=>b.side),[-1,-1,-1,1,1])
   const kept=new Set(index.array.subarray(0,distant*3))
   for(const {range:[a,,c]} of batteries)
     for(let i=a;i<c;i++)assert.ok(kept.has(i),'missing mount vertex '+i)

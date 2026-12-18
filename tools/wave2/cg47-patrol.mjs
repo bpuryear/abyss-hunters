@@ -69,7 +69,7 @@ if(escort){
     assert.ok(start>=previous&&start<end&&end<=asset.vertices)
     previous=end
   }
-}else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?12:8):0)
+}else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?10:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
@@ -189,13 +189,13 @@ try{
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
     // At the lift, parked helicopter or aft battery the island and masthead flag are outside the frustum.
-    const offFlag=flagCulledInDetail&&detail
+    const offFlag=name==='sparrow'||(flagCulledInDetail&&detail)
     assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&!far&&!offFlag&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -232,6 +232,11 @@ try{
     const view=await frame(angle)
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+  }
+  if((jets||model==='nimitz')&&!before){
+    await p.selectOption('#orbit','sparrow')
+    const launcher=await frame('sparrow')
+    assert.deepEqual(launcher.mounts,moving.mounts)
   }
   if(nuclear&&!before){
     await p.locator('#sea').dispatchEvent('wheel',{deltaY:-70})
