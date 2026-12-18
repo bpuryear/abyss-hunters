@@ -1,0 +1,106 @@
+USS Virginia 5faae617 against 61796397
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Virginia 47904 26328 928408
+Virginia 52962 32138 1026264
+Station range offsets, old and new
+0 [ 0, 2514, 5273 ] [ 0, 2514, 5273 ]
+1 [ 0, 2514, 5264 ] [ 0, 2514, 5264 ]
+2 [ 0, 1358, 2023 ] [ 0, 1358, 2023 ]
+3 [ 0, 1364, 2031 ] [ 0, 1364, 2031 ]
+4 [ 0, 2862, 3354 ] [ 0, 2862, 3354 ]
+5 [ 0, 2874, 3366 ] [ 0, 2874, 3366 ]
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+virginia [ '20.70', '56.29', '178.16' ] -8.3 98581 52962
+acc1e2fbd3c81735707cf62f0f39dd24937aa660
+acc1e2fbd3c81735707cf62f0f39dd24937aa660
+9a766e0f197f87f1c6ec04e2f5691c11c04e15a5
+9a766e0f197f87f1c6ec04e2f5691c11c04e15a5
+Long Beach and California regenerated and parent hashes
+longbeach [ '23.55', '67.92', '219.96' ] -9.2 130609 70272
+california [ '19.15', '49.85', '181.86' ] -8.1 95550 51998
+970ca0e03a2dcd46b13507884dd8fabf7829a560
+970ca0e03a2dcd46b13507884dd8fabf7829a560
+d5bd0c0efe466fc89b3051943c25cb336469f079
+d5bd0c0efe466fc89b3051943c25cb336469f079
+64 ships 2.4 pixels per metre {'id': 'virginia', 'triangles': 52962, 'distant': 32138, 'reductionPct': 39.3187568, 'side': 0.9902035, 'top': 1}
+virginia 0.000005644006327039494
+virginia 289 frames clear {'House1': 0.35899972915649414, 'House2': 0.35899972915649414, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.4700014517992664, 'Barrel2': 0.4700014517992664, 'Barrel3': 1.1530298049653651, 'Barrel4': 1.153029648268122, 'Barrel5': 0.4490842037225527, 'Barrel6': 0.4490842037225527}
+Blender 4.3.2
+Read blend: "/dev/shm/models/virginia-rig.blend"
+
+Blender quit
+{"model":"virginia","samples":6158879,"maxPosition":0.0000036832046558977573,"maxNormal":0.0002284407059978072,"maxRest":0.0002079792834449492,"maxRotation":0.00002612186900686314}
+{"model":"virginia","node":"v24.22.3","frames":2160,"medianMs":0.09634400000004462,"p95Ms":0.13701500000001943}
+Viewer
+Port Phalanx
+resumed 3.13 / 12.00 s []
+New gallery tests and Moss against parent
+✖ Moss · without launching, the clear East estimate matches the completed hold (352.928822ms)
+✖ Virginia uses the last two mounts for the beam views and releases close shadows (94.664978ms)
+✖ Virginia preserves open landings, pillars and ten raft cases per beam near (84.878316ms)
+✖ Virginia preserves open landings, pillars and ten raft cases per beam reduced (46.13462ms)
+✖ Virginia seats both staggered launchers inside the clipped forecastle (43.851249ms)
+✖ Virginia drops small housing details but keeps both moving barrel groups intact (25.401476ms)
+✔ Virginia crosses, moves and reloads from the original orders (0.809863ms)
+✔ Virginia keeps waterline, paint and one distant draw (45.206985ms)
+✔ Virginia keeps the hoist pinned during flutter, pause and replay (52.665108ms)
+✔ Virginia uses the last two mounts for the beam views and releases close shadows (160.475957ms)
+✔ Virginia preserves open landings, pillars and ten raft cases per beam near (505.65733ms)
+✔ Virginia preserves open landings, pillars and ten raft cases per beam reduced (396.556459ms)
+Branch
+✓ built in 23.27s
+ℹ tests 504
+ℹ pass 504
+ℹ fail 0
+ℹ tests 2283
+ℹ pass 2282
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+43b91d1824924082782012f6945bca54bc7a49a071e628bb21e804338179abcd  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+mk26 depth draws 1 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+mk26Reload depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+phalanxPort 00:03 / 05:30 52962 [
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true
+phalanxStarboard 00:03 / 05:30 52962 [
+phalanxStarboard depth draws 1 hull casts true receives true
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard underway 00:09 7 true
+Adapted preview
+Fleet review 07e7c6aaca35dadb96412dfadbda6a18c84bc144
+✓ built in 24.47s
+ℹ tests 488
+ℹ pass 488
+ℹ fail 0
+phalanxPort 00:03 / 05:30 52962 [
+phalanxPort depth draws 1 hull casts true receives true
+phalanxPort underway 00:04 2 true
+phalanxPort underway 00:05 3 true
+phalanxPort underway 00:06 4 true
+phalanxPort underway 00:07 5 true
+phalanxPort underway 00:08 6 true
+phalanxPort underway 00:09 7 true

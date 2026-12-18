@@ -44,9 +44,13 @@ The [Grom comparison](YUMASHEV_SCREENS.md) favoured the reinforced open grids on
 
 ### US nuclear cruisers
 
+**Next material test** · In the [Virginia comparison](VIRGINIA_GALLERY.md) Sea Power won for material depth. Compare sunward light on plated steel and shadow beneath the platforms from both beams. Check daytime, sunset and damage at the same range. Keep the hull to one draw.
+
 [California’s Phalanx platforms](CALIFORNIA_GALLERY.md) now sit above and aft of her quad racks. Stations 5 and 6 retain their motions. Check the shadow under the platform, the cast on the white cover at dusk and the cost of the reduced mesh on native hardware. Confirm the station against a deck plan before treating the position as surveyed.
 
-**Next comparison** · Start with [Virginia’s Mk 26 study](RAIL_WATCH.md). Resolve which refit is visible in a dated broadside and overhead pair before deciding where to put her beam cameras. Compare the gallery supports and the sightline from the bridge wing at the same range as [Kidd](KIDD_GALLERY.md). For [Long Beach](MK10.md), identify each Phalanx by station as other launchers also have side tags.
+[Virginia’s open platforms](VIRGINIA_GALLERY.md) now stand above separate landings. Her aft-facing pause angle hid the gun barrels, so inspect from forward on both sides. Use the 1985 photographs for the open frames and later views for the loaded option. Confirm a 1987 load before locking the fit.
+
+**Next comparison** · [Long Beach](MK10.md) has a [beam view](https://commons.wikimedia.org/wiki/File:USS_Long_Beach_(CGN-9)_stbd_beam_view.jpg) and [overhead](https://commons.wikimedia.org/wiki/File:Overhead_view_of_USS_Long_Beach_(CGN-9),_circa_1990.jpg) dated 21 June 1989 in their metadata. Check the gun platforms immediately forward of the armored box launchers against the current 52 m aft station. The beam suggests roughly 61 m. Measure against fixed deck breaks before moving either pivot. Identify each Phalanx by station since other launchers also have side tags. Use the [1987 helicopter view](https://commons.wikimedia.org/wiki/File:DN-ST-88-01860-SH-2_Sea_Sprite_lands_aboard_USS_Long_Beach_(CGN-9),_1987.jpg) for the stern numeral, segmented safety nets and capped deck cylinders.
 
 ### Register groups
 
