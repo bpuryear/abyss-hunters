@@ -89,7 +89,7 @@ export function updateLaunch(s,$,act,paused,following){
   const send=act('submitSighting')
   send.hidden=!localSighting(s,b.selected)
   send.disabled=!!b.career.sighting
-  if(!send.hidden)text(send,send.disabled?'Kelda sighting accepted':'Send Kelda sighting to Fleet')
+  if(!send.hidden)text(send,send.disabled?'Fleet accepted Kelda sighting from '+clock(b.career.sighting.observed):'Send Kelda sighting to Fleet')
   const job=b.observation
   track.hidden=!canUpdate(s,v)&&!job?.id
   track.disabled=!!job||left<=updateSeconds

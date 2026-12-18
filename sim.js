@@ -1,3 +1,4 @@
+import {clock} from './operations.js'
 import {evade} from './incoming-watch.js'
 import {breakOff} from './escort-response.js'
 import {expiredOrder,updateContact,chooseRound,localSighting} from './contact-watch.js'
@@ -150,7 +151,7 @@ export function order(s,key,value) {
     const card=localSighting(s,value)
     if(!card||s.battle.career.sighting)return false
     s.battle.career.sighting={id:card.id,observed:card.time,time:s.time}
-    report(s,'Fleet · Kelda sighting accepted.')
+    combatReport(s,'Fleet · Kelda sighting accepted (observed '+clock(card.time)+').')
     return true
   }
   if(key==='updateContact')return updateContact(s,value)

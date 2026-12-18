@@ -1,0 +1,15 @@
+{
+  "sha256": "048a48632b729c8a44ab4285dec359709190ec1ce03f79e5484c91f04a413d1c",
+  "runs": [
+    {
+      "name": "notebook",
+      "text": "FASLANE · 18 JUNE 1984 · 06:12:35 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:12:35 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen"
+    },
+    {
+      "name": "terminal",
+      "text": "FASLANE · 19 JUNE 1984 · 06:12:35 UTC\nOperation report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Pursue Kelda incomplete\n12 min 35 s\nKelda sighting accepted · 06:00:12 UTC\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

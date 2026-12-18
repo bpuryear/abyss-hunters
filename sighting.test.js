@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
 import {order,step} from './sim.js'
 import {respond} from './combat-watch.js'
+import {reviewFrame} from './review.js'
+import {watchEntries} from './watch-history.js'
 import {record} from './single-check.js'
 import {saveWar,loadCaptain} from './captain-save.js'
 import {availableOrders,displacement,tourOver,warReport} from './war-patrol.js'
@@ -16,10 +18,11 @@ function departure(slot,mission){
 function patrol(mission,second=false){
   return {state:startCareerPatrol(mission,second,7),inputs:[[0,'ocean207-2',0,'manual']]}
 }
-function wait({state:s},seconds){
+function wait({state:s,review},seconds){
   while(seconds-->0&&!s.result){
     step(s)
     if(!s.result)respond(s)
+    review?.push(reviewFrame(s))
   }
 }
 function issue({state:s,inputs},key,value=null){
@@ -61,6 +64,45 @@ function slot(){
 }
 
 for(const mission of ['raider','sweep']){
+  test(mission+' keeps the original Fleet receipt in Watch through a track refresh, log turnover and Continue',()=>{
+    for(const sent of [false,true]){
+      const p=patrol(mission),s=p.state
+      p.review=[reviewFrame(s)]
+      issue(p,'survey','Sonar')
+      wait(p,17)
+      issue(p,'select','C05')
+      if(sent)submit(p)
+      issue(p,'speed',0)
+      wait(p,23)
+      issue(p,'updateContact','C05')
+      wait(p,12)
+      assert.equal(s.battle.reports166[0].time,52)
+      assert.deepEqual(s.battle.career.sighting,sent?{id:'C05',observed:12,time:17}:undefined)
+
+      const accepted=/Fleet.*Kelda.*accepted/
+      function check({state,review},last){
+        const {lines,times}=watchEntries(state,last,review)
+        assert.deepEqual(times.filter((_,i)=>accepted.test(lines[i])),sent&&last>=17?[17]:[])
+        if(sent&&last>=17)assert.match(lines.find(line=>accepted.test(line)),/accepted.*00:12/)
+      }
+      wait(p,16019-s.time)
+      if(sent)assert.match(s.log.at(-1),accepted)
+      check(p,16019)
+      wait(p,1)
+      assert.equal(s.time,16020)
+      assert.match(s.log[0],/Puffin/)
+      assert.ok(!s.log.some(line=>accepted.test(line)))
+      assert.deepEqual(s.battle.career.engagements,[])
+      const storage=slot(),{raw,replay}=storage.save(p)
+      for(const last of [16,17,16020]){
+        check(p,last)
+        check(replay,last)
+      }
+      assert.deepEqual(replay.state,s)
+      assert.equal(storage.save(replay).raw,raw)
+    }
+  })
+
   test(mission+' distinguishes a notebook entry from a submitted sighting at the same return time',()=>{
     const notebook=slot(),submitted=slot()
     const first=notebook.home(sight(mission))

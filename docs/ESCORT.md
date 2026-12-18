@@ -592,3 +592,15 @@ After `npm run offline`, run the following scripts with Node. Set a separate `OU
 - [sunk-expiry.mjs](evidence/sable-watch-expiry/legacy.json) recreates the v103 patrol without the newer escort clock. Checks include Petrel, live expiry, simultaneous delivery and legacy renewal.
 
 The scripts live in `tools/`. These checks use Chromium and simulated clocks. They provide no M2 performance measurement.
+
+## Which sighting did Fleet accept?
+
+[Before](evidence/sable-fleet-receipt/before.jpg) · [After](evidence/sable-fleet-receipt/after.jpg) · [Contacts after refresh](evidence/sable-fleet-receipt/contacts.jpg) · [Review acceptance](evidence/sable-fleet-receipt/receipt.jpg)
+
+Ames, seed 7. Request Sonar at departure. Keep the 00:12 Kelda sighting or submit it at 00:17, stop the boat, then update Kelda at 00:40. The new report arrives at 00:52. On 245e9091, Puffin's 267:00 sailing displaced Fleet's acknowledgment. The captain could no longer tell the two decisions apart in Watch. The search results now retain one acceptance at 00:17 tied to the original observation. The 00:52 refresh cannot replace it. Keeping the sighting produces no acceptance. Search for “Fleet accepted 00:12” and press Enter to review Sable at 00:17.
+
+Two Astra 6.3 readers independently saw one unlabeled 1440×900 capture each. Both identified the later expiry. Only the revised capture's reader could tell which sighting Fleet accepted and when. This measures a screenshot reading. Human play and sustained M2 performance remain open.
+
+Run `npm run offline`, then `OUT=/tmp/receipt node tools/fleet-receipt.mjs`. To reproduce [the control](evidence/sable-fleet-receipt/before.json), set BUILD to the 245e9091 offline HTML and pass `--baseline` with a different OUT. [The new runs](evidence/sable-fleet-receipt/after.json) restore Intercept Kelda at 1440×900, 120%, and Free patrol at 1920×1080, 150%. Both check 00:52, 266:59 and 267:00 with a notebook control at 267:00. The eight pairs match on journal hashes and helm. The elapsed time comes from simulated replay.
+
+[Back clipped](evidence/sable-fleet-receipt/orders-before.jpg) · [Pursuit order after service](evidence/sable-fleet-receipt/orders.jpg). The laptop test caught Back falling below the viewport. Service departures now use shorter margins with the original type size. For the separate short returns, run `node tools/sighting.mjs` then `node tools/sighting-returns.mjs` with the same OUT. Reid submits at 00:12 and returns on Guide. [Both assignments](evidence/sable-fleet-receipt/port.json) allow sailing and reloading Pursue Kelda with zero tonnes. [Notebook and final return](evidence/sable-fleet-receipt/returns.json) verify the original Intercept order and the absence of a third departure. [Initial](evidence/sable-fleet-receipt/sweep-initial.json) · [Accepted](evidence/sable-fleet-receipt/sweep-accepted.json) · [Docked](evidence/sable-fleet-receipt/sweep-port.json) · [Next patrol](evidence/sable-fleet-receipt/sweep-pursuit.json).

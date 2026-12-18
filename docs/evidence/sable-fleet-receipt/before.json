@@ -1,0 +1,259 @@
+{
+  "baseline": true,
+  "browser": "156.0.8078.79",
+  "sha256": "e9048d1490d9f7eada5446b20ddeaffe302155ecd1cec120581eb7a6820228bc",
+  "runs": [
+    {
+      "name": "raider-52-sent",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "journal": "0cc11edbcc5a352aa7c8e6d06b4dfe825e41e0fa116791d7d7e3c70a0d406694",
+      "helm": [
+        "00:52",
+        "36",
+        "0",
+        "38"
+      ],
+      "button": "Kelda sighting accepted",
+      "rows": [
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          17,
+          "Fleet · Kelda sighting accepted."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "raider-16019-sent",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "journal": "2cdf9e885bdd302aca07e774cb4dd8bb3fca9164f05338d4ef1194697a4acc95",
+      "helm": [
+        "266:59",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          17,
+          "Fleet · Kelda sighting accepted."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "raider-16020-sent",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "journal": "567c8e77bae233eefc71075f12161d1dd479eee81e5bf6704573f5633aa02e0d",
+      "helm": [
+        "267:00",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "raider-16020-kept",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "journal": "6fb81f29503285f8bb81bf0015960143871dd0e90293e52a1cb3c2cce539d18e",
+      "helm": [
+        "267:00",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "sweep-52-sent",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "journal": "cfab4886c372df970d9371be2433b5e25d26622fe51ca5109a4bcea5a063526a",
+      "helm": [
+        "00:52",
+        "36",
+        "0",
+        "38"
+      ],
+      "button": "Kelda sighting accepted",
+      "rows": [
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          17,
+          "Fleet · Kelda sighting accepted."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "sweep-16019-sent",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "journal": "5e7d0ca5b86da9f30893c2212808a7f2c705ad83ba4df6ab172f0a8f06466ad9",
+      "helm": [
+        "266:59",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          17,
+          "Fleet · Kelda sighting accepted."
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "sweep-16020-sent",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "journal": "bac1c5c856381c371a545b1064ced98390ea0df0fbe8b58e0c248bf364f2d5a6",
+      "helm": [
+        "267:00",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    },
+    {
+      "name": "sweep-16020-kept",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "journal": "d0c10dace4b1c51d84f45ccd8ff515e08943d6e308b9d032ade1de1790e2e4c5",
+      "helm": [
+        "267:00",
+        "36",
+        "0",
+        "38"
+      ],
+      "rows": [
+        [
+          232,
+          "Kelda · Track report expired (issued 00:52)"
+        ],
+        [
+          192,
+          "Kelda · Sonar report expired (issued 00:12)"
+        ],
+        [
+          52,
+          "Track · Kelda reported"
+        ],
+        [
+          12,
+          "Sonar · Kelda reported"
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
