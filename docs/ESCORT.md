@@ -251,3 +251,15 @@ node --test crew-*.test.js patch*.test.js flight-*.test.js *incoming*.test.js wa
 [Skip](evidence/patch-outcomes/skip-final.json) · [Timeout](evidence/patch-outcomes/timeout-final.json) · [Large Skip](evidence/patch-outcomes/skip-large.json) · [Large timeout](evidence/patch-outcomes/timeout-large.json) · [Four torpedo damage runs](evidence/patch-outcomes/patch-breach.json). All 12 browser runs and 149 focused tests passed.
 
 An independent Astra reader of three unlabeled hunt captures distinguished the two new outcomes and could not identify the old one. The small line below the helicopter actions was easy to miss. The 5 kn limit remains on the helm and damage warning. At 120% the entry can require scrolling in Watch. This comparison measures legibility in one encounter. Human play and Mac performance remain unverified.
+
+## Ready time and scheduled sailing
+
+[Before](evidence/faslane-service/1440-damaged-port.jpg) · [Revised return](evidence/faslane-slot/1440-damaged-port.jpg) · [Next orders](evidence/faslane-slot/1920-damaged-orders.jpg) · [Eight runs](evidence/faslane-slot/report.json)
+
+Reid’s damaged branch returns at 06:15:15 UTC on 18 June. Sable needs three hours for inspection and a replacement kit. The 20 h 44 min 45 s between readiness and the 19 June 06:00 sailing comes from the fixed departure schedule. Fjord’s independent 06:09:19 arrival appears in the convoy log. Kelda is unavailable for the next patrol. A masked Astra reader identified both times and preferred the separate lines, while asking why no earlier slot exists. The campaign offers one slot.
+
+With the offline build, run `node tools/faslane-service.mjs`. No launch, damage, confirmed sinking and secondary sinking each reached Hunt Petrel and reloaded at 00:00 with the expected stores. Both the port and departure journals for the first three branches matched the six archived 1440 files in faslane-service byte for byte. The browser starts one second before return. Pointer at 1440×900 120% and keyboard at 1920×1080 100% both reached orders without panel overflow.
+
+If work runs past the slot, the report now gives the delay and the remaining patrol budget. The operation report dates the second assignment by departure. Isolated calendar tests exercised one second before, at and one second after midnight on 20 June. An 18 hour delay leaves six hours at sea. These boundary cases were simulated separately from the browser runs. All 35 tests passed with `node --test faslane-service.test.js war-*.test.js sighting.test.js`.
+
+Separate Chromium controls passed on the same build for [Clarke](evidence/faslane-slot/clarke.json) with `node tools/war-return.mjs`, [Park](evidence/faslane-slot/park.json) with `node tools/free-return.mjs` and [operation endings](evidence/faslane-slot/operation.json) with `node tools/operation-report.mjs`.

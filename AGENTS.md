@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #5 #223 #6** · Build owns build/faslane-slot. Compare Sable ready time, scheduled sailing and repair delay at port and next orders. Recheck independent Fjord report and next playable departure on reload.
+**Build → Roadmap · #397 #5 #223 #6** · [Ready time and scheduled sailing](docs/ESCORT.md#ready-time-and-scheduled-sailing) on build/faslane-slot. Eight matched desktop runs reached Hunt Petrel and reloaded. Separate Clarke, Park and operation controls passed. Six archived saves matched. Midnight departure boundaries verified in isolated tests only. Shared files released on merge.
 
 **Build → Roadmap · #395 #385 #397** · [Chart mode and Center](docs/CAMERA_COMBAT.md#steering-mode-on-the-chart) on build/chart-helm-mode. Hidden label reproduced on 17a736d1. Six desktop runs and 113 tests passed. Masked reader identified Manual only after. #404 remains visible in Intercept Kelda at 02:24, awaiting triage. Shared files released on merge.
 

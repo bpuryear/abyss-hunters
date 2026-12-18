@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {warService,sailingDay} from './captain-flow.js'
 import assert from 'node:assert/strict'
 import {startCareerPatrol,startWarPatrol} from './captain-patrol.js'
 import {saveWar,loadCaptain} from './captain-save.js'
@@ -136,4 +137,34 @@ test('an archived 109 mid-hunt save remains byte identical before service',async
   const prior=raw
   assert.ok(saveWar(slot.career,[],slot.replay.state,slot.replay.inputs,raw,storage).ok)
   assert.equal(raw,prior)
+})
+
+test('Faslane separates a scheduled wait from a delayed sailing across midnight',()=>{
+  assert.equal(warService(undefined),'')
+  assert.equal(sailingDay(undefined),19)
+  const s=startCareerPatrol('raider')
+  s.result='win'
+  s.contacts.find(v=>v.id==='C05').loss=1
+  s.time=22*3600
+  const onTime=warReport(s).service
+  assert.match(warService(onTime),/Scheduled sailing · 19 Jun 06:00:00 UTC/)
+  assert.doesNotMatch(warService(onTime),/delayed sailing/)
+  s.hull=64 // 18 h of hull work plus inspection
+  for(const offset of [-1,0,1]){
+    s.time=22*3600+offset
+    const first=warReport(s),service=first.service
+    const next=startWarPatrol({career,reports:[first]},'wolf')
+    const day=offset<0?19:20
+    assert.equal(sailingDay(service),day)
+    assert.ok(campaignStamp(next).startsWith(day+' June'))
+    assert.equal(next.deadline,6*3600-offset)
+    assert.match(warService(service),/Sail immediately/)
+    assert.doesNotMatch(warService(service),/Scheduled sailing/)
+    for(const departure of [true,false]){
+      const view=warService(service,departure)
+      assert.match(view,/Kelda under repair · Unavailable next patrol/)
+      assert.match(view,/Service delayed sailing by/)
+      if(offset===0)assert.match(view,/18 h · 6 h at sea/)
+    }
+  }
 })

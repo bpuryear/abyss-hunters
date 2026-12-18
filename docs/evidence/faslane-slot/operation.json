@@ -1,0 +1,341 @@
+{
+  "browser": "156.0.8078.79",
+  "sha256": "5e14f33e09b624aa0afe28086087a6e50dcdbe4aaabe08c5bd2b9742030af3e8",
+  "baseline": false,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "victory",
+      "checkpoint": "66c334fb31ada92144189ffc1d778cc4ff434ebb5b6891010f3d12a4d3a4b428",
+      "saved": "81124ea107d720acf52cb987f3674aba1b47d6cc8e73dc6047d5286fa9ea3223",
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 5,
+            "stock": [
+              2,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [
+              "C04"
+            ],
+            "heavy": true,
+            "mission": "wolf",
+            "returnAt": 796,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:13:16 UTC",
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "stamp": "19 June 1984 · 06:13:09 UTC",
+          "mission": "raider",
+          "heavySpent": true,
+          "sunk": [
+            "C05"
+          ],
+          "damaged": [],
+          "time": 789,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 11600,
+      "text": "FASLANE · 19 JUNE 1984 · 06:13:09 UTC\nOperation report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\n19 Jun · Intercept Kelda complete\n13 min 9 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen",
+      "actions": [
+        {
+          "label": "NEW CAMPAIGN",
+          "focused": true,
+          "reachable": true
+        },
+        {
+          "label": "Title screen",
+          "focused": false,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "81124ea107d720acf52cb987f3674aba1b47d6cc8e73dc6047d5286fa9ea3223",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "name": "victory",
+      "checkpoint": "66c334fb31ada92144189ffc1d778cc4ff434ebb5b6891010f3d12a4d3a4b428",
+      "saved": "81124ea107d720acf52cb987f3674aba1b47d6cc8e73dc6047d5286fa9ea3223",
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 5,
+            "stock": [
+              2,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [
+              "C04"
+            ],
+            "heavy": true,
+            "mission": "wolf",
+            "returnAt": 796,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:13:16 UTC",
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "stamp": "19 June 1984 · 06:13:09 UTC",
+          "mission": "raider",
+          "heavySpent": true,
+          "sunk": [
+            "C05"
+          ],
+          "damaged": [],
+          "time": 789,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 11600,
+      "text": "FASLANE · 19 JUNE 1984 · 06:13:09 UTC\nOperation report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\n19 Jun · Intercept Kelda complete\n13 min 9 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen",
+      "actions": [
+        {
+          "label": "NEW CAMPAIGN",
+          "focused": true,
+          "reachable": true
+        },
+        {
+          "label": "Title screen",
+          "focused": false,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "81124ea107d720acf52cb987f3674aba1b47d6cc8e73dc6047d5286fa9ea3223",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "quiet",
+      "checkpoint": "c49d40f3a6cc7cad0287b5be65c2677b7fad5b3bf1b6bbd81485d192b5e32b30",
+      "saved": "9933b28d60d00067821a26c8611a31e05a9ccd12ddd6636cb7186e5f93a8577e",
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 6,
+            "stock": [
+              3,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [],
+            "heavy": false,
+            "mission": "sweep",
+            "returnAt": 749,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:12:29 UTC",
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 749,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": -3000,
+            "y": 7520
+          },
+          "stamp": "19 June 1984 · 06:19:13 UTC",
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 1153,
+          "exit": "West exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 0,
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:13 UTC\nOperation report\nHMS Sable\nCommander Clarke\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Free patrol\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "actions": [
+        {
+          "label": "NEW CAMPAIGN",
+          "focused": true,
+          "reachable": true
+        },
+        {
+          "label": "Title screen",
+          "focused": false,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "9933b28d60d00067821a26c8611a31e05a9ccd12ddd6636cb7186e5f93a8577e",
+      "replacedBy": "Reid"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "name": "quiet",
+      "checkpoint": "c49d40f3a6cc7cad0287b5be65c2677b7fad5b3bf1b6bbd81485d192b5e32b30",
+      "saved": "9933b28d60d00067821a26c8611a31e05a9ccd12ddd6636cb7186e5f93a8577e",
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 6,
+            "stock": [
+              3,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [],
+            "heavy": false,
+            "mission": "sweep",
+            "returnAt": 749,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:12:29 UTC",
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 749,
+          "exit": "East exit",
+          "hull": 100
+        },
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": -3000,
+            "y": 7520
+          },
+          "stamp": "19 June 1984 · 06:19:13 UTC",
+          "mission": "sweep",
+          "heavySpent": false,
+          "sunk": [],
+          "damaged": [],
+          "time": 1153,
+          "exit": "West exit",
+          "hull": 100
+        }
+      ],
+      "tonnes": 0,
+      "text": "FASLANE · 19 JUNE 1984 · 06:19:13 UTC\nOperation report\nHMS Sable\nCommander Clarke\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\n19 Jun · Free patrol\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\n\nOperation ended. No further patrols.\n\nNEW CAMPAIGN\nTitle screen",
+      "actions": [
+        {
+          "label": "NEW CAMPAIGN",
+          "focused": true,
+          "reachable": true
+        },
+        {
+          "label": "Title screen",
+          "focused": false,
+          "reachable": true
+        }
+      ],
+      "reloadIdentical": true,
+      "beforeCommit": "9933b28d60d00067821a26c8611a31e05a9ccd12ddd6636cb7186e5f93a8577e",
+      "replacedBy": "Reid"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

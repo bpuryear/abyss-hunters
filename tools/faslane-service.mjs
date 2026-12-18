@@ -127,6 +127,10 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     assert.match(run.port,/Fjord reached the pilot station/)
     assert.ok(run.port.includes((6-shots)+' torpedoes retained'))
     assert.ok(run.port.includes('Ready 18 Jun '+(shots===1?'09':'08')+':15:15'))
+    assert.match(run.port,/Scheduled sailing · 19 Jun 06:00:00 UTC/)
+    assert.match(run.port,/Convoy log · 18 Jun 06:09:19 UTC/)
+    assert.doesNotMatch(run.port,/delayed sailing/)
+    assert.equal(await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight),0)
     if(branch==='other'){
       assert.match(run.port,/Hunt Petrel incomplete/i)
       assert.match(run.port,/Secondary target only/i)

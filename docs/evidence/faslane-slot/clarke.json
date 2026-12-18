@@ -1,0 +1,250 @@
+{
+  "baseline": false,
+  "sha256": "5e14f33e09b624aa0afe28086087a6e50dcdbe4aaabe08c5bd2b9742030af3e8",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "papers": {
+        "port": {
+          "text": "FASLANE · 18 JUNE 1984 · 06:13:16 UTC\nPatrol report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection\nReady 18 Jun 08:13:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+          "focus": "nextWar",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "port-reloaded": {
+          "text": "FASLANE · 18 JUNE 1984 · 06:13:16 UTC\nPatrol report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection\nReady 18 Jun 08:13:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+          "focus": "nextWar",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "next-orders": {
+          "text": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Clarke\n\nPetrel confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade spent\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+          "focus": "raider",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "second-orders": {
+          "text": "Commander Clarke · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade spent\n24 h remaining\n19 June · 06:00:00 UTC\nSink Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+          "focus": "deskClose",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "second-brief": {
+          "text": "Battle orders\n\nCommander Clarke · HMS Sable\n19 June · 06:00:00 UTC · Intercept Kelda\n\n24 h remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select an assigned hostile. Reports expire after three minutes. Updating a track occupies the watch for 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo single hits or one heavy hit sink a vessel. The heavy upgrade is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to helm · Paused",
+          "focus": "panelTitle",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      },
+      "errors": [],
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 5,
+            "stock": [
+              2,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [
+              "C04"
+            ],
+            "heavy": true,
+            "mission": "wolf",
+            "returnAt": 796,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:13:16 UTC",
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "backPreserved": true,
+      "second": {
+        "mission": "raider",
+        "war": true,
+        "legacy": true,
+        "second": true,
+        "sunk": [
+          "C04"
+        ],
+        "engagements": [],
+        "initialHeavySpent": true,
+        "heavySpent": true,
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 7200,
+          "delay": 0,
+          "repairs": [],
+          "sunk": [
+            "C04"
+          ],
+          "heavy": true,
+          "mission": "wolf",
+          "returnAt": 796,
+          "arrived": 559
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "papers": {
+        "port": {
+          "text": "FASLANE · 18 JUNE 1984 · 06:13:16 UTC\nPatrol report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection\nReady 18 Jun 08:13:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+          "focus": "nextWar",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "port-reloaded": {
+          "text": "FASLANE · 18 JUNE 1984 · 06:13:16 UTC\nPatrol report\nHMS Sable\nCommander Clarke\n18 Jun · Hunt Petrel complete\n13 min 16 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n5 torpedoes retained\nInspection\nReady 18 Jun 08:13:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+          "focus": "nextWar",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "next-orders": {
+          "text": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Clarke\n\nPetrel confirmed sunk on the previous patrol.\n\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nIntercept Kelda\nFree patrol\n\nEnemy naval transport Kelda is carrying reinforcements to the front. Sink her and return to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade spent\n\nVLS · Surface only. Can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+          "focus": "raider",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "second-orders": {
+          "text": "Commander Clarke · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade spent\n24 h remaining\n19 June · 06:00:00 UTC\nSink Kelda\nReturn via East exit · Hold 210 s · Traffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s · No traffic\nTraffic resets exit holds.\nOptional 90 s exit booking before 06:06 UTC",
+          "focus": "deskClose",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "second-brief": {
+          "text": "Battle orders\n\nCommander Clarke · HMS Sable\n19 June · 06:00:00 UTC · Intercept Kelda\n\n24 h remaining\nObjective\nSink Kelda\nWeapons\n5 torpedoes · 1 VLS · Heavy upgrade spent\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nRequest a report in Contacts and select an assigned hostile. Reports expire after three minutes. Updating a track occupies the watch for 12 seconds.\n\nPrepare a round in Sable’s Weapons station. Resume time for the crew, then launch or stand down. Inspecting another contact keeps your order intact.\n\nTwo single hits or one heavy hit sink a vessel. The heavy upgrade is shared across both patrols. VLS can damage Kelda once per patrol. Press W to track a weapon or view its impact. Home returns to Sable.\n\nHelm and chart controls\nBack to helm · Paused",
+          "focus": "panelTitle",
+          "visible": true,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      },
+      "errors": [],
+      "reports": [
+        {
+          "chart": {
+            "region": 2,
+            "index": 0,
+            "x": 2400,
+            "y": 6278
+          },
+          "service": {
+            "ammo": 5,
+            "stock": [
+              2,
+              2,
+              1
+            ],
+            "card": 0,
+            "kits": 0,
+            "points": 0,
+            "faults": 0,
+            "reload": false,
+            "seconds": 7200,
+            "delay": 0,
+            "repairs": [],
+            "sunk": [
+              "C04"
+            ],
+            "heavy": true,
+            "mission": "wolf",
+            "returnAt": 796,
+            "arrived": 559
+          },
+          "stamp": "18 June 1984 · 06:13:16 UTC",
+          "mission": "wolf",
+          "heavySpent": true,
+          "sunk": [
+            "C04"
+          ],
+          "damaged": [],
+          "time": 796,
+          "exit": "East exit",
+          "hull": 100
+        }
+      ],
+      "backPreserved": true,
+      "second": {
+        "mission": "raider",
+        "war": true,
+        "legacy": true,
+        "second": true,
+        "sunk": [
+          "C04"
+        ],
+        "engagements": [],
+        "initialHeavySpent": true,
+        "heavySpent": true,
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 7200,
+          "delay": 0,
+          "repairs": [],
+          "sunk": [
+            "C04"
+          ],
+          "heavy": true,
+          "mission": "wolf",
+          "returnAt": 796,
+          "arrived": 559
+        }
+      }
+    }
+  ]
+}
