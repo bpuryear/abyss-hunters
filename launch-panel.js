@@ -16,16 +16,19 @@ const launchCost={
   heavy:'Launch uses 1 torpedo + the Heavy upgrade',
   vls:'Launch uses 1 VLS round'
 }
-const costs={
-  single:launchCost.single+' · One hit',
-  heavy:launchCost.heavy+' · Two hits · Once across both patrols',
-  vls:launchCost.vls+' · One surface hit'
+function hitEffect(s,v,kind){
+  if(!available(s,v,kind)||!(s.battle.reportUntil?.[v.id]>s.time))return ''
+  if(v.loss!==0&&v.loss!==1)return ''
+  return v.loss||kind==='heavy'?' · A hit would sink '+v.name:' · A hit would leave '+v.name+' damaged and afloat'
 }
-function roundCost(kind,b){
-  if(kind!=='vls')return costs[kind]
-  if(b.career.second)return costs.vls+' · Final patrol · No reload'
-  if(b.career.legacyStores||!Object.hasOwn(b,'incoming'))return costs.vls+' · Once per patrol'
-  return costs.vls+' · Port reload · '+vlsReloadHours+' h'
+const inventoryEffect={single:' · One hit',heavy:' · Two hits',vls:' · One surface hit'}
+function roundCost(kind,b,effect=''){
+  const cost=launchCost[kind]+(effect||inventoryEffect[kind])
+  if(kind==='heavy')return cost+' · Once across both patrols'
+  if(kind!=='vls')return cost
+  if(b.career.second)return cost+' · Final patrol · No reload'
+  if(b.career.legacyStores||!Object.hasOwn(b,'incoming'))return cost+' · Once per patrol'
+  return cost+' · Port reload · '+vlsReloadHours+' h'
 }
 const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
@@ -348,7 +351,10 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   act('standDown').hidden=!prep
   const cost=$('launchCost')
   cost.hidden=!prep&&!preview
-  text(cost,prep?launchCost[prep.kind]:preview?roundCost(choice,b):'')
+  if(prep){
+    const ordered=s.contacts.find(c=>c.id===prep.id)
+    text(cost,launchCost[prep.kind]+hitEffect(s,ordered,prep.kind))
+  }else text(cost,preview?roundCost(choice,b):'')
   const meter=$('tubeMeter')
   meter.hidden=!flight&&(!prep||ready)
   if(!meter.hidden){
@@ -390,7 +396,11 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   else if(b.choice&&!available(s,v,b.choice))note=names[b.choice]+' unavailable for '+v.name+' · Prepare another round'
   else if(choiceTooShort)note=names[b.choice]+' · Track too short'
   else if(scoping&&b.choice==='vls')note='VLS selected · '+leaveLens+' to prepare in Weapons'
-  else if(b.choice)note='Prepare '+names[b.choice]+' · '+roundCost(b.choice,b)
-  else note=v.loss?'Damaged · One more hit will sink her':b.career.heavySpent?'Two single hits to sink':'Two hits to sink · Heavy delivers both once per operation'
+  else if(b.choice)note='Prepare '+names[b.choice]+' · '+roundCost(b.choice,b,hitEffect(s,v,b.choice))
+  else if(v.loss)note='Damaged · One more hit will sink her'
+  else {
+    const light=available(s,v,'vls')?(b.ammo?'Single or VLS':'VLS'):'Single'
+    note='On hit · '+light+' damages '+v.name+(!available(s,v,'heavy')?'':' · Heavy sinks her (once per operation)')
+  }
   text($('tubeNote'),note)
 }

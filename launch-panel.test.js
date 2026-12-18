@@ -511,6 +511,7 @@ for(const [kind,cost] of [
 ])test(kind+' stock is spent only by an accepted launch',()=>{
   const s=startCareerPatrol('pursuit',true),b=s.battle
   const stock=()=>[b.ammo,!!b.career.heavySpent,!!b.vlsSpent]
+  const effect=' · A hit would '+(kind==='heavy'?'sink Kelda':'leave Kelda damaged and afloat')
   const initial=stock()
   assert.ok(order(s,'chooseRound',kind))
   assert.ok(panel(s).launchCost.textContent.includes(cost))
@@ -520,10 +521,10 @@ for(const [kind,cost] of [
   if(kind==='heavy')assert.match(panel(s).tubeNote.textContent,/Once across both patrols/)
   for(let attempt=0;attempt<2;attempt++){
     assert.ok(order(s,'prepare',kind))
-    assert.equal(panel(s).launchCost.textContent,cost)
+    assert.equal(panel(s).launchCost.textContent,cost+effect)
     assert.ok(!order(s,'fire'))
     while(s.time<b.prepared.readyAt){step(s);respond(s)}
-    assert.equal(panel(s).launchCost.textContent,cost)
+    assert.equal(panel(s).launchCost.textContent,cost+effect)
     assert.deepEqual(stock(),initial)
     if(!attempt){
       assert.ok(order(s,'prepare','cancel'))
@@ -567,4 +568,35 @@ test('VLS inventory counts rounds and only offers port service before the last p
     assert.ok(order(s,'fire'))
     assert.equal(panel(s).tubeStatus.textContent,'6 torpedoes · 0 VLS rounds')
   }
+})
+
+test('Only a live ordered track can supply the hit preview while inspecting Traffic',()=>{
+  const {s,b,issue}=preparedPatrol('single')
+  issue('select','P8')
+  const read=()=>panel(s).launchCost.textContent
+  assert.equal(read(),'Launch uses 1 torpedo · A hit would leave Kelda damaged and afloat')
+  b.reportUntil.C05=s.time
+  assert.equal(read(),'Launch uses 1 torpedo')
+  b.reportUntil.C05++
+  delete b.seen164.C05
+  assert.equal(read(),'Launch uses 1 torpedo')
+  b.career.war=false
+  assert.equal(read(),'')
+})
+
+for(const kind of ['single','heavy','vls'])test(kind+' follow-up agrees with the reported hit',()=>{
+  const {s,b,issue,until}=preparedPatrol('single')
+  until(b.prepared.readyAt)
+  issue('fire')
+  until(b.pending)
+  const kelda=s.contacts.find(v=>v.id==='C05')
+  assert.equal(kelda.loss,1)
+  assert.match(panel(s).tubeNote.textContent,/One more hit/)
+  issue('prepare',kind)
+  assert.match(panel(s).launchCost.textContent,/A hit would sink Kelda$/)
+  until(b.prepared.readyAt)
+  issue('fire')
+  assert.equal(panel(s).launchCost.textContent,'')
+  until(b.pending)
+  assert.equal(kelda.loss,2)
 })

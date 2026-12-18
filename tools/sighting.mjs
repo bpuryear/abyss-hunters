@@ -353,7 +353,12 @@ async function play(width,height,scale,method,hunt=false,departure){
     const fire='[data-act=fire]'
     assert.ok(await p.isEnabled(fire))
     assert.equal(run.ready.includes(cost),!oldCost)
-    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),cost)
+    const effect=process.argv.includes('--prior-effect')?'':vertical?' · A hit would leave Kelda damaged and afloat':' · A hit would sink Kelda'
+    if(!oldCost&&effect){
+      for(const stage of ['selected','ordered','resumed','cancelled','ready'])assert.ok(run[stage].includes(effect))
+      assert.doesNotMatch(run.choice,/A hit would/)
+    }
+    if(!oldCost)assert.equal(await p.locator(fire).evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).innerText),cost+effect)
     assert.ok(await p.locator(fire).evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('#weaponDrawer').getBoundingClientRect().bottom+1))
     await use(fire)
     await read('launched',readyAt)

@@ -2094,3 +2094,21 @@ node --test --test-concurrency=2 vls*.test.js war-*.test.js sighting.test.js lau
 ```
 
 Across 1440×900 at 120% and 1920×1080 at 150%, the [service comparison](evidence/vls-stores/service.json) matched all 22 saved checkpoints and first reports in the [control](evidence/vls-stores/control.json). The new build passed 34 offline Chromium runs including those four returns, [two VLS](evidence/vls-stores/fire.json) and [two Heavy](evidence/vls-stores/heavy.json) launch paths, [eight outgoing weapon checks](evidence/vls-stores/outgoing.json), [four drive returns](evidence/vls-stores/drive.json) and [14 roster cases](evidence/vls-stores/rosters.json). The roster departures matched the [earlier hashes](evidence/sable-stores/parent.json). The [VLS reload of the saved flight](evidence/vls-stores/continued.jpg) showed zero rounds and all six torpedoes at 00:08. 171 focused tests passed.
+
+## Would a hit sink Kelda?
+
+#22 #38 #397 · Sable’s Weapons compares effects on the current track and keeps the cost and conditional effect with the prepared order. [Inspect Traffic](evidence/launch-effect/traffic.jpg) while loaded. Launch disappears and the order still names Kelda. Returning to the ordered ship enables manual launch. No new hit odds, accuracy rules or save fields.
+
+Independent Astra 6.3 readers each saw one still with the same question about command, launch, cost and objective. The [control reader](evidence/launch-effect/l.jpg) identified Sable and the cost. The [first revision](evidence/launch-effect/m.jpg) still left its reader uncertain whether damage would sink Kelda. The [final revision](evidence/launch-effect/q.jpg) explicitly says she stays afloat. Its reader predicted six torpedoes remaining and an incomplete assignment. The [follow-up reader](evidence/launch-effect/r.jpg) predicted a sinking on hit with Petrel still outstanding. That consequence was inferred from the two names. Paused clock behavior and likelihood of a hit remained unclear. Single readings cannot establish human comprehension or a genre win.
+
+Six revised offline Chromium runs at 1440×900 120% and 1920×1080 150% passed. [Single](evidence/launch-effect/live.json) played through damage at 00:52, a second launch at 00:56 and confirmed sinking at 01:32. Both saves matched the [control](evidence/launch-effect/control.json) byte for byte (SHA-256 prefix 3c310c2fb417). Continue kept Sink Petrel open. [VLS](evidence/launch-effect/fire.json) and [Heavy](evidence/launch-effect/heavy.json) covered choice, preparation, Continue, Stand down, reprepare, launch and in-flight Continue. All eight prepared and launched journal hashes matched the [VLS](evidence/vls-stores/fire.json) and [Heavy](evidence/vls-stores/heavy.json) controls. 166 tests passed including three follow-up types through impact. Human play, spoken output and M2 performance remain unverified.
+
+Rebuild with `npm run build && npm run offline`. Use a separate ca88d598 offline build for the control.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/effect-control node tools/launch-effect.mjs --baseline
+OUT=results/afloat-live node tools/launch-effect.mjs
+OUT=results/afloat-fire node tools/sighting.mjs --vls-spend
+OUT=results/afloat-heavy node tools/sighting.mjs --spend
+node --test --test-concurrency=2 launch-panel.test.js war-*.test.js vls*.test.js sighting.test.js live-brief.test.js contact-watch.test.js incoming-*.test.js off-assignment.test.js
+```

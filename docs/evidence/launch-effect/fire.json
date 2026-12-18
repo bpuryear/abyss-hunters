@@ -1,0 +1,285 @@
+{
+  "vertical": true,
+  "expiry": false,
+  "jump": false,
+  "navigation": false,
+  "urgent": false,
+  "oldReceipt": false,
+  "paired": false,
+  "oldPreview": false,
+  "outgoing": false,
+  "oldBrief": false,
+  "oldButtons": false,
+  "spend": true,
+  "oldCost": false,
+  "magazine": true,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": true,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "eb71b1f9dc387fee11ee78da66c5c920adc7cebf88dbbb45f4946caff632057f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nFleet reported Kelda. Select Kelda in Contacts. No weapon prepared.\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "inventoryButtons": {
+        "names": [
+          "Choose Single\n4 s prep",
+          "Choose Heavy\n24 s prep",
+          "Choose VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 59,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Choose VLS 8 s prep · 1 left\""
+      },
+      "choice": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nVLS chosen. No weapon prepared. Fleet report · Select Kelda in Contacts, then press Prepare VLS.\nLaunch uses 1 VLS round · One surface hit · Final patrol · No reload\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "choiceButtons": {
+        "names": [
+          "Choose Single\n4 s prep",
+          "Choose Heavy\n24 s prep",
+          "Choose VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 59,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Choose VLS 8 s prep · 1 left\" [pressed]"
+      },
+      "selected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare VLS · Launch uses 1 VLS round · A hit would leave Kelda damaged and afloat · Final patrol · No reload\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "selectedButtons": {
+        "names": [
+          "Prepare Single\n4 s prep",
+          "Prepare Heavy\n24 s prep",
+          "Prepare VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 182,
+            "height": 59,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 59,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Prepare VLS 8 s prep · 1 left\""
+      },
+      "selectedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "ordered": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nPreparing · 8 s",
+      "commands": [
+        [
+          0,
+          "chooseRound",
+          "vls"
+        ],
+        [
+          0,
+          "select",
+          "C05"
+        ],
+        [
+          0,
+          "prepare",
+          "vls"
+        ]
+      ],
+      "journal": "e5954b4e7a323abdb17d25031c4b9ad4a6ee2a466b52a1b08de81c27b78d15fd",
+      "resumed": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nPreparing · 8 s",
+      "cancelled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare VLS · Launch uses 1 VLS round · A hit would leave Kelda damaged and afloat · Final patrol · No reload\nKelda · VLS stood down by captain · Round retained\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 172 s left\nVLS · Ready to launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nLaunch · Kelda",
+      "launched": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS rounds\nLaunched at Kelda\nVLS in flight\nReport in 00:24",
+      "after": [
+        [
+          0,
+          "prepare",
+          "cancel"
+        ],
+        [
+          0,
+          "prepare",
+          "vls"
+        ],
+        [
+          8,
+          "fire",
+          null
+        ]
+      ],
+      "launchedJournal": "54d3019d67757231958c2d9e9d3bf85e5ba07e2e994b30edeb54e118aed203c3",
+      "continued": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS rounds\nLaunched at Kelda\nVLS in flight\nReport in 00:24"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "inventory": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nFleet reported Kelda. Select Kelda in Contacts. No weapon prepared.\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "inventoryButtons": {
+        "names": [
+          "Choose Single\n4 s prep",
+          "Choose Heavy\n24 s prep",
+          "Choose VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 70,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Choose VLS 8 s prep · 1 left\""
+      },
+      "choice": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nNo contact selected\nVLS chosen. No weapon prepared. Fleet report · Select Kelda in Contacts, then press Prepare VLS.\nLaunch uses 1 VLS round · One surface hit · Final patrol · No reload\nChoose Single\n4 s prep\nChoose Heavy\n24 s prep\nChoose VLS\n8 s prep · 1 left",
+      "choiceButtons": {
+        "names": [
+          "Choose Single\n4 s prep",
+          "Choose Heavy\n24 s prep",
+          "Choose VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 70,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Choose VLS 8 s prep · 1 left\" [pressed]"
+      },
+      "selected": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare VLS · Launch uses 1 VLS round · A hit would leave Kelda damaged and afloat · Final patrol · No reload\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "selectedButtons": {
+        "names": [
+          "Prepare Single\n4 s prep",
+          "Prepare Heavy\n24 s prep",
+          "Prepare VLS\n8 s prep · 1 left"
+        ],
+        "geometry": [
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 181,
+            "height": 70,
+            "clipped": false
+          },
+          {
+            "width": 372,
+            "height": 70,
+            "clipped": false
+          }
+        ],
+        "tree": "- button \"Prepare VLS 8 s prep · 1 left\""
+      },
+      "selectedBrief": "Battle orders\n\nCommander Reid · HMS Sable\n19 June · 06:00:00 UTC · Pursue Kelda\n\nReturn deadline · 24 h remaining\nObjective\nSink Kelda\nWeapons\n6 torpedoes · 1 VLS round (Kelda only) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nFleet · Kelda · Track · 180 s left · Prepare a round in Sable’s Weapons. Available now · Single, Heavy or VLS. Resume time once preparation starts.\n\nFleet’s report cannot be sent back. Update the track in Contacts to send Sable’s own sighting.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+      "ordered": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nPreparing · 8 s",
+      "commands": [
+        [
+          0,
+          "chooseRound",
+          "vls"
+        ],
+        [
+          0,
+          "select",
+          "C05"
+        ],
+        [
+          0,
+          "prepare",
+          "vls"
+        ]
+      ],
+      "journal": "c6c36ad05109c777488d7f2e9cdb30e4f9789e1e33c9b67879dc9d6186759bd0",
+      "resumed": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 180 s left\nVLS · Paused with game · Manual launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nPreparing · 8 s",
+      "cancelled": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Kelda\nTrack · 180 s left\nPrepare VLS · Launch uses 1 VLS round · A hit would leave Kelda damaged and afloat · Final patrol · No reload\nKelda · VLS stood down by captain · Round retained\nPrepare Single\n4 s prep\nPrepare Heavy\n24 s prep\nPrepare VLS\n8 s prep · 1 left",
+      "ready": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 172 s left\nVLS · Ready to launch\nLaunch uses 1 VLS round · A hit would leave Kelda damaged and afloat\nStand down · Keep round\nLaunch · Kelda",
+      "launched": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS rounds\nLaunched at Kelda\nVLS in flight\nReport in 00:24",
+      "after": [
+        [
+          0,
+          "prepare",
+          "cancel"
+        ],
+        [
+          0,
+          "prepare",
+          "vls"
+        ],
+        [
+          8,
+          "fire",
+          null
+        ]
+      ],
+      "launchedJournal": "351aa09825ef5f4ab72b78c0ef220cb56a064d3318b5b7fcc05c700e450b80c5",
+      "continued": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 0 VLS rounds\nLaunched at Kelda\nVLS in flight\nReport in 00:24"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
