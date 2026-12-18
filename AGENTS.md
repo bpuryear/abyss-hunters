@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Sea Cat](docs/SEA_CAT.md) on art/sea-cat follows #454. Keep both frigates with the new Photo selector and close shadow. Preserve the flight camera. The two visible loads are fixed artwork. Build owns live stores and merge.
+
 **Art → Build · #215 #397** · [Deck pose cost](docs/DECK_MOTION.md#follow-up-after-the-mk-26-refit) on art/pose-cost follows #453. Carry the normal packing change and rounding test together. No asset repack required. Build owns merge.
 
 **Art → Build · #215 #397** · [Mk 26 refit](docs/RAIL_WATCH.md) on art/rail-watch follows #452. Carry the three hulls, Virginia cover map, Blender and packing changes with the Photo hooks. Keep main’s flight camera and sea. Build owns firing events and merge.
