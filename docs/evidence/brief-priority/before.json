@@ -1,0 +1,384 @@
+{
+  "baseline": true,
+  "late": false,
+  "sha256": "b3f6935a2d1ce639cf730e2d8bd680a5c0593aaa12b7452cf0194cae8b240f1e",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "evade-after",
+      "journal": "afa8eb27aeb782b5271d50ca6f89ed3f88b7106f8c0547611e334039f223cb8c",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "target": "Order · Petrel",
+          "note": "Evade launch hold · Single torpedo loaded · Manual launch",
+          "action": "Launch suspended · 21s",
+          "disabled": true,
+          "bank": "Hold · 21s",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "time": "02:54",
+          "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 1s left\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "target": "Order · Petrel",
+          "note": "Evade launch hold · Single torpedo loaded · Manual launch",
+          "action": "Launch suspended · 1s",
+          "disabled": true,
+          "bank": "Hold · 1s",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "released",
+          "time": "02:55",
+          "crew": "Fleet · Routine helicopter passage\nNo change to orders.\nView helicopter",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:34 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 26 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 21s left\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        },
+        {
+          "stage": "last",
+          "time": "02:54",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:54 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 6 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        },
+        {
+          "stage": "released",
+          "time": "02:55",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:55 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 5 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 21s left\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Loaded · Launch suspended\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining",
+      "saved": "68da5a5e4a55e28bc71d6671f75b32333767564f0694f872043b87977aa8a345"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "close",
+      "journal": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Choose Evade on the chart. Evade blocks fire 45s.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 33 s remaining"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "evade-before",
+      "journal": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:09",
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:09",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:09 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 51 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:09 UTC\nSonar · Possible torpedo · Unconfirmed. Keep watch.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 51 s remaining"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "name": "continue-after",
+      "journal": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:34 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 26 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo hit Sable · Drive patch · 18 s left\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo hit Sable\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining\nDrive patch · Decide in 18 s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "evade-after",
+      "journal": "afa8eb27aeb782b5271d50ca6f89ed3f88b7106f8c0547611e334039f223cb8c",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "target": "Order · Petrel",
+          "note": "Evade launch hold · Single torpedo loaded · Manual launch",
+          "action": "Launch suspended · 21s",
+          "disabled": true,
+          "bank": "Hold · 21s",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "last",
+          "time": "02:54",
+          "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 1s left\nView helicopter\nFleet · Routine helicopter passage · No change to orders.",
+          "target": "Order · Petrel",
+          "note": "Evade launch hold · Single torpedo loaded · Manual launch",
+          "action": "Launch suspended · 1s",
+          "disabled": true,
+          "bank": "Hold · 1s",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        },
+        {
+          "stage": "released",
+          "time": "02:55",
+          "crew": "Fleet · Routine helicopter passage\nNo change to orders.\nView helicopter",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:34 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 26 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 21s left\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        },
+        {
+          "stage": "last",
+          "time": "02:54",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:54 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 6 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 1s left\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        },
+        {
+          "stage": "released",
+          "time": "02:55",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:55 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 5 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo missed Sable · No second pass · Evade blocks Sable’s launches · 21s left\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Loaded · Launch suspended\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining",
+      "saved": "68da5a5e4a55e28bc71d6671f75b32333767564f0694f872043b87977aa8a345"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "close",
+      "journal": "facd67ffc1a0c2a0abcf8062231f925419b28cdb664d2bcc57b580079e3de030",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "crew": "Incoming torpedo · Sable\nEvade within 7s to avoid damage. Helm unchanged.\nEvade · Block fire 45s\nView Sable",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:27",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Choose Evade on the chart. Evade blocks fire 45s.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:27 UTC\nIncoming torpedo · Sable · Evade within 7s to avoid damage. Helm unchanged. Evade blocks fire 45s.\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 33 s remaining"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "evade-before",
+      "journal": "461cbff3bebcd2c2b4ae7fb85601f3473cce50e8b47d7d318a61e5b6cc5e4b6d",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:09",
+          "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:09",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:09 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 51 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSonar · Possible torpedo · Unconfirmed. Keep watch.\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:09 UTC\nSonar · Possible torpedo · Unconfirmed. Keep watch.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 51 s remaining"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "name": "continue-after",
+      "journal": "c7591eba786e8a5982a7942a13117bd4e31a301e99315535bb59185dffe837ce",
+      "samples": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "crew": "Torpedo hit Sable · Drive · Decide in 18s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 5% water · leaks sealed\nSkip · 5% water · rising\nFleet · Routine helicopter passage · No change to orders. · View stays paused",
+          "target": "Order · Petrel",
+          "note": "Single · Ready to launch",
+          "action": "Launch · Petrel",
+          "disabled": false,
+          "bank": "Ready · Petrel",
+          "stock": "5 torpedoes · 1 VLS",
+          "helm": [
+            "36",
+            "9",
+            "38"
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "stage": "restored",
+          "time": "02:34",
+          "text": "Battle orders\n\nCommander Reid · HMS Sable\n18 June · 06:02:34 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 26 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nTorpedo hit Sable · Drive patch · 18 s left\n\nSingle torpedo · Target Petrel · Ready to launch\n\nLaunch is manual in Weapons. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused",
+          "overflow": 0,
+          "priority": null
+        }
+      ],
+      "hint": "Commander Reid · HMS Sable · Hunt Petrel · 18 June · 06:02:34 UTC\nTorpedo hit Sable\nFleet · Routine helicopter passage · No change to orders.\nSingle torpedo · Target Petrel · Ready to launch\nChart and timers paused · East exit selected · VLS 1 aboard\nReturn deadline · 23 h 57 min 26 s remaining\nDrive patch · Decide in 18 s"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

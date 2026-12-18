@@ -1,3 +1,4 @@
+import {full} from './integrity.js'
 import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
 import test from 'node:test'
@@ -288,12 +289,17 @@ test('incoming alert survives a simultaneous ready tone without revealing the ou
   }
 })
 
+function readAdvice(s){
+  const {alert,lines}=battleAdvice(s)
+  return [alert?.title,alert?.detail,...lines].join(' ')
+}
+
 for(const seed of [7,8])test('briefing waits for the crew to resolve a possible torpedo, seed '+seed,()=>{
   const {s,hit,until,issue,reload}=patrol({seed})
   until(hit+36)
   issue('prepare','single')
   until(hit+41)
-  const view=()=>battleAdvice(s).join(' ')
+  const view=()=>readAdvice(s)
   assert.match(view(),/Possible torpedo.*Unconfirmed.*Target Petrel/)
   assert.doesNotMatch(view(),/Evade within|ended|impact|missed/)
   until(hit+42)
@@ -323,14 +329,34 @@ test('Evade compares the assigned track with launch release, including an exact 
   for(const left of [44,45,46]){
     b.reportUntil.C04=s.time+left
     const before=structuredClone(s)
-    const brief=battleAdvice(s).join(' ')
+    const brief=readAdvice(s)
     assert.match(brief,/Target Petrel · Loaded · Reselect/)
     assert.equal(brief.includes('Without an update'),left<=45)
     assert.deepEqual(s,before)
   }
   b.reportUntil.C04=s.time+45
   b.observation={id:'C04',station:'Track',until:s.time+12}
-  assert.match(battleAdvice(s).join(' '),/Track update in progress/)
+  assert.match(readAdvice(s),/Track update in progress/)
   b.observation.id='C05'
-  assert.match(battleAdvice(s).join(' '),/Without an update/)
+  assert.match(readAdvice(s),/Without an update/)
+})
+
+test('an overlapping repair decision takes precedence over Evade until skipped',()=>{
+  const {s,b,hit,until}=patrol()
+  until(hit+42)
+  b.lastOwn=s.time
+  b.own.latest='drive'
+  b.own.drive=1
+  s.deadline=s.time+10
+  const before=structuredClone(s)
+  const {alert,lines}=battleAdvice(s)
+  assert.match(alert.title,/Drive patch · 10 s left/)
+  assert.match(lines[0],/Incoming torpedo.*patch decision first/)
+  assert.doesNotMatch(readAdvice(s),/Evade within/)
+  assert.deepEqual(s,before)
+  b.own.water=full-1
+  assert.match(readAdvice(s),/Patch blocked · flood risk.*Skip or timeout/)
+  assert.doesNotMatch(readAdvice(s),/Patch takes|Evade within/)
+  assert.ok(order(s,'declinePatch'))
+  assert.match(readAdvice(s),/Evade within/)
 })

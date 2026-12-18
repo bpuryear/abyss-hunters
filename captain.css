@@ -404,6 +404,14 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   &:has(#damageSheet) > #panelTitle{padding:12px 16px;border:0}
   &.battleBrief{padding:20px 24px;inset:0;margin:auto}
   & .briefBody{padding-inline:0}
+  & .battleAlert{
+    margin:0 0 .6rem;padding:.55rem .8rem;border-left:4px solid #eeb965;
+    background:#332d23;color:#fff2dc;line-height:1.35
+  }
+  & .battleAlert strong{color:#ffd48b;font-weight:750}
+  & .battleAlert.danger{border-color:#ff9179;background:#392629}
+  & .battleAlert.danger strong{color:#ffb59e}
+  & .battleAlert + .warBrief strong{color:inherit;font-weight:500}
   & .warBrief{
     display:flex;align-items:center;justify-content:space-between;gap:1rem;
     color:#b9cfd9;font-size:.92rem

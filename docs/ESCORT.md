@@ -1485,3 +1485,19 @@ From Orders the briefing returns focus to Briefing. [Stay paused](evidence/brief
 Run `npm run build && npm run offline`, then `OUT=results/return-new node tools/brief-return.mjs`. Compare [be93dc8d](evidence/brief-return/before.json) using `BUILD=/path/to/old/Abyss.html OUT=results/return-old node tools/brief-return.mjs --baseline` with [the revision](evidence/brief-return/after.json). Each starts from the same incoming warning at 02:27. Wait two seconds in Battle orders and advance one second after closing. Expect 02:27 while paused, 02:28 at 1×, 02:31 at 4× and 02:27 after a simulated visibility change from 4×. Check the saved bytes and focus at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Escape closes the 1× case at both sizes. The visibility event is synthetic. Physical tab switching and native assistive speech remain unchecked.
 
 The eight comparisons matched on destination, clock and focus. All 69 tests across watch-history168, incoming-watch, live-brief, launch-panel, war-save and war-journal passed. An independent Astra reader predicted both return modes and the accelerated reaction window. They were unsure whether Evade is available during pause. [The earlier late replay](#can-i-still-launch-while-evading) accepts it while paused. Another reviewer found the day-long deadline more prominent than the seven-second threat. Human testing remains open.
+
+## What does Sable need first?
+
+At 02:27 the [previous briefing](evidence/brief-priority/before.jpg) emphasized the day-long return deadline. A confirmed threat now comes [directly under Battle orders](evidence/brief-priority/decision.jpg). The captain can close the briefing, return to the chart and choose Evade while paused. The seven-second window counts simulation time. Firing stops for 45 seconds from the order. The helm and the loaded round stay unchanged.
+
+| Crew report | First thing to read |
+| --- | --- |
+| [Possible torpedo](evidence/brief-priority/possible.jpg) | Routine orders. No confirmed danger or Evade instruction. |
+| [Evade accepted at 02:27](evidence/brief-priority/accepted.jpg) | Launches suspended for 45 seconds. |
+| [Miss at 02:34](evidence/brief-priority/missed.jpg) | The weapon passed. Launches remain suspended for 38 seconds. |
+| [Hit at 02:34 without evasion](evidence/brief-priority/impact.jpg) | Decide on the Drive patch within 18 seconds. The patch itself takes 30 seconds. |
+| [Release at 02:55 in the separate 02:10 run](evidence/brief-priority/released.jpg) | No active restriction. The captain still gives the launch order. |
+
+One independent Astra reader saw the previous design and [first revision](evidence/brief-priority/first.jpg) under anonymous file labels without code or history. They preferred the revision for spotting the decision and recognizing that Evade works while paused. They also missed the chart cue, which is restored in the final version. This is a preference between two builds, with no comparison against another game. Physical speech output, human reading speed and native M2 performance remain untested.
+
+Reproduce with `npm run build && npm run offline`, `OUT=results/prio-final node tools/launch-hold.mjs` and `OUT=results/prio-decision node tools/launch-hold.mjs --late`. Use `BUILD=/path/to/df64a9b1/Abyss.html OUT=results/prio-old node tools/launch-hold.mjs --baseline` for the control. Compare [eight controls](evidence/brief-priority/before.json), [matched restores](evidence/brief-priority/after.json) and [two late decisions](evidence/brief-priority/late.json). Check alert order and visible bounds inside the scrolling body, focus, time and save equality at 1440×900/120% by pointer and 1920×1080/150% by keyboard. The 85 tests include a constructed overlap of a repair and a confirmed warning. The patch decision comes first, with the time capped at the patrol deadline. Flood risk disables the patch. Skipping it exposes Evade if the warning is still active.

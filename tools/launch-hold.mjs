@@ -53,7 +53,14 @@ async function play(width,height,scale,name){
     await use('#patrolDesk [data-act=brief]')
     const text=await p.innerText('#panel')
     const overflow=await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight)
-    row.briefs.push({stage,time,text,overflow})
+    const priority=await p.locator('.briefBody').evaluate(body=>{
+      const alert=body.querySelector('.battleAlert')
+      if(!alert)return null
+      const rect=alert.getBoundingClientRect(),deadline=body.querySelector('.warBrief').getBoundingClientRect()
+      return {tone:alert.classList[1],first:alert===body.firstElementChild,
+        visible:rect.top>=body.getBoundingClientRect().top&&rect.bottom<=Math.min(deadline.top,body.getBoundingClientRect().bottom)&&alert.scrollWidth<=alert.clientWidth}
+    })
+    row.briefs.push({stage,time,text,overflow,priority})
     await shot('brief-'+stage)
     await p.keyboard.press('Escape')
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
@@ -64,10 +71,14 @@ async function play(width,height,scale,name){
     if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
     if(!baseline){
       assert.equal(overflow,0)
+      const tone=stage==='released'||name==='evade-before'?null:
+        stage==='restored'&&['close','continue-after'].includes(name)?'danger':'hold'
+      assert.deepEqual(priority,tone?{tone,first:true,visible:true}:null)
+      assert.equal(text.includes('On the chart, Evade works while paused'),stage==='restored'&&name==='close')
       assert.match(text,/Single torpedo · Target Petrel/)
       assert.doesNotMatch(text,/Prepare a round|Request a report/)
       if(stage==='restored'){
-        const expected={close:/Evade within 7s.*Evade blocks fire 45s/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
+        const expected={close:/Evade within 7s.*blocks fire for 45s/,'evade-before':/Possible torpedo.*Unconfirmed/,'evade-after':/Torpedo missed Sable.*21s left/,'continue-after':/Torpedo hit Sable.*18 s left/}
         assert.match(text,expected[name])
       }else if(stage==='evading')assert.match(text,/Sable evading.*45s left/)
       else if(stage==='missed')assert.match(text,/Torpedo missed Sable.*38s left/)

@@ -1,4 +1,4 @@
-import {patchCause,patchOffer,patchBlocked} from './patch.js'
+import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
 import {incomingCall,evadeSeconds,launchHold} from './incoming-watch.js'
 import {holdingFire} from './escort-response.js'
 import {contactStatus} from './contact-status.js'
@@ -68,18 +68,22 @@ export function preparedSummary(s,horizon=0){
 export function battleAdvice(s){
   const b=s.battle,warning=incomingCall(s)
   const lines=[]
-  if(warning){
+  const offer=patchOffer(s)
+  let alert
+  if(offer){
+    const job=offer.unsafe?patchBlocked:offer.key[0].toUpperCase()+offer.key.slice(1)+' patch'
+    const left=Math.min(offer.left,Math.max(0,s.deadline-s.time))
+    alert={tone:'danger',title:patchCause(b)+' · '+job+' · '+left+' s left',
+      detail:(offer.unsafe?'':'Patch takes '+patchSeconds+'s. ')+'Skip or timeout keeps the kit.'}
+    if(warning)lines.push(warning[0]+' · '+(warning[2]?'Resolve the patch decision first.':warning[1]))
+  }else if(warning){
     const [title,detail,decision]=warning
-    lines.push(title+' · '+detail+(decision?' Choose Evade on the chart. Evade blocks fire '+evadeSeconds+'s.':''))
-  }else if(b.incoming?.phase==='hit'&&b.incoming.at===b.lastOwn){
-    const offer=patchOffer(s)
-    if(offer){
-      const job=offer.unsafe?patchBlocked:offer.key[0].toUpperCase()+offer.key.slice(1)+' patch'
-      lines.push(patchCause(b)+' · '+job+' · '+offer.left+' s left')
-    }
+    if(decision)alert={tone:'danger',title,detail:detail+' On the chart, Evade works while paused and blocks fire for '+evadeSeconds+'s.'}
+    else if(launchHold(s))alert={tone:'hold',title,detail}
+    else lines.push(title+' · '+detail)
   }
-  if(holdingFire(b))return lines.concat(weaponBrief(s))
-  const horizon=warning?.[2]?evadeSeconds:launchHold(s)
+  if(holdingFire(b))return {alert,lines:lines.concat(weaponBrief(s))}
+  const horizon=!offer&&warning?.[2]?evadeSeconds:launchHold(s)
   const summary=preparedSummary(s,horizon)
   if(summary){
     const id=b.prepared.id,left=b.reportUntil?.[id]-s.time
@@ -91,7 +95,7 @@ export function battleAdvice(s){
     else lines.push(launchHold(s)?'Launch manually in Weapons when evasion ends. Stand down keeps the round.':
       'Launch is manual in Weapons. Stand down keeps the round.')
   }
-  return lines.length?lines:weaponBrief(s)
+  return {alert,lines:alert||lines.length?lines:weaponBrief(s)}
 }
 
 // A magazine choice spends nothing. Inspection and a crew order can

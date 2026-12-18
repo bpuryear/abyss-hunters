@@ -2486,7 +2486,9 @@ function singleOrders(){
   if(s.battle.career){
     if(s.battle.career.war){
       const b=s.battle
-      return `<div class="warBrief">
+      const {alert,lines}=battleAdvice(s)
+      return `${alert?`<div class="battleAlert ${alert.tone}"><strong>${alert.title}</strong> · ${alert.detail}</div>`:''}
+      <div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
       </div>
@@ -2495,7 +2497,7 @@ function singleOrders(){
         <dt>Weapons</dt><dd>${warInventory(b,false,remainingPatrolTargets(s))}</dd>
         <dt>Return</dt><dd>Stay inside the ${s.goal.name} circle for ${s.goal.hold} s without interruption. Traffic resets the hold. Press Q to compare exits.</dd>
       </dl>
-      ${battleAdvice(s).map(line=>'<p>'+line+'</p>').join('')}`
+      ${lines.map(line=>'<p>'+line+'</p>').join('')}`
     }
     const {ferry:f,pickup:p,survey}=s.battle.career
     const task=survey&&s.battle.career.suppliesAt?'Survey credited. Return the West Pier supplies to Faslane for one assist.':
