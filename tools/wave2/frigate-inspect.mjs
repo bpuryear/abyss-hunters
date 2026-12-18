@@ -211,6 +211,8 @@ function kievViews(){
   poses.Profile=[[0,20,0],[1,.045,0],true]
   poses.Overhead=[[-4,16,0],[-.0001,1,0],true]
   poses['Bow pair']=[[11.32,21.21,-40.7],[15,5.4,-12]]
+  poses['Port pair']=[[-20.1,12.58,-52.5],[-14.68,5.23,-9.59]]
+  poses['Port bow']=[[-15,12,-63],[-49,15,-31]]
   poses['Starboard bow']=[[11,15.2,-58.8],[58,13,-29]]
   poses['Aft pair']=[[18.65,12.6,82.5],[17,3,-9]]
   poses['Boat bays']=[[15,10.2,103.5],[23,2,6]]
@@ -430,7 +432,7 @@ if(coastal){
   poses['Upper deck']=null
   poses.Profile[0][1]=9
 }
-let selected=${gallery}?'Starboard bow':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
+let selected=${gallery}?'Port pair':comparison?'Bridge wing':kresta?'Starboard AK-630':'Bow quarter'
 function preset(name){
   selected=name
   if(cgn){

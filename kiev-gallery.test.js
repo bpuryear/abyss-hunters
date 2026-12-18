@@ -58,7 +58,7 @@ test('Kiev steps down from the island on starboard and retains the low port pair
   const [upper,lower]=forward.filter(m=>m.side===1)
   assert.deepEqual(upper.base,[10.47,22.44,-38.05])
   assert.deepEqual(lower.base,[9.91,19.34,-42.47])
-  assert.deepEqual(forward.filter(m=>m.side===-1).map(m=>m.base[1]),[12.25,12.25])
+  assert.ok(forward.filter(m=>m.side===-1).every(m=>m.base[1]<16))
   // Keep the clipped terrace corners, outboard dome and open hull below
   // the canisters. The earlier starboard shelf projected over the water.
   for(const near of [true,false]){
@@ -73,5 +73,27 @@ test('Kiev steps down from the island on starboard and retains the low port pair
       if(x>13&&x<15&&Math.abs(z+37.11)<.5&&y>21.64&&y<21.81)dome=true
     }
     assert.ok(high&&low&&dome,JSON.stringify({near,high,low,dome}))
+  }
+})
+
+test('Kiev port guns clear the angled flight deck behind 051 at both distances',()=>{
+  const root=navalModel({model:'kiev'})
+  const g=root.children[0].geometry,p=g.attributes.position
+  const guns=akStations('kiev').filter(m=>m.side===-1&&m.base[2]<0)
+  assert.deepEqual(guns.map(m=>m.base.map(value=>+value.toFixed(3))),[[-21.18,11.47,-49.5],[-18.35,11.47,-55.5]])
+  for(const near of [true,false]){
+    root.userData.detail(near)
+    let cheek=false,nose=false,shelf=false,director=false
+    const visible=new Set(g.index.array.subarray(0,g.drawRange.count))
+    for(const i of visible){
+      const x=p.getX(i),h=p.getY(i),y=-p.getZ(i)
+      if(x<-17&&y>69&&y<86&&h>8&&h<14)assert.fail('old port shelf')
+      if(x<-17&&y>48&&y<58&&h>15.8)assert.fail('flight deck over port guns')
+      if(Math.abs(x+23.36)<.05&&Math.abs(y-45)<.05&&Math.abs(h-8.01)<.05)cheek=true
+      if(Math.abs(x+20.37)<.05&&Math.abs(y-57.54)<.05&&Math.abs(h-8.01)<.05)nose=true
+      if(x<-18.2&&x>-18.4&&Math.abs(h-12.72)<.05&&y>51&&y<53.1)shelf=true
+      if(x<-17.3&&x>-18.4&&y>51.2&&y<52.9&&h>14.16&&h<14.82)director=true
+    }
+    assert.deepEqual({cheek,nose,shelf,director},{cheek:true,nose:true,shelf:true,director:true},'near='+near)
   }
 })

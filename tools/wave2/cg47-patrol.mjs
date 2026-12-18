@@ -12,6 +12,7 @@
 // WASH=shaft checks the shaft offset in the WASH=1 views.
 // WASH=1 captures the wake at three seconds and the kept quarter at nine.
 // WASH=parent takes the same views on the prior short-wake build.
+// GALLERY=port or LIVE_GALLERY=port checks the low port pair on Kiev.
 // GALLERY=bow or LIVE_GALLERY=bow checks the starboard bow pair on Kiev.
 // GALLERY=1 MODEL=kiev captures only the aft pair at two zoom levels.
 // LIVE_PHALANX=Port or Starboard MODEL=kidd follows one beam mount and its shadow.
@@ -123,13 +124,13 @@ const rails=cat||mk26||dart||ten||single||steam||!!eastern
 const launcher=eastern?easternViews[0]:steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
-const galleryOnly=['1','bow'].includes(process.env.GALLERY)
-const bowPair=(process.env.GALLERY||process.env.LIVE_GALLERY)==='bow'
-const galleryView=bowPair?'bowGallery':'gallery'
+const galleries={1:['gallery',1,82.5],bow:['bowGallery',1,-40.7],port:['portGallery',-1,-52.5]}
+const galleryOnly=Object.hasOwn(galleries,process.env.GALLERY)
+const [galleryView,gallerySide,galleryZ]=galleries[process.env.GALLERY||process.env.LIVE_GALLERY]??galleries[1]
 const hasWing=['rommel','kresta2'].includes(model)&&!before
 const bridgeRun=process.env.LIVE_BRIDGE==='1'
 if(bridgeRun)assert.ok(hasWing&&!railRun)
-const galleryRun=['1','bow'].includes(process.env.LIVE_GALLERY)
+const galleryRun=Object.hasOwn(galleries,process.env.LIVE_GALLERY)
 if(galleryRun)assert.ok(kiev&&!before&&!railRun)
 const side=process.env.LIVE_PHALANX
 if(side)assert.ok(model==='kidd'&&['Port','Starboard'].includes(side)&&!before&&!railRun)
@@ -170,7 +171,7 @@ async function patrol(){
     watched.push(i)
   }else if(galleryRun){
     asset.batteries.forEach(({base,joint},i)=>{
-      if(base[0]>0&&Math.abs(base[2]-(bowPair?-40.7:82.5))<5){
+      if(base[0]*gallerySide>0&&Math.abs(base[2]-galleryZ)<5){
         watched.push(i)
         landmarks.push(base,base.map((v,j)=>v+joint[j]))
       }
@@ -377,6 +378,21 @@ async function patrol(){
       await tick(1200)
       assert.deepEqual(errors,[])
       await p.screenshot({path:out+'/'+name+'.jpg',timeout:120000,quality:91})
+    }
+    if(galleryView==='portGallery'){
+      // The normal moving view looks at starboard. Swing around from
+      // Beam to see how the port face reads with the whole hull in frame.
+      await p.selectOption('#orbit','beam')
+      await tick(1200)
+      await p.mouse.move(370,410)
+      await p.mouse.down()
+      await p.mouse.move(991,424)
+      await p.mouse.up()
+      await p.locator('#sea').dispatchEvent('wheel',{deltaY:-355})
+      await tick(1600)
+      assert.equal(await p.inputValue('#orbit'),'free')
+      await p.screenshot({path:out+'/portQuarter.jpg',timeout:120000,quality:91})
+      assert.deepEqual(errors,[])
     }
     return
   }
@@ -606,6 +622,7 @@ async function patrol(){
     assert.ok(left>-.94&&right<.94&&bottom>-.8&&top<.94&&right-left>.2,phalanx+' framing')
   }
   if(galleryRun)assert.equal(await p.locator('#bowGalleryAngle:not([hidden])').count(),1)
+  if(galleryRun&&galleryView==='portGallery')assert.equal(await p.locator('#portGalleryAngle:not([hidden])').count(),1)
   if(phalanx||galleryRun||await wing.count()){
     const view=phalanx||(galleryRun?galleryView:'bridge')
     await p.selectOption('#orbit',view)

@@ -64,18 +64,21 @@ def plating(H,L,flight,plan):
                  (1.56,2.36),(1.77,1.98),(1.77,.72),(1.47,.27),(.96,0),
                  (.12,0),(-.42,.28),(-.62,.85)],
                 [(2.89,3.71),(3.69,4.45),(3.69,0)] ]
+        def lettering(a,b,width,overlap,color):
+            m=(b-a).normalized()*width
+            n=V((-m.y,m.x))
+            # Both 051 and the smaller name cross breaks in the plating.
+            # Long flat strips can disappear into the hull in a grazing view.
+            count=ceil((b-a).length/.35)
+            for i in range(count):
+                c=a.lerp(b,i/count)-m*(overlap if i==0 else 0)
+                d=a.lerp(b,(i+1)/count)+m*(overlap if i+1==count else 0)
+                add([face(*t,.075) for t in (c-n,d-n,d+n,c+n)][::s],color)
+
         for path in paths:
             for (u,v),(p,q) in zip(path,path[1:]):
                 a,b=V((63+s*u,3.98+v)),V((63+s*p,3.98+q))
-                m=(b-a).normalized()*.242
-                n=V((-m.y,m.x))
-                # Subdivide long strokes before projection. A single plane
-                # between the endpoints cuts into the knuckle at z=6.
-                count=ceil((b-a).length/.35)
-                for i in range(count):
-                    c=a.lerp(b,i/count)-m*(.48 if i==0 else 0)
-                    d=a.lerp(b,(i+1)/count)+m*(.48 if i+1==count else 0)
-                    add([face(*t,.075) for t in (c-n,d-n,d+n,c+n)][::s],'fffbed')
+                lettering(a,b,.242,.48,'fffbed')
         # Dark Cyrillic ship name КИЕВ on the forward shoulder.
         strokes=[[(0,0,0,1),(0,.42,.77,1),(.25,.61,.8,0)],
                  [(0,0,0,1),(0,0,.76,1),(.76,0,.76,1)],
@@ -86,9 +89,7 @@ def plating(H,L,flight,plan):
             for u,v,p,q in letter:
                 y=100+s*(j-1.9)*1.75
                 a,b=V((y+s*u*1.58,10+v*1.81)),V((y+s*p*1.58,10+q*1.81))
-                m=(b-a).normalized()*.1
-                n=V((-m.y,m.x))
-                add([face(*t,.062) for t in (a-m-n,b+m-n,b+m+n,a-m+n)][::s],ink)
+                lettering(a,b,.1,1,ink)
         paint_faces.update(range(first_stroke,len(base.f)))
         if s>0:
             # The high row starts clear of the raft shelf and breaks above
@@ -100,12 +101,24 @@ def plating(H,L,flight,plan):
                     for d in (y,y+.55):
                         add([face(d+.212*cos(i*tau/8),h+.212*sin(i*tau/8),.025)
                              for i in range(8)],ink)
-        for j in range(4 if s>0 else 0,18):
-            y=81+1.82*j
-            add([face(y+d,h,.031) for d,h in [(0,13.47),(.57,13.47),(.57,13.85),(0,13.85)]][::s],ink)
-        for j in range(8 if s>0 else 0,13):
-            y=65+1.8*j
-            add([face(y+d,h,.025) for d,h in [(0,10.42),(.49,10.42),(.49,10.72),(0,10.72)]][::s],ink)
+            for j in range(4,18):
+                y=81+1.82*j
+                add([face(y+d,h,.031) for d,h in [(0,13.47),(.57,13.47),(.57,13.85),(0,13.85)]][::s],ink)
+            for j in range(8,13):
+                y=65+1.8*j
+                add([face(y+d,h,.025) for d,h in [(0,10.42),(.49,10.42),(.49,10.72),(0,10.72)]][::s],ink)
+        else:
+            # Port view of 051. Two lower pairs just ahead of the step,
+            # then singles under the upper run. Infer spacing toward the bow.
+            for h,stations in [
+                (H-2.3,(59.35,60.7,62.05,63.4,64.75,66.45,67,69.1,71.2,73.3,
+                        76.8,79,81.2,83.4,85.6,87.8,90,92.2,94.4,96.6,98.8,
+                        101,103.2,105.4,107.6,109.8,112)),
+                (10.57,(58.85,59.4,61.25,61.8,63.7,66.1,68.5,70.9,73.3,75.7,
+                        78.1,80.5,82.9,85.3,87.7))]:
+                for y in stations:
+                    add([face(y+.212*cos(i*tau/8),h+.212*sin(i*tau/8),.025)
+                         for i in reversed(range(8))],ink)
         # Anchor pocket and exposed flukes
         for a,r,c in [(0,1.21,shade),(.12,1,ink)]:
             oval(s*(8.9+a),116,11.97,.65,r,r*1.36,c)
@@ -127,15 +140,21 @@ def plating(H,L,flight,plan):
             if b>L-1:
                 for h in (.35,.72):rod(e(a,0,h),e(b,0,h),.046,ash,4)
                 continue
+            if s<0 and a>=43:
+                if a==.32*L:
+                    # Rounded leading edge above the two port sponsons.
+                    rod(e(a,0,-.72),e(b,0,-.72),.72,ash,12)
+                rail(e(a,-.21,0),e(b,-.21,0),.86)
+                continue
             rod(e(a,0,-.35),e(b,0,-.35),.085,pale,5)
-            if a>=43 or s>0:rail(e(a,-.21,0),e(b,-.21,0),.8)
+            if s>0:rail(e(a,-.21,0),e(b,-.21,0),.8)
             if s>0 and b<70:continue
             for j in range(int((b-a)/3)):
                 y=a+1.5+3*j
                 box(*e(y,0,-1.13),.32,1.51,.44,shade)
                 box(*e(y,.18,-1.06),.11,1.04,.26,gold if j%7==0 else pale)
     # Deep sheltered galleries behind the triangular port sponson webs.
-    for y in range(-117,57,4):
+    for y in range(-117,44,4):
         x=-flight(y/L,-1)
         if x<17:continue
         for d in (-.12,.12):

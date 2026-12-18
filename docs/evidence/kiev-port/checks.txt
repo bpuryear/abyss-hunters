@@ -1,0 +1,76 @@
+kiev 289 frames clear {'House1': 0.3899993896484375, 'House2': 0.3169994354248047, 'House3': 0.3170003890991211, 'House4': 0.3899993896484375, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'House9': 0.7999992370605469, 'House10': 0.7999992370605469, 'House11': 0.8000001907348633, 'House12': 0.8000001907348633, 'Scanner1': 0.15999984741210938, 'Barrel1': 0.5660032746183207, 'Barrel2': 0.30300279838147914, 'Barrel3': 0.30300144597533135, 'Barrel4': 0.5660032746183207, 'Barrel5': 0.3754633732782607, 'Barrel6': 0.3754633732782607, 'Barrel7': 0.37546308554457547, 'Barrel8': 0.37546491116145997, 'Barrel9': 0.3754633732782607, 'Barrel10': 0.375464286087113, 'Barrel11': 0.37546308554457547, 'Barrel12': 0.37546491116145997}
+{"model":"kiev","samples":12060548,"maxPosition":0.000005422902128897992,"maxNormal":0.00041893024982164495,"maxRest":0.0004147068889627719,"maxRotation":0.000026124413682050562}
+{"model":"kiev","node":"v24.22.3","frames":2160,"medianMs":0.149503999999979,"p95Ms":0.22405600000001868}
+kiev scanner 9294 vertices, 289 frames, max error 0.000005422902128157347
+kiev 0.000007360454176312786
+kiev [ '60.86', '67.73', '273.06' ] -9.5 172238 95700
+b7b743b1d72c380b1cae2b2de1bc98c81bc014ab
+101a3746cd438868d4dc6aea2d3b0e6f797fa73fc0078951ecd5ad5f1b10ed8f  dist/Abyss.html
+Port pair
+resumed 3.11 / 12.00 s []
+Untouched 63
+Kiev 94976 55326 1858608
+Kiev 95700 55612 1881252
+0 [ 0, 3233, 4893 ] [ 0, 3233, 4893 ]
+1 [ 0, 3410, 5738 ] [ 0, 3410, 5738 ]
+2 [ 0, 3419, 5747 ] [ 0, 3419, 5747 ]
+3 [ 0, 3240, 4872 ] [ 0, 3240, 4872 ]
+4 [ 0, 975, 1395 ] [ 0, 987, 1402 ]
+5 [ 0, 975, 1395 ] [ 0, 982, 1395 ]
+6 [ 0, 978, 1389 ] [ 0, 978, 1389 ]
+7 [ 0, 976, 1396 ] [ 0, 976, 1396 ]
+8 [ 0, 979, 1399 ] [ 0, 979, 1399 ]
+9 [ 0, 982, 1405 ] [ 0, 982, 1405 ]
+10 [ 0, 987, 1405 ] [ 0, 987, 1405 ]
+11 [ 0, 982, 1397 ] [ 0, 982, 1397 ]
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+portGallery 00:03 / 05:30 95700 [
+portGallery depth draws 1 hull casts true receives true
+portGallery [
+portGallery underway 00:04 2 true
+portGallery underway 00:05 3 true
+portGallery underway 00:06 4 true
+portGallery underway 00:07 5 true
+portGallery underway 00:08 6 true
+portGallery underway 00:09 7 true
+journal 7e3ff945d5adfd18ca04d431e7a078eb21b37f7654aa7a84017af9f5dd5dc06a
+economy 00:03 55612 [
+recovered 00:03 / 05:30 95700 [
+distant 00:03 55612 [
+✓ built in 19.47s
+ℹ tests 477
+ℹ suites 0
+ℹ pass 477
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13452.211108
+ℹ tests 2256
+ℹ pass 2255
+ℹ fail 1
+test at moss-hold.test.js:72:1
+    expected: /Possible finish 22:33/,
+Parent c8bd4771
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+    expected: /Possible finish 22:33/,
+Fleet review 09a5fdff9b6b3f37da5f8f1fed17cde724ce3d41 /dev/shm/latest
+✓ built in 9.70s
+ℹ tests 461
+ℹ suites 0
+ℹ pass 461
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6062.640306
+portGallery underway 00:07 5 true
+portGallery underway 00:08 6 true
+portGallery underway 00:09 7 true
+replay-bow.log:bowGallery underway 00:09 7 true
+replay-1.log:gallery underway 00:09 7 true

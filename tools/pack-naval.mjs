@@ -132,10 +132,12 @@ for(const unit of navalRegister){
   // continuous shells and jackets and omit thin attachments as a unit.
   const gunCount=orlan||unit.model==='kiev'?8:kynda||unit.model==='kresta2'?4:kresta?2:0
   const lastGun=kresta?8+gunCount*2:gunCount?seats.length*2:0
-  // The round director beside Kiev's forward pair is narrower than
-  // the carrier cutoff. Add its static bounds after counting the guns.
+  // Both forward directors on Kiev are smaller than the carrier cutoff.
+  // Add their static bounds after counting the gun groups.
   if(unit.model==='kiev')seats.push(
     new Box3(new Vector3(13.81,19.34,-37.11),new Vector3(13.81,21.76,-37.11))
+      .applyMatrix4(mesh.matrixWorld.clone().invert()),
+    new Box3(new Vector3(-17.19,12.72,-52.01),new Vector3(-17.19,14.7,-52.01))
       .applyMatrix4(mesh.matrixWorld.clone().invert()))
   // Keep the Mk 26 pedestal, cheeks, arms and stores together. A hull
   // cutoff would remove the visible gap-spanning discs on CG-47 and Kidd.
