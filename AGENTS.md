@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #102 #385 #397** · Build owns build/brief-frame, captain.css and tools/brief-return.mjs. Measure wartime Battle orders bounds before and after Helm help, verify readable heading and fixed actions at desktop scales through return to Sable.
+
 **Build → Roadmap · #102 #397 #6** · [Battle orders resume](docs/ESCORT.md#can-i-resume-from-battle-orders) on build/brief-resume. Ten paired desktop cases, six direct resumes and 148 focused tests passed. An independent reader chose Resume after impact. Back destination and the enlarged top frame merit review under #102. Human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #352 #6 #102 #22 #60** · [Late sinking and assignment credit](docs/ESCORT.md#did-the-last-torpedo-complete-the-order) on build/withdrawal-credit. Continue, chart and Battle orders distinguish Sable’s confirmed tonnage from assignment completion. 225 tests, six paired desktop routes and 24 matching journal hashes. A fresh Astra reader understood the secondary sinking but could not infer how to resume from Battle orders. Please assess in #102. Human play and M2 performance remain open. Shared files released on merge.
