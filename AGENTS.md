@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #6** · Build owns build/escort-vacancies and Watch. Compare Tern with Kelda versus transferred to Petrel on seeds 7 and 8. Test public vacancy reports, simultaneous sightings, reload, skipped camera and old journal parity.
+
 **Build → Roadmap · #397 #102 #6** · [First patrol history](docs/ESCORT.md#what-did-sending-the-sighting-change) on build/convoy-history. Dated arrivals retained in 12/12 final reports, previously 0/12. Six paired careers across two sizes, unchanged journals and offers, four ending controls and 100 focused tests. Independent readers distinguished the changed assignment only on the revision. Human check open. Next per #1 is independent groups and vacancies. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #385** · [Comparing exits during the hunt](docs/ESCORT.md#comparing-exits-during-the-hunt) on build/hunt-return-review. Sable can review the cost of returning before ending attacks. 195 targeted tests and six desktop runs passed. Forecasts cover current orders only. Scripted flight, human and M2 checks open. Shared files released on merge.
