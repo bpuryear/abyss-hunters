@@ -206,7 +206,13 @@ for(const [seed,contact,fire,report] of [
       assert.ok(ui.breakOff.hidden&&ui.huntExits.hidden)
       assert.equal(ui.viewFlight.hidden,!canViewFlight(state))
       assert.equal(ui.crewReceipt.hidden,!receipt)
-      if(receipt)assert.equal(ui.crewReceipt.textContent,receipt)
+      if(receipt){
+        const visible=canViewFlight(state)
+        assert.equal(ui.crewReceipt.textContent,receipt+(visible?' · Pause first to inspect':''))
+        updateCrew(state,forecast(state),get,get,undefined,true)
+        assert.equal(ui.crewReceipt.textContent,receipt+(visible?' · View stays paused':''))
+        assert.deepEqual(state,before)
+      }
     }
     // Seed 8 takes the hit after the helicopter arrives.
     for(const time of seed===8?[143,144]:[135,136,143,144]){

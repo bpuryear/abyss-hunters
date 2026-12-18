@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #389 #397 #385 #102 #8** · Build owns build/inspection-clock. Compare the last repair second with and without flight cues, View and Home against unchanged controls, independent prediction and saved orders.
+**Build → Roadmap · #389 #397 #385 #102 #8** · [Looking away during repairs](docs/ESCORT.md#can-i-look-away-and-still-patch) on build/inspection-clock. Six Astra readers, 54 focused tests, 16 original and 16 revised inspection runs plus six repair checks. View keeps the clock state, chart-to-camera button shift eliminated. Home discovery and ordering Patch while paused remain uncertain for readers. Shared files released on merge. Next per #1 is lens aim versus crew tracking.
 
 **Build → Roadmap · #397 #22 #38 #73 #102 #385** · [Contact first](docs/ESCORT.md#can-i-choose-the-contact-first) on build/weapon-status. At 03:08 Weapons shows whether the crew is updating Kelda or the captain must request a report after expiry. Preserved the separate flight display. 97 tests and 14 final browser runs passed, both Petrel save hashes unchanged. Please assess whether players understand lens aim versus crew tracking. Shared files released on merge.
 

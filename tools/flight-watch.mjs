@@ -13,6 +13,8 @@ import {clock} from '../operations.js'
 // --timeout or --skip moves the hit 20 seconds later. The repair deadline now coincides
 // with Fleet's hunt report. --baseline records the old hidden action.
 const timeout=process.argv.includes('--timeout')
+const inspect=process.argv.includes('--inspect')
+if(inspect)assert.ok(timeout,'Use --inspect with --timeout')
 const skip=process.argv.includes('--skip')
 assert.ok(!(skip&&timeout),'Choose --skip or --timeout')
 const decision=timeout||skip
@@ -29,7 +31,7 @@ const out=process.env.OUT||'results/flight-watch',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=value=>createHash('sha256').update(value).digest('hex')
-const report={timeout,skip,wait,baseline,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={timeout,skip,wait,baseline,inspect,sha256:hash(body),runs:[],errors:[],passed:false}
 const helm=s=>[s.targetHeading,s.targetSpeed,s.targetDepth,s.battle.guided]
 
 function fixture(){
@@ -94,12 +96,12 @@ function fixture(){
   return {before,orders,kits,expected:save(),state:s,card}
 }
 
-async function play(browser,chart){
+async function play(browser,chart,running,camera){
   const {before,orders,kits,expected,state,card}=fixture()
-  const viewport=chart&&!large?{width:1440,height:900}:{width:1920,height:1080}
-  const scale=large?150:chart?120:100
+  const viewport=(chart||inspect)&&!large?{width:1440,height:900}:{width:1920,height:1080}
+  const scale=large?150:(chart||inspect)?120:100
   const name=chart?'chart-pointer':'exterior-keys'
-  if(chart){
+  if(chart&&!inspect){
     await writeFile(out+'/before.json',before+'\n')
     if(!baseline)await writeFile(out+'/after.json',expected+'\n')
   }
@@ -169,7 +171,7 @@ async function play(browser,chart){
     await p.clock.install({time:startDate})
     await p.goto(url)
     await p.clock.pauseAt(new Date(+startDate+60000))
-    if(!baseline){
+    if(!baseline&&!inspect){
       await p.focus('#continueCareer')
       run.title=await p.innerText('#menuHint')
       if(decision)assert.match(run.title,/Helicopter overhead · Intent unknown/)
@@ -180,6 +182,91 @@ async function play(browser,chart){
     await use('#continueCareer')
     if(!chart)await p.keyboard.press('v')
     await p.waitForSelector(chart?'#map:visible':'#game.exterior #sea:visible')
+    if(inspect){
+      Object.assign(run,{running,camera,clocks:[]})
+      const view='#crewCall [data-act=viewFlight]'
+      const focus=()=>p.evaluate(()=>document.activeElement.dataset.act||document.activeElement.id)
+      const buttons=()=>p.locator('#crewCall button:visible').evaluateAll(nodes=>nodes.map(el=>{
+        const {x,y,width,height}=el.getBoundingClientRect()
+        const clear=el.contains(document.elementFromPoint(x+width/2,y+height/2))
+        return {action:el.dataset.act,x,y,width,height,clear,disabled:el.disabled}
+      }))
+      await p.clock.fastForward(100)
+      assert.ok(await p.isVisible(pause+'.active'))
+      assert.equal(await p.innerText('#clock'),clock(143))
+      run.arrival=await p.innerText('#crewCall')
+      assert.match(run.arrival,/Decide in 1s · Timer paused/)
+      assert.match(run.arrival,/Helicopter overhead · Intent unknown/)
+      if(!baseline)assert.match(run.arrival,/View stays paused/)
+      run.buttons=await buttons()
+      for(const key of ['patch','declinePatch','viewFlight'])
+        assert.ok(run.buttons.some(b=>b.action===key&&b.clear&&!b.disabled),key)
+      if(camera&&!running)await shot('arrival')
+      if(running)await use(pause)
+      await p.clock.fastForward(700)
+      assert.equal(await p.innerText('#clock'),clock(143))
+      if(running)assert.doesNotMatch(await p.innerText('#crewTask'),/Timer paused/)
+      run.beforeView=await p.innerText('#crewCall')
+      if(!baseline&&running){
+        assert.match(run.beforeView,/Pause first to inspect/)
+        assert.doesNotMatch(run.beforeView,/View stays paused/)
+      }
+      assert.deepEqual(await buttons(),run.buttons)
+      if(camera){
+        if(running)await shot('running')
+        await use(view)
+        await p.waitForSelector('#watch[data-mode=observer]')
+        run.viewFocus=await focus()
+        assert.equal(run.viewFocus,'returnSable')
+        run.viewButtons=await buttons()
+        assert.ok(run.viewButtons.every(b=>b.clear&&!b.disabled))
+        if(!baseline||!chart)assert.deepEqual(run.viewButtons,run.buttons.filter(b=>b.action!=='viewFlight'))
+      }
+      for(const ms of [300,1000,1000,700]){
+        await p.clock.fastForward(ms)
+        run.clocks.push(await p.innerText('#clock'))
+        if(ms===300&&running){
+          run.expiry=await p.innerText('#crewCall')
+          checkReceipt(run.expiry)
+          assert.doesNotMatch(run.expiry,/Pause first to inspect|View stays paused/)
+          if(camera)assert.ok(!await p.isVisible(view))
+        }
+      }
+      if(camera){
+        await p.keyboard.press('Home')
+        run.homeFocus=await focus()
+        assert.equal(run.homeFocus,'cameraToggle')
+        assert.equal(await p.getAttribute('#watch','data-mode'),'own')
+      }
+      assert.deepEqual(run.clocks,[144,145,146,146].map(t=>clock(running?t:143)))
+      run.end=await p.innerText('#crewCall')
+      if(running)checkReceipt(run.end)
+      else{
+        assert.equal(run.end,run.arrival)
+        run.homeButtons=await buttons()
+        assert.ok(run.homeButtons.every(b=>b.clear&&!b.disabled))
+        if(!baseline||!chart)assert.deepEqual(run.homeButtons,run.buttons)
+        assert.equal(await journal(),before)
+      }
+      await p.keyboard.press('k')
+      run.watch=await p.innerText('#allLog')
+      if(running)checkReceipt(run.watch)
+      else assert.doesNotMatch(run.watch,/Drive patch timed out/)
+      await p.keyboard.press('Escape')
+      if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
+      await use('[data-act=leaveCareer]')
+      await use('[data-act=saveCaptainExit]')
+      await p.waitForSelector('#continueCareer:visible')
+      const saved=await journal()
+      run.saved=hash(saved)
+      const {state:restored,inputs}=loadCaptain({getItem:()=>saved}).replay
+      run.kits=restored.repairs
+      assert.equal(run.kits,kits)
+      assert.equal(restored.time,running?146:143)
+      assert.deepEqual(helm(restored),orders)
+      assert.deepEqual(inputs,loadCaptain({getItem:()=>before}).replay.inputs)
+      return run
+    }
     if(decision){
       assert.match(await sample('arrival'),/Drive · Decide in 1s/)
       if(!baseline){
@@ -394,7 +481,14 @@ async function play(browser,chart){
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
 try{
   report.browser=browser.version()
-  for(const chart of [true,false])await play(browser,chart)
+  for(const chart of [true,false]){
+    if(!inspect)await play(browser,chart)
+    else for(const running of [false,true]){
+      const control=await play(browser,chart,running,false)
+      const viewed=await play(browser,chart,running,true)
+      for(const key of ['clocks','watch','saved','end'])assert.deepEqual(viewed[key],control[key],key)
+    }
+  }
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

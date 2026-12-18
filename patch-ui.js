@@ -119,6 +119,7 @@ export function updateCrew(s,projection,$,act,notice,clockPaused=false){
     receipt.hidden=false
     receipt.textContent=flight[0]+' · '+(flight[2]?'Resolve the patch decision first.':flight[1])
     observe.hidden=!canViewFlight(s)
+    if(!observe.hidden)receipt.textContent+=clockPaused?' · View stays paused':' · Pause first to inspect'
   }
   return offer
 }

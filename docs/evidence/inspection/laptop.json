@@ -1,0 +1,685 @@
+{
+  "timeout": true,
+  "skip": false,
+  "wait": false,
+  "baseline": false,
+  "inspect": true,
+  "sha256": "4acd4a29edb28b42b1ec3a0a024599c75794ba0915e9b5a8657f63d08d745b62",
+  "runs": [
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": false,
+      "camera": false,
+      "clocks": [
+        "02:23",
+        "02:23",
+        "02:23",
+        "02:23"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "end": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "homeButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "watch": "Helicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "kits": 2
+    },
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": false,
+      "camera": true,
+      "clocks": [
+        "02:23",
+        "02:23",
+        "02:23",
+        "02:23"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "viewFocus": "returnSable",
+      "viewButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "homeFocus": "cameraToggle",
+      "end": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "homeButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "watch": "Helicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "kits": 2
+    },
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": true,
+      "camera": false,
+      "clocks": [
+        "02:24",
+        "02:25",
+        "02:26",
+        "02:26"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · Pause first to inspect",
+      "expiry": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "end": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "watch": "Sonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "5a33c8c9ffd575f3a89ea76e48803e3805e626fa0013ced3de2be5d08a20e7ec",
+      "kits": 2
+    },
+    {
+      "name": "chart-pointer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": true,
+      "camera": true,
+      "clocks": [
+        "02:24",
+        "02:25",
+        "02:26",
+        "02:26"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · Pause first to inspect",
+      "viewFocus": "returnSable",
+      "viewButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "expiry": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nCompare exits\nDrive patch timed out · Kit kept",
+      "homeFocus": "cameraToggle",
+      "end": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "watch": "Sonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "5a33c8c9ffd575f3a89ea76e48803e3805e626fa0013ced3de2be5d08a20e7ec",
+      "kits": 2
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": false,
+      "camera": false,
+      "clocks": [
+        "02:23",
+        "02:23",
+        "02:23",
+        "02:23"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "end": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "homeButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "watch": "Helicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "kits": 2
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": false,
+      "camera": true,
+      "clocks": [
+        "02:23",
+        "02:23",
+        "02:23",
+        "02:23"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "viewFocus": "returnSable",
+      "viewButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "homeFocus": "cameraToggle",
+      "end": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "homeButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "watch": "Helicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "kits": 2
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": true,
+      "camera": false,
+      "clocks": [
+        "02:24",
+        "02:25",
+        "02:26",
+        "02:26"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · Pause first to inspect",
+      "expiry": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "end": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "watch": "Sonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "5a33c8c9ffd575f3a89ea76e48803e3805e626fa0013ced3de2be5d08a20e7ec",
+      "kits": 2
+    },
+    {
+      "name": "exterior-keys",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 120,
+      "orders": [
+        36,
+        9,
+        38,
+        false
+      ],
+      "before": "ba36a4126df6bd220aa45087308500a9245421974fca61df33a1969b46e43ade",
+      "running": true,
+      "camera": true,
+      "clocks": [
+        "02:24",
+        "02:25",
+        "02:26",
+        "02:26"
+      ],
+      "arrival": "Depth charges hit Sable · Drive · Decide in 1s · Timer paused\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · View stays paused",
+      "buttons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "viewFlight",
+          "x": 1245.8125,
+          "y": 333.28125,
+          "width": 143.015625,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "beforeView": "Depth charges hit Sable · Drive · Decide in 1s\nPatch takes 30s · 4 kn limit · pumps off · lift the module speed limit. Skip or timeout keeps the kit.\nNeither option has an estimated arrival at East\nPatch once · 1 kit [J]\nSkip this breach\nView helicopter\n30s from now · Barring new hits\nSpeed goal · Patch 9 kn / Skip 5 kn\nPatch · 7% water · leaks sealed\nSkip · 7% water · rising\nHelicopter overhead · Intent unknown. · Pause first to inspect",
+      "viewFocus": "returnSable",
+      "viewButtons": [
+        {
+          "action": "patch",
+          "x": 1087,
+          "y": 294.28125,
+          "width": 197.609375,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        },
+        {
+          "action": "declinePatch",
+          "x": 1087,
+          "y": 333.28125,
+          "width": 150.8125,
+          "height": 31,
+          "clear": true,
+          "disabled": false
+        }
+      ],
+      "expiry": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nCompare exits\nDrive patch timed out · Kit kept",
+      "homeFocus": "cameraToggle",
+      "end": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter\nCompare exits\nDrive patch timed out · Kit kept",
+      "watch": "Sonar · Tern reported\nFleet · Helicopter hunting submarines.\nDrive patch timed out · Kit kept\nHelicopter overhead · Intent unknown.\nUnidentified vessel inbound · West exit.\nSable hit. Drive damaged · speed limited. Flooding.\nDepth charges · Shock aboard Sable.\nFjord leaves for pilot · Puffin stays with Bergen.\nSplash · Depth charges in the water.\nKelda · Damaged.\nEscort responding · Depth charges expected. Break off or continue the attack.\nBergen · Berth closed. Slowing to a stop.\nSingle torpedo launched · Kelda.\nKelda · single torpedo ready. Awaiting launch order.\nPreparing single torpedo · Kelda · 4 s.\nSonar · Kelda reported\nPatrol started.",
+      "saved": "5a33c8c9ffd575f3a89ea76e48803e3805e626fa0013ced3de2be5d08a20e7ec",
+      "kits": 2
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

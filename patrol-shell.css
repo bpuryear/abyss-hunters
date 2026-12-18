@@ -124,7 +124,8 @@
     position:absolute;top:max(106px,40px + 3.5rem);right:16px;z-index:3;width:350px;
     grid-template-columns:1fr;grid-template-rows:auto;padding:0
   }
-  /* Reserve the periscope row even when an observation camera hides it. */
+  /* Reserve the exterior periscope row before View so Patch and Skip stay put. */
+  &:not(:has(#patrolDesk:not([hidden]))) #watchLine:has([data-act=patch]:not([hidden])):has([data-act=viewFlight]:not([hidden])),
   &.exterior:not(:has(#patrolDesk:not([hidden]))) #watchLine:has(#crewCall:not([hidden])){
     top:calc(var(--tools-top) + 48px)
   }
