@@ -44,7 +44,7 @@ export function warService(service,departure=false,optional=false,repairBays){
   const absent=service.repairs.map(id=>targets[id].name).join(' and ')
   const ship=absent?'<small>'+absent+' under repair · Unavailable '+(departure?'on this patrol':'next patrol')+'</small>':''
   const stores=service.ammo+' torpedo'+(service.ammo===1?'':'es')+' retained'
-  const heavy=!service.heavy&&service.ammo?'Weapons → Heavy · 1 launch left · Uses 1 torpedo':heavyStore(service.heavy,service.ammo)
+  const heavy=!service.heavy&&service.ammo?'Weapons → Heavy · Firing uses your last upgrade + 1 torpedo':heavyStore(service.heavy,service.ammo)
   const finish=service.returnAt+service.seconds
   // Display elapsed service to the same whole second as the UTC stamps.
   // Retain exact damage and service times for replay and journal validation.

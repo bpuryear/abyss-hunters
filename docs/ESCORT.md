@@ -2878,3 +2878,22 @@ A separate reader of [two countdowns](evidence/live-course/countdown.jpg) correc
 The 02:59 shots leave 13 seconds of contact coverage. When the helicopter leaves at 03:01, W follows the [torpedo](evidence/live-course/1440-single-chase.jpg) or [VLS](evidence/live-course/1920-vls-chase.jpg). Without a refresh the camera returns to Sable at 03:12 with 23 or 11 seconds left to report. A timely update covers the report, so the early cutoff message clears and tracking continues at 03:12. Compare [layout only](evidence/live-course/expiry-before.json) with [cutoff message](evidence/live-course/expiry.json). Only the revised recorder checks the camera text. Both sample actual view, clock, inventory, helm, visibility and reload.
 
 Build with `npm run build && npm run offline`. Run `node tools/track-resume.mjs --edge`, `node tools/track-resume.mjs --delay` and `node tools/flight-launch.mjs --expiry` with separate OUT directories. For the missed repeat, set BUILD to the offline file from bc7c34c0 and add --prior to --edge. The production build retained Vite’s large chunk warning. Two final offline builds matched byte for byte. 183 focused tests passed.
+
+## How much earlier can Sable fire after sending a sighting?
+
+#397 #352 #223 #22 #6 · Reid, 18 June 1984, Free patrol. At 00:12 select Kelda after one Sonar report. Send the sighting or keep it. Order 020° manually and return via East. Both first patrols finish at 21:24 elapsed with full hull, all stores and zero tonnes. Reload in Faslane and choose the offered Kelda assignment. The Fleet track starts at departure, with no target selected and no round prepared.
+
+| Seed 7, second patrol | [Send](evidence/pursuit-strike/1440-send-initial.jpg) | [Keep](evidence/pursuit-strike/1440-keep-initial.jpg) |
+| --- | --- | --- |
+| Orders | Pursue Kelda | Intercept Kelda |
+| Locate and select Kelda | Fleet at 00:00 | Sonar at 00:12 |
+| Heavy ready, explicit fire | 00:24 | 00:36 |
+| Confirmed sinking | 01:00 | 01:12 |
+| East return at 100% hull | 21:17 | 21:15 |
+| Operation total | 8,400 t | 8,400 t |
+
+The earlier shot did not shorten this patrol. Sable turned to 020° immediately after each hit, from different positions. The distinct payoff is how soon the crew can prepare a round. The final reports credit one ship and end the operation. The simulation tests in `sighting.test.js` repeat both decisions on seeds 7, 8 and 10. With successive Sonar updates the saved search times were 12, 48 and 24 seconds respectively. An initial seed 10 run sailed through the circle. The regression orders zero speed inside the circle on both branches. The six simulations also verify that preparation preserves all six torpedoes and the upgrade, firing spends one of each and reloading preserves the confirmed loss.
+
+The [original service report](evidence/pursuit-strike/before.jpg) put “1 launch left” beside six torpedoes. Independent readers questioned what was limited and when the stores would change across trials with [upgrade](evidence/pursuit-strike/upgrade.jpg), [launch](evidence/pursuit-strike/launch.jpg), [torpedo](evidence/pursuit-strike/torpedo.jpg) and [combined cost](evidence/pursuit-strike/cost.jpg) wording. The [revised report](evidence/pursuit-strike/1440-send-port.jpg) names both costs at firing. The [orders](evidence/pursuit-strike/1920-send-orders.jpg) count the upgrade separately. A fresh agent reading the revised report correctly predicted five torpedoes and one VLS round after firing Heavy. They still questioned replenishment and whether Fleet updates the marker. These were separate still readings with varying prompts. Human comprehension remains untested. See [ready](evidence/pursuit-strike/1440-send-ready.jpg) and [operation report](evidence/pursuit-strike/1920-send-report.jpg).
+
+Run `npm run offline && node tools/pursuit-strike.mjs` and `node --test --test-concurrency=1 faslane-service.test.js war-sim.test.js sighting.test.js`. For comparison run the same harness with `BUILD=/path/to/0b853269/dist/Abyss.html OUT=results/prior node tools/pursuit-strike.mjs --prior`. The [control](evidence/pursuit-strike/control.json) and [revision](evidence/pursuit-strike/revision.json) matched all 12 save hashes at first return, departure and final return across both desktops. Saved journals include the [Send](evidence/pursuit-strike/1440-send-final.json) and [Keep](evidence/pursuit-strike/1440-keep-final.json) outcomes. Muted Chromium and controlled time leave audio, real-time handling and Mac performance open.

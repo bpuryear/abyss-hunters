@@ -89,7 +89,7 @@ export function warInventory(b,planning=false,remaining){
   if((holdingFire(b)||remaining?.length===0)&&!b.career.heavySpent)heavy='Heavy upgrade retained'
   else if(planning&&b.ammo&&!b.career.heavySpent){
     heavy=patrolTargets(b.career).length?
-      'Weapons → Heavy · '+(b.career.second?'1 launch left':'1 launch across both patrols'):
+      'Weapons → Heavy · '+(b.career.second?'1 upgrade left':'1 launch across both patrols'):
       'Heavy unused · No eligible target'
   }
   return `${b.ammo} torpedo${b.ammo===1?'':'es'} · ${vls} · ${heavy}`

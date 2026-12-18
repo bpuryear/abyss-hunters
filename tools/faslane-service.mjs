@@ -244,8 +244,8 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     run.task=await p.innerText('#orderDetails')
     await shot('task')
     if(!baseline&&drive){
-      assert.match(run.service,/Weapons → Heavy · 1 launch left · Uses 1 torpedo/)
-      assert.match(run.orders,/Weapons → Heavy · 1 launch left/)
+      assert.match(run.service,/Weapons → Heavy · Firing uses your last upgrade \+ 1 torpedo/)
+      assert.match(run.orders,/Weapons → Heavy · 1 upgrade left/)
       await use('#deskClose')
       await use('#ownWeapons')
       await use('[data-act=prepareHeavy]')

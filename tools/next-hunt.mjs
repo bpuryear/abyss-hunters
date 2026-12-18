@@ -34,7 +34,7 @@ async function run(name,expected,width,height,scale){
     row.port=await p.innerText('#panel')
     if(!baseline&&expected.length){
       const service=await p.innerText('.warService')
-      assert.ok(service.includes(first.reports[0].heavySpent?'Heavy upgrade spent':'Weapons → Heavy · 1 launch left · Uses 1 torpedo'),service)
+      assert.ok(service.includes(first.reports[0].heavySpent?'Heavy upgrade spent':'Weapons → Heavy · Firing uses your last upgrade + 1 torpedo'),service)
       assert.doesNotMatch(await p.innerText('.warOrders > p:last-of-type'),/Heavy/)
     }
     await use('#nextWar')

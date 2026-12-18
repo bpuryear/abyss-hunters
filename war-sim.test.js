@@ -521,7 +521,7 @@ test('Heavy is shared across patrols and spent only at launch',()=>{
   assert.match(warInventory(b,true),/^5 torpedoes · 1 VLS round · Heavy upgrade spent$/)
   reload()
   const next=patrol('wolf',7,['C05']).s.battle
-  assert.match(warInventory(next,true),/Weapons → Heavy · 1 launch left/)
+  assert.match(warInventory(next,true),/Weapons → Heavy · 1 upgrade left/)
   next.career.service={repairs:['C04']}
   assert.match(warInventory(next,true),/Heavy unused · No eligible target/)
   next.ammo=0

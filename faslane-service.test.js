@@ -222,7 +222,7 @@ test('Sable carries Heavy through service independently of Fleet orders',()=>{
   const s=startCareerPatrol('sweep')
   s.result='win'
   const yard=warReport(s).service
-  assert.match(warService(yard),/6 torpedoes retained.*Weapons → Heavy · 1 launch left · Uses 1 torpedo.*Inspection/s)
+  assert.match(warService(yard),/6 torpedoes retained.*Weapons → Heavy · Firing uses your last upgrade \+ 1 torpedo.*Inspection/s)
   assert.match(warService({...yard,ammo:0}),/Heavy unused · Needs 1 torpedo/)
   assert.match(warService({...yard,heavy:true,ammo:0}),/Heavy upgrade spent/)
   assert.doesNotMatch(warService(yard,true),/Heavy/)

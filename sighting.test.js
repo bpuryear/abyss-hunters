@@ -43,11 +43,11 @@ function submit({state:s,inputs}){
   assert.equal(order(s,'submitSighting','C05'),true)
   record(inputs,s,'submitSighting','C05')
 }
-function slot(){
+function slot(commander=career){
   let raw=null
   const storage={getItem:()=>raw,setItem:(_,data)=>raw=data}
   function save({state,inputs},previous=[]){
-    return saveWar(career,previous,state,inputs,raw,storage)
+    return saveWar(commander,previous,state,inputs,raw,storage)
   }
   function reload(p,previous){
     assert.ok(save(p,previous).ok)
@@ -232,3 +232,56 @@ test('port keeps observation and acceptance distinct across midnight and delayed
   assert.equal(sightingRecord({observed:64801,time:64804}),
     'Kelda sighting accepted · 19 Jun 00:00:04 UTC · Observed 19 Jun 00:00:01 UTC')
 })
+
+for(const [seed,search] of [[7,12],[8,48],[10,24]]){
+  test('Free patrol '+seed+' · Fleet saves search time without granting a launch or credit',()=>{
+    function locate(p){
+      for(let i=0;i<5&&!p.state.battle.seen164.C05;i++){
+        issue(p,'survey','Sonar')
+        wait(p,12)
+      }
+      assert.equal(p.state.battle.seen164.C05,true)
+      issue(p,'select','C05')
+    }
+    function east(p){
+      const s=p.state
+      issue(p,'heading',20)
+      while(!s.result&&s.time<2000&&Math.hypot(s.goal.x-s.x,s.goal.y-s.y)>220)wait(p,1)
+      assert.ok(s.time<2000)
+      if(!s.result)issue(p,'speed',0)
+      wait(p,600)
+      assert.equal(s.result,'win')
+    }
+    const times=[]
+    for(const send of [false,true]){
+      const store=slot({...career,seed})
+      const free={state:startCareerPatrol('sweep',false,seed),inputs:[[0,'ocean207-2',0,'manual']]}
+      locate(free)
+      if(send)submit(free)
+      east(free)
+      const first=store.reload(free)
+      times.push(first.reports[0].time)
+      const next=departure(first,send?'pursuit':'raider')
+      const b=next.state.battle
+      assert.equal(!!b.seen164.C05,send)
+      assert.equal(b.selected,null)
+      locate(next)
+      issue(next,'prepare','heavy')
+      wait(next,24)
+      assert.equal(next.state.time,send?24:24+search)
+      assert.equal(b.ammo,6)
+      assert.equal(b.career.heavySpent,false)
+      issue(next,'fire')
+      assert.equal(b.ammo,5)
+      assert.equal(b.career.heavySpent,true)
+      wait(next,36)
+      assert.deepEqual(warReport(next.state).sunk,['C05'])
+      east(next)
+      const final=store.reload(next,first.journal)
+      assert.deepEqual(final.reports.map(r=>r.sunk),[[],['C05']])
+      assert.equal(displacement(final.reports.flatMap(r=>r.sunk)),8400)
+      assert.ok(tourOver(final.reports))
+    }
+    assert.equal(times[0],times[1])
+  })
+}
