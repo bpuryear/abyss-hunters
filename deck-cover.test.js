@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {ShaderLib,LinearFilter,BufferGeometry,Float32BufferAttribute} from 'three'
+import {ShaderLib,LinearFilter,BufferGeometry,Float32BufferAttribute,DirectionalLight,Vector3} from 'three'
 import {deckCover,covered} from './tools/deck-cover.mjs'
 import assets from './models/naval.json' with {type:'json'}
-import {navalModel,skySheen} from './models/naval.js'
+import {navalModel,skySheen,deckSun} from './models/naval.js'
 import {weatherHull} from './weathering.js'
 
 function transitHull(model){
@@ -90,4 +90,52 @@ test('a pedestal shades its footing without darkening a distant deck or a painte
   assert.ok(at(1,1)>at(2,1)&&at(2,1)>0)
   assert.equal(at(5,0),6*8)
   assert.equal(at(5,1),0)
+})
+
+test('only the selected deck casts, and a camera change reuses the same map',()=>{
+  const renderer={shadowMap:{}},sun=new DirectionalLight()
+  const draw=deckSun(renderer,sun),point=new Vector3(182,14,-121)
+  const actors=['longbeach','california','virginia','ticonderoga'].map(naval=>{
+    const root=navalModel({model:naval})
+    root.userData.naval=naval
+    return root
+  })
+  function check(subject,active){
+    draw(subject,point)
+    assert.equal(sun.castShadow,!!active)
+    for(const actor of actors)for(const mesh of actor.children){
+      const enabled=active===actor&&actor.children[0]===mesh
+      assert.equal(mesh.castShadow,enabled)
+      assert.equal(mesh.receiveShadow,enabled)
+    }
+    if(active){
+      const axis=sun.position.clone().sub(sun.target.position).normalize()
+      assert.ok(axis.distanceTo(new Vector3(-.55,.16,-.9).normalize())<1e-6)
+      assert.ok(point.equals(sun.target.position))
+    }else assert.equal(sun.target.position.length(),0)
+  }
+  for(const actor of actors.slice(0,3)){
+    check(actor,actor)
+    assert.ok(sun.shadow.needsUpdate)
+    sun.shadow.needsUpdate=false
+    check(actor,actor)
+    assert.equal(sun.shadow.needsUpdate,false)
+    for(const change of [
+      ()=>actor.userData.animateDeck(3,8,0,true,0),
+      ()=>actor.rotation.z+=.02,
+      ()=>actor.position.x+=.8,
+      ()=>point.z++
+    ]){
+      change()
+      check(actor,actor)
+      assert.ok(sun.shadow.needsUpdate)
+      sun.shadow.needsUpdate=false
+    }
+  }
+  check(actors[3],null)
+  check(actors[0],actors[0])
+  actors[0].visible=false
+  check(actors[0],null)
+  check(actors[1],actors[1])
+  check(null,null)
 })

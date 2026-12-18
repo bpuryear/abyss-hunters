@@ -8,6 +8,49 @@ import hulls from './naval.json' with {type:'json'}
 
 export const pennantPin=unit=>hulls[unit?.model]?.pin
 
+// The battery animation updates the hull position buffer in place. Use that
+// same mesh for one close-up depth pass, without any duplicate pose work.
+export function deckSun(renderer,sun){
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFSoftShadowMap
+  const shadow=sun.shadow
+  shadow.mapSize.set(1024,1024)
+  Object.assign(shadow.camera,{left:-34,right:34,top:18,bottom:-18,near:1,far:216})
+  shadow.camera.updateProjectionMatrix()
+  shadow.bias=-.00022
+  shadow.normalBias=.057
+  shadow.intensity=.96
+  shadow.autoUpdate=false
+  // Match the disk in atmosphere.js and its reflection on the ocean.
+  const axis=new T.Vector3(-.55,.16,-.9).setLength(108)
+  const pose=new T.Matrix4()
+  let previous,version
+  return (root,point)=>{
+    const hull=root?.visible&&Object.hasOwn(covers,root.userData.naval)?root.children[0]:null
+    if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
+    sun.castShadow=!!hull
+    if(hull){
+      hull.castShadow=hull.receiveShadow=true
+      // Photo orbit changes the eye, not the world-space depth map.
+      // Repaint when a mount moves in place, the hull rocks or focus changes.
+      hull.updateWorldMatrix(true,false)
+      const positions=hull.geometry.attributes.position
+      if(hull!==previous||positions.version!==version||!pose.equals(hull.matrixWorld)||
+         !point.equals(sun.target.position)){
+        shadow.needsUpdate=true
+        pose.copy(hull.matrixWorld)
+        version=positions.version
+      }
+      // The close camera follows the ship while the sun stays on the horizon.
+      sun.target.position.copy(point)
+      sun.position.copy(point).add(axis)
+    }else if(previous){
+      sun.target.position.set(0,0,0)
+    }
+    previous=hull
+  }
+}
+
 // Build only the crossing selected for this patrol. Use the same paint
 // and wear hooks as the other historical hulls in the ocean renderer.
 export function navalModel(unit){
