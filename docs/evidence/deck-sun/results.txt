@@ -1,0 +1,149 @@
+18 December 2026 | Node 24.22.3, Three r180, Chromium SwiftShader, 1440x900
+Parent c0981f0354831b2d30486a581ab6c5059b13382c
+Lighting candidate c4961e06b00b471c2dad2dfbbbf6a5953b1309d8
+Release 12725fb45bbaeda96a0c012f2134092d4fa0e573
+Main used by the #403 integration trial c9e2a8df300f1ff56149d049e63a8d0e3a528195
+49237692
+00ae5bec8b955577c5cd8cec37b4404a7a3b5a448207464c245eb0a5fd435c73  dist/Abyss.html
+Art branch • focused, full suite, unchanged parent failure, integration
+play-focused
+ℹ fail 0
+ℹ pass 327
+ℹ tests 327
+play-src-suite
+ℹ fail 1
+ℹ pass 2140
+ℹ tests 2141
+✖ Moss · without launching, the clear East estimate matches the completed hold (401.485914ms)
+play-baseline
+ℹ fail 1
+ℹ pass 1
+ℹ tests 2
+✖ Moss · without launching, the clear East estimate matches the completed hold (398.947573ms)
+fleet-tests
+ℹ fail 0
+ℹ pass 346
+ℹ tests 346
+
+longbeach
+moving • identical to reviewed release
+moving • identical to #439
+beam • identical to reviewed release
+beam • identical to #439
+quarter • identical to reviewed release
+quarter • identical to #439
+economy • identical to reviewed release
+economy • identical to #439
+recovered • identical to reviewed release
+recovered • changed from #439
+detail • identical to reviewed release
+detail • changed from #439
+#439 journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+play
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+stand
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 25c59e14305b1970f3d18a300ed21a156948f1e8a1afc11d109415c907ab7a7e
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+
+california
+moving • identical to reviewed release
+moving • identical to #439
+beam • identical to reviewed release
+beam • identical to #439
+quarter • identical to reviewed release
+quarter • identical to #439
+economy • identical to reviewed release
+economy • identical to #439
+recovered • identical to reviewed release
+recovered • changed from #439
+detail • identical to reviewed release
+detail • changed from #439
+#439 journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+play
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+stand
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 932d877ddc59129e68e7d3b4296d6d858fa946bf33a0df2e9034e9a8531f98c7
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+
+virginia
+moving • identical to reviewed release
+moving • identical to #439
+beam • identical to reviewed release
+beam • identical to #439
+quarter • identical to reviewed release
+quarter • identical to #439
+economy • identical to reviewed release
+economy • identical to #439
+recovered • identical to reviewed release
+recovered • changed from #439
+detail • identical to reviewed release
+detail • changed from #439
+#439 journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+play
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+stand
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 1 hull casts true receives true
+zoomed depth draws 0 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 34f0262ef8e89e978fb0b9a9e563843907f93c4fd92d57d21b2a25727107444f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
