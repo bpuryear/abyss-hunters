@@ -2526,14 +2526,22 @@ function exitShortcut(){
 function battleBriefLabel(state){
   return eventReadout(state).cargo?'Kelda orders [W]':'Kelda orders'
 }
+function answerBriefing(action){
+  if(document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
+  if(act(action).hidden||battleAdvice(s).alert?.action!==action)return
+  actions[action]()
+  // The briefing holds time at every speed. Return focus to the heading
+  // so repeated Enter cannot issue another order or restart the clock.
+  actions.brief()
+}
 function singleOrders(){
   if(s.battle.career){
     if(s.battle.career.war){
       const b=s.battle
       const {alert,lines}=battleAdvice(s,scope.active,keys.scope)
-      const direct=alert?.evade&&patrolLayout(s)
-      const response=direct?button('evadeBriefing',act('evade').textContent):''
-      return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.evade:alert.detail}</span>${response}</div>`:''}
+      const direct=patrolLayout(s)&&alert?.action
+      const response=direct?button(direct+'Briefing',act(direct).textContent):''
+      return `${alert?`<div class="battleAlert ${alert.tone}"><span><strong>${alert.title}</strong> · ${direct?alert.prompt:alert.detail}</span>${response}</div>`:''}
       <div class="warBrief">
         ${career.record(s)}
         <strong>${patrolRemaining(s)}</strong>
@@ -3137,13 +3145,8 @@ const actions={
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
   },
-  evadeBriefing:()=>{
-    if(document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result||act('evade').hidden)return
-    actions.evade()
-    // The briefing holds time at every speed. Focus returns to its
-    // heading so a repeated Enter cannot start the clock or issue an order.
-    actions.brief()
-  },
+  evadeBriefing:()=>answerBriefing('evade'),
+  breakOffBriefing:()=>answerBriefing('breakOff'),
   resumeBriefing:()=>{
     if(!paused||document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
     panel.close()

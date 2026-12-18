@@ -7,10 +7,12 @@ import {captainKey,loadCaptain} from '../captain-save.js'
 const out=process.env.OUT||'results/crew-brief',url='http://localhost/play'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
+const direct=process.argv.includes('--break-off')
+const prior=process.argv.includes('--prior')
 const clockTest=process.argv.includes('--clock')
 const baseline=process.argv.includes('--baseline')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
-const report={clockTest,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
+const report={direct,prior,clockTest,baseline,sha256:hash(body),runs:[],errors:[],passed:false,browser:browser.version()}
 await mkdir(out,{recursive:true})
 const saves={early:'escort-choice/early-before',late:'escort-choice/withdraw-before',hunt:'watch-hunt/before'}
 async function check(name,width,height,scale){
@@ -39,6 +41,7 @@ async function check(name,width,height,scale){
       await use('[data-act=prepareSingle]')
       await use('#closeWeapons')
     }
+    const action='#panel [data-act=breakOffBriefing]'
     async function read(stage){
       const crew=await p.innerText('#crewTask'),cost=await p.innerText('#crewCost')
       const offered=await p.isVisible(leave)
@@ -48,6 +51,17 @@ async function check(name,width,height,scale){
       const text=await p.innerText('#panel')
       const tone=await p.locator('.battleAlert').evaluateAll(nodes=>nodes[0]?.classList[1]??null)
       row[stage]={crew,cost,offered,text,tone}
+      if(!baseline){
+        assert.equal(await p.isVisible(action),offered&&!prior)
+        if(offered&&!prior){
+          assert.equal(await p.innerText(action),await p.innerText(leave))
+          assert.ok(await p.locator(action).evaluate(el=>{
+            const r=el.getBoundingClientRect()
+            return el.scrollWidth<=el.clientWidth+1&&[r.left+3,r.right-3].every(x=>
+              [r.top+3,r.bottom-3].every(y=>el.contains(document.elementFromPoint(x,y))))
+          }))
+        }
+      }
       await shot(stage)
       await p.keyboard.press('Escape')
       assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'brief')
@@ -59,7 +73,7 @@ async function check(name,width,height,scale){
       assert.ok(text.includes(crew)&&text.includes(cost),JSON.stringify(row[stage]))
       assert.equal(tone,offered?'danger':name==='early'?null:'hold')
       if(offered){
-        assert.match(text,/Withdrawal blocks fire until port/)
+        assert.match(text,prior?/Withdrawal blocks fire until port/:/Time stays paused in Battle orders.*Break off · No launches until port/s)
         if(prepare)assert.match(text,/Target Kelda · Preparing/)
       }else{
         assert.match(text,/Hold fire until port/)
@@ -114,8 +128,26 @@ async function check(name,width,height,scale){
         await p.keyboard.press(keys?'x':'Space')
         assert.ok((await inspect()).paused)
       }
+    }else if(direct){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+      await p.keyboard.press('Tab')
+      assert.ok(await p.isVisible(action+':focus'))
+      await use(action)
+      await p.keyboard.press('Enter')
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'panelTitle')
+      assert.equal(await p.isVisible(action),false)
+      row.receipt=await p.innerText('#panel')
+      assert.match(row.receipt,/Hold fire until port/)
+      assert.ok(await p.isVisible('[data-act=pause].active'))
+      assert.equal(await p.innerText('#clock'),row.clock)
+      await shot('receipt')
+      await p.keyboard.press('Escape')
+      await use('#deskClose')
     }else await use(leave)
     await read('after')
+    if(direct)assert.equal(row.receipt,row.after.text)
     await use('#ownWeapons')
     row.weapons=await p.innerText('#weaponDrawer')
     assert.match(row.weapons,/Hold fire until port/i)
@@ -125,7 +157,10 @@ async function check(name,width,height,scale){
     await use('[data-act=saveCaptainExit]')
     await p.waitForSelector('#continueCareer:visible')
     const saved=await p.evaluate(k=>localStorage.getItem(k),captainKey)
-    const restored=loadCaptain({getItem:()=>saved}).replay.state
+    const {state:restored,inputs}=loadCaptain({getItem:()=>saved}).replay
+    assert.deepEqual(inputs.filter(([,key])=>key==='breakOff'),[[s.time,'breakOff',null]])
+    const helm=v=>[v.targetHeading,v.targetSpeed,v.targetDepth,v.battle.guided]
+    assert.deepEqual(helm(restored),helm(s))
     row.saved=hash(saved)
     assert.equal(restored.time,s.time)
     assert.equal(restored.battle.ammo,s.battle.ammo)

@@ -3191,3 +3191,31 @@ node --test captain-*.test.js
 ```
 
 [Final pump returns](evidence/return-water/final.json) matched the control and trial save hashes at the hit, while pumping and after return, including the [enlarged desktop report](evidence/return-water/desktop.jpg). All 101 focused checks passed on the final build. 315 captain checks passed during the wording comparison.
+
+### Can I break off from the same warning?
+
+#397 #60 #22 #102 #6 · Battle orders previously offered a direct torpedo response while other urgent decisions required leaving the sheet. The briefing now shows the same live order and cost as the chart. Opening it focuses the title. Tab reaches the action. Selecting Break off commits immediately and prevents new launches until port. The title regains focus after acceptance. A second Enter cannot resume play. Back and Escape still let the player leave the briefing without withdrawing.
+
+| Situation | What Break off does |
+| --- | --- |
+| Escort responding at 01:00 | [Stops the attack](evidence/brief-break-off/clear.jpg) and retains the round. |
+| [Depth charges in the water at 01:43](evidence/brief-break-off/late.jpg) | [Three seconds until the burst](evidence/brief-break-off/burst.jpg). Sable avoids damage. |
+| [Fleet reports a helicopter hunt at 02:24](evidence/brief-break-off/hunt.jpg) | [The hunt continues](evidence/brief-break-off/return.jpg). On manual helm the player steers home. |
+
+Two independent Astra 6.3 readers each saw one hunt still. The [control](evidence/brief-break-off/before.jpg) reader planned to leave the sheet and search for withdrawal. The second chose Break off and understood the hunt, manual helm, paused clock, cancelled preparation and retained round. They questioned whether another confirmation would follow and whether the 210-second exit hold applied. The receipt keeps the exit condition visible. Timed human play remains open.
+
+All six [prior chart](evidence/brief-break-off/control.json), six [current chart](evidence/brief-break-off/chart.json) and six [direct briefing](evidence/brief-break-off/direct.json) runs agreed on the saved journal hash and post-decision text per case. The new paths checked exactly one withdrawal in the replay, original helm orders, retained ammunition and identical text after reload. [Two Evade regressions](evidence/brief-break-off/evade.json) retained the temporary 45-second suspension. Unit checks cover a shot already in flight and a patch taking priority over a hunt.
+
+[Four chart](evidence/brief-break-off/weapons.json) and [four briefing](evidence/brief-break-off/neutral.json) withdrawals kept the neutral selection while cancelling Kelda’s Heavy preparation or [loaded VLS order](evidence/brief-break-off/vls.jpg). Weapons, Continue, Watch and save hashes agreed across the two routes. No Heavy upgrade or VLS round was spent. All 169 focused tests passed.
+
+Use Chromium at 1440×900/120% and 1920×1080/150%. For the previous chart build, supply e61881bf’s offline HTML through BUILD, use a separate OUT and add `--prior` to the first crew-brief run.
+
+```sh
+npm run offline
+OUT=results/bb-chart node tools/crew-brief.mjs
+OUT=results/bb-direct node tools/crew-brief.mjs --break-off
+OUT=results/bb-weapons node tools/withdraw-order.mjs
+OUT=results/bb-neutral node tools/withdraw-order.mjs --brief
+OUT=results/bb-evade node tools/launch-hold.mjs --late --brief-evade
+node --test live-brief.test.js crew-handoff.test.js launch-panel.test.js incoming-watch.test.js flight-watch.test.js escort-choice.test.js
+```

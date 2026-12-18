@@ -76,6 +76,8 @@ for(const file of ['escort-choice/early-before','watch-hunt/before']){
   test('Break off distinguishes a prepared round from a launched one · '+file,()=>{
     const s=savedBattle(file)
     assert.ok(order(s,'prepare','single'))
+    assert.equal(battleAdvice(s).alert.action,'breakOff')
+    assert.match(battleAdvice(s).alert.prompt,/Cancels preparation.*Round kept/)
     assert.match(briefing(s),/cancels preparation/i)
     for(let i=0;i<4;i++){step(s);respond(s)}
     assert.ok(order(s,'fire'))
@@ -86,6 +88,7 @@ for(const file of ['escort-choice/early-before','watch-hunt/before']){
     assert.ok(order(s,'breakOff'))
     assert.match(briefing(s),/Hold fire until port/)
     assert.ok(s.battle.pending)
+    assert.equal(battleAdvice(s).alert?.action,undefined)
     assert.match(briefing(s),/Your torpedo · Kelda · Report in 36 s/)
   })
 }
@@ -119,6 +122,7 @@ test('patch decision precedes a hunt without concealing the helicopter',()=>{
   until(144)
   const {alert,lines}=battleAdvice(s)
   assert.match(alert.title,/Drive patch/)
+  assert.equal(alert.action,undefined)
   assert.match(lines.join(' '),/Helicopter hunting.*patch decision first/)
   assert.doesNotMatch(briefing(s),/Break off/)
 })
@@ -173,12 +177,13 @@ for(const kind of ['single','heavy','vls'])test('outgoing '+kind+' keeps its own
 
 test('incoming alert and outgoing report remain separate through Evade',()=>{
   const s=savedBattle('incoming-watch/close')
-  assert.match(battleAdvice(s).alert.evade,/Evade now keeps the Petrel order.*Time stays paused in Battle orders/)
+  assert.equal(battleAdvice(s).alert.action,'evade')
+  assert.match(battleAdvice(s).alert.prompt,/Evade now keeps the Petrel order.*Time stays paused in Battle orders/)
   assert.ok(order(s,'fire'))
-  assert.match(battleAdvice(s).alert.evade,/Launched weapon continues/)
+  assert.match(battleAdvice(s).alert.prompt,/Launched weapon continues/)
   assert.match(briefing(s),/Evade within 7s.*Your torpedo · Petrel · Report in 36 s/)
   assert.ok(order(s,'evade'))
-  assert.equal(battleAdvice(s).alert.evade,undefined)
+  assert.equal(battleAdvice(s).alert.action,undefined)
   while(s.time<154){step(s);respond(s)}
   assert.match(briefing(s),/missed Sable.*38s left.*Your torpedo · Petrel · Report in 29 s/)
 })

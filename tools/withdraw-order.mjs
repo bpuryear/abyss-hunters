@@ -9,13 +9,14 @@ import {respond} from '../combat-watch.js'
 import {record} from '../single-check.js'
 import {clock} from '../operations.js'
 
+const brief=process.argv.includes('--brief')
 const control=process.argv.includes('--control')
 const out=process.env.OUT||'results/withdraw-order'+(control?'-old':'')
 await mkdir(out,{recursive:true})
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html'),url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']})
-const report={control,build:hash(body),runs:[],errors:[],passed:false}
+const report={brief,control,build:hash(body),runs:[],errors:[],passed:false}
 
 async function play(width,height,scale,hunt){
   const file=hunt?'watch-hunt/before':'escort-choice/early-before'
@@ -43,7 +44,22 @@ async function play(width,height,scale,hunt){
     await use('#continueCareer')
     await use('#ownWeapons')
     assert.match(await p.innerText('#weaponTarget'),/Target · Kelda/)
-    await use('[data-act=breakOff]')
+    if(brief){
+      await use('#patrolTaskNow')
+      await use('#patrolDesk [data-act=brief]')
+      row.warning=await p.innerText('#panel')
+      assert.match(row.warning,hunt?/Cancels loaded order/:/Cancels preparation/)
+      assert.match(row.warning,/Target Kelda/)
+      await shot('warning')
+      await use('#panel [data-act=breakOffBriefing]')
+      row.confirmed=await p.innerText('#panel')
+      assert.ok(row.confirmed.includes(receipt))
+      assert.equal(await p.isVisible('#panel [data-act=breakOffBriefing]'),false)
+      await shot('confirmed')
+      await p.keyboard.press('Escape')
+      await use('#deskClose')
+      if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+    }else await use('[data-act=breakOff]')
     row.drawer=await p.innerText('#weaponDrawer')
     assert.equal(row.drawer.includes(receipt),!control)
     await shot('drawer')

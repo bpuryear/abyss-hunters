@@ -451,11 +451,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     margin:0 0 .6rem;padding:.55rem .8rem;border-left:4px solid #eeb965;
     background:#332d23;color:#fff2dc;line-height:1.35
   }
-  & .battleAlert:has([data-act=evadeBriefing]){
+  & .battleAlert:has(> button){
     display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center
   }
-  & .battleAlert [data-act=evadeBriefing]{
-    margin:0;padding:.65em .85em;color:#fff3ea;background:#5c302b;border:1px solid #ffab92;
+  & .battleAlert > button{
+    max-width:13rem;white-space:normal;text-wrap:balance;margin:0;padding:.65em .85em;color:#fff3ea;background:#5c302b;border:1px solid #ffab92;
     font:650 .9rem/1.25 var(--display);box-shadow:none;
     &:hover{background:#794037}
   }
