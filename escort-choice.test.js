@@ -1,3 +1,5 @@
+import {watchEntries} from './watch-history.js'
+import {addReport} from './watch-stamps.js'
 import {battleAdvice} from './launch-panel.js'
 import {threatCue} from './crew-audio.js'
 import test from 'node:test'
@@ -428,4 +430,43 @@ test('splash and outcome captions follow public events exactly once',()=>{
       withdraw?[106,'chargeMiss','Depth charges missed Sable']:[106,'breach','Depth charges hit Sable']
     ])
   }
+})
+
+for(const [kind,label,time,phase] of [['heavy','Heavy',53,'preparation'],['vls','VLS',88,'loaded order'],['single','Single',56,'loaded order']]){
+  test('Break off records the actual '+label+' order while inspecting traffic',()=>{
+    const {s,b,until,issue,reload}=patrol()
+    until(52)
+    issue('prepare',kind)
+    issue('select','P8')
+    until(time)
+    const receipt='Kelda · '+label+' · Break off cancelled '+phase+'. Round retained.'
+    const stock=()=>[b.ammo,b.vlsSpent,b.career.heavySpent]
+    const before=stock()
+    issue('breakOff')
+    assert.deepEqual(stock(),before)
+    assert.equal(b.selected,'P8')
+    assert.ok(!b.prepared&&!order(s,'breakOff')&&!order(s,'fire'))
+    reload()
+    assert.ok(battleAdvice(s).lines.includes(receipt))
+    assert.ok(preview(s).includes(receipt))
+    until(time+8)
+    assert.ok(!preview(s).includes(receipt))
+    reload()
+    for(let i=0;i<40;i++)addReport(s,'Helm')
+    assert.ok(!s.log.includes(receipt))
+    const {times,lines}=watchEntries(s,s.time,[])
+    assert.deepEqual(times.filter((_,i)=>lines[i]===receipt),[time])
+  })
+}
+test('Break off preserves a launched shot without a retained round report',()=>{
+  const {s,b,until,issue,reload}=patrol()
+  until(52)
+  issue('prepare','single')
+  until(56)
+  issue('fire')
+  issue('breakOff')
+  reload()
+  assert.equal(b.committed,'C05')
+  assert.equal(b.pending,92)
+  assert.ok(!b.combatReports.some(e=>e.line.includes('Round retained')))
 })

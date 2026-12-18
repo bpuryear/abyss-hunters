@@ -11,7 +11,8 @@ import {secondaryTarget,remainingPatrolTargets,battleObjective,weaponBrief} from
 import {targets,warOrders,vlsRule,vlsLimit,vlsStock,vlsReloadHours} from './war-patrol.js'
 import {available,prepSeconds,weaponName} from './breakwater.js'
 import {clock} from './operations.js'
-import {roundNames as names,localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
+import {roundNames as names} from './round-order.js'
+import {localSighting,localKeldaReport,reportSource,canUpdate,reportCovers,stocked,updateSeconds} from './contact-watch.js'
 
 const launchCost={
   single:'Launch uses 1 torpedo',
@@ -126,6 +127,7 @@ function idleOrders(s,released,scoping,scopeKey){
 function releasedOrder(s){
   const {orderNotice:notice,prepared,committed}=s.battle
   if(!notice||prepared||committed||s.time-notice.time>=8)return ''
+  if(notice.withdrawal)return notice.withdrawal
   return notice.subject+(notice.expired?' · Previous track expired · Order cancelled':' stood down by captain')+' · Round retained'
 }
 
@@ -198,6 +200,8 @@ export function withdrawalReport(s,shownImpact=null){
   if(!holdingFire(b)||b.pending)return []
   const order=warOrders[b.career.mission]
   const lines=[]
+  const cancelled=b.orderNotice?.withdrawal&&releasedOrder(s)
+  if(cancelled)lines.push(cancelled)
   for(const id of Object.keys(targets)){
     const outcome=recordedOutcome(s,id,s.time)
     if(!outcome)continue

@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #60 #6** · Build owns build/withdraw-order, preparation cancellation, escort response, Weapons and replay checks. Compare Break off with Heavy preparing, loaded VLS, and launched shots through Watch and Continue.
+**Build → Roadmap · #397 #22 #60 #6** · [Break off and the retained round](docs/ESCORT.md#break-off-and-the-retained-round) on build/withdraw-order. Weapons, Continue and Watch identify the cancelled order while inspecting Traffic. Eight browser runs with matching saves, 287 checks. Human comprehension open. Shared files released on merge.
 
 **Build → Roadmap · #474 #395 #102** · [Does Reveal Petrel help?](docs/ESCORT.md#does-reveal-petrel-help) on build/reveal-contact. Retained plain Close per decision. First action 3/3 in each agent group, four desktop runs with identical saves, 78 checks. Native scroll reached Traffic. Human comparison open. Shared files released on merge.
 

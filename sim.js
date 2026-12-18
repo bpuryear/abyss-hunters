@@ -2,7 +2,8 @@ import {clock} from './operations.js'
 import {evade} from './incoming-watch.js'
 import {breakOff} from './escort-response.js'
 import {updateContact,chooseRound,localSighting} from './contact-watch.js'
-import {endPreparation,prepare} from './breakwater.js'
+import {endPreparation} from './round-order.js'
+import {prepare} from './breakwater.js'
 import {manualOrders} from './helm-action.js'
 import {hullBed,halfLength,halfBeam} from './footprint.js'
 import {protectFleet} from './coast-motion.js'
@@ -659,7 +660,7 @@ export function step(s) {
   // Expire the original track even if a new survey reacquires it this tick.
   const tube=s.battle?.prepared
   if(tube&&s.battle.reportUntil[tube.id]<=s.time){
-    endPreparation(s,true)
+    endPreparation(s,'expired')
   }
   if(s.battle?.survey164)tickSurvey(s)
   s.storm=stormAt(s.battle?.c.region,s.battle?.weather,s.time,s.operation)

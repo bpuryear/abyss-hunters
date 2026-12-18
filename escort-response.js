@@ -1,3 +1,4 @@
+import {endPreparation} from './round-order.js'
 // The crew hears one response after the transport survives a hit.
 // Arrival and earlier assignments resolve on the world clock, independent
 // of selection, report lifetime and camera. Never announce an unseen berth.
@@ -44,17 +45,16 @@ export function holdingFire(b){
 export function breakOff(s,report){
   const b=s.battle,r=b?.response
   if(s.result||!b||holdingFire(b))return false
-  if(b.flight?.phase==='hunt'){
+  const hunting=b.flight?.phase==='hunt'
+  if(!hunting&&(!r||r.outcome||s.time>=r.due))return false
+  if(b.prepared)endPreparation(s,'withdraw')
+  delete b.choice
+  if(hunting){
     b.flight.withdrawn=s.time
-    delete b.prepared
-    delete b.choice
     report(s,'Sable broke off during the hunt. Holding fire until port.')
     return true
   }
-  if(!r||r.outcome||s.time>=r.due)return false
   r.withdrawn=s.time
-  delete b.prepared
-  delete b.choice
   if(r.due-s.time>committedWindow){
     resolve(r,s.time,'clear')
     delete b.career.engagements.find(e=>e.id==='C05').enemyAt

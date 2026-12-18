@@ -1,7 +1,6 @@
 import {holdingFire} from './escort-response.js'
 // The report watch can revisit one public contact or search for another.
 // Camera and inspection changes never redirect the assigned crew.
-export const roundNames={single:'Single',heavy:'Heavy',vls:'VLS'}
 export const updateSeconds=12
 export function canUpdate(s,unit){
   const b=s.battle
