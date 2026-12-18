@@ -1,0 +1,58 @@
+diff --git a/chart.js b/chart.js
+index 1519217f..cd6263cf 100644
+--- a/chart.js
++++ b/chart.js
+@@ -34 +34 @@ const chartRegion=s=>s.battle?.relief164??s.battle?.c.region
+-export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure,profile,readBlocks=()=>[]){
++export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},report,monitor,measure,profile,readBlocks=()=>[],onReveal){
+@@ -321 +321,5 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
+-    if(!draft?.goal)return paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
++    if(!draft?.goal){
++      paint(s,selectedId,projection,convoyFocus,draft,independent,fraction)
++      if(onReveal)onReveal(revealName(s))
++      return
++    }
+@@ -1461,0 +1466,19 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
++  // A visible caption can have its symbol hidden under Contacts. Use the
++  // painted hit center, never a label, an estimated location or an inset.
++  function revealName(s){
++    const b=s.battle,id=b?.selected
++    if(!id||!b.career?.war||canvas.hidden||savedChart||!w||!h)return ''
++    const unit=s.contacts.find(v=>v.id===id)
++    if(!unit||unit.role!=='Traffic'&&!(b.seen164?.[id]&&b.reportUntil?.[id]>s.time))return ''
++    const hit=hits.find(mark=>mark.id===id)
++    if(!hit||hit.x<0||hit.y<0||hit.x>=w||hit.y>=h)return ''
++    let underDesk=false
++    for(const box of readBlocks()){
++      // On close, a crew warning moves back to the upper right.
++      if(box.panel==='crewCall'&&hit.y<box.bottom+48)return ''
++      if(!covered([box],hit.x,hit.y))continue
++      if(box.panel!=='patrolDesk')return ''
++      underDesk=true
++    }
++    return underDesk?(unit.role==='Traffic'?'Traffic':unit.name):''
++  }
+diff --git a/main.js b/main.js
+index c2a5a386..ab3dd280 100644
+--- a/main.js
++++ b/main.js
+@@ -948 +948,5 @@ const map=chart($('map'),steer,chartSelection,()=>plotting,paired=>{
+-},$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks)
++},$('chartReading'),$('listening'),chartMeasure,link,()=>scene.read().blocks,name=>{
++  const panel=$('patrolDesk')
++  if(!panel.hidden&&panel.dataset.page==='Contacts')
++    updateCell($('deskClose'),name?'Close · Reveal '+name:'Close')
++})
+diff --git a/patrol-desk.js b/patrol-desk.js
+index 4f3ba812..abd1bdeb 100644
+--- a/patrol-desk.js
++++ b/patrol-desk.js
+@@ -74,0 +75 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
++    if(desk.dataset.page==='Contacts')$('deskClose').textContent='Close'
+diff --git a/patrol-shell.css b/patrol-shell.css
+index 8e446a05..52fee0f2 100644
+--- a/patrol-shell.css
++++ b/patrol-shell.css
+@@ -230,0 +231,2 @@
++    /* Keep the hit area fixed as a report moves behind the drawer. */
++    & #deskClose{flex:0 0 192px;font-size:16px;white-space:nowrap;padding-inline:6px}

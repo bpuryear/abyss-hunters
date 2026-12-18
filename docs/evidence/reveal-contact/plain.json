@@ -1,0 +1,306 @@
+{
+  "sha256": "4c2ee5f6bbb660566bac498c4ba1f6fe178e558b04c464d0e2818bc58333d7e6",
+  "fixture": "2fa966fc36ebcb92360873c9034de409534cc29974f7d1df434d25ba47650164",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-0",
+      "scale": 120,
+      "petrel": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          572.984375
+        ],
+        "target": "Selected · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "order": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          593.640625
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "reopened": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          593.640625
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "traffic": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          551.640625
+        ],
+        "target": "Target · Petrel",
+        "selection": "P8",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "confirmed": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          593.640625
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "saved": "180b2b71fe33f49f5332b72e33ffc264c6bb47bf33bfbf2c74b292b155b23338",
+      "expired": {
+        "caption": "Close",
+        "button": [
+          1333.515625,
+          125,
+          77.484375,
+          40
+        ],
+        "desk": [
+          1004,
+          112,
+          420,
+          333.078125
+        ],
+        "target": "No contact selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "03:48",
+        "update": "Update Petrel once · Takes 12 s"
+      }
+    },
+    {
+      "id": "1920-0",
+      "scale": 150,
+      "petrel": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          836
+        ],
+        "target": "Selected · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "trafficBelow": 17.5625,
+      "afterWheel": -4.4375,
+      "order": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          832.3125
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "reopened": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          832.3125
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "traffic": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          732.125
+        ],
+        "target": "Target · Petrel",
+        "selection": "P8",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "confirmed": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          832.3125
+        ],
+        "target": "Target · Petrel",
+        "selection": "C04",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "00:48",
+        "update": "Update Petrel once · 12 s after resume"
+      },
+      "saved": "180b2b71fe33f49f5332b72e33ffc264c6bb47bf33bfbf2c74b292b155b23338",
+      "expired": {
+        "caption": "Close",
+        "button": [
+          1800.59375,
+          125,
+          90.40625,
+          42.796875
+        ],
+        "desk": [
+          1484,
+          112,
+          420,
+          398
+        ],
+        "target": "No contact selected",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "time": "03:48",
+        "update": "Update Petrel once · Takes 12 s"
+      }
+    }
+  ],
+  "passed": true
+}

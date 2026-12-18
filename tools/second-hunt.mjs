@@ -8,6 +8,7 @@ import {clock} from '../operations.js'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 // --camera compares follow and skip with the frozen chart journals.
 // --film samples the two seconds between warning and impact at 10 Hz.
+const reveal=process.argv.includes('--reveal')
 const parallel=process.argv.includes('--parallel')
 const film=process.argv.includes('--film')
 const camera=film||process.argv.includes('--camera')
@@ -33,7 +34,7 @@ async function trackCheckpoint(){
 }
 const raw=parallel?await trackCheckpoint():await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||(parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
+const out=process.env.OUT||(reveal?'results/reveal-contact':parallel?'results/parallel-track':process.argv.includes('--orders')?'results/wolf-orders':film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
@@ -176,6 +177,10 @@ async function play(width,height,scale,delay,mode='chart'){
       await use('[data-unit=C04]')
       await use('#ownWeapons')
       assert.match(await text('#weaponDrawer'),/Heavy spent/)
+      if(reveal){
+        const {revealCheck}=await import('./reveal-check.mjs')
+        return await revealCheck({p,width,row,use,shot,act,saved,advance,store})
+      }
       if(process.argv.includes('--orders')){
         row.preview=await text('#tubeNote')
         assert.match(row.preview,/Two hits with Single sink Petrel.*Prep waits for resume. Launch manually/)
@@ -307,7 +312,7 @@ try{
   if(film)await play(1440,900,120,4,'follow')
   else for(const size of [[1440,900,120],[1920,1080,150]]){
     if(parallel)for(const update of [0,1])await play(...size,update)
-    else if(process.argv.includes('--orders'))await play(...size,0)
+    else if(reveal||process.argv.includes('--orders'))await play(...size,0)
     else if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
     else for(const delay of [0,4])await play(...size,delay)
   }
