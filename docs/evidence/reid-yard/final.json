@@ -1,0 +1,562 @@
+{
+  "sha256": "0c271c6046842c0952fced2846ea0fc074840878adbb75ac594e32fafdc084f5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "branch": "pump",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "pointer",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          36,
+          "fire",
+          null
+        ],
+        [
+          133,
+          "survey",
+          "Sonar"
+        ],
+        [
+          143,
+          "pump",
+          null
+        ],
+        [
+          173,
+          "breakOff",
+          null
+        ],
+        [
+          173,
+          "heading",
+          19
+        ],
+        [
+          2465,
+          "speed",
+          0
+        ]
+      ],
+      "port": "FASLANE · 18 JUNE 1984 · 06:41:16 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n41 min 16 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 5 h\n5 torpedoes retained\nInspection (2 h) · Drive repairs (3 h)\nReady 18 Jun 11:41:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "repairBays": [
+          "Drive"
+        ],
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 1,
+          "reload": false,
+          "seconds": 18000,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "raider",
+          "returnAt": 2476,
+          "arrived": 559
+        },
+        "stamp": "18 June 1984 · 06:41:16 UTC",
+        "mission": "raider",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 2476,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nFaslane service complete\n5 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS unavailable against submarines.\nACCEPT AND SAIL\nBack",
+      "overflow": 0,
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "task": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC"
+    },
+    {
+      "branch": "pump",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "keyboard",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          36,
+          "fire",
+          null
+        ],
+        [
+          133,
+          "survey",
+          "Sonar"
+        ],
+        [
+          143,
+          "pump",
+          null
+        ],
+        [
+          173,
+          "breakOff",
+          null
+        ],
+        [
+          173,
+          "heading",
+          19
+        ],
+        [
+          2465,
+          "speed",
+          0
+        ]
+      ],
+      "port": "FASLANE · 18 JUNE 1984 · 06:41:16 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n41 min 16 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 5 h\n5 torpedoes retained\nInspection (2 h) · Drive repairs (3 h)\nReady 18 Jun 11:41:16 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "repairBays": [
+          "Drive"
+        ],
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 0,
+          "points": 0,
+          "faults": 1,
+          "reload": false,
+          "seconds": 18000,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "raider",
+          "returnAt": 2476,
+          "arrived": 559
+        },
+        "stamp": "18 June 1984 · 06:41:16 UTC",
+        "mission": "raider",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 2476,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nFaslane service complete\n5 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS unavailable against submarines.\nACCEPT AND SAIL\nBack",
+      "overflow": 0,
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "task": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC"
+    },
+    {
+      "branch": "patch",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "pointer",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          36,
+          "fire",
+          null
+        ],
+        [
+          133,
+          "survey",
+          "Sonar"
+        ],
+        [
+          143,
+          "patch",
+          null
+        ],
+        [
+          173,
+          "breakOff",
+          null
+        ],
+        [
+          173,
+          "heading",
+          19
+        ],
+        [
+          1289,
+          "speed",
+          0
+        ]
+      ],
+      "port": "FASLANE · 18 JUNE 1984 · 06:21:40 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n21 min 40 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 3 h\n5 torpedoes retained\nInspection (2 h) · replace 1 repair kit (1 h)\nReady 18 Jun 09:21:40 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 1,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 10800,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "raider",
+          "returnAt": 1300,
+          "arrived": 559
+        },
+        "stamp": "18 June 1984 · 06:21:40 UTC",
+        "mission": "raider",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 1300,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nFaslane service complete\n3 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS unavailable against submarines.\nACCEPT AND SAIL\nBack",
+      "overflow": 0,
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "task": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC"
+    },
+    {
+      "branch": "patch",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "keyboard",
+      "inputs": [
+        [
+          0,
+          "ocean207-2",
+          0,
+          "manual"
+        ],
+        [
+          0,
+          "survey",
+          "Sonar"
+        ],
+        [
+          12,
+          "select",
+          "C05"
+        ],
+        [
+          12,
+          "prepare",
+          "single"
+        ],
+        [
+          36,
+          "fire",
+          null
+        ],
+        [
+          133,
+          "survey",
+          "Sonar"
+        ],
+        [
+          143,
+          "patch",
+          null
+        ],
+        [
+          173,
+          "breakOff",
+          null
+        ],
+        [
+          173,
+          "heading",
+          19
+        ],
+        [
+          1289,
+          "speed",
+          0
+        ]
+      ],
+      "port": "FASLANE · 18 JUNE 1984 · 06:21:40 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n21 min 40 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 3 h\n5 torpedoes retained\nInspection (2 h) · replace 1 repair kit (1 h)\nReady 18 Jun 09:21:40 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "first": {
+        "chart": {
+          "region": 2,
+          "index": 0,
+          "x": 2400,
+          "y": 6278
+        },
+        "service": {
+          "ammo": 5,
+          "stock": [
+            2,
+            2,
+            1
+          ],
+          "card": 0,
+          "kits": 1,
+          "points": 0,
+          "faults": 0,
+          "reload": false,
+          "seconds": 10800,
+          "delay": 0,
+          "repairs": [
+            "C05"
+          ],
+          "sunk": [],
+          "heavy": false,
+          "mission": "raider",
+          "returnAt": 1300,
+          "arrived": 559
+        },
+        "stamp": "18 June 1984 · 06:21:40 UTC",
+        "mission": "raider",
+        "heavySpent": false,
+        "sunk": [],
+        "damaged": [
+          "C05"
+        ],
+        "time": 1300,
+        "exit": "East exit",
+        "hull": 100
+      },
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Reid\nFaslane service complete\n3 h\nHull 100% · 2 repair kits\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane.\n\nReturn via either exit\n24 h available\n\n5 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS unavailable against submarines.\nACCEPT AND SAIL\nBack",
+      "overflow": 0,
+      "sailed": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "reloaded": {
+        "mission": "wolf",
+        "second": true,
+        "ammo": 5,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "contacts": [
+          "C04",
+          "C07",
+          "C06",
+          "P8"
+        ]
+      },
+      "task": "Commander Reid · HMS Sable\n5 torpedoes · 1 VLS · Heavy upgrade available\nReturn deadline · 24 h remaining\n19 June · 06:00:00 UTC\nSink Petrel\nYou may return with the objective incomplete.\nReturn via East exit · Hold 210 s\nTraffic 06:13:30–06:15:04 UTC\nAlternate · West exit · Hold 12 s\nNo traffic\nStay inside the gold circle. Leaving, switching exits or traffic resets the hold.\nOptional 90 s exit booking before 06:06 UTC"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

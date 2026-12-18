@@ -1,3 +1,4 @@
+import {bayNames,openBay} from './integrity.js'
 import {campaignStamp,nextMorning,readyAt} from './captain-calendar.js'
 
 // Fictional displacement figures for these two naval contacts, in tonnes.
@@ -27,12 +28,21 @@ export function availableOrders(sunk,first){
 }
 // Fictional overnight service. Use the yard's existing hull and kit rates.
 // Ordinary torpedoes and Heavy are campaign stores. VLS has its own reload.
+export function yardWork({kits,points,faults,reload},bays=[]){
+  const jobs=[['Inspection',7200]]
+  if(points)jobs.push(['hull repairs',readyAt({time:0,yard:{points,kits:0}})])
+  if(kits)jobs.push(['replace '+kits+' repair kit'+(kits===1?'':'s'),readyAt({time:0,yard:{points:0,kits}})])
+  if(faults)jobs.push([bays.length?bays.join(' and ')+' repairs':'system repairs',faults*10800])
+  if(reload)jobs.push(['reload VLS',7200])
+  return jobs
+}
+
 function servicePlan(s,damaged,sunk){
   const b=s.battle,c=b.career
   if(c.second||c.legacyStores||!Object.hasOwn(b,'incoming')||s.result!=='win')return
   const kits=2-s.repairs,points=100-s.hull
   const faults=b.own.drive+b.own.helm+b.own.trim
-  const seconds=readyAt({time:7200,yard:{kits,points}})+faults*10800+(b.vlsSpent?7200:0)
+  const seconds=yardWork({kits,points,faults,reload:b.vlsSpent}).reduce((sum,[,time])=>sum+time,0)
   const delay=Math.max(0,s.time+seconds-nextMorning)
   return {ammo:b.ammo,stock:[...b.wake.stock],card:b.wake.card,kits,points,faults,
     reload:!!b.vlsSpent,seconds,delay,repairs:[...damaged],sunk:[...sunk],heavy:c.heavySpent,
@@ -50,7 +60,10 @@ export function warReport(s){
   const chart={region:s.battle.relief164,index:s.battle.index,x:s.goal.x,y:s.goal.y}
   const sighting=s.battle.career.sighting
   const service=servicePlan(s,damaged,sunk)
-  return {chart,...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
+  // Reconstruct names from the first patrol. The service object is part of
+  // the next journal's checksum and must retain its original shape.
+  const repairBays=service?.faults?bayNames.filter((_,i)=>openBay(s.battle.own,i)):null
+  return {chart,...(repairBays?{repairBays}:{}),...(service?{service}:{}),...(sighting?{sighting:{...sighting}}:{}),stamp:campaignStamp(s,true),mission:s.battle.career.mission,heavySpent:s.battle.career.heavySpent,sunk,damaged,time:s.time,exit:s.result==='win'?s.goal.name:null,hull:s.hull}
 }
 export const displacement=ids=>[...new Set(ids)].reduce((sum,id)=>sum+targets[id].tonnes,0)
 export const tourOver=reports=>reports.length===2||reports[0]?.service?.delay>=nextMorning||reports.some(r=>!r.exit)||reports.flatMap(r=>r.sunk).length===2

@@ -6,7 +6,7 @@ import {escortCall,holdingFire} from './escort-response.js'
 import {laneReadout} from './watch-line.js'
 import {patrolWork} from './patrol-task.js'
 import {patchBlocked,patchCause,patchOffer} from './patch.js'
-import {warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
+import {yardWork,warOrders,availableOrders,patrolTargets,optionalTargetLine,targets,tourOver,displacement,warInventory} from './war-patrol.js'
 import {drawReturnChart} from './return-chart.js'
 import {patrolTraffic,campaignStamp,duration,nextMorning,patrolBudget,patrolRemaining} from './captain-calendar.js'
 import {diversionAt,reopenAt,utc,recoveryOffered,collectedFreePier,freePierWindow,volunteerPierWindow,reliefNews,atLinden,lindenSecond,inYardAtDeparture,ceasefireAt,missedDeparture,surveyOffered,morrowWindow,ferryUpdate} from './captain-calendar.js'
@@ -25,12 +25,9 @@ function convoyLog(service){
   return t==null?'':'<small>Convoy log · '+warDay(t)+' Jun '+utc(t,true)+' UTC · Fjord reached the pilot station.</small>'
 }
 
-export function warService(service,departure=false,optional=false){
+export function warService(service,departure=false,optional=false,repairBays){
   if(!service)return ''
-  const work=['Inspection']
-  if(service.faults||service.points)work.push('repairs')
-  if(service.kits)work.push('replace '+service.kits+' repair kit'+(service.kits===1?'':'s'))
-  if(service.reload)work.push('reload VLS')
+  const work=yardWork(service,repairBays).map(([name,seconds])=>name+' ('+duration(Math.floor(seconds))+')')
   const stamp=t=>warDay(t)+' Jun '+utc(t,true)
   const sail=nextMorning+service.delay
   const absent=service.repairs.map(id=>targets[id].name).join(' and ')
@@ -344,7 +341,7 @@ export function captainFlow(show,launch,button,home){
     display(!last.exit?'Command lost':done||standby?'Operation report':'Patrol report',`
       ${record}
       <div class="warRow total"><strong>${done||standby?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
-      ${done?convoyLog(first.service):warService(last.service,false,standby)}
+      ${done?convoyLog(first.service):warService(last.service,false,standby,last.repairBays)}
       ${standby?'':'<p>'+next+'</p>'}
       ${actions}`)
     if(standby)document.getElementById('reportBack').onclick=()=>warPort()

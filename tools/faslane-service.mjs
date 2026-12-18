@@ -1,4 +1,5 @@
 // #397. Matched Kelda encounters and Faslane returns.
+import {inside} from '../battle.js'
 import {warReport} from '../war-patrol.js'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -11,6 +12,7 @@ import {order,step} from '../sim.js'
 import {respond} from '../combat-watch.js'
 import {clock} from '../operations.js'
 
+const drive=process.argv.includes('--drive')
 const late=process.argv.includes('--late')
 const baseline=process.argv.includes('--baseline')
 const film=process.argv.includes('--film')
@@ -79,8 +81,41 @@ function fixture(branch,shots){
   return {branch,shots,inputs,time,returning,first}
 }
 
-const fixtures=late?[fixture('late',0)]:['no-fire','damaged','sunk'].map(fixture)
-if(!late){
+async function driveReturn(branch){
+  const raw=(await readFile('docs/evidence/patch-water/before.json','utf8')).trim()
+  const {career,replay:{state:s,inputs}}=loadCaptain({getItem:()=>raw})
+  const storage={raw,getItem(){return this.raw},setItem(_,v){this.raw=v}}
+  function issue(key,value=null){
+    assert.notEqual(order(s,key,value),false,key)
+    record(inputs,s,key,value)
+  }
+  assert.equal(s.time,143)
+  issue(branch)
+  respond(s)
+  while(s.time<3000&&s.battle.plan.seconds!==s.goal.hold-1){
+    if(s.time===173){
+      issue('breakOff')
+      issue('heading',19)
+    }
+    if(s.targetSpeed&&inside(s))issue('speed',0)
+    step(s)
+    assert.ok(!s.result)
+    respond(s)
+  }
+  const time=s.time
+  assert.equal(time,branch==='patch'?1299:2475)
+  assert.ok(saveWar(career,[],s,inputs,raw,storage).ok)
+  const returning=storage.raw
+  const restored=loadCaptain(storage).replay.state
+  step(restored)
+  assert.equal(restored.result,'win')
+  const first=warReport(restored)
+  assert.equal(first.service.seconds,branch==='patch'?10800:18000)
+  return {branch,shots:1,inputs,time,returning,first}
+}
+
+const fixtures=drive?await Promise.all(['pump','patch'].map(driveReturn)):late?[fixture('late',0)]:['no-fire','damaged','sunk'].map(fixture)
+if(!late&&!drive){
   const other=fixture('other',2)
   assert.deepEqual(other.inputs,fixtures[2].inputs)
   assert.equal(other.time,fixtures[2].time)
@@ -143,7 +178,16 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     run.port=await p.innerText('#panel')
     assert.match(run.port,/Fjord reached the pilot station/)
     assert.ok(run.port.includes((6-shots)+' torpedoes retained'))
-    if(!late){
+    if(drive){
+      assert.match(run.port,/Scheduled sailing · 19 Jun 06:00:00 UTC/)
+      assert.match(run.port,/Intercept Kelda incomplete/)
+      assert.match(run.port,/Kelda damaged. No tonnage credited/)
+      if(branch==='patch')assert.match(run.port,/replace 1 repair kit/)
+      if(!baseline){
+        assert.ok(run.port.includes(branch==='patch'?'replace 1 repair kit (1 h)':'Drive repairs (3 h)'))
+        assert.ok(run.port.includes(branch==='patch'?'Ready 18 Jun 09:21:40':'Ready 18 Jun 11:41:16'))
+      }
+    }else if(!late){
       assert.ok(run.port.includes('Ready 18 Jun '+(shots===1?'09':'08')+':15:15'))
       assert.match(run.port,/Scheduled sailing · 19 Jun 06:00:00 UTC/)
       assert.doesNotMatch(run.port,/delayed sailing/)
@@ -212,7 +256,7 @@ try{
   if(film)await play(fixtures[late?0:1],1440,900,120,'pointer')
   else for(const f of fixtures){
     await play(f,1440,900,120,'pointer')
-    await play(f,1920,1080,100,'keyboard')
+    await play(f,1920,1080,drive?150:100,'keyboard')
   }
   assert.deepEqual(report.errors,[])
   report.passed=true

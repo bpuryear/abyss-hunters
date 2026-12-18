@@ -1365,3 +1365,21 @@ Build with `npm run build && npm run offline`. Give each run its own OUT. Use BU
 
 - `node tools/war-preview.mjs --held` covers 1440×900/120% pointer and 1920×1080/150% keyboard ([control](evidence/booked-hold/control.json), [revised](evidence/booked-hold/new.json)). Add `--laptop` for 1280×720/100% pointer ([control](evidence/booked-hold/laptop-control.json), [revised](evidence/booked-hold/laptop-new.json)). All six pairs matched on every recorded gameplay field including journal hashes. Only the Continue text changed.
 - `node tools/war-preview.mjs --compare` passed [four unbooked checks](evidence/booked-hold/unreserved.json). `node --test war-sim.test.js patrol-task.test.js captain-passage.test.js passage-review.test.js *hold*.test.js` passed 96 tests.
+
+## Why does a boat with 100% hull need repairs?
+
+At 02:23 Commander Reid has one second to decide whether to patch Drive. Compare the same [seed 7 journal](evidence/patch-water/before.json) with both repair kits available. The two survivors break off at 02:53, order 019° manually and stop once inside East. They retain the same 9 kn order on approach, but the pumps limit Sable to 4 kn.
+
+| Decision at 02:23 | Outcome on 18 June UTC | Work at Faslane | Ready |
+| --- | --- | --- | --- |
+| [Patch](evidence/reid-yard/patch.jpg) | Returned 06:21:40 | 2 h inspection, 1 h kit replacement | 09:21:40 |
+| [Run pumps](evidence/reid-yard/pump.jpg) | Returned 06:41:16 | 2 h inspection, 3 h Drive repairs | 11:41:16 |
+| No further orders | Lost 06:12:06 | No return | No next patrol |
+
+Both survivors had 100% hull. Pumping contained the leak but left Drive damaged. The patch saved 19 min 36 s at sea and 2 h in the yard. Both made the scheduled departure on 19 June at 06:00 UTC. Each had five torpedoes, two repair kits and a working Drive. Kelda stayed under repair, unavailable for the next patrol. Both captains earned zero tonnes. Fjord reached the pilot station independently at 06:09:19 UTC on 18 June.
+
+An Astra player used Systems to turn on pumps, let the patch offer expire, broke off and inspected East. This archived patrol offered manual steering. The player set 019° with the heading dial, then [saved and reloaded at 02:53](evidence/reid-yard/173.json). The longer runs advance the approach in simulation and use Chromium from one second before docking through the [orders board](evidence/reid-yard/orders.jpg), departure and [Continue](evidence/reid-yard/reloaded.jpg).
+
+Two independent Astra readers saw one image each without guidance. The [original report](evidence/reid-yard/original.jpg) left the first reader unable to explain repairs at 100% hull. The second identified the Drive, both time costs, zero confirmed tonnage and Kelda’s absence from the next patrol. They still wondered whether they could sail early. The separate [late return](evidence/reid-yard/late.jpg) delayed sailing by 2 h 46 min 40 s, leaving 21 h 13 min 20 s to return.
+
+Run `npm run build && npm run offline`, then `OUT=results/yard-final node tools/faslane-service.mjs --drive` and `OUT=results/yard-final-late node tools/faslane-service.mjs --late`. Compare the [control](evidence/reid-yard/control.json) (BUILD set to the bed6873c offline file with --drive --baseline) and [final runs](evidence/reid-yard/final.json). All 14 checkpoint files matched byte for byte and loaded. Pointer at 1440×900/120% and keyboard at 1920×1080/150% showed no measured overflow. The [late runs](evidence/reid-yard/late.json) used 120% and 100% respectively. Run `node --test reid-yard.test.js` for the three decisions and manual save check. Human comprehension, speech and native M2 performance remain unverified.
