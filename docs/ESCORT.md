@@ -2840,3 +2840,20 @@ Two independent Astra 6.3 readers each saw one Reid 02:53 frame with Tern select
 Run `npm run offline` and `node tools/weapon-position.mjs` on 967b9aaa and the revision. Offline Chromium at 1440×900/120% and 1920×1080/saved 150%, controlled clock and muted audio. The [control](evidence/impact-course/control.json) and [revision](evidence/impact-course/revision.json) matched on all existing frame fields and four save hashes. The added stroke check found a course trail on all 36 live frames and none at four impacts. 33 live JPEGs matched byte for byte. Three 1920 torpedo frames differed only within x16–400, y927–1031 over the helm, with no luminance difference above 25/255. Recorded orders matched.
 
 Run `node tools/wreck-label.mjs --dense` for [six zoom steps](evidence/impact-course/1920-zoom3.jpg), both grouped clicks, impact and wreck expiry, save and Continue. [Recorded labels, positions, selection and hashes](evidence/impact-course/dense.json) matched [967b9aaa](evidence/escort-course/dense.json) at both sizes. 156 focused tests passed.
+
+## Can I evade while watching Petrel sink?
+
+#397 #22 #38 #6 · Lynn, seed 7, 19 June 1984. With Sable under manual control, Continue from the [01:28 possible torpedo](evidence/second-hunt/1440-0-warning.json). Wait four seconds, prepare Single, fire at 01:36 and [follow with W](evidence/second-camera/1920-4-follow-launch.jpg). Either stay on the torpedo or press Home and V to return to the chart.
+
+| Elapsed | Sable | Petrel |
+| --- | --- | --- |
+| 02:10 | Incoming confirmed. Accelerated play pauses at 1× with 24 seconds to respond. | Two seconds to the report in [camera](evidence/second-camera/1440-4-follow-alert.jpg) and [chart](evidence/second-camera/1440-4-skip-alert.jpg). |
+| 02:12 | 22 seconds remain. Evade while paused. [Launch hold begins](evidence/second-camera/1440-4-follow-evading.jpg). | Confirmed sunk. |
+| 02:36 | Torpedo missed. 21 seconds of hold remain. Save and Continue. | No second credit. |
+| 21:12 | East return at full hull. Reload the operation report. | 3,200 t plus Kelda’s 8,400 t. |
+
+The [old button](evidence/second-camera/before.jpg) said “Block fire 45s”. An independent Astra 6.3 reader wondered whether it protected Sable from enemy fire. A fresh reader of [Hold fire 45s](evidence/second-camera/1440-4-follow-second.jpg) predicted the firing cost, unchanged helm and retained pause. The new reader was explicitly asked about cost. A third reader identified both torpedoes at confirmation but questioned what the countdown predicted. The large boat initially looked like Sable to all three until they read the camera labels. The sunk hull still looked intact to the revised reader. Human comprehension remains open.
+
+[Control](evidence/second-camera/control.json) and [revision](evidence/second-camera/revision.json) each cover follow and skip in muted offline Chromium at 1440×900/120% and 1920×1080/saved 150%. All four pairs matched apart from the button text. The 02:36 journal hashes and final save bytes matched the [chart return](evidence/second-hunt/1440-4-return.json) and [port](evidence/second-hunt/1440-4-port.json). 152 focused tests passed.
+
+Run `npm run offline` and `node tools/second-hunt.mjs --camera`. For [before](evidence/second-camera/before.mp4) and [after](evidence/second-camera/after.mp4) clips run `node tools/second-hunt.mjs --film` then `node tools/second-clip.mjs` with FFmpeg. Use BUILD pointing to the 166ff495 offline file and append --prior to the hunt command for the old wording. The clips sample 20 browser frames at 100 ms game-clock intervals between warning and impact and hold each paused decision for two seconds. The recorder waits for the simulation tick before showing the result. These controlled samples do not measure real-time frame rate.

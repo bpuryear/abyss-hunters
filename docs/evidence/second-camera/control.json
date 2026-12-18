@@ -1,0 +1,208 @@
+{
+  "sha256": "4669a169631891459cd7cec3e6b74989776786fea1f164a8ed03c80ef2137117",
+  "fixture": "1e96e50a8ff607eb33bc3657f0548fdf3f23c27bf6f40a2fb0407cbb5a5e073d",
+  "errors": [],
+  "runs": [
+    {
+      "id": "1440-4-follow",
+      "scale": 120,
+      "restored": {
+        "time": "01:28",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "weapon": "Torpedo · Petrel\nImpact · Damaged\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "alert": {
+        "time": "02:10",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Block fire 45s",
+        "weapon": "Your torpedo · Petrel\n00:02 to report\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "second": {
+        "time": "02:12",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 22s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Block fire 45s",
+        "weapon": "Your torpedo · Petrel\nConfirmed sunk · 02:12\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "clear": {
+        "time": "02:36",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "return": "10158f1c74534ec4330b5624602366248bf53ca82170c006a1b24829d7fe4a27",
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:12 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 12 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "id": "1440-4-skip",
+      "scale": 120,
+      "restored": {
+        "time": "01:28",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "weapon": "Torpedo · Petrel\nImpact · Damaged\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "alert": {
+        "time": "02:10",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Block fire 45s\nView Sable",
+        "weapon": "Your torpedo · Petrel\n00:02 to report\nTrack weapon [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "second": {
+        "time": "02:12",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 22s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Block fire 45s\nView Sable",
+        "weapon": "Your torpedo · Petrel\nConfirmed sunk · 02:12\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "clear": {
+        "time": "02:36",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "return": "10158f1c74534ec4330b5624602366248bf53ca82170c006a1b24829d7fe4a27",
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:12 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 12 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "id": "1920-4-follow",
+      "scale": 150,
+      "restored": {
+        "time": "01:28",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "weapon": "Torpedo · Petrel\nImpact · Damaged\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "alert": {
+        "time": "02:10",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Block fire 45s",
+        "weapon": "Your torpedo · Petrel\n00:02 to report\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "second": {
+        "time": "02:12",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 22s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Block fire 45s",
+        "weapon": "Your torpedo · Petrel\nConfirmed sunk · 02:12\nReturn to Sable [Home]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "clear": {
+        "time": "02:36",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "return": "10158f1c74534ec4330b5624602366248bf53ca82170c006a1b24829d7fe4a27",
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:12 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 12 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen"
+    },
+    {
+      "id": "1920-4-skip",
+      "scale": 150,
+      "restored": {
+        "time": "01:28",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Sonar · Possible torpedo\nUnconfirmed. Keep watch.",
+        "weapon": "Torpedo · Petrel\nImpact · Damaged\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "alert": {
+        "time": "02:10",
+        "task": "Sink Petrel\nOr return · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 24s to avoid damage. Helm unchanged. Launched weapon continues. Evade keeps time paused.\nEvade · Block fire 45s\nView Sable",
+        "weapon": "Your torpedo · Petrel\n00:02 to report\nTrack weapon [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "second": {
+        "time": "02:12",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Incoming torpedo · Sable\nEvade within 22s to avoid damage. Helm unchanged. Evade keeps time paused.\nEvade · Block fire 45s\nView Sable",
+        "weapon": "Your torpedo · Petrel\nConfirmed sunk · 02:12\nView impact [W]",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "clear": {
+        "time": "02:36",
+        "task": "Petrel sunk\nReturn · Hold East exit circle · 0 / 210 s",
+        "crew": "Torpedo missed Sable · No second pass\nEvade blocks Sable’s launches · 21s left",
+        "weapon": "",
+        "helm": [
+          "20",
+          "9",
+          "38"
+        ]
+      },
+      "return": "10158f1c74534ec4330b5624602366248bf53ca82170c006a1b24829d7fe4a27",
+      "end": "FASLANE · 19 JUNE 1984 · 06:21:12 UTC\nOperation report\nHMS Sable\nCommander Lynn\n18 Jun · Intercept Kelda complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t.\n\n19 Jun · Hunt Petrel complete\n21 min 12 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t.\n\nTotal enemy tonnage sunk\n11,600 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nConvoy route clear. HMS Sable stands down.\n\nNEW CAMPAIGN\nTitle screen"
+    }
+  ],
+  "passed": true
+}

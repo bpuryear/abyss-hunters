@@ -6,20 +6,26 @@ import {createHash} from 'node:crypto'
 import {captainKey,loadCaptain} from '../captain-save.js'
 import {clock} from '../operations.js'
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
-const raw=await readFile('docs/evidence/expired-sinking/wolf.json','utf8')
+// --camera compares follow and skip with the frozen chart journals.
+// --film samples the two seconds between warning and impact at 10 Hz.
+const film=process.argv.includes('--film')
+const camera=film||process.argv.includes('--camera')
+const reference=camera&&JSON.parse(await readFile('docs/evidence/second-hunt/report.json','utf8'))
+const raw=await readFile(camera?'docs/evidence/second-hunt/1440-0-warning.json':'docs/evidence/expired-sinking/wolf.json','utf8')
 const hash=x=>createHash('sha256').update(x).digest('hex')
-const out=process.env.OUT||'results/second-hunt'
+const out=process.env.OUT||(film?'results/second-film':camera?'results/second-camera':'results/second-hunt')
 await mkdir(out,{recursive:true})
 const url='http://localhost/play'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
 const report={sha256:hash(body),fixture:hash(raw),errors:[],runs:[],passed:false}
-async function play(width,height,scale,delay){
-  const id=width+'-'+delay,row={id,scale}
+async function play(width,height,scale,delay,mode='chart'){
+  const base=width+'-'+delay,id=camera?base+'-'+mode:base,row={id,scale}
+  const prior=camera&&reference.runs.find(r=>r.id===base)
   report.runs.push(row)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,followHits:false})}]}
   ]}})
-  p.setDefaultTimeout(10000)
+  p.setDefaultTimeout(60000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
@@ -36,6 +42,10 @@ async function play(width,height,scale,delay){
       const left=time-60*m-s
       assert.ok(left>=0,'past '+time)
       if(!left){
+        if(camera&&time===130){
+          assert.ok(await paused(),'confirmation must interrupt accelerated play')
+          assert.equal(await text('[data-act=rate]'),'1×')
+        }
         if(!await paused())await act('pause')
         return
       }
@@ -75,17 +85,22 @@ async function play(width,height,scale,delay){
     await p.goto(url)
     await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     await use('#continueCareer')
-    for(const t of [24,36,48]){
+    if(camera){
+      assert.equal(hash(raw),prior.warning)
+      assert.deepEqual(await capture('restored',88),prior.restored)
+    }else{
+      for(const t of [24,36,48]){
+        if(!await p.isVisible('#unitList'))await use('#contactToggle')
+        await p.getByRole('button',{name:'Sonar',exact:true}).press('Enter')
+        await advance(t)
+      }
       if(!await p.isVisible('#unitList'))await use('#contactToggle')
-      await p.getByRole('button',{name:'Sonar',exact:true}).press('Enter')
-      await advance(t)
+      await use('[data-unit=C04]')
+      await use('#ownWeapons')
+      assert.match(await text('#weaponDrawer'),/Heavy spent/)
+      await shot('contact')
     }
-    if(!await p.isVisible('#unitList'))await use('#contactToggle')
-    await use('[data-unit=C04]')
-    await use('#ownWeapons')
-    assert.match(await text('#weaponDrawer'),/Heavy spent/)
-    await shot('contact')
-    for(const t of [52,92+delay]){
+    for(const t of camera?[92+delay]:[52,92+delay]){
       if(t>52&&delay)await advance(88+delay)
       if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
       await act('prepareSingle')
@@ -93,7 +108,34 @@ async function play(width,height,scale,delay){
       if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
       await act('fire')
       await close()
-      await advance(t+36)
+      if(camera){
+        await p.keyboard.press('w')
+        await p.waitForSelector('#game.exterior #watch[data-mode=event]')
+        await p.clock.fastForward(100)
+        assert.ok(await paused())
+        await shot('launch')
+        if(mode==='skip'){
+          await p.keyboard.press('Home')
+          await p.waitForSelector('#watch[data-mode=own]')
+          await p.keyboard.press('v')
+          await p.waitForSelector('#game:not(.exterior) #map:visible')
+        }
+        await advance(130)
+        const alert=await capture('alert',130)
+        assert.match(alert.crew,/Incoming torpedo · Sable.*24s.*Launched weapon continues/s)
+        assert.match(alert.weapon,/Your torpedo · Petrel.*00:02 to report/s)
+        assert.deepEqual(alert.helm,prior.second.helm)
+        assert.equal(await p.isVisible('#game.exterior #watch[data-mode=event]'),mode==='follow')
+      }
+      if(film){
+        await act('pause')
+        for(let i=1;i<=20;i++){
+          await p.clock.fastForward(100)
+          await shot('frame'+String(i).padStart(2,'0'))
+        }
+        if(!await paused())await act('pause')
+        if(await text('#clock')!==clock(t+36))await advance(t+36,1)
+      }else await advance(t+36)
       if(t===52){
         const first=await capture('first',88)
         assert.match(first.crew,/Possible torpedo/i)
@@ -105,7 +147,31 @@ async function play(width,height,scale,delay){
     const result=await capture('second',128+delay)
     assert.match(result.weapon,/Petrel.*Confirmed sunk/s)
     assert.match(result.crew,delay?/Incoming torpedo confirmed|Incoming torpedo · Sable/:/Warning ended/)
+    if(camera){
+      assert.match(result.crew,/Evade within 22s/)
+      assert.equal(await p.isVisible('#game.exterior #watch[data-mode=event]'),mode==='follow')
+      const action=p.locator('[data-act=evade]:visible')
+      assert.equal(await action.innerText(),process.argv.includes('--prior')?'Evade · Block fire 45s':'Evade · Hold fire 45s')
+      assert.ok(await action.evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return [r.left+3,r.right-3].every(x=>el.contains(document.elementFromPoint(x,r.top+r.height/2)))
+      }))
+    }
     if(delay)await act('evade')
+    if(camera){
+      assert.deepEqual(result.helm,prior.second.helm)
+      assert.ok(await paused())
+      assert.match(await text('#crewCall'),/Evade blocks Sable’s launches · 45s left/)
+      if(mode==='follow'){
+        await p.clock.fastForward(100)
+        await shot('evading')
+        if(film)return
+        await p.keyboard.press('Home')
+        await p.waitForSelector('#watch[data-mode=own]')
+        await p.keyboard.press('v')
+        await p.waitForSelector('#game:not(.exterior) #map:visible')
+      }
+    }
     await use('#headingEdit')
     for(let i=0;i<16;i++)await p.keyboard.press('ArrowLeft')
     await p.keyboard.press('Enter')
@@ -115,6 +181,10 @@ async function play(width,height,scale,delay){
     const replay=await store('return')
     assert.equal(replay.state.battle.ammo,3)
     assert.equal(replay.state.battle.incoming.phase,delay?'miss':'ended')
+    if(camera){
+      assert.equal(row.return,prior.return)
+      assert.deepEqual(row.clear,prior.clear)
+    }
     await advance(1272,32)
     await p.waitForSelector('#newCampaignWar:visible')
     row.end=await text('#panel')
@@ -122,6 +192,10 @@ async function play(width,height,scale,delay){
     assert.match(row.end,/11,600 t confirmed/)
     const packet=await saved()
     await writeFile(out+'/'+id+'-port.json',packet)
+    if(camera){
+      assert.equal(packet,await readFile('docs/evidence/second-hunt/1440-4-port.json','utf8'))
+      assert.equal(row.end,prior.end)
+    }
     const slot=loadCaptain({getItem:()=>packet})
     assert.deepEqual(slot.reports.map(r=>r.sunk),[['C05'],['C04']])
     assert.equal(slot.reports[1].time,1272)
@@ -132,7 +206,11 @@ async function play(width,height,scale,delay){
   finally{await p.close()}
 }
 try{
-  for(const size of [[1440,900,120],[1920,1080,150]])for(const delay of [0,4])await play(...size,delay)
+  if(film)await play(1440,900,120,4,'follow')
+  else for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(camera)for(const mode of ['follow','skip'])await play(...size,4,mode)
+    else for(const delay of [0,4])await play(...size,delay)
+  }
   assert.deepEqual(report.errors,[])
   report.passed=true
 }finally{

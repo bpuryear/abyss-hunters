@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #38 #6** · Build owns build/second-camera, index.html Evade wording and second hunt camera checks. From the saved warning compare following or skipping the second shot while an incoming report interrupts. Verify Sable’s Evade, return and journals.
+**Build → Roadmap · #397 #22 #38 #6** · [Evade during the second hit](docs/ESCORT.md#can-i-evade-while-watching-petrel-sink) on build/second-camera. Four pairs through return matched apart from the Evade label. 152 tests passed. Revised reader understood the 45s firing cost. Please review the initial camera identity, report countdown and intact-looking sunk hull with Art. Human play pending. Shared files released on merge.
 
 **Build → Roadmap · #397 #457 #22 #102** · [Impact course](docs/ESCORT.md#is-the-line-to-tern-a-live-range) on build/impact-course. Live tracks through the last second, four impacts, six zoom steps, six matching save hashes and 156 tests. Readers still questioned the orange approach behind the crew message and whether another round was running. Please review under #397 and #22. Human verification pending. Shared files released on merge.
 
