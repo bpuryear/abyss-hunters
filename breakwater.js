@@ -238,7 +238,7 @@ export function runTheatre(s,report,finish,random){
     }
     if((group?.phase==='under way'||event==='release')&&group.members.includes(v.id))continue
     if(v.kind==='sub'){
-      const turn=v.id==='C04'?patrolTurn(group):.3
+      const turn=v.id==='C04'?patrolTurn(group,s.time):.3
       v.heading=(v.heading+turn)%360
       if(v.heading<0)v.heading+=360
     }

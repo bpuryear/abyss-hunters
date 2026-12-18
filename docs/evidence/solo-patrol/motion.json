@@ -1,0 +1,268 @@
+{
+  "mission": "raider",
+  "speed": 0,
+  "end": 14400,
+  "abruptAboveDeg": 1.000001,
+  "runs": [
+    {
+      "seed": 7,
+      "version": 115,
+      "opening": "[115,7,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],282476080]",
+      "keldaArrivedAt": 505,
+      "requestAt": 540,
+      "assignedAt": 540,
+      "vacantAt": null,
+      "joinedAt": 5971,
+      "patrolPhase": "under way",
+      "patrolMembers": [
+        "C04",
+        "C06"
+      ],
+      "passageMembers": [
+        "C05"
+      ],
+      "petrel": {
+        "minStepM": 0,
+        "maxStepM": 3.0866640000018246,
+        "maxTurnDeg": 180,
+        "worstAt": 607,
+        "abruptTurns": 9,
+        "firstAbrupt": {
+          "time": 607,
+          "from": 111.80000000000196,
+          "to": 291.80000000000194,
+          "turnDeg": 180
+        },
+        "minClearanceAt": 606,
+        "minKeelClearanceM": 0,
+        "trackSHA256": "34ba2f71d8d85d19fc6bd4fc8844ce1e331699a205b622b5578bae9ab4a8e45e"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 6.173328000000914,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 5528,
+        "minKeelClearanceM": 22.06,
+        "trackSHA256": "98bbe7386fedb27313aa72954c9f16aca0599a064f2f4e6576872a8a9b660a9e"
+      }
+    },
+    {
+      "seed": 7,
+      "version": 116,
+      "opening": "[116,7,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2542284823]",
+      "keldaArrivedAt": 505,
+      "requestAt": 540,
+      "assignedAt": 540,
+      "vacantAt": null,
+      "joinedAt": 5971,
+      "patrolPhase": "under way",
+      "patrolMembers": [
+        "C04",
+        "C06"
+      ],
+      "passageMembers": [
+        "C05"
+      ],
+      "petrel": {
+        "minStepM": 0,
+        "maxStepM": 3.0866640000018246,
+        "maxTurnDeg": 180,
+        "worstAt": 607,
+        "abruptTurns": 9,
+        "firstAbrupt": {
+          "time": 607,
+          "from": 111.80000000000196,
+          "to": 291.80000000000194,
+          "turnDeg": 180
+        },
+        "minClearanceAt": 606,
+        "minKeelClearanceM": 0,
+        "trackSHA256": "34ba2f71d8d85d19fc6bd4fc8844ce1e331699a205b622b5578bae9ab4a8e45e"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 6.173328000000914,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 5528,
+        "minKeelClearanceM": 22.06,
+        "trackSHA256": "98bbe7386fedb27313aa72954c9f16aca0599a064f2f4e6576872a8a9b660a9e"
+      }
+    },
+    {
+      "seed": 8,
+      "version": 115,
+      "opening": "[115,8,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],3947898283]",
+      "keldaArrivedAt": 574,
+      "requestAt": 540,
+      "assignedAt": null,
+      "vacantAt": 540,
+      "joinedAt": null,
+      "patrolPhase": "unescorted",
+      "patrolMembers": [
+        "C04"
+      ],
+      "passageMembers": [
+        "C05",
+        "C06"
+      ],
+      "petrel": {
+        "minStepM": 0,
+        "maxStepM": 3.086664000001831,
+        "maxTurnDeg": 180,
+        "worstAt": 673,
+        "abruptTurns": 23,
+        "firstAbrupt": {
+          "time": 673,
+          "from": 131.60000000000196,
+          "to": 311.60000000000196,
+          "turnDeg": 180
+        },
+        "minClearanceAt": 3416,
+        "minKeelClearanceM": 0,
+        "trackSHA256": "6110f22e35e585d0a7136a4f776156378fb3e9213f587d64acb9373e515404ca"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 4.115552000001729,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 194,
+        "minKeelClearanceM": 75.16,
+        "trackSHA256": "79b5dc609e73b6126cae4ee6b7550a19f1f7cd13ed50ae1f46a9b9399e77e03a"
+      }
+    },
+    {
+      "seed": 8,
+      "version": 116,
+      "opening": "[116,8,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],1637239332]",
+      "keldaArrivedAt": 574,
+      "requestAt": 540,
+      "assignedAt": null,
+      "vacantAt": 540,
+      "joinedAt": null,
+      "patrolPhase": "unescorted",
+      "patrolMembers": [
+        "C04"
+      ],
+      "passageMembers": [
+        "C05",
+        "C06"
+      ],
+      "petrel": {
+        "minStepM": 3.086663999999092,
+        "maxStepM": 3.0866640000009062,
+        "maxTurnDeg": 0.30000000000001137,
+        "worstAt": 234,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 1,
+        "minKeelClearanceM": 0.1,
+        "trackSHA256": "65dbdd677472b03b42fbf33e781c2d8f60e4f78fe697dcb47bb820ed3d6c3238"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 4.115552000001729,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 194,
+        "minKeelClearanceM": 75.16,
+        "trackSHA256": "79b5dc609e73b6126cae4ee6b7550a19f1f7cd13ed50ae1f46a9b9399e77e03a"
+      }
+    },
+    {
+      "seed": 10,
+      "version": 115,
+      "opening": "[115,10,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],189133238]",
+      "keldaArrivedAt": 574,
+      "requestAt": 540,
+      "assignedAt": null,
+      "vacantAt": 540,
+      "joinedAt": null,
+      "patrolPhase": "unescorted",
+      "patrolMembers": [
+        "C04"
+      ],
+      "passageMembers": [
+        "C05",
+        "C06"
+      ],
+      "petrel": {
+        "minStepM": 0,
+        "maxStepM": 3.086664000001831,
+        "maxTurnDeg": 180,
+        "worstAt": 545,
+        "abruptTurns": 23,
+        "firstAbrupt": {
+          "time": 545,
+          "from": 93.20000000000213,
+          "to": 273.20000000000215,
+          "turnDeg": 180
+        },
+        "minClearanceAt": 1246,
+        "minKeelClearanceM": 0,
+        "trackSHA256": "bd692aeaf49eeffc83dcb8355a092378a8739d0b69d4ef01fb90c66c6c1416e5"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 4.115552000001729,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 194,
+        "minKeelClearanceM": 75.17,
+        "trackSHA256": "22f3eb0a8dfcba2225e11c4e41c5437af894b90c37536f724c63a39f0d46d0a8"
+      }
+    },
+    {
+      "seed": 10,
+      "version": 116,
+      "opening": "[116,10,0,[[0,\"ocean207-2\",0,\"manual\"],[0,\"speed\",0]],2573109435]",
+      "keldaArrivedAt": 574,
+      "requestAt": 540,
+      "assignedAt": null,
+      "vacantAt": 540,
+      "joinedAt": null,
+      "patrolPhase": "unescorted",
+      "patrolMembers": [
+        "C04"
+      ],
+      "passageMembers": [
+        "C05",
+        "C06"
+      ],
+      "petrel": {
+        "minStepM": 3.086663999999092,
+        "maxStepM": 3.0866640000009062,
+        "maxTurnDeg": 0.30000000000001137,
+        "worstAt": 234,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 1,
+        "minKeelClearanceM": 0.95,
+        "trackSHA256": "85e50c2f68de07d8d673ae24733791b8ff1584b2eeef3a720c2c75118ce3aeec"
+      },
+      "tern": {
+        "minStepM": 0,
+        "maxStepM": 4.115552000001729,
+        "maxTurnDeg": 1,
+        "worstAt": 75,
+        "abruptTurns": 0,
+        "firstAbrupt": null,
+        "minClearanceAt": 194,
+        "minKeelClearanceM": 75.17,
+        "trackSHA256": "22f3eb0a8dfcba2225e11c4e41c5437af894b90c37536f724c63a39f0d46d0a8"
+      }
+    }
+  ]
+}

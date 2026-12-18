@@ -36,7 +36,7 @@ function patrol({seed=7,delay=0,legacy=false}={}){
   }
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],legacy?108:115)
+    assert.equal(JSON.parse(raw)[0],legacy?108:116)
     const replay=decodeBattle(raw,'wolf')
     assert.deepEqual(replay.inputs,inputs)
     assert.deepEqual(replay.state,s)

@@ -62,7 +62,7 @@ test('Tern serves one response before sailing for an exit, except on a preserved
   assert.deepEqual(inputs,old.inputs)
   assert.deepEqual(b.response,old.state.battle.response)
   assert.equal(b.passage.interrupted,52)
-  assert.equal(JSON.parse(encodeBattle(s,inputs))[0],115)
+  assert.equal(JSON.parse(encodeBattle(s,inputs))[0],116)
   until(105)
   assert.ok(!b.sweep)
   assert.ok(!s.log.some(line=>line.includes('inbound ·')))

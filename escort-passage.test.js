@@ -25,7 +25,7 @@ function patrol(seed,mission,second=false){
   function tick(){step(s);respond(s);assert.equal(s.result,null)}
   function reload(){
     const raw=encodeBattle(s,inputs)
-    assert.equal(JSON.parse(raw)[0],second?113:115)
+    assert.equal(JSON.parse(raw)[0],second?113:116)
     const replay=decodeBattle(raw,mission,second)
     assert.deepEqual(replay.state,s)
     assert.equal(encodeBattle(replay.state,replay.inputs),raw)
@@ -298,4 +298,24 @@ test('Arrival is observed once by a watch that knows both patrol ships, independ
   interruptPassage(group,s.contacts,{lane:'main'},s.time)
   assert.equal(advanceRelief(group,s.contacts,null,5971),undefined)
   assert.equal(group.petrel.joined,undefined)
+})
+
+for(const seed of [8,10])test('Petrel takes the outer circuit before requesting cover on '+seed,()=>{
+  const {s,tick,issue,reload}=patrol(seed,'raider')
+  issue('speed',0)
+  const petrel=unit(s,'C04'),group=s.battle.passage
+  while(s.time<680){
+    const {x,y,heading}=petrel
+    tick()
+    const turn=(petrel.heading-heading+540)%360-180
+    assert.ok(Math.abs(turn-(s.time<330?.3:-.3))<1e-8)
+    assert.ok(Math.abs(Math.hypot(petrel.x-x,petrel.y-y)-6*.514444)<1e-8)
+    if(s.time===329||s.time===330)reload()
+  }
+  assert.equal(group.petrel.vacant,540)
+  assert.equal(group.arrived,574)
+  assert.deepEqual(group.members,['C05','C06'])
+  assert.deepEqual(group.petrel.members,['C04'])
+  assert.ok(!watchView(s).battle.passage)
+  reload()
 })

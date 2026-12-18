@@ -1000,3 +1000,21 @@ Two separate Intercept Kelda patrols, Sable stopped. The first Sonar order comes
 - Run `node tools/turn-pairs.mjs` for the [simulation comparison](evidence/turn-continue/bench.json). The [frozen logs and full-state hashes](../tools/turn-114.json) came from e4c3532c. Both versions start at zero. Save on each side, compare each restored state, finish each branch and compare the next Hunt Petrel departure. Each seed kept one Tern, the same public reports and the same next departure across versions.
 - Then run `npm run offline` and `node tools/turn-play.mjs` for [eight muted chart runs](evidence/turn-continue/report.json). Continue one second before the turn, advance one second, save, compare bytes and Continue again. The 1440×900 keyboard runs used 120% UI. The [1920×1080 pointer runs](evidence/turn-continue/8-115-6548-pointer.jpg) used 100% with shortcuts for Watch and Escape. All three Sable helm editors opened and closed. The visible Watch entries matched across versions and sizes, 26 on seed 7 and 22 on seed 8.
 - An uncoached Astra reader identified Sable as controlled, Tern as selected, Kelda as the objective and which ship Tern was beside. They declined to infer continuous movement from the two captures. The seed 8 laptop images were byte-identical. Human evaluation and native M2 performance remain open.
+
+## Does Petrel turn smoothly without Tern?
+
+[#427](https://github.com/bpuryear/abyss-hunters/issues/427) · At 109:08 elapsed on seed 8, [journal 115](evidence/solo-patrol/8-115-6548-keyboard.jpg) reverses Petrel from 271.4° to 91.4° in one second. [Journal 116](evidence/solo-patrol/8-116-6548-keyboard.jpg) changes heading from 323.3° to 323.0° on the same tick. The charts show the different positions. The [adjacent simulation samples](evidence/solo-patrol/replay.json) measure the turn.
+
+On longer Kelda sailings, the first patrol now takes an outer circuit at 05:30 elapsed. The route is set at departure. At 09:00 Tern is still committed to Kelda, which docks at 09:34. Petrel continues alone and gets no replacement. The coastal safeguard remains unchanged.
+
+[Four-hour simulation](evidence/solo-patrol/motion.json) · Intercept Kelda with Sable stopped. Count Petrel turns over 1° per second. Minimum clearance is the smallest spare depth at the three simulation probes, rounded down to centimetres.
+
+| Seed | Reversals in 115 | Reversals in 116 | Minimum clearance in 116 |
+| --- | ---: | ---: | ---: |
+| 8 | 23 | 0 | 0.10 m at second 1 |
+| 10 | 23 | 0 | 0.95 m at second 1 |
+| 7, shorter route | 9 | 9 | Under 0.01 m at second 606 |
+
+Tern’s entire track matched on every seed. The control on seed 7 deliberately preserves the previous rendezvous and still has nine abrupt turns before Tern joins. The first is at 607 seconds. The new route is specific to the two longer sailings. The minimum clearance at departure merits separate review.
+
+Reproduce with `node tools/solo-check.mjs` and `node tools/escort-station.mjs`. Run `node tools/turn-pairs.mjs`, `npm run offline` and `node tools/turn-play.mjs` for the [Continue comparison](evidence/solo-patrol/report.json). The [frozen 115 checkpoints](../tools/turn-115.json) supplement the original 114 pair. Compare full states and reports, then guide each branch home and compare the next departure. Browser tests use muted software WebGL on the 1440×900 keyboard and [1920×1080 pointer](evidence/solo-patrol/8-116-6548-pointer.jpg) layouts. Human and native M2 tests remain open.

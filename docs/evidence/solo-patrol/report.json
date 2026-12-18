@@ -1,0 +1,704 @@
+{
+  "sha256": "da8b9e0c94d0ff80c3117f948e90ea16356131b7f58a68b72dc79846b4bcd11c",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "7-114-6542-keyboard",
+      "seed": 7,
+      "version": 114,
+      "time": 6542,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "c1c7dbe3df2b867900ac2820820112dcd0291ac09146bc1fca193884c87470fb",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "5b8ed87ba2e12d68347f8a977cc3b75e3f113f9fbade5dd12d8a9fe0d3e015b6",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-114-6542-pointer",
+      "seed": 7,
+      "version": 114,
+      "time": 6542,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "c1c7dbe3df2b867900ac2820820112dcd0291ac09146bc1fca193884c87470fb",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "5b8ed87ba2e12d68347f8a977cc3b75e3f113f9fbade5dd12d8a9fe0d3e015b6",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "7-115-6542-keyboard",
+      "seed": 7,
+      "version": 115,
+      "time": 6542,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "68769f02e7c429aecbcbf309d5da01cd5a2aed2199f2e1050ed04bbc2df4933c",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "06354a9b78bc4eac8b5b4159229d30a7ec4a9c2a2d46ae12a77e612bd3f51944",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-115-6542-pointer",
+      "seed": 7,
+      "version": 115,
+      "time": 6542,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "68769f02e7c429aecbcbf309d5da01cd5a2aed2199f2e1050ed04bbc2df4933c",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "06354a9b78bc4eac8b5b4159229d30a7ec4a9c2a2d46ae12a77e612bd3f51944",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "7-116-6542-keyboard",
+      "seed": 7,
+      "version": 116,
+      "time": 6542,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "e20878d897a3e9d96831cda94cec79df4fae1bd5f601a5ae359b3446f83ace4e",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "bf60d6ca3271477fab4fce589f944885f4b81137767bc0ed1201d970c009caac",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "7-116-6542-pointer",
+      "seed": 7,
+      "version": 116,
+      "time": 6542,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "e20878d897a3e9d96831cda94cec79df4fae1bd5f601a5ae359b3446f83ace4e",
+      "watch": [
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Sonar · Kelda reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 91:00.",
+        "Puffin · Northbound.",
+        "Puffin · Cargo delivered at south berth. Northbound 64:00.",
+        "Puffin · Southbound with Bergen’s cargo.",
+        "Puffin takes Bergen’s delayed cargo. Southbound 32:15 instead of 29:15.",
+        "Puffin · At north berth. Crew busy. Southbound 29:15 instead of 28:00.",
+        "Convoy traffic clear of West exit.",
+        "East exit · transit clear.",
+        "Bergen entering West exit.",
+        "East exit closed for traffic.",
+        "Fjord arrived · Pilot moved · East 12 s · West 210 s",
+        "Traffic · Bergen near West exit",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Port booking closed. No fixed waits reserved.",
+        "Helicopter departed.",
+        "Bergen · Berth reopened. Under way.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Fjord leaves for pilot · Puffin stays with Bergen.",
+        "Bergen · Berth closed. Slowing to a stop.",
+        "Patrol started."
+      ],
+      "after": "bf60d6ca3271477fab4fce589f944885f4b81137767bc0ed1201d970c009caac",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "8-114-6548-keyboard",
+      "seed": 8,
+      "version": 114,
+      "time": 6548,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "5caed53bf9df43082faf4897092ea5c964d2f21cf78427727d3746f83ea6644b",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "1e46cfd39abf6dc9b04e809a09247ad62bc16d1eac2eb6b477a36219a6c82668",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "8-114-6548-pointer",
+      "seed": 8,
+      "version": 114,
+      "time": 6548,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "5caed53bf9df43082faf4897092ea5c964d2f21cf78427727d3746f83ea6644b",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "1e46cfd39abf6dc9b04e809a09247ad62bc16d1eac2eb6b477a36219a6c82668",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "8-115-6548-keyboard",
+      "seed": 8,
+      "version": 115,
+      "time": 6548,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "857444af9027143ca81d09278572312b9a1c5604dfc3bcdc50932efcbbbff336",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "b74a88dc2ddca4ee0b7c0d0172a5e5c993a11f14c8c85d8e3ee9e3ecd7546de5",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "8-115-6548-pointer",
+      "seed": 8,
+      "version": 115,
+      "time": 6548,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "857444af9027143ca81d09278572312b9a1c5604dfc3bcdc50932efcbbbff336",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "b74a88dc2ddca4ee0b7c0d0172a5e5c993a11f14c8c85d8e3ee9e3ecd7546de5",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "8-116-6548-keyboard",
+      "seed": 8,
+      "version": 116,
+      "time": 6548,
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "before": "48a773bab4213e1a5f5f8f324fe10fd2bd9a78145fe26adf545010c465645d43",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "353c39716459a4357b64df07d825ab386e1b097addb15658b11be5ab121d0bc0",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "speedEdit": {
+          "x": 145.59375,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        },
+        "depthEdit": {
+          "x": 275.1875,
+          "y": 754.40625,
+          "width": 129.59375,
+          "height": 129.59375
+        }
+      }
+    },
+    {
+      "name": "8-116-6548-pointer",
+      "seed": 8,
+      "version": 116,
+      "time": 6548,
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "before": "48a773bab4213e1a5f5f8f324fe10fd2bd9a78145fe26adf545010c465645d43",
+      "watch": [
+        "Sonar · Kelda reported",
+        "Sonar · Petrel reported",
+        "Sonar · Skeld reported",
+        "Sonar · Tern reported",
+        "Puffin · Southbound.",
+        "Puffin · Arrived at north berth. Southbound 87:00.",
+        "Puffin · Northbound.",
+        "Puffin · Arrived at south berth. Northbound 60:00.",
+        "Puffin · Southbound.",
+        "Puffin · At north berth. Southbound 28:00.",
+        "East exit · transit clear.",
+        "Convoy traffic clear of West exit.",
+        "East exit closed for traffic.",
+        "Bergen entering West exit.",
+        "Fjord reached the pilot station.",
+        "Port booking closed. No fixed waits reserved.",
+        "Heavy seas building. Stay at least 15 m below.",
+        "Traffic · Bergen near West exit",
+        "Helicopter departed.",
+        "Fleet · Routine helicopter passage.",
+        "Helicopter overhead · Intent unknown.",
+        "Patrol started."
+      ],
+      "after": "353c39716459a4357b64df07d825ab386e1b097addb15658b11be5ab121d0bc0",
+      "restored": true,
+      "helm": {
+        "headingEdit": {
+          "x": 16,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "speedEdit": {
+          "x": 128,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        },
+        "depthEdit": {
+          "x": 240,
+          "y": 952,
+          "width": 112,
+          "height": 112
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

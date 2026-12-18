@@ -13,6 +13,7 @@ import {watchView} from '../watch-view.js'
 import {warReport} from '../war-patrol.js'
 
 const frozen=JSON.parse(await readFile(new URL('turn-114.json',import.meta.url)))
+const station=JSON.parse(await readFile(new URL('turn-115.json',import.meta.url)))
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
 function tick(s){
   step(s)
@@ -33,10 +34,13 @@ function snapshot(s){
 function compare(oldBefore,oldAfter,version){
   const [,seed,time,commands]=JSON.parse(oldAfter.log)
   const career={version:2,name:'Reid',seed}
-  const historical=version===114
+  const historical=version!==116
   // Start at zero in both versions so neither uninterrupted run inherits
   // the checkpoint it is supposed to verify.
-  const opening=seed===7?'[114,7,0,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],1460048589]':
+  const opening=version===115?
+    (seed===7?'[115,7,0,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],282476080]':
+      '[115,8,0,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],3947898283]'):
+    seed===7?'[114,7,0,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],1460048589]':
     '[114,8,0,[[0,"ocean207-2",0,"manual"],[0,"speed",0]],2311701686]'
   const {state:s,inputs}=historical?decodeBattle(opening,'raider'):
     {state:startCareerPatrol('raider',false,seed),inputs:[commands[0]]}
@@ -77,7 +81,7 @@ function compare(oldBefore,oldAfter,version){
   const after=save(s,inputs,oldAfter),b=snapshot(s)
   const turn=Math.abs((b.lead-a.lead+540)%360-180)
   const stepM=Math.hypot(b.x-a.x,b.y-a.y)
-  if(historical||seed===8)assert.equal(turn,180)
+  if(version===114||version===115&&seed===8)assert.equal(turn,180)
   else assert.ok(Math.abs(turn-.3)<1e-8)
   assert.ok(stepM<=12*.514444+.001)
   assert.ok(Math.abs((b.escort-a.escort+540)%360-180)<=1.000001)
@@ -95,13 +99,19 @@ function compare(oldBefore,oldAfter,version){
 }
 const pairs=[]
 for(let i=0;i<frozen.length;i+=2){
-  const [old,current]=[114,115].map(v=>compare(frozen[i],frozen[i+1],v))
+  const old=compare(frozen[i],frozen[i+1],114)
+  const prior=compare(station[i],station[i+1],115)
+  const current=compare(station[i],station[i+1],116)
   for(const side of ['a','b']){
+    assert.equal(prior[side].publicReports,old[side].publicReports)
     assert.equal(current[side].publicReports,old[side].publicReports)
-    if(old.seed===8)assert.deepEqual(current[side],old[side])
+    if(old.seed===8)assert.deepEqual(prior[side],old[side])
+    else assert.deepEqual(current[side],prior[side])
+    for(const key of ['x','y','escort'])assert.equal(current[side][key],prior[side][key])
   }
+  assert.equal(prior.next,old.next)
   assert.equal(current.next,old.next)
-  pairs.push(old,current)
+  pairs.push(old,prior,current)
 }
 const out=process.env.OUT||'results/turn'
 await mkdir(out,{recursive:true})

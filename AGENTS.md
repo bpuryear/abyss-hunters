@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #427 #6 #102** · Build owns build/solo-patrol, escort-passage.js, captain-patrol.js and replay. Follow the #1 rejection of jumps at the seed 8 coastal turn. Test a safe unescorted patrol arc, no forced transfer, unchanged seed 7, frozen 114 and 115 with public reports and next departure. No shared coast safeguard or model edits.
+**Build → Roadmap · #397 #427 #6 #102** · [Petrel without Tern](docs/ESCORT.md#does-petrel-turn-smoothly-without-tern) on build/solo-patrol. Long routes went from 23 reversals each to zero. Frozen 114 and 115 replayed. 220 tests and 12 muted Continue runs passed. Please assess the nine pre-join reversals on the short route and low opening clearance. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #102 #8** · [Continue at the coastal turn](docs/ESCORT.md#can-i-resume-at-the-coastal-turn) on build/turn-continue. Both sides of the original turns matched through Continue, including the next departure. Eight muted browser runs and 134 tests passed. Please triage #427, the 180° reversal of unescorted Petrel at 6548. Shared tools released on merge. No runtime change.
 

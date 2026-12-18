@@ -51,11 +51,7 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     if(escortClock){
       b.incoming=null
       b.response=null
-      b.passage=assignPassage(s.contacts,seed,!!larkSailing)
-      if(concurrent&&!larkSailing&&b.passage&&s.contacts.some(v=>v.id==='C04')){
-        b.passage.petrel={id:'Petrel group',assignment:'18-jun-patrol',members:['C04'],
-          departed:0,phase:'under way',requestAt:540,stationKeeping:true}
-      }
+      b.passage=assignPassage(s.contacts,seed,!!larkSailing,concurrent)
       b.flight=assignFlight(b.passage,seed)
       // Only the transport assignment carries a helicopter. Never put
       // Tern on two routes, or change a journal already at sea.

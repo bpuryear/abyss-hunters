@@ -9,8 +9,8 @@ const out=process.env.OUT||'results/turn-play',url='http://localhost/play'
 const html=await readFile(process.env.BUILD||'dist/Abyss.html')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const pairs=JSON.parse(await readFile(process.env.PAIRS||'results/turn/pairs.json','utf8'))
-assert.equal(pairs.length,4)
-assert.equal(new Set(pairs.map(p=>[p.seed,p.version].join('-'))).size,4)
+assert.equal(pairs.length,6)
+assert.equal(new Set(pairs.map(p=>[p.seed,p.version].join('-'))).size,6)
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const report={sha256:hash(html),browser:browser.version(),runs:[],errors:[]}
