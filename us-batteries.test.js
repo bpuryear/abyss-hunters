@@ -111,3 +111,24 @@ for(const [model,turns] of Object.entries({perry:[-1,-2],spruance:[-2,-1],ugra:[
     }
   })
 }
+
+test('Perry surface scanner has a fixed support in both draw ranges',()=>{
+  const {scanners,batteries}=hulls.perry
+  const {base:[x,h,z]}=scanners[1]
+  assert.ok(h>scanners[0].base[1],'surface scanner above the open reflector pivot')
+  const root=navalModel({model:'perry'})
+  const {geometry:g}=root.children[0],p=g.attributes.position
+  // Scan only the stationary cap, never the coincident rotating foot.
+  const moving=[...scanners,...batteries].map(({range})=>[range[0],range.at(-1)])
+  for(const near of [false,true]){
+    root.userData.detail(near)
+    const cap=new Set()
+    for(let i=0;i<g.drawRange.count;i++){
+      const v=g.index.getX(i)
+      if(Math.abs(p.getY(v)-h)>1e-4||moving.some(([a,b])=>v>=a&&v<b))continue
+      const dx=p.getX(v)-x,dz=p.getZ(v)-z
+      if(Math.hypot(dx,dz)<.4)cap.add(Math.sign(dx)*2+Math.sign(dz))
+    }
+    for(const quadrant of [-3,-1,1,3])assert.ok(cap.has(quadrant),'missing sector of bearing')
+  }
+})

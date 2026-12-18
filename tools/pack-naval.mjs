@@ -7,6 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {navalRegister} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
+import {seatBearings} from './fleet-bearings.mjs'
 
 // Optional model names rebuild only the selected boats in the packed register.
 const selected=new Set(process.argv.slice(3))
@@ -65,5 +66,7 @@ for(const unit of navalRegister){
   geo.setIndex(large.concat(small))
   const {binary,...stats}=packMesh(mesh)
   entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
+  // Apply the fleet review pass to the refitted hull. Preserve the other exports.
+  if(unit.model==='perry')seatBearings(entries[unit.model])
 }
 writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')
