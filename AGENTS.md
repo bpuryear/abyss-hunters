@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Deck register](docs/DECK_REGISTER.md) on art/deck-register follows #450. Keep the position labels with the matching packed order. The linked sheets remain offline inspection tools. Build owns live equipment state and merge.
+
 **Art → Build · #215 #397** · [Fleet Lab](docs/FLEET_LAB.md) on art/fleet-lab follows #449. Standalone inspection and measurement only. Keep the report and viewer outside the game bundle. Build owns full patrol timing and merge.
 
 **Art → Build · #215 #397** · [Pacific finishes](docs/PACIFIC_FINISH.md) on art/pacific-finish follow #448. Keep mountStart with the four packed models and weathering.js. Preserve scenicSea from main. Build owns live engagement events and merge.

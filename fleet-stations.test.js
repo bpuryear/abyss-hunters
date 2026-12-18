@@ -1,17 +1,43 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {stationName} from './tools/wave2/fleet-stations.js'
+import {createHash} from 'node:crypto'
+import {stationList} from './tools/wave2/fleet-stations.js'
+import {akStations,twinStations,boforsStations,lampMount} from './models/naval.js'
 import hulls from './models/naval.json' with {type:'json'}
 
-test('inspection names follow identified animated groups and exclude stowed guns',()=>{
-  const labels={}
-  for(const [id,asset] of Object.entries(hulls)){
-    const names=asset.batteries?.map((m,i,all)=>stationName(id,m,i,all))??[]
-    for(const name of names)labels[name]=(labels[name]??0)+1
-    if(id==='nimitz')assert.deepEqual(names,['Phalanx','Mk 29','Phalanx','Mk 29','Phalanx'])
-    if(id==='flower')assert.deepEqual(names.slice(-2),['Projector','Projector'])
-    if(id.startsWith('kresta'))assert.deepEqual(names,['Station','Station','AK-725','AK-725'])
-    if(id==='grisha')assert.deepEqual(names,['Station','AK-725','AK-630'])
+const entries=Object.entries(hulls).sort(([a],[b])=>a.localeCompare(b,'en'))
+const catalogue=entries.map(([id,asset])=>[id,stationList(id,asset)])
+
+test('the reviewed labels stay on the same packed anchors in Blender order',()=>{
+  const manifest=catalogue.flatMap(([id,stations])=>stations.map(({name,part})=>[id,name,part.base??'lift']))
+  assert.equal(manifest.length,209)
+  const names=new Set(manifest.map(row=>row[1]))
+  assert.equal(names.size,45)
+  assert.ok(!names.has('Station'))
+  // Recheck the plate index against the source before accepting a changed fit.
+  assert.equal(createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),
+    '9404ad8814846d14daf0697951e32922e25ac3575afcea163c65ec9429c6fb6a')
+})
+
+test('the game presets agree with the catalogue and omit stowed Kresta groups',()=>{
+  for(const [id,stations] of catalogue){
+    const byName=name=>stations.filter(item=>item.name===name).map(item=>item.part)
+    assert.deepEqual(byName('AK-630'),akStations(id)?.filter(m=>m.range)??[],id)
+    assert.deepEqual(byName('AK-725'),twinStations(id)??[],id)
+    assert.deepEqual(byName('40 mm Bofors'),boforsStations(id)??[],id)
+    assert.equal(byName('Projector').at(-1),lampMount({model:id}),id)
+    const labels=stations.map(item=>item.name)
+    if(id==='nimitz')assert.deepEqual(labels,['Phalanx','Mk 29','Phalanx','Mk 29','Phalanx'])
+    if(id==='flower')assert.deepEqual(labels.slice(-2),['Projector','Projector'])
+    if(id==='grisha')assert.deepEqual(labels,['Osa-M','AK-725','AK-630'])
+    if(id==='tribal')assert.deepEqual(labels.slice(0,4),['Twin 4.7″','Twin 4.7″','Twin 4″','Twin 4.7″'])
+    if(id==='kynda')assert.deepEqual(labels.slice(0,3),['SM-70','SM-70','M-1 Volna'])
   }
-  assert.deepEqual(labels,{'AK-630':21,'AK-725':5,'40 mm Bofors':18,Phalanx:21,'Mk 29':8,Projector:5,Station:124})
+})
+
+test('a changed group count keeps every station selectable without stale names',()=>{
+  const batteries=hulls.nimitz.batteries.slice(1)
+  const items=stationList('nimitz',{batteries})
+  assert.deepEqual(items.map(s=>s.part),batteries)
+  assert.ok(items.every(s=>s.name==='Station'))
 })
