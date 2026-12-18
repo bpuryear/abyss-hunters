@@ -1148,6 +1148,9 @@ function show(title,html,back='Close',paper=false,screen='message'){
   panel.innerHTML='<h2 id="panelTitle"></h2>'+html+(back?button('close',back.label??back):'')
   $('panelTitle').textContent=title
   if(patrolOrders){
+    if(s.battle?.career?.war)panel.insertAdjacentHTML('beforeend',button('resumeBriefing','Resume at '+rate+'×'))
+    const resume=panel.querySelector('[data-act=resumeBriefing]')
+    if(resume)resume.hidden=!paused
     const help=$('patrolHelp')
     // Reveal the explanation as well as the focused summary on expansion.
     help.ontoggle=()=>{
@@ -1551,7 +1554,14 @@ function refresh(){
     timer.removeAttribute('title')
     timer.removeAttribute('aria-label')
   }
-  if(panel.open&&s.single&&panel.dataset.screen==='battleOrders')updateCell(panel.querySelector('[data-act=close]'),briefReturn())
+  if(panel.open&&s.single&&panel.dataset.screen==='battleOrders'){
+    updateCell(panel.querySelector('[data-act=close]'),briefReturn())
+    const resume=panel.querySelector('[data-act=resumeBriefing]')
+    if(resume){
+      resume.hidden=!paused
+      updateCell(resume,'Resume at '+rate+'×')
+    }
+  }
   const damage=panel.open&&$('damageSheet')
   if(damage&&!damage.backToRoutes)updateCell(panel.querySelector('[data-act=close]'),damageReturn())
   const heldForReview=panel.open&&!!$('passageReview')
@@ -3091,6 +3101,13 @@ const actions={
     else{seeking=true;stopReason='';rate=32;paused=false;last=performance.now()}
     // Seeking changes speed, not the portion of the current tick already seen.
     refresh()
+  },
+  resumeBriefing:()=>{
+    if(!paused||document.hidden||!panel.open||panel.dataset.screen!=='battleOrders'||!s?.battle?.career?.war||s.result)return
+    panel.close()
+    desk.close(false)
+    actions.pause()
+    act('pause').focus({preventScroll:true})
   },
   pause:()=>{
     cancelSeek()

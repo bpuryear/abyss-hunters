@@ -2195,3 +2195,19 @@ BUILD=/path/to/72dcaac8/dist/Abyss.html OUT=results/credit-old node tools/hunt-h
 OUT=results/credit-final node tools/hunt-helm.mjs --credit
 node --test --test-concurrency=2 war-*.test.js flight-*.test.js escort-*.test.js launch-panel.test.js live-brief.test.js off-assignment.test.js crew-*.test.js
 ```
+
+## Can I resume from Battle orders?
+
+[#102](https://github.com/bpuryear/abyss-hunters/issues/102) · [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · A reader could identify the secondary loss but could not see how to advance time. In a paused wartime briefing, Back still returns to Orders with the same decision time. Resume closes both layers, starts the displayed rate and focuses Pause so Space can stop the clock. The heading gets initial focus. When already running, the single return action still states the rate.
+
+[Control](evidence/brief-resume/old.json) and [revision](evidence/brief-resume/new.json) each cover ten offline Chromium cases. Pointer at 1440×900/120% and keyboard at 1920×1080/150% returned the same focus, time and saved bytes on Back. The six direct resumes used pointer or Tab and Enter. After one second the [incoming warning](evidence/brief-resume/1440-paused.jpg) advanced from 02:27 to 02:28, the [simulated tab interruption](evidence/brief-resume/1920-hidden.jpg) to 02:31 at 4× and the [late sinking](evidence/brief-resume/1920-impact.jpg) from 02:53 to 02:54. Space paused each and the next second stayed frozen. The upper frame edge sits above the viewport on the enlarged impact capture in both builds. Title, alert and buttons remain readable.
+
+Two independent Astra 6.3 readers each saw one unlabeled incoming still. Both chose to stay paused before evading. The [control reader](evidence/brief-resume/control.jpg) questioned the countdown and prepared shot. The revised reader identified 1× but questioned whether Back went straight to the chart. A third reader [after impact](evidence/brief-resume/1440-impact.jpg) chose Resume at 1×, then manual steering and the uninterrupted East hold. No human, assistive speech or hardware performance result.
+
+Build with `npm run build && npm run offline`. Use a separate 4c6a17e4 build as control. The focused suite passed 148 tests.
+
+```sh
+BUILD=/path/to/control/dist/Abyss.html OUT=results/brief-old node tools/brief-return.mjs --prior
+OUT=results/brief-new node tools/brief-return.mjs
+node --test --test-concurrency=2 live-brief.test.js resume-brief.test.js watch-history168.test.js crew-*.test.js incoming-*.test.js war-save.test.js launch-panel.test.js
+```

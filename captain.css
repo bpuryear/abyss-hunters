@@ -431,6 +431,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   }
   &:has(#damageSheet) > #panelTitle{padding:12px 16px;border:0}
   &.battleBrief{padding:20px 24px;inset:0;margin:auto}
+  &.battleBrief:has(> [data-act=resumeBriefing]:not([hidden])){
+    display:grid;grid-template-columns:3fr 2fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px
+  }
   & .briefBody{padding-inline:0}
   & .battleAlert{
     margin:0 0 .6rem;padding:.55rem .8rem;border-left:4px solid #eeb965;
@@ -476,11 +479,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
     & section:nth-of-type(2) :is(strong,div)::before{border-color:#f1c181}
     & footer{background:#101f29}
   }
-  &.battleBrief > [data-act=close], & > [data-act=close], & #passageReview footer button{
+  &.battleBrief > [data-act=resumeBriefing], & > [data-act=close], & #passageReview footer button{
     font:600 .9rem/1.25 var(--display);color:#edf6f7;background:#1b3442;
     border:1px solid #66838d;box-shadow:none;
     &:hover{background:#2a4959}
   }
-  & #passageReview footer button[data-act=bookExit]{border-color:#8ed8c9;color:#a6eada}
+  &.battleBrief > [data-act=resumeBriefing], & #passageReview footer button[data-act=bookExit]{border-color:#8ed8c9;color:#a6eada}
   & :is(button,summary,.routeReadings):focus-visible{outline:2px solid #ffcf88;outline-offset:-3px}
 }
