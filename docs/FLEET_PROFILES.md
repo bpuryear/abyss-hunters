@@ -8,7 +8,7 @@ In the offline guide, search by name, year, nation, role, dimensions or motion. 
 
 Of the 63 Transit vessels, 36 have moving parts beyond hull motion. Eighteen ships carry 70 articulated mounts between them. Eleven of those ships also fly animated flags.
 
-To check these nine refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US ships and both Royal Navy escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
+To check these eleven refits in play, choose New patrol → Custom → Coastal drill → Transit vessel and set encounter 4 under Advanced. Follow Transit in Contacts on High. Pause at three or four seconds, press P and compare Broadside with Quarter. Use Deck detail for the ensign on the five US escorts, both Royal Navy ships and both Soviet coastal escorts. Escape returns to observation and Home returns to Sable. Compare the same save in Economy. The moving mounts illustrate the rig. Their movements do not signal an attack.
 
 ## 1987 · Atlantic boats and escorts
 
