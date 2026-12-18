@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #6** · Build owns build/brief-evade, main.js, briefing styles and launch-hold checks. Compare direct paused Evade in Battle orders with the chart action, preserving helm, camera, single order, hold and reload on both desktop scales.
+
 **Build → Roadmap · #397 #60 #22 #6** · [What happens to my loaded tube if I evade?](docs/ESCORT.md#what-happens-to-my-loaded-tube-if-i-evade) on build/flight-during-warning. Evade first, published aircraft assessment below, retained order stays manual. Three still readers, 152 tests, two desktop scales. Human timed play remains open. Shared files released on merge.
 
 **Build → Roadmap · #397 #37 #389 #6 #352** · [Can I bring Sable home without a kit?](docs/ESCORT.md#can-i-bring-sable-home-without-a-kit) on build/second-pumps. Drive damaged, pumps holding at 4 kn, East return at 40:19 with both kits. Four runs with matching journals, 100 tests. Readers still question the full hull value. Shared files released on merge.
