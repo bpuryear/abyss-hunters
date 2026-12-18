@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #389 #37 #385** · Build owns build/crew-handoff. Reproduce overlapping Petrel and Kelda responses. Check whether patch timeout hides an urgent order. Compare warning, restored focus, Break off and a second hit at 1440 and 1920. No Art edits.
+
 **Build → Roadmap · #395 #385 #397 #22** · [Sable’s order and current contact](docs/CAMERA_COMBAT.md#whose-order-is-it) on build/owner-cues. Two independent readers distinguished Sable, Traffic and Kelda. Selected retains an explicit camera destination during a chase. Verified 24 row actions, Heavy and VLS reload and expiry. No art edits. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #22** · [Loaded while inspecting traffic](docs/CAMERA_COMBAT.md#loaded-while-inspecting-traffic) on build/ready-inspection. Heavy and VLS stay with Kelda while Traffic is selected. Repeated Enter, restore, expiry and 20 camera selections checked. Reader preferred Loaded but questioned implicit ownership and the selected row cue. No art edits. Shared files released on merge.
