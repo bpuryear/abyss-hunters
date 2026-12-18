@@ -8,7 +8,8 @@ from kidd import launch, companionway
 from cruiser_rafts import canisters
 from kidd_masts import sps48, sps49
 from mk16 import asroc
-from nuclear_stores import caution, gallery, harpoon, landing
+from nuclear_stores import caution, california_rack, landing
+from california_gallery import wing
 
 
 def batteries(z,sheer):
@@ -125,25 +126,14 @@ def after(z,stations):
     tier(-35,-8.8,z,8.23,6)
     tier(-47,-34.94,z,12.68,3)
     tier(-41,-34.89,z+3,8.72,3)
-    tier(-35.98,-19.51,z+6,7.04,2.91)
+    tier(-35.98,-14.29,z+6,7.04,2.91)
     director(-43.93,z+3,-1,1.14)
     director(-38.52,z+6,-1,1.36)
     post(0,-32,z+8.91,1.46,1.34,ash,14)
     rounded(0,-32,z+10.74,1.59,1.59,1.48,pale)
     for s in sides:
-        # Flared gun galleries above the waist with exposed diagonal knees.
-        box(s*6.32,-12.4,z+5.86,5.94,6.1,.3,pale,.86,deck)
-        gallery(s,9.21,-12.4,z+6.16,2.12,.85)
-        circle(s*7.06,-12.4,z+6.18,1.86,.07,'99885f')
-        stations.append(('phalanx',s*7.06,-12.4,z+6.16,s))
-        for y in (-14.41,-10.39):
-            rod((s*4,y,z+1.44),(s*8.97,y,z+5.9),.24,shade,4)
-            rod((s*4,y,z+4.14),(s*7.1,y,z+5.88),.16,steel,4)
-            post(s*6.09,y,z,.13,5.87,steel,6)
-        box(s*6.15,-17.55,z+5.79,5.17,4.25,.26,ash,.34,deck)
-        harpoon(s*6.22,-17.55,z+6.05,s)
-        for y in (-19,-16):
-            rod((s*4,y,z+2.44),(s*8.35,y,z+5.86),.2,shade,4)
+        stations.append(wing(s,z))
+        california_rack(s,z)
         launch(s,-27.21,z+2.4)
         for y in (-32.68,-21.47,-12.13):
             door(s*4.13,y,z,s)

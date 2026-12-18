@@ -132,6 +132,15 @@ for(const unit of navalRegister){
   // Port boat chocks, treads and handrails are smaller than the hull limit.
   if(orlan)marks.push(new Box3(new Vector3(-12.47,8.23,43.18),new Vector3(-9,12.93,51.4))
     .applyMatrix4(mesh.matrixWorld.clone().invert()))
+  // Keep the screened California galleries, knees and lower racks
+  // together. The normal length cutoff strips individual screen panels.
+  const galleries=[]
+  if(unit.model==='california')for(const side of [-1,1]){
+    const local=mesh.matrixWorld.clone().invert()
+    galleries.push(
+      new Box3(new Vector3(side*6.45-3.02,6,14.4),new Vector3(side*6.45+3.02,16.1,20.2)).applyMatrix4(local),
+      new Box3(new Vector3(side*6.45-3.02,6.06,9),new Vector3(side*6.45+3.02,14,14.3)).applyMatrix4(local))
+  }
   // Preserve Drozd’s subdivided side plates, short lifeline spans
   // and cradles under the boats when small fittings disappear.
   if(unit.model==='kresta1')for(const side of [-1,1]){
@@ -211,6 +220,7 @@ for(const unit of navalRegister){
     }
     const shield=kresta&&Math.max(size.x,size.y,size.z)>1.65&&Math.min(size.x,size.y,size.z)>.65
     const keep=shield||((carrier||orlan||nuclear)&&group>0)||(kynda&&group>=5)||
+      (galleries.length&&Math.max(size.x,size.y,size.z)>.68&&galleries.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (marks.length&&marks.some(box=>box.containsBox(pieces.get(root(idx[i])))))||
       (pedestal&&pieces.get(root(idx[i])).intersectsBox(pedestal))||
       (seats&&seats.some(box=>box.intersectsBox(pieces.get(root(idx[i])))))

@@ -39,7 +39,7 @@ test('the reviewed labels stay on the same packed anchors in Blender order',()=>
   // and hull-side placements are independently checked in kiev-gallery.test.js.
   // Kirov’s four raised aft bases are pinned by kirov-after.test.js.
   assert.equal(fingerprint(manifest),
-    '3222290b40679e0073bc933b3cc0b7d7948f4a1c9c9fc6b629f9ff2f7df8a394')
+    '3041d997029b69bfeb7a7956c343d844729c4b6d602b3b4826baca2b0ceeddc8')
 })
 
 test('the game presets agree with the catalogue',()=>{

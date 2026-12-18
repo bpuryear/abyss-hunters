@@ -1,5 +1,5 @@
 """Fixed cruiser deck fittings. All origins are at deck level."""
-from slip import (V, add, ash, box, circle, cos, deck, join, pale,
+from slip import (V, add, ash, box, circle, cos, deck, join, loft, pale,
                   rod, shade, sides, sin, steel, stripe, tau, white)
 
 
@@ -39,8 +39,11 @@ def abl(x,y,z,s):
         box(u,y+1.2,z+.79+i*.29,.07,.58,.054,pale)
 
 
-def harpoon(x,y,z,s):
+def harpoon(x,y,z,s,covered=False):
     # Rolled tubes and darker collars seen on Valley Forge (CG-50).
+    body='333e46' if covered else '7d8c90'
+    collar='222e37' if covered else steel
+    cap='eae8d8' if covered else '76868b'
     box(x,y,z,4.54,2.36,.14,deck,.13)
     # Open steel trestles underneath the rack, with a rail supporting
     # each pair of collars. The narrow uprights tie the top tubes down.
@@ -50,7 +53,7 @@ def harpoon(x,y,z,s):
         # gusset makes the junction visible from the outboard gallery.
         box(u,y,z+.135,.34,1.96,.106,shade)
         box(u,y,z+.24,.22,.32,.13,steel,.035)
-        box(u,y,z+h-.14,.33,2.07,.14,steel)
+        box(u,y,z+h-.14,.33,2.07,.14,pale if covered else steel)
         for j in sides:
             box(u,y+j*.79,z+.14,.2,.14,h-.24,shade)
             rod((u-s*.65,y+j*.87,z+.14),(u,y+j*.79,z+h-.08),.086,steel,4)
@@ -67,16 +70,49 @@ def harpoon(x,y,z,s):
             prev=[origin+v*.432 for v in offsets]
             add(prev[::-1],deck)
             for d,r,c in ((.1,.394,shade),
-                          (.59,.394,'7d8c90'),(.62,.442,shade),(.82,.442,steel),
-                          (.85,.394,deck),(3.44,.394,'7d8c90'),
-                          (3.47,.442,shade),(3.67,.442,steel),
-                          (3.7,.394,deck),(4.01,.394,'7d8c90'),(4.04,.434,steel),
+                          (.59,.394,body),(.62,.442,shade),(.82,.442,collar),
+                          (.85,.394,deck),(3.44,.394,body),
+                          (3.47,.442,shade),(3.67,.442,collar),
+                          (3.7,.394,deck),(4.01,.394,body),(4.04,.434,steel),
                           (4.18,.434,shade),(4.18,.367,'939f9f'),
                           (4.153,.367,deck)):
                 row=[origin+axis*d+v*r for v in offsets]
                 join(prev,row,c)
                 prev=row
-            add(prev,'76868b')
+            add(prev,cap)
+
+
+def california_rack(s,z):
+    # The inboard edge lands on the waist bulkhead. Clip the two
+    # outboard corners and meet the chamfer of the forward deck lip.
+    edge=[(4.04,-13.8),(8.69,-13.8),(9.16,-13.33),(9.16,-9.55),
+          (8.73,-9.12),(5.965,-9.12),(5.93,-9.155),(4.04,-9.155)]
+    loft([[(s*x,y,z+h) for x,y in edge[::s]] for h in (2.74,3)],ash,deck)
+    for y in (-13.31,-10.98,-9.56):
+        box(s*6.54,y,z+2.61,4.96,.18,.14,shade)
+        rod((s*4.07,y,z+.51),(s*8.81,y,z+2.69),.16,steel,4)
+        rod((s*4.07,y,z+1.62),(s*6.38,y,z+2.69),.12,shade,4)
+    h=z+3
+    harpoon(s*6.52,-10.65,h,s,covered=True)
+    # Ribbed blast screen with a lower inboard step. Leave a service
+    # passage between the diagonal stays and the back of the rack.
+    for x,w,height in ((4.88,1.56,1.94),(7.25,3.18,3.28)):
+        box(s*x,-13.48,h,w,.14,height,steel)
+        box(s*x,-13.48,h+height,w,.26,.09,pale)
+        for i in range(int(height/.44)):
+            box(s*x,-13.48,h+.28+i*.44,w,.28,.074,ash)
+    for x in (4.18,5.66,7.2,8.78):
+        top=1.94 if x<5 else 3.28
+        box(s*x,-13.58,h,.1,.16,top,shade)
+        rod((s*x,-13.45,h+top*.59),(s*x,-12.51,h),.069,shade,4)
+    # Stop the forward rail short of the access from the 03 deck.
+    path=[(8.78,-13.42),(9.06,-13.15),(9.06,-11.3),(9.06,-9.61),
+          (8.65,-9.2),(7.23,-9.2)]
+    for x,y in path:
+        rod((s*x,y,h),(s*x,y,h+.87),.04,steel,5)
+    for (x,y),(u,v) in zip(path,path[1:]):
+        for a in (.29,.58,.87):
+            rod((s*x,y,h+a),(s*u,v,h+a),.033 if a>.8 else .024,pale,4)
 
 
 def landing(y,z,r):
