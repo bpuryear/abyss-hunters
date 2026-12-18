@@ -1,0 +1,113 @@
+CGN-9, packed d6821b31 relative to 7cf4f6d8
+Blender 4.3.2
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Builder dimensions, minimum, vertex and near triangle counts
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 142927 76460
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 144837 77516
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 144838 77516
+longbeach [ '22.40', '67.92', '219.96' ] -9.2 144838 77516
+Clean rebuild and committed git blobs
+31a40e9080bc273210854eba5e4561b1dfd7f8a2
+31a40e9080bc273210854eba5e4561b1dfd7f8a2
+1213232db926b75bd0c2ad710dba557f37495514
+1213232db926b75bd0c2ad710dba557f37495514
+GLB motion check, interference sweep, pose parity and Node CPU timings
+longbeach 0.000006969551449253597
+longbeach 289 frames clear {'House1': 2.2960000038146973, 'House2': 2.295999526977539, 'House3': 0.28999996185302734, 'House4': 0.28999996185302734, 'House5': 1.0, 'House6': 1.0, 'Barrel1': 0.6080028371365327, 'Barrel2': 0.6080013834818359, 'Barrel3': 1.029380574162069, 'Barrel4': 1.029380574162069, 'Barrel5': 0.4490782808359507, 'Barrel6': 0.449085580741019}
+{"model":"longbeach","samples":8009635,"maxPosition":0.000004479096172036312,"maxNormal":0.00025014877790866,"maxRest":0.00023726618154919438,"maxRotation":0.000026169043829434073}
+{"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.13160700000025827,"p95Ms":0.2573659999998199}
+Parent hull under the new tests
+✖ Long Beach keeps the whalers on their davits and the utility launch open near (179.541947ms)
+✖ Long Beach keeps the whalers on their davits and the utility launch open distant (91.942179ms)
+ℹ tests 6
+ℹ pass 4
+ℹ fail 2
+bundle-focus
+ℹ tests 510
+ℹ pass 510
+ℹ fail 0
+bundle-suite
+✖ Moss · without launching, the clear East estimate matches the completed hold (149.320843ms)
+ℹ tests 2289
+ℹ pass 2288
+ℹ fail 1
+seated-tests
+ℹ tests 494
+ℹ pass 494
+ℹ fail 0
+✓ built in 29.56s
+✓ built in 17.18s
+Fleet review 8b41ca39c98b641a26b501328e9ca4407495000e
+Phalanx playback on the temporary integration build
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+phalanxStarboard depth draws 1 hull casts true receives true
+phalanxStarboard underway 00:04 2 true
+phalanxStarboard underway 00:05 3 true
+phalanxStarboard underway 00:06 4 true
+phalanxStarboard underway 00:07 5 true
+phalanxStarboard underway 00:08 6 true
+phalanxStarboard underway 00:09 7 true
+Game frame and renderer group hashes for both packaged versions
+paused 00:03 73628 [
+   198298958, -235841823,
+  -648585694,  -37026691,
+  -260982097, 1723410590,
+  -326775159, 1788527485,
+  -221582834,  262525002,
+  -162009345, -333670667
+] -1936026094 [ 209, 30, -151 ]
+launch [ 23.376785110910536, 43.36488130915442, 67.01070241487652 ] [
+  [ 0.6595790221309514, -0.2201393453072858, 0.9877075796658876 ],
+  [ 0.4489922828908065, -0.346697995667383, 0.9871070864568438 ],
+  [ 0.13356595468186222, -0.8470715591507557, 0.9858180454689767 ]
+]
+boats-high [ 15.33723584893892, 49.393136206088414, 65.22959607067857 ] [
+  [ 0.6365375486839279, -0.05972303843715293, 0.9881022847697287 ],
+  [ 0.4301751294092603, -0.21795245190370388, 0.9876839579056423 ],
+  [ 0.1308905853871325, -0.7168652346593718, 0.9871887793657722 ]
+]
+paused 00:03 77516 [
+   198298958, -235841823,
+  -648585694,  -37026691,
+  -260982097, 1723410590,
+  -326775159, 1788527485,
+  -221582834,  262525002,
+  -162009345, -333670667
+] -1936026094 [ 209, 30, -151 ]
+launch [ 23.376785110910536, 43.36488130915442, 67.01070241487652 ] [
+  [ 0.6595790221309514, -0.2201393453072858, 0.9877075796658876 ],
+  [ 0.4489922828908065, -0.346697995667383, 0.9871070864568438 ],
+  [ 0.13356595468186222, -0.8470715591507557, 0.9858180454689767 ]
+]
+boats-high [ 15.33723584893892, 49.393136206088414, 65.22959607067857 ] [
+  [ 0.6365375486839279, -0.05972303843715293, 0.9881022847697287 ],
+  [ 0.4301751294092603, -0.21795245190370388, 0.9876839579056423 ],
+  [ 0.1308905853871325, -0.7168652346593718, 0.9871887793657722 ]
+]
+Comparison viewer
+Boat deck
+resumed 3.12 / 12.00 s []
+Downloads
+8c9f5d157a76bed7341299d2402f2528d898e6f9ba51cf855fe47895b64633ac  dist/Abyss.html
+263d61c3013ca2243f7a63f8f6f446f0a4b20eded48e7b883a48f1201f6cc733  longbeach.blend
+c03954d993fbe97320e5b3cd5efe6dae7a32b7b9a7f8f27a0cf55753b8a76465  longbeach.glb
+Alternating CPU pose runs during the browser and suite checks
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.13187700000003133,"p95Ms":0.20154200000001765}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.1477509999999711,"p95Ms":0.20282399999996414}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.21622400000001107,"p95Ms":0.3226329999999962}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.13137699999992947,"p95Ms":0.27064500000005864}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.14592800000002626,"p95Ms":0.3644759999999678}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.172497999999905,"p95Ms":0.30173199999990175}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.14053000000001248,"p95Ms":0.2878009999999449}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.14230300000008356,"p95Ms":0.29735599999992246}
+Alternating CPU pose runs after the browser and suite checks
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.1373150000000578,"p95Ms":0.24861299999997755}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12166299999995545,"p95Ms":0.16632900000001882}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12166300000001229,"p95Ms":0.1740609999999947}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12055100000003449,"p95Ms":0.1694739999999797}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12503799999990406,"p95Ms":0.16671899999994366}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12216300000000047,"p95Ms":0.15132699999998067}
+new {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12714100000005146,"p95Ms":0.16904299999998784}
+old {"model":"longbeach","node":"v24.22.3","frames":2160,"medianMs":0.12668000000002166,"p95Ms":0.1572760000000244}
