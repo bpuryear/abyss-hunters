@@ -156,7 +156,7 @@ export function captainFlow(show,launch,button,home){
       document.getElementById('warBrief').textContent=assignment.brief+(secondary?
         ' Sinking '+targets[secondary.id].name+' earns tonnage only.':'')
       document.getElementById('verticalOrder').textContent=!preview.contacts.some(v=>v.id==='C05')?
-        'VLS unavailable against submarines.':'VLS can damage Kelda. W tracks the launch.'
+        'VLS unavailable against submarines.':'VLS · Surface only. Can damage Kelda. W tracks the launch.'
       document.getElementById('sailWar').onclick=()=>sail(key)
     }
     for(const el of buttons)el.onclick=()=>choose(el.dataset.war)
@@ -181,11 +181,12 @@ export function captainFlow(show,launch,button,home){
     const total=displacement(sunk).toLocaleString('en-GB')
     const record=reports.map((r,i)=>{
       const assignment=warOrders[r.mission]
-      const incomplete=assignment.id&&!r.sunk.includes(assignment.id)
+      const assignedLoss=assignment.id&&r.sunk.includes(assignment.id)
+      const status=!assignment.id?'':!assignedLoss?' incomplete':r.exit?' complete':' · Target sunk'
       return `<section>
-      <div class="warRow"><strong>${18+i} Jun · ${assignment.title}${incomplete?' incomplete':''}</strong><span>${duration(r.time)}</span></div>
+      <div class="warRow"><strong>${18+i} Jun · ${assignment.title}${status}</strong><span>${duration(r.time)}</span></div>
       <small>${r.sighting?'Kelda sighting accepted · '+utc(r.sighting.time+(reports[i-1]?.service?.delay??0),true)+' UTC<br>':''}${r.exit?'Returned via '+r.exit+' · Hull '+r.hull+'%':r.hull?'Overdue. Command ended.':'HMS Sable lost.'}</small>
-      <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${incomplete&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
+      <p>${r.sunk.length?names(r.sunk)+' confirmed sunk · '+displacement(r.sunk).toLocaleString('en-GB')+' t.':'No confirmed sinking.'}${assignment.id&&!assignedLoss&&r.sunk.length?' Secondary target only.':''} ${r.damaged.length?names(r.damaged)+' damaged. No tonnage credited.':''}</p>
     </section>`
     }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':

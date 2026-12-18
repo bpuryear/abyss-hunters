@@ -15,7 +15,8 @@ const film=process.argv.includes('--film')
 const out=process.env.OUT||'results/faslane-service',url='http://localhost/play'
 await mkdir(out,{recursive:true})
 function fixture(branch,shots){
-  const s=startCareerPatrol('raider'),inputs=[[0,'ocean207-2',0,'manual']]
+  const mission=branch==='other'?'wolf':'raider'
+  const s=startCareerPatrol(mission),inputs=[[0,'ocean207-2',0,'manual']]
   function issue(key,value=null){
     record(inputs,s,key,value)
     if(key==='select')s.battle.selected=value
@@ -56,6 +57,7 @@ function fixture(branch,shots){
   step(restored)
   assert.equal(restored.result,'win')
   const first=warReport(restored)
+  assert.equal(first.mission,mission)
   assert.deepEqual(first.sunk,shots===2?['C05']:[])
   assert.deepEqual(first.damaged,shots===1?['C05']:[])
   console.log(branch,first.stamp,first.exit)
@@ -63,6 +65,10 @@ function fixture(branch,shots){
 }
 
 const fixtures=['no-fire','damaged','sunk'].map(fixture)
+const other=fixture('other',2)
+assert.deepEqual(other.inputs,fixtures[2].inputs)
+assert.equal(other.time,fixtures[2].time)
+fixtures.push(other)
 for(const f of fixtures)await writeFile(out+'/'+f.branch+'-returning.json',f.returning+'\n')
 if(process.argv.includes('--fixtures'))process.exit(0)
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
@@ -102,10 +108,11 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     assert.deepEqual(next.reports,port.reports)
     assert.deepEqual(next.journal[0],port.journal[0])
     const {battle:b,contacts}=next.replay.state
-    run[stage]={mission:b.career.mission,second:b.career.second,ammo:b.ammo,contacts:contacts.map(v=>v.id)}
+    run[stage]={mission:b.career.mission,second:b.career.second,ammo:b.ammo,stock:b.wake.stock,contacts:contacts.map(v=>v.id)}
     assert.equal(b.career.mission,'wolf')
     assert.equal(b.career.second,true)
     assert.equal(b.ammo,6-shots)
+    assert.deepEqual(b.wake.stock,first.service.stock)
     assert.equal(contacts.some(v=>v.id==='C05'),shots===0)
     assert.ok(contacts.some(v=>v.id==='C04'&&!v.loss))
     await shot(stage)
@@ -120,6 +127,13 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     assert.match(run.port,/Fjord reached the pilot station/)
     assert.ok(run.port.includes((6-shots)+' torpedoes retained'))
     assert.ok(run.port.includes('Ready 18 Jun '+(shots===1?'09':'08')+':15:15'))
+    if(branch==='other'){
+      assert.match(run.port,/Hunt Petrel incomplete/i)
+      assert.match(run.port,/Secondary target only/i)
+    }else assert.doesNotMatch(run.port,/Secondary target only/i)
+    if(branch==='sunk')assert.match(run.port,/Intercept Kelda complete/i)
+    if(shots===2)assert.match(run.port,/Kelda confirmed sunk · 8,400 t/i)
+    assert.equal(await p.innerText('.warRow.total span'),(shots===2?'8,400':'0')+' t confirmed')
     await shot('port')
     const port=await slot('port')
     run.first=port.reports[0]
@@ -127,6 +141,11 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     await use('#nextWar')
     await use('[data-war=wolf]')
     run.orders=await p.innerText('#panel')
+    assert.match(run.orders,shots?/VLS unavailable against submarines/i:/VLS · Surface only/i)
+    if(!shots)assert.match(run.orders,/Sinking Kelda earns tonnage only/i)
+    else assert.doesNotMatch(run.orders,/Sinking Kelda earns tonnage only/i)
+    if(shots===2)assert.match(run.orders,/Kelda confirmed sunk/i)
+    assert.ok(run.orders.includes((6-shots)+' torpedoes'))
     if(shots===1)assert.match(run.orders,/Kelda under repair/)
     assert.equal(await p.locator('#panel').evaluate(el=>el.scrollHeight-el.clientHeight),0)
     await shot('orders')
@@ -138,6 +157,7 @@ async function play({branch,shots,inputs,time,returning,first},width,height,scal
     await p.reload()
     await resume(0)
     assert.equal(await hunt('reloaded',port),saved)
+    assert.match(await p.innerText('#patrolTaskNow'),/Sink Petrel/i)
     await use('#patrolTaskNow')
     run.task=await p.innerText('#orderDetails')
     await shot('task')

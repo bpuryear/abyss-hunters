@@ -30,7 +30,7 @@ function patrol(mission='sweep',second=false){
   return {s,issue,wait,identify,reload}
 }
 
-test('VLS requires a reported enemy surface ship within patrol orders',()=>{
+test('VLS requires a reported listed enemy surface ship, including secondary targets',()=>{
   const {s,identify,issue}=patrol()
   issue('select','C05')
   assert.equal(order(s,'prepare','vls'),false)
@@ -38,9 +38,19 @@ test('VLS requires a reported enemy surface ship within patrol orders',()=>{
   assert.equal(order(s,'prepare','vls'),false)
   issue('select',s.contacts.find(v=>v.role==='Traffic').id)
   assert.equal(order(s,'prepare','vls'),false)
+  identify('C06')
+  assert.equal(order(s,'prepare','vls'),false)
   const wolf=patrol('wolf')
   wolf.identify('C05')
-  assert.equal(order(wolf.s,'prepare','vls'),false)
+  wolf.issue('prepare','vls')
+  wolf.wait(8)
+  wolf.issue('fire')
+  wolf.wait(24)
+  assert.equal(wolf.s.contacts.find(v=>v.id==='C05').loss,1)
+  assert.equal(wolf.s.battle.secured,undefined)
+  assert.equal(wolf.s.battle.ammo,6)
+  assert.equal(wolf.s.battle.vlsSpent,true)
+  wolf.reload()
 })
 
 test('one VLS round per departure survives cancellation and replay without spending torpedoes',()=>{

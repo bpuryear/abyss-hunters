@@ -183,3 +183,34 @@ node tools/flight-cold.mjs
 [Camera comparison](evidence/kite-live/report.json) · [02:32 journal](evidence/kite-live/before.json) · [Crew comparison](evidence/kite-live/watch.json) · [Cold start](evidence/kite-live/cold.json). The camera comparison uses muted reduced motion at 1440×900 High with 120% UI and 1920×1080 Economy with 100% UI. It checks Home, orbit, Photo subject switch and cancel, a one-second advance, save equality against the chart and uninterrupted simulation, and reload. Separate seed 8 and 10 runs compare 02:23 and 02:24. The crew comparison takes the withdrawal branch at 02:24 with the camera skipped. The cold process starts from that journal.
 
 Open under #60, #215 and #397. The early recall cuts back to Sable immediately. The later departure has a climb but no deck return. Neither a live competing fleet request nor carrier occupancy drives this script. Low ceiling and moonlight comparisons, revised motion review, human listening and usability, native M2 frame time, longer sessions and a blinded genre comparison remain unverified.
+
+## Secondary targets and mission credit
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#223](https://github.com/bpuryear/abyss-hunters/issues/223) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22)
+
+**Hunt Petrel.** On 18 June, Reid reports Kelda before finding Petrel. Previously the named objective blocked preparation against Kelda. Treating every patrol as a free hunt would let the first sinking trigger a withdrawal order. The current patrol instead checks two questions independently.
+
+* **May Sable engage?** Only Petrel and Kelda are listed enemies. A current report, compatible store, matching preparation and explicit launch are required. VLS is surface only. An escort report can be renewed without giving permission to attack. Looking at a ship grants no report.
+* **Did the captain complete the assignment?** Only the named loss satisfies the sinking objective. Free patrol still allows either ship or no attack. The captain can bring Sable home with the assignment incomplete. The patrol report counts a confirmed loss once, with no tonnage for damage or sightings.
+
+| Elapsed | What the player sees |
+|---|---|
+| [00:12](evidence/secondary-target/1440-selected.jpg) | Select Kelda in Contacts. Sable's Weapons drawer labels her a secondary target. Petrel is the objective and has no plotted report yet. |
+| [00:16](evidence/secondary-target/1440-ready.jpg) | Single is ready. Six torpedoes remain until the captain launches. |
+| [00:52](evidence/secondary-target/1440-damaged.jpg) | Kelda is damaged. The depth-charge warning has 54 seconds left. Break off remains available. |
+| [01:32](evidence/secondary-target/1440-sunk.jpg) | A second hit sinks Kelda and interrupts the escort. Four torpedoes remain. The objective still reads Sink Petrel. |
+| [01:32 after reload](evidence/secondary-target/1920-restored.jpg) | The [saved patrol](evidence/secondary-target/1440-sunk.json) retains the loss, stores and manual helm. No automatic withdrawal. |
+
+A cold Astra reader identified Sable, Petrel, the secondary loss, the continuing search and the retained stock from the first iteration. They found the missing Petrel marker confusing. Its position is withheld until reported. They also saw the helm obscure the wreck marker at the chart edge. That overlap remains open. The revised warning names the depth charges. The revised briefing says a sinking earns tonnage, avoiding the implication that identification alone earns credit. No human comprehension or competitive win is claimed.
+
+### Matched returns
+
+Reid, seed 7. Compare [Intercept Kelda](evidence/secondary-target/1440-sunk-port.jpg) with [Hunt Petrel](evidence/secondary-target/1440-other-port.jpg). The two journals have identical inputs. Both record 8,400 t, four torpedoes and the 06:15:15 UTC return. Only Intercept Kelda succeeds. Fjord reaches the pilot station at 06:09:19 UTC in all four branches. In the [next orders](evidence/secondary-target/1440-other-orders.jpg), Kelda is absent and Petrel remains available. The [second sailing](evidence/secondary-target/1440-other-reloaded.json) restores the same stores. No replacement vessel is created.
+
+Run `npm run offline`, then `node tools/secondary-target.mjs` for the [live weapon choices](evidence/secondary-target/report.json) and `node tools/faslane-service.mjs` for [eight returns and departures](evidence/secondary-target/returns.json). The first plays from Sonar delivery through both launches and reload. The second starts one tick before return from simulated inputs. Muted Linux Chromium at 1440×900 with 120% UI and 1920×1080 with 100% UI. Pointer and keyboard produce identical 01:32 journal bytes. The existing service-era journal format accepts the new choice on resume. Earlier patrol versions retain their named restrictions. Run `node --test off-assignment.test.js war-*.test.js contact-watch.test.js faslane-service.test.js` for the reciprocal attack, both losses, restricted contacts, expiry and older journals.
+
+Separate [Clarke](evidence/secondary-target/clarke.json), [Park](evidence/secondary-target/park.json) and [ending](evidence/secondary-target/endings.json) controls used `tools/war-return.mjs`, `tools/free-return.mjs` and `tools/operation-report.mjs` on the same offline build as the weapon replay. Clarke retains five torpedoes with Heavy spent. Park retains both listed enemies. The operation reports restore 0 t and 11,600 t with no third departure.
+
+The reader could infer assignment success from the [first return comparison](evidence/secondary-target/first-returns.json) but wanted an explicit result and the VLS restriction in [orders](evidence/secondary-target/1440-no-fire-orders.jpg). The final port text says “complete” on return with the named sinking and “Surface only” when Kelda is available. The eight matched return checks were repeated on this wording revision. [Chart overlap #404](https://github.com/bpuryear/abyss-hunters/issues/404) awaits triage.
+
+Compared both Faslane replay directories after the wording change. All 28 journals matched byte for byte across builds. This covers four returning fixtures and eight sets of port, sailed and reloaded saves. The two versions of the result report retain their distinct HTML hashes. The VLS regression also replays a secondary hit on Kelda with six torpedoes still aboard and rejects the unlisted escort.

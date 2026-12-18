@@ -1,0 +1,39 @@
+{
+  "sha256": "9ebcdc43904a7675e8f66c7a910fffdfcff04a057685d631011eac8a7cc3ed60",
+  "time": 748,
+  "inputs": [
+    [
+      0,
+      "ocean207-2",
+      0,
+      "manual"
+    ],
+    [
+      0,
+      "guide",
+      null
+    ]
+  ],
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:29 UTC\nPatrol report\nHMS Sable\nCommander Park\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nService · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:12:29 · Sail 19 Jun 06:00:00 UTC\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "reloaded": "FASLANE · 18 JUNE 1984 · 06:12:29 UTC\nPatrol report\nHMS Sable\nCommander Park\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nService · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:12:29 · Sail 19 Jun 06:00:00 UTC\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Park\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane. Sinking Kelda earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "task": "Sink Kelda\nEast exit · Hold 210 s"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 100,
+      "port": "FASLANE · 18 JUNE 1984 · 06:12:29 UTC\nPatrol report\nHMS Sable\nCommander Park\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nService · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:12:29 · Sail 19 Jun 06:00:00 UTC\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "reloaded": "FASLANE · 18 JUNE 1984 · 06:12:29 UTC\nPatrol report\nHMS Sable\nCommander Park\n18 Jun · Free patrol\n12 min 29 s\nReturned via East exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nService · 2 h\n6 torpedoes retained\nInspection\nReady 18 Jun 08:12:29 · Sail 19 Jun 06:00:00 UTC\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade available.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "orders": "19 JUNE 1984 · 06:00:00 UTC\nWar orders\nHMS Sable\nCommander Park\nFaslane service complete\n2 h\nHull 100% · 2 repair kits\nConvoy · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\nHunt Petrel\nIntercept Kelda\nFree patrol\n\nAn enemy attack submarine is hunting the reinforcement convoy. Sink Petrel before returning to Faslane. Sinking Kelda earns tonnage only.\n\nReturn via either exit\n24 h available\n\n6 torpedoes · 1 VLS · Heavy upgrade available\n\nVLS can damage Kelda. W tracks the launch.\nACCEPT AND SAIL\nBack",
+      "task": "Sink Kelda\nEast exit · Hold 210 s"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
