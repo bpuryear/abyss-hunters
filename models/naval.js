@@ -140,14 +140,15 @@ export function deckSun(renderer,sun){
       view==='single'&&!!singleMount({model:root?.userData.naval})||
       view==='singleb'&&!!singlebMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
-    const bridge=view==='bridge'&&root?.userData.naval==='kresta2'
-    const hull=root?.visible&&(bridge||close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
+    const platform=view==='bridge'&&root?.userData.naval==='kresta2'||
+      view==='gallery'&&root?.userData.naval==='kiev'
+    const hull=root?.visible&&(platform||close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false
     sun.castShadow=!!hull
     if(hull){
       hull.castShadow=hull.receiveShadow=true
       // Virginia can switch map scale without changing the selected hull.
-      const w=bridge?18:close?9:34,h=bridge?14:close?7:18
+      const w=platform?18:close?9:34,h=platform?14:close?7:18
       const reframe=previous!==hull||shadow.camera.right!==w
       if(reframe){
         Object.assign(shadow.camera,{left:-w,right:w,top:h,bottom:-h})
@@ -167,7 +168,7 @@ export function deckSun(renderer,sun){
       }
       // The close camera follows the ship while the light direction stays fixed.
       sun.target.position.copy(point)
-      sun.position.copy(point).add(close||bridge?patrol:axis)
+      sun.position.copy(point).add(close||platform?patrol:axis)
     }else if(previous){
       sun.target.position.set(0,0,0)
     }
