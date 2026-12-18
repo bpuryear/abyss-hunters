@@ -5,8 +5,9 @@ import {readFile,writeFile} from 'node:fs/promises'
 
 // Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const [first,second,output,group]=process.argv.slice(2)
-const steam=group==='steam',royal=group==='royal',coastal=group==='coastal'
-const [left,right,leftId,rightId]=coastal?['MPK-143','SKR-87','Grisha III · 347','Petya II · 421']:
+const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sonar=group==='sonar'
+const [left,right,leftId,rightId]=sonar?['HMS Ariadne','Smetlivy','Leander · F72','Kashin · 717']:
+  coastal?['MPK-143','SKR-87','Grisha III · 347','Petya II · 421']:
   royal?['HMS Amazon','HMS Bristol','F169','D23']:
   steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
@@ -59,7 +60,7 @@ const poses={
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
-const steam=${steam},royal=${royal},coastal=${coastal}
+const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar}
 let ship=0
 if(steam||royal){
   if(steam)poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
@@ -68,6 +69,12 @@ if(steam||royal){
   delete poses.Stern
 }
 if(royal)poses['Light AA']=null
+if(sonar){
+  poses.Profile[0][1]=14
+  poses['Waist']=null
+  poses['Second station']=null
+  poses['After mast']=null
+}
 if(coastal){
   delete poses['Forward gun']
   poses['Forward mount']=null
@@ -77,7 +84,16 @@ if(coastal){
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(coastal){
+  if(sonar){
+    poses['Forward gun']=ship?[[0,6.8,-50],[11,5,-9]]:[[0,6.8,-33],[12,6,-10]]
+    poses.Bridge=ship?[[0,11,-21],[22,9,-19]]:[[0,10,-17],[20,9,-19]]
+    poses.Mast=ship?[[0,21,-11],[35,11,-27]]:[[0,22,-11],[33,8,-24]]
+    poses['Aft mount']=ship?[[0,9.5,38],[-15,8,12]]:[[0,11.1,27],[6,5,9]]
+    poses.Stern=ship?[[0,6,54],[24,17,27]]:[[0,5,48],[-21,16,24]]
+    poses.Waist=ship?[[0,9,8],[17,18,17]]:[[5.1,8.04,-10],[5.8,2.3,3.2]]
+    poses['Second station']=ship?[[0,9.5,-37],[15,8,-12]]:[[-5.1,8.04,-10],[-5.8,2.3,-3.2]]
+    poses['After mast']=ship?[[0,20,21],[-31,10,19]]:[[0,21,15],[-21,9,16]]
+  }else if(coastal){
     poses['Forward mount']=ship?[[0,4.9,-22],[9,6,-9]]:[[0,5.28,-22],[8,5,-7]]
     poses.Bridge=ship?[[0,8,-10],[14,7,-14]]:[[0,9,-9],[15,6,-14]]
     poses.Mast=ship?[[0,16,-5],[-23,7,-19]]:[[0,16,-2],[-15,5,-11]]
@@ -107,7 +123,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of coastal?[
+    for(const [xs,ys,zs] of sonar?[
+      [[-8,8],[-7,9],ship?[-72,72]:[-57,57]],[[-8,8],[9,16],[-32,34]],[[-6,6],[16,36],[-18,24]]
+    ]:coastal?[
       [[-5.4,5.4],[-4,6],[-42,42]],[[-5,5],[6,13],[-17,19]],[[-4,4],[13,25],[-11,10]]
     ]:royal?[
       [[-9,9],[-7,9],[-78,78]],[[-9,9],[9,18],[-37,37]],[[-7,7],[18,36],[-20,20]]
@@ -173,7 +191,7 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(steam||royal||coastal)preset(selected)
+    if(steam||royal||coastal||sonar)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))

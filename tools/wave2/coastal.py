@@ -21,18 +21,19 @@ def planking(a,b,colors):
         prev=row
 
 
-def shafts(half_length, beam, draft):
-    # Three shafts on both classes. Centres and swept blade shapes are
+def shafts(half_length, beam, draft, twin=False):
+    # Centres and swept blade shapes are
     # visual estimates. The screws stay fixed on these deck-animated hulls.
-    for s in (-1,0,1):
+    for s in sides if twin else (-1,0,1):
         x=beam*.47*s
-        y=half_length*(-.81 if s else -.877)
+        y=half_length*(-.87 if twin else -.81 if s else -.877)
         h=-draft*(.84 if s else .89)
         bronze='a38056'
         rod((x*.72,-half_length*.48,-draft*.58),(x,y,h),.138,red,8)
         rod((x,-half_length*.76,-draft*.19),(x,y+.84,h),.121,red)
         rod((x,y+.95,h),(x,y+.44,h),.221,shade,8)
         rod((x,y+.47,h),(x,y-.26,h),.24,bronze,12,.62)
+        blades=len(base.v)
         for i in range(4):
             a=tau*i/4+s*.23
             rings=[]
@@ -45,6 +46,10 @@ def shafts(half_length, beam, draft):
                                     h+r*sin(a)+t*cos(a)))
                 rings.append(section)
             loft(rings,bronze,'b19064')
+        if twin:
+            hub=V((x,y,h))
+            for i in range(blades,len(base.v)):
+                base.v[i]=hub+(V(base.v[i])-hub)*(draft*.326)
     for s in sides:
         box(s*beam*.24,-half_length*.93,-draft*1.04,.23,1.84,draft*.99,red,.074,dy=.41)
 
@@ -87,6 +92,22 @@ def equip(key,z):
         clips=[[(0,0,0),(3,16,14),(5,16,14),(9,-15,7),(12,0,0)],
                [(0,0,0),(2,-19,6),(4,-19,6),(8,23,14),(10,23,14),(12,0,0)],
                [(0,0,0),(1,0,0),(3,25,19),(5,-28,10),(7,-28,10),(10,17,16),(12,0,0)]]
+    elif key=='leander':
+        import ariadne, mk6, seacat, oerlikon
+        pin,stations=ariadne.draw(z)
+        artists=[mk6,seacat,oerlikon,oerlikon]
+        clips=[[(0,0,0),(3,16,17),(5,16,17),(9,-23,7),(12,0,0)],
+               [(0,0,0),(2,-15,25),(4,-15,25),(7,21,47),(9,21,47),(12,0,0)]]
+        for s in sides:
+            clips.append([(0,0,0),(1,0,0),(4+s,22*s,26),(6,22*s,26),(10,-23*s,12),(12,0,0)])
+    elif key=='kashin':
+        import kashin, ak726, volna
+        pin,stations=kashin.draw(z)
+        artists=[ak726,volna,volna,ak726]
+        clips=[[(0,0,0),(3,20,11),(5,20,11),(9,-19,7),(12,0,0)],
+               [(0,0,0),(1,0,0),(4,-17,19),(6,-17,19),(10,15,15),(12,0,0)],
+               [(0,0,0),(2,16,12),(4,16,12),(8,-20,22),(9,-20,22),(12,0,0)],
+               [(0,0,0),(1,0,0),(5,-24,8),(8,21,16),(10,21,16),(12,0,0)]]
     else:
         import petya, ak726
         pin,stations=petya.draw(z)
@@ -105,5 +126,8 @@ def equip(key,z):
         assert kind==artist.__name__.split('.')[-1]
         place(compact_painter() if artist is ak630 else base,artist,*station,keys)
     smooth.extend(sorted(base.smooth))
-    bake_recesses(strength=.78,reach=2.05,deck_height=z)
+    if key in ('kashin','leander'):
+        bake_recesses(strength=.91,reach=2.85,deck_height=z,freeboard=True)
+    else:
+        bake_recesses(strength=.78,reach=2.05,deck_height=z)
     finish(*pin,(base.limits,base.mounts))

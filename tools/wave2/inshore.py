@@ -20,12 +20,20 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
     amazon=base.name=='type21'
     royal=amazon or bool(step)
     coastal=base.name in ("grisha","petya")
+    leander=base.name=='leander'
+    escorts=leander or base.name=='kashin'
+    # The Leander forecastle sweeps up in front of the pennant.
+    def sheer(u):
+        ledge=.52*min(1,max(0,(u-.46)/.075)) if leander else 0
+        return Z+rise*max(0,(u-.48)/.52)**1.76+ledge
+    if leander:
+        stations.insert(12,(.535,.907))
     if step:
         stations[6:6]=[(-.462,.991),(-.46,.9911)]
     for u,f in stations:
         bow=max(0,u)**3
         aft=max(0,-u)**5
-        h=Z+rise*max(0,(u-.48)/.52)**1.76
+        h=sheer(u)
         if u<-.46:h-=step
         y=u*L
         a=f*B
@@ -49,7 +57,7 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     return row[:2]+[p]+row[2:-2]+[(-p.x,p.y,p.z)]+row[-2:]
                 cs.insert(2,'81949f')
                 join(knuckle(prev),knuckle(q),[floor]+cs+['64302c']+cs[::-1])
-            elif coastal:
+            elif coastal or escorts:
                 from coastal import planking
                 planking(prev,q,[floor]+cs+['64302c']+cs[::-1])
             else:
@@ -64,21 +72,35 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     return (s*(v.x+.055),v.y,v.z)
                 def stain(t,r,w,h,c):
                     add([p(t,r),p(t,r+h),p(t+w,r+h),p(t+w,r)][::s],c)
-                digits=coastal and .16<u<=.58
-                for i in range(0 if digits else 1 if royal else 3):
+                digits=(coastal or escorts) and .16<u<=.58
+                for i in range(0 if digits else 1 if royal or escorts else 3):
                     t=.07+i*.32+random.uniform(0,.17)
-                    if royal:
+                    if royal or escorts:
                         if u not in (-.46,-.462,.32,.16) and u<.85:
                             stain(t,.04,.041,.055,shade)
                             stain(t,.095,.021,random.uniform(.04,.28),'8a9292')
                     else:
                         stain(t,.04,.054,.057,deck)
                         stain(t,.097,.028,random.uniform(.04,.48),random.choice(grime))
-                if not digits and -.85<u<.78 and u not in (-.34,.16,-.46) and (not royal or u in (-.64,-.17,.46)):
+                if not escorts and not digits and -.85<u<.78 and u not in (-.34,.16,-.46) and (not royal or u in (-.64,-.17,.46)):
                     for t in ((.28,.46) if royal else (.23,.48,.73)):
                         a1,b1,c1=p(t,.33)
                         rod((a1-s*.34,b1,c1),(a1+s*.02,b1,c1),.132 if royal else .145,ink,7)
-                if royal and u==.91:
+                if escorts:
+                    if u==.91:
+                        stockless(p,stain,s,leander)
+                    if not leander:
+                        stain(0,.976,1,.024,'d9d7c9')
+                    if -.50<=u<=.46:
+                        # Rolled bilge keel follows the turn of the plating.
+                        def bilge(row):
+                            x,y,z=row[5]
+                            return (s*(x-.12),y,z+.09),(s*(x+.27),y,z-.25)
+                        a0,a1=bilge(prev)
+                        b0,b1=bilge(q)
+                        add([a0,a1,b1,b0][::s],'723732')
+                        rod(a1,b1,.041,red,4)
+                elif royal and u==.91:
                     stain(.18,.17,.58,.235,deck)
                     stain(.34,.41,.106,.43,rust)
                     rod(p(.45,.26),p(.46,.49),.21,shade,7)
@@ -100,15 +122,18 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
     if royal:
         from royal_names import markings
         markings(rows,base.name=='bristol')
-    if coastal:
+    if coastal or escorts:
         from coastal import shafts
-        shafts(L,B,draft)
+        shafts(L,B,draft,twin=escorts)
+    if leander:
+        from ariadne import markings
+        markings(rows)
     if base.name=='petya':
         from petya import markings
         markings(rows)
     oval(0,L*.795,-draft*.68,B*.31,L*.142,draft*.61,'5f3737',14)
     for s in sides:
-        if not coastal:
+        if not (coastal or escorts):
             x=s*B*.45
             rod((x*.71,-L*.53,-draft*.58),(x,-L*.85,-draft*.91),.22,red)
             rod((x,-L*.81,-draft*.24),(x,-L*.84,-draft*.91),.15,red)
@@ -117,17 +142,21 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                 rod((x,-L*.85,-draft*.91),(x+draft*.36*cos(angle),-L*.85-.28,
                     draft*(.36*sin(angle)-.91)),.32,'957557',6,.5)
             box(x,-L*.914,-draft*1.1,.34,2.5,draft*.97,red,.1,dy=.41)
-        fore=(.815,.879) if step or coastal else (.705,.775)
+        fore=(.815,.879) if step or coastal or escorts else (.705,.775)
         for r in fore:
             y=r*L
-            z=Z+rise*((r-.48)/.52)**1.76
+            z=sheer(r)
             post(s*1.39,y,z-.29,.45,1.04,shade)
             post(s*1.39,y,z+.75,.54,.14,black)
-        rod((s*1.39,L*fore[1],Z+rise*(.63 if step or coastal else .4)+.63),(s*.65,L*.94,Z+rise*.95),.096,black)
+        rod((s*1.39,L*fore[1],Z+(.52 if leander else 0)+rise*(.63 if step or coastal or escorts else .4)+.63),(s*.65,L*.94,Z+(.52 if leander else 0)+rise*.95),.096,black)
         moorings=(-.94,-.61,.44,.77) if step else (-.94,-.61,.44,.81)
+        if escorts:
+            moorings=(-.94,.44,.77) if leander else (-.94,-.61,.49,.77)
         for r in moorings:
             x=s*B*(.39 if r>.75 else .63)
-            z=Z+rise*max(0,(r-.48)/.52)**1.76
+            if escorts and r==.49:
+                x=s*6.1
+            z=sheer(r)
             if r<-.46:z-=step
             box(x,L*r,z-.15,.69,1.5,.31,shade)
             for d in sides:
@@ -135,136 +164,20 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                 post(x,L*r+.41*d,z+.63,.24,.08,ash)
 
 
-def block(a,b,z,w,h):
-    house(a,b,z,w,h)
-    box(0,(a+b)/2,z+h-.02,w-.18,b-a-.18,.042,floor,.46)
-    for s in sides:
-        x=s*(w/2-.14)
-        rail((x,a+.52,z+h),(x,b-.52,z+h))
-        if b-a>=8:
-            # Ladders, guard hoops and buoy
-            y=b-1.13
-            for t in sides:
-                post(x+s*.35,y+t*.3,z,.055,h+.64,pale,4)
-            for j in range(int(h/.37)):
-                box(x+s*.35,y,z+j*.37,.1,.61,.067,ash)
-            y=a+3.14
-            rod((x,y,z+1.4),(x+s*.32,y,z+1.4),.47,orange,12)
-            rod((x+s*.32,y,z+1.4),(x+s*.33,y,z+1.4),.26,steel,10)
-
-
-def pilot(y,z,w,depth):
-    def step(h,g,d):
-        return ring(0,y+d,z+h,w*g,depth*g,w*.153*g)
-    rings=[step(0,.91,0),step(1.21,1,.14),step(1.29,1.02,.14),
-           step(2.36,1.07,.36),step(2.43,1.1,.36),step(2.61,1.1,.36)]
-    for a,b,c in zip(rings,rings[1:],[ash,pale,glass,black,pale]):
-        join(a,b,c)
-    add(rings[-1],floor)
-    add(rings[0][::-1],steel)
-    for i in range(8):
-        count=ceil((V(rings[2][i])-V(rings[2][i-1])).length/1.12)
-        for n in range(count):
-            rod(*[V(r[i]).lerp(V(r[i-1]),n/count) for r in rings[2:4]],.084,pale,4)
-    for s in sides:
-        x=s*w*.54
-        box(x,y,z,2.1,depth*.74,.2,pale,.29,floor)
-        box(x+s*.9,y,z,.25,depth*.74,1.14,ash)
-        box(x,y+depth*.35,z,2,.24,1.24,ash)
-        post(x,y+.65,z,.22,1.67,shade)
-        post(x,y+.65,z+1.67,.27,.41,orange if s<0 else '57ba88')
-        rail((0,y+depth*.54+.36,z+2.61),(s*w*.36,y+depth*.54+.36,z+2.61))
-        post(s*w*.32,y,z+2.6,.078,4.5,black,4,.32)
-        # Binnacle and the open upper bridge, with curved corners on smaller ships
-        box(s*w*.36,y-1.11,z+2.61,.52,1.14,.43,shade,.14)
-        post(s*w*.36,y-1.11,z+3.04,.19,.43,steel)
-        rod((s*w*.36,y-1.34,z+3.52),(s*w*.36,y-.88,z+3.52),.22,white)
-    post(0,y+.61,z+2.61,.62,.82,ash)
-    oval(0,y+.61,z+3.53,.83,.83,.75,white)
-
-
-def chimney(x,y,z,w,l,h,sweep,round_stack=False):
-    def rim(t,g):
-        a,b=w*g*.5,l*g*.5
-        yy=y-sweep*t
-        zz=z+h*t
-        if round_stack:
-            return [(x+a*cos(i*pi/8),yy+b*sin(i*pi/8),zz) for i in range(16)]
-        return ring(x,yy,zz,2*a,2*b,a*.49)
-    levels=[(0,1),(.56,.89),(.595,.895),(.79,.843),(.81,.86),(1,.81)]
-    for a,b,c in zip(levels,levels[1:],[ash,shade,steel,black,'253039']):
-        join(rim(*a),rim(*b),c)
-    join(rim(1,.81),rim(1,.67),shade)
-    add(rim(1,.67),ink)
-    for s in sides:
-        rod((x+s*w*.41,y+l*.28,z),(x+s*w*.33,y+l*.21-sweep,z+h+.49),.132,steel)
-        for j in range(6):
-            t=.15+.051*j
-            box(x+s*w*(.5-.09*t),y-sweep*t,z+h*t,.18,l*.49,.19,shade)
-        post(x+s*w*.19,y-sweep,z+h-.1,w*.122,.32,black)
-
-
-def rafts(y,z,x,n=3):
-    for s in sides:
-        box(s*x,y,z,1.42,n*1.08,.49,shade)
-        for j in range(n):
-            r=y+1.08*(j-(n-1)/2)
-            for dx,width,radius,c in [(0,1.7,.42,white),(.52,.106,.44,shade),(-.52,.106,.44,shade)]:
-                rod((s*x+dx-width/2,r,z+.88),(s*x+dx+width/2,r,z+.88),radius,c,8)
-
-
-def shroud(y,z,w,h):
-    post(0,y,z-.62,w*.48,1.22,shade,12)
-    box(0,y,z+.59,w,w*1.14,h*.74,ash,w*.27,t=.76)
-    box(0,y,z+.59+h*.74,w*.78,w*.89,h*.26,pale,w*.24,deck,t=.64)
-
-
-def tower(y,z,w,h,sweep,globe=False):
-    def xy(t):
-        return y-t*sweep,z+h*t
-    box(0,y,z,w,w*1.18,h,steel,w*.15,deck,dy=-sweep,t=.31)
-    for t in (.33,.5,.66):
-        a=w*(1-.69*t)
-        b,c=xy(t)
-        box(0,b,c,a+.31,a*1.18+.31,.16,pale,a*.14,deck)
-    for s in sides:
-        rod((s*w*.4,y-w*.45,z),(s*w*.14,y-sweep-w*.12,z+h),.097,ash,5)
-        rod((s*w*.32,y-w*.58,z+h*.13),(s*w*.12,y-sweep-w*.18,z+h),.054,black,4)
-    for t,d in [(.31,4),(.58,5),(.77,2.65)]:
-        b,c=xy(t)
-        box(0,b,c,d*2,1.3,.25,shade,.19,deck)
-        for s in sides:
-            rod((s*w*(1-t)*.47,*xy(t-.14)),(s*d,b,c),.13,steel)
-            post(s*d,b,c,.074,2.12,black,4,.55)
-            rod((s*d,b,c),(0,*xy(1)),.036,shade,3)
-            if d==5:
-                oval(s*d*.72,b,c+.76,.55,.55,.74,white,8)
-    b,c=xy(1)
-    post(0,b,c,1.77,.38,ash,12)
-    post(0,b,c+.38,.6,1.41,shade)
-    if globe:
-        oval(0,b,c+2.76,2.22,2.22,2.1,white,16)
-    else:
-        box(0,b,c+1.65,5,.83,1.5,shade,.32)
-        for n in range(-5,6):
-            box(n*.42,b,c+1.66,.078,.9,1.53,pale)
-    post(0,b-1.43,c,.115,5.5,black,5,.47)
-
-
-def landing(end,start,r,hangar=False):
-    y=(end+start)/2
-    z=Z+.057
-    circle(0,y,z,r,.23,white)
-    stripe(0,end,z,0,start,.18,pale)
-    for s in sides:
-        stripe(s*r*.42,y-r*.56,z+.02,s*r*.42,y+r*.56,.28,white)
-        stripe(s*r*1.16,end,z,s*r*1.16,start,.14,gold)
-    stripe(-r*.42,y,z+.02,r*.42,y,.28,white)
-    if hangar:
-        box(0,start,Z,6.4,.36,4.72,ink)
-        box(0,start-.22,Z,5.86,.16,4.44,shade)
-        for i in range(13):
-            box(0,start-.32,Z+.26+.33*i,5.7,.08,.075,ash)
+def stockless(p,stain,s,british):
+    # Stockless anchor, hawse recess and alternating draught ticks.
+    iron='5a646b' if british else '26343b'
+    lip='9ea8ac' if british else '434f56'
+    stain(.23,.205,.47,.121,ink)
+    stain(.414,.318,.042,.39,'8c796b')
+    rod(p(.47,.27),p(.46,.422),.164,iron,8)
+    for t in (.19,.75):
+        rod(p(.46,.422),p(t,.33),.126,iron,6)
+        rod(p(t,.338),p(t,.242),.196,lip,6,.28)
+    if british:
+        return  # The numbered Leander scales are painted separately.
+    for i in range(7):
+        stain(.86,.63+.051*i,.10 if i%2==0 else .06,.014,ink)
 
 
 def colors(east=False,landing_pad=False):
@@ -275,59 +188,11 @@ def colors(east=False,landing_pad=False):
     pad=landing_pad
 
 
-def ensign(x,y,z):
-    post(x,y,z,.113,5,steel,6,.64)
-    oval(x,y,z+5,.14,.14,.14,gold,6)
-    finish(x,y,z+5)
-
-
-def stays(a,b):
-    # Standing rigging and insulators
-    for s in sides:
-        for d in (1,1.65):
-            p=(s*d,*a)
-            q=(s*d,*b)
-            rod(p,q,.042,black,3)
-            for t in (.07,.88):
-                rod(V(p).lerp(V(q),t),V(p).lerp(V(q),t+.037),.103,pale)
-        for r in (a,b):
-            rod((0,*r),(s*1.72,*r),.11,shade)
-
-
-def lookout(y,z,w,l):
-    box(0,y,z,w,l,.28,shade,.65,floor)
-    for s in sides:
-        rail((s*(w/2-.13),y-l/2+.55,z+.28),(s*(w/2-.13),y+l/2-.55,z+.28))
-        for a in sides:
-            rod((s*w*.23,y+a*l*.24,z-1.63),(s*w*.46,y+a*l*.24,z),.14,ash,4)
-        box(s*w*.39,y,z+.28,.74,1.17,.9,steel,.17)
-        post(s*w*.39,y,z+1.18,.28,.38,white)
-
-
 def leander():
     colors(landing_pad=True)
     shell(113.4,13.1,4.25,4.21,2.03,.74,4.8)
-    block(5,28,Z,9.63,2.65)
-    block(9,24,Z+2.65,8.28,2.56)
-    pilot(20.4,Z+5.21,8.55,5.93)
-    tower(12,Z+5.21,3.02,12.97,.63)
-    stays((11.44,21.87),(-14.62,18.74))
-    lookout(12.32,17.13,6.36,6.1)
-    block(-10,5,Z,6.59,2.91)
-    chimney(0,.4,Z+2.91,4.82,6.31,9.12,1.07,True)
-    post(0,-.39,Z+9.18,2.17,.39,black,16)
-    post(0,-.44,Z+9.62,2.14,.11,pale,16)
-    block(-34,-10,Z,9.34,5.37)
-    tower(-14,Z+5.37,2.97,9.87,.76)
-    for s in sides:
-        boat(s*5,-2,Z)
-        post(s*3.73,-31,Z+5.37,.09,6,pale)
-    rafts(6.98,Z+2.65,3.72)
-    rafts(-23,Z,5.54)
-    shroud(36,Z+.06,4.32,2.34)
-    shroud(-26,Z+5.37,3.71,1.84)
-    landing(-53,-34,4.1,True)
-    ensign(3.37,-17,Z+5.37)
+    from coastal import equip
+    equip('leander',Z)
 
 
 def type21():
@@ -347,29 +212,8 @@ def bristol():
 def kashin():
     colors(True,True)
     shell(144,15.8,4.82,4.41,2.13,.69,5.1)
-    block(6,32,Z,11.36,3.11)
-    block(12,26,Z+3.11,8.53,2.64)
-    pilot(21.1,Z+5.75,8.59,5.97)
-    block(-38,-10,Z,11.12,3.14)
-    block(-31,-17,Z+3.14,8.76,2.87)
-    for y,z in [(13,Z+5.75),(-23,Z+6.01)]:
-        mast(y,z,16.94 if y>0 else 18.14,2.36)
-    for s in sides:
-        chimney(s*3.71,9,Z+3.11,3.67,5.36,9.13,1.31,True)
-        chimney(s*3.71,-13,Z+3.14,3.67,5.36,9.13,1.31,True)
-        boat(s*5.62,-3,Z+.31)
-    stays((11.4,23.83),(-24.57,25.32))
-    for y,z in [(12.23,16.13),(-23.72,17.11)]:
-        lookout(y,z,7.41,5.19)
-        box(0,y-.32,z+.28,2.14,2.9,7.91,black,.38,dy=-.87,t=.54)
-    for s in sides:
-        box(s*5.47,-1,Z,.78,11.82,.42,ash,.19,deck)
-        rod((s*4.37,-7,Z),(s*3.58,-13,14.43),.23,ash)
-    for y in [17,-26]:rafts(y,Z,6.63,4)
-    for y,z,h in [(51,Z+.38,2.5),(38,Z,2),(29,Z+3.11,3.74),(-34,Z+3.14,3.6),(-44,Z,2.72)]:
-        shroud(y,z,4.1,h)
-    landing(-68,-51,4.15)
-    ensign(3.66,-29,Z+6.01)
+    from coastal import equip
+    equip('kashin',Z)
 
 
 def grisha():

@@ -53,22 +53,24 @@ for(const unit of navalRegister){
   }
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
-  const royal=unit.model==='type21'||unit.model==='bristol'
+  const largeEscort=['type21','bristol','leander','kashin'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
-  const cutoff=carrier?2.4:royal?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
+  const cutoff=carrier?2.4:largeEscort?1.8:coastal?1.25:Math.min(1.2,unit.length*.013)
   const bearing=geo.attributes._battery
   // On the RN and Soviet escorts, the moving vertices and the static pedestals between
   // mounts form a contiguous suffix. Preserve the bearings and their seats
   // while dropping individual fasteners, grips and links on the reduced hull.
-  const stations=royal||coastal?bearing.array.findIndex(v=>v>0):Infinity
-  if(royal||coastal)assert(stations>0)
+  // The narrowest 20 mm trunnion on Leander spans just over .22 m.
+  const movingLimit=unit.model==='leander'?.2:.3
+  const stations=largeEscort||coastal?bearing.array.findIndex(v=>v>0):Infinity
+  if(largeEscort||coastal)assert(stations>0)
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
     // Keep all six mounts intact in the 650–900 m band, where the
     // carrier uses the reduced hull but the bearings still animate.
     const keep=carrier&&bearing.getX(idx[i])>0
-    const limit=idx[i]>=stations?(bearing.getX(idx[i])?0.3:0):cutoff
+    const limit=idx[i]>=stations?(bearing.getX(idx[i])?movingLimit:0):cutoff
     const batch=keep||Math.max(size.x,size.y,size.z)>limit?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
