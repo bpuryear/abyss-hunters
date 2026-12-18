@@ -253,8 +253,11 @@ def waist(s,z):
     x=s*7.16
     h=z+3
     # The gallery rim carries the full width of both flared foundations.
-    box(s*8.36,4.16,h-.16,.21,8.12,.16,ash,0,oxide)
-    box(s*8.43,4.16,h,.068,8.12,.095,steel)
+    # Turn the toe plate around the clipped forward corner. A second
+    # overlapping deck slab here left a dark step in the patrol camera.
+    edge=[(8.465,.1),(8.465,8.35),(7.745,9.07),(7.16,9.07),
+          (7.16,9),(7.716,9),(8.395,8.321),(8.395,.1)]
+    loft([[(s*u,v,h+a) for u,v in edge[::s]] for a in (0,.095)],steel,pale)
     box(s*8.272,4.16,h-.24,.061,8.12,.081,shade)
     for y in (1.7,6.67):
         circle(x,y,h+.008,1.223,.045,'6b3d34')
@@ -360,7 +363,9 @@ def draw(z):
     flight(z)
     casing(z,-45,-17,13.71)
     casing(z,-17,-4.2,8.86)
-    casing(z,-4.2,9,16.53)
+    # Continuous gallery deck extends past the gun foundations on both beams.
+    box(0,2.4,z,16.53,13.2,2.84,steel,.64)
+    box(0,2.4,z+2.84,16.93,13.34,.16,pale,.72,oxide)
     casing(z,9,20,8.92)
     casing(z,20,35,15.66)
     loft([[(s*w,y,a) for s,y,w in [(1,35,7.81),(1,52,6.31),
