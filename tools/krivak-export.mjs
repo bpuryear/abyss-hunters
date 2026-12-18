@@ -14,7 +14,7 @@ import {krivakPose} from '../models/krivak.js'
 const output=resolve(process.argv[2]||'/tmp/krivak-blender')
 const script=fileURLToPath(new URL('./iowa-export.py',import.meta.url))
 const model=historical(later[0][2],1987)
-const {battery,screen,poseBattery}=model.userData
+const {battery,screen,poseBattery,signalMounts}=model.userData
 const {geometry,material}=model.children[0]
 assert(!geometry.index && material.vertexColors)
 const {position,normal,color}=geometry.attributes
@@ -46,6 +46,16 @@ battery.concat(screen).forEach((turret,i)=>{
     parts.push(part('Rifle'+(i+1)+'_'+(j+1),name,rifle,frames.map(frame=>frame[i].pitch[j])))
   })
 })
+// Bench movement only. In patrol the lamps stay parked until a public cue.
+const lights=frames.map((_,i)=>[-1,1].map(s=>{
+  const phase=i/fps*Math.PI/6
+  return {yaw:-s*.63*(1-Math.cos(phase)),pitch:.29*Math.sin(phase*2)*s}
+}))
+for(const [i,mount] of signalMounts.entries()){
+  const name=i?'Starboard':'Port'
+  parts.push(part(name+'Fork','Hull',mount,lights.map(frame=>frame[i].yaw)))
+  parts.push(part(name+'Lamp',name+'Fork',mount.rifles[0],lights.map(frame=>frame[i].pitch)))
+}
 const corners=[]
 assigned.forEach((used,i)=>{if(!used) corners.push(i)})
 parts.unshift({name:'Hull',pivot:[0,0,0],corners})
@@ -101,7 +111,7 @@ async function bake(filename,parts){
   const got=new Vector3(),want=new Vector3()
   let maxError=0,maxNormalError=0,maxPaintError=0
   for(const [frame,pose] of frames.entries()){
-    poseBattery(pose)
+    poseBattery(pose,lights[frame])
     mixer.setTime(frame/fps)
     scene.updateMatrixWorld()
     for(const {name,parent,corners} of parts){

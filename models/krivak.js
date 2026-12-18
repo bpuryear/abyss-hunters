@@ -1,3 +1,4 @@
+import {bridgeLamps} from './krivak-lamps.js'
 import * as T from 'three'
 import {escortNumber} from './escort-paint.js'
 import {escortDeck} from './escort-deck.js'
@@ -91,12 +92,14 @@ export function krivak(unit,primitives,p,c){
   escortNumber(primitives,rows[5],rows[6])
   for(const s of [-1,1]){
     let last
-    for(const [z,b] of stations){
-      const rise=1.48*Math.max(0,(-z-.30)*5)**1.5
+    const guards=stations.flatMap(([z,b])=>z===.32?
+      [[-30/L,.5],[-28/L,.493],[23/L,.493],[26.95/L,.5],[z,b]]:[[z,b]])
+    for(const [z,b] of guards){
+      const rise=z>=-28/L&&z<=23/L?3.48:1.48*Math.max(0,(-z-.30)*5)**1.5
       const next=[s*b*B,y+.87+rise,z*L]
       if(last){
         // The forecastle bulwark rises above the flat work deck.
-        if(last[1]>y+.87){
+        if(last[1]>y+.87&&z<=-.30){
           const edge=([x,h,t])=>[x,h-.82,t]
           const base=([x,,t])=>[x,y,t]
           const side=[base(last),edge(last),edge(next),base(next)]
@@ -137,6 +140,7 @@ export function krivak(unit,primitives,p,c){
   const detail=[]
   const tie=escortDeck({...primitives,gradient,pole:spar,near:draw=>detail.push(draw)},L,B,y)
   const hardware={...primitives,vertexCount}
+  const signals=bridgeLamps({...hardware,near:draw=>detail.push(draw)},y)
   const screen=reflector({...hardware,rail},y)
   const battery=[sternTwin(hardware,y+3.48,33.1),sternTwin(hardware,y,42.4)]
   const solid=vertexCount()
@@ -153,20 +157,50 @@ export function krivak(unit,primitives,p,c){
   root.children[0].material.defines={ABYSS_KRIVAK:1}
   const fly=pennantMotion(geometry,tie,solid)
   const pose=rigBattery(geometry,battery.concat(screen))
+  const train=rigBattery(geometry,signals)
+  // Hull-local, port then starboard. No light is emitted by this model.
+  // A host can attach a cue to the rim after sampling the ship's pose.
+  const lamps=signals.map(({pivot})=>({
+    origin:new T.Vector3(...pivot).add(new T.Vector3(0,0,-.4)),
+    direction:new T.Vector3(0,0,-1),yaw:0,pitch:0
+  }))
+  const parked=[{yaw:0,pitch:0},{yaw:0,pitch:0}]
+  const changed=angles=>lamps.some((l,i)=>l.yaw!==angles[i].yaw||l.pitch!==angles[i].pitch)
+  // Cloth and manual poses clear pending ranges. A second tick can arrive
+  // before rendering. Keep the lamp spans dirty until the mesh uploads.
+  let pending=false
+  geometry.attributes.position.onUpload(()=>{pending=false})
+  function lightPose(angles){
+    if(!pending&&!changed(angles))return
+    pending=true
+    train(angles.map(({yaw,pitch})=>({yaw,pitch:[pitch]})))
+    lamps.forEach((lamp,i)=>{
+      const {yaw,pitch}=angles[i],c=Math.cos(pitch)
+      lamp.yaw=yaw
+      lamp.pitch=pitch
+      lamp.direction.set(-Math.sin(yaw)*c,Math.sin(pitch),-Math.cos(yaw)*c)
+      lamp.origin.fromArray(signals[i].pivot).addScaledVector(lamp.direction,.4)
+    })
+  }
+  root.userData.signalMounts=signals
+  root.userData.lamps=lamps
   root.userData.battery=battery
   root.userData.screen=screen
   let last
-  root.userData.poseBattery=angles=>{
+  root.userData.poseBattery=(angles,lights=parked)=>{
     last=undefined
     for(const field of ['position','normal'])geometry.attributes[field].clearUpdateRanges()
     pose(angles)
+    lightPose(lights)
   }
-  root.userData.animateDeck=(time,speed,storm,near,loss)=>{
+  root.userData.animateDeck=(time,speed,storm,near,loss,lights=parked)=>{
     const key=near?(loss?0:time):null
-    if(key===last)return
+    const active=near&&!loss?lights:parked
+    if(key===last&&!changed(active))return
     last=key
     fly(key??0,speed,storm)
     pose(krivakPose((key??0)%12))
+    lightPose(active)
     if(!near)geometry.setDrawRange(0,solid)
   }
   return root

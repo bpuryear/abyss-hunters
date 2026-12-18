@@ -14,6 +14,9 @@ output = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 output.mkdir(parents=True, exist_ok=True)
 view = os.getenv("VIEW", "ship")
 eye, target, lens = {
+    "signal": ((-8, 28, 18.5), (-3.45, 21, 16), 54),
+    "midships": ((-37, -21, 36), (0, -7, 11), 30),
+    "beam": ((-160, 0, 33), (0, 0, 10), 43),
     "ship": ((145, 104, 60), (0, 11, 9), 51),
     "stern": ((-23, -59, 17), (0, -39, 8), 42),
     "bridge": ((32, 38, 29), (0, 18, 15), 35),
