@@ -86,3 +86,10 @@ export function transitWash(contact,unit){
   const scale=Math.min(1,contact.speed/12)
   return Math.min(550,unit.length*1.65)*(.35+.65*scale)
 }
+
+// Fourth wakeProfile component in metres. The three twin-shaft shells in
+// tools/wave2/escorts.py place each shaft at 42% of the half-beam.
+export function shaftOffset(unit){
+  const key=unit?.model
+  return key==='adams'||key==='rommel'||key==='kidd'?unit.beam*.21:0
+}

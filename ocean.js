@@ -20,7 +20,7 @@ import {floorMesh} from './floor-mesh.js'
 import {viewAngle} from './view-angle.js'
 import {convoyHull,seaOrbit,seaRuler,formationFrame,formationPitch,formationExtent} from './formation.js'
 import {renderScale} from './graphics.js'
-import {writeSternPath,transitWash} from './stern.js'
+import {writeSternPath,transitWash,shaftOffset} from './stern.js'
 import {createCurrentTrail} from './current-trail.js'
 import {chaseRounds} from './models/chase-rounds.js'
 import {exteriorSubjects,sinkingDepth} from './playback.js'
@@ -331,7 +331,7 @@ const surface = common+swell+`
 uniform bool fastWater;
 uniform int hullCount, breakerIndex;
 uniform vec4 hulls[3];
-uniform vec3 wakeProfile[3];
+uniform vec4 wakeProfile[3];
 // Four ten-second stern samples per civilian hull. XY is in metres in
 // the current stern frame, Z holds the old speed as a foam strength.
 uniform vec3 sternPath[12];
@@ -354,7 +354,7 @@ vec3 reflectedSky(vec3 r){
 // Projected foam in the surface material, measured from the waterline beam.
 // Low-frequency breakup stays in chart space as the camera follows the ship.
 float transitTrail(float along,float astern,float side,float beam,float run,
-                   float motion,vec2 chartPos,float detail){
+                   float motion,vec2 chartPos,float detail,float shaft,inout float bubbles){
  float age=max(0.,astern/run);
  float aft=max(0.,astern);
  float spray=n(chartPos*.116+vec2(.14,-.18)*t);
@@ -366,6 +366,24 @@ float transitTrail(float along,float astern,float side,float beam,float run,
  float lane=beam*.38*(1.-smoothstep(0.,.24,age));
  float core=1.-smoothstep(.0,width,abs(side-lane+width*fleck*.86));
  float churn=core*smoothstep(-beam*.55,beam*.62,astern)*(1.-smoothstep(0.,.97,age));
+ // Start over the two shafts of the twin-screw escorts, then fan out behind
+ // the narrow transom. Fine white foam decays before the aerated water.
+ if(shaft>0.&&astern> -beam){
+   float spread=smoothstep(-.48,1.85,astern/beam);
+   float radius=beam*mix(.63,1.56,spread)+.102*aft;
+   float reach=abs(side-shaft*(1.-spread))/radius;
+   float edge=reach-.46*fleck;
+   float plume=1.-smoothstep(.25,1.,edge);
+   float rise=smoothstep(-.61,.15,astern/beam);
+   // White filaments on the edges of darker, rotating pools. Bend a single
+   // short wave with the two longer bands already sampled in chart space.
+   float swirl=n(chartPos*.19+vec2(patchiness,-spray)*1.4+vec2(.19,-.13)*t);
+   float line=1.-smoothstep(.025,.16,abs(swirl-.51+.35*fleck));
+   float boil=.76+.44*line+.26*swirl+.62*(1.-spread);
+   float froth=plume*rise*(1.-smoothstep(.025,.72,age));
+   churn=max(churn,froth*boil);
+   bubbles=max(bubbles,motion*plume*rise*(.52+.45*swirl)*(1.-smoothstep(.19,1.,age)));
+ }
  // Broken crests peel away from the forebody. Leave dark water inboard.
  float start=smoothstep(-.89,-.42,along);
  float skirt=beam*(.85+.5*start+.29*clamp(along+.45,0.,1.45))+aft*.134;
@@ -456,7 +474,7 @@ void main(){
  #ifndef DEEP_VIEW
  }else{
    c=mix(vec3(.017,.094,.126)+vec3(.02,.045,.054)*h.x,reflectedSky(r),.15+.72*f);
-   float foam=0.,contact=0.,shelter=0.;
+   float foam=0.,contact=0.,shelter=0.,bubbles=0.;
    // Tracks without published motion displace water but leave no trailing foam.
    for(int i=0;i<hullCount;i++){
      vec4 hull=hulls[i];
@@ -475,7 +493,7 @@ void main(){
      float astern=(along-1.)*hull.w;
      if(run>1.){
        if(along>-.9&&astern<run&&side<3.5*beam+.15*max(0.,astern))
-         foam+=transitTrail(along,astern,side,beam,run,motion,chartPos,detail);
+         foam+=transitTrail(along,astern,side,beam,run,motion,chartPos,detail,wakeProfile[i].w,bubbles);
      }else if(run>0.){
        // Keep airborne spray distinct from hull wash in the group view.
        if(aerial>1.){
@@ -542,6 +560,7 @@ void main(){
    float scatter=max(0.,h.x)*pow(1.-max(0.,N.y),.55);
    c+=vec3(.018,.126,.117)*scatter+vec3(1.,.73,.49)*sparkle;
    c+=vec3(.012,.093,.098)*crest*smoothstep(-.35,1.9,h.x);
+   c=mix(c,vec3(.215,.54,.55),bubbles);
    c=mix(c,vec3(.85,.91,.91)*(.76+.24*streak),whitecap);
    float sun=max(0.,dot(d.xz,normalize(vec3(-.55,.16,-.9)).xz));
    vec3 horizon=vec3(.98,.78,.65)*(1.-.47*storm)+vec3(1.,.58,.25)*.5*pow(sun,24.)*(1.-storm);
@@ -894,7 +913,7 @@ export function createOcean(canvas){
  uniforms.shaftOrigin={value:new T.Vector2()}
  uniforms.front={value:new T.Vector2()}
  uniforms.seaFrame={value:new T.Vector4(0,0,1,0)}
- uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector3())}
+ uniforms.wakeProfile={value:Array.from({length:3},()=>new T.Vector4())}
  uniforms.sternPath={value:Array.from({length:12},()=>new T.Vector3())}
  uniforms.hullCount={value:0}
  uniforms.breakerIndex={value:-1}
@@ -1460,7 +1479,8 @@ export function createOcean(canvas){
          if(breaking)uniforms.breakerIndex.value=index
          uniforms.hulls.value[index].set(m.position.x,m.position.z,m.rotation.y,length/2)
          const path=civilian?1:surfaced?-1:light?0:transitWash(c,unit)
-         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),path)
+         // Fourth channel carries lateral shaft offset in metres (escorts.py).
+         uniforms.wakeProfile.value[index].set(beam/2,Math.min(1,(c.speed??0)/12),path,path>1?shaftOffset(unit):0)
          if(civilian)writeSternPath(c,length,poseFraction,uniforms.sternPath.value,index*4)
          uniforms.hullCount.value++
        }

@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {navalRegister} from './naval-register.js'
-import {transitWash} from './stern.js'
+import {navalModel} from './models/naval.js'
+import {transitWash,shaftOffset} from './stern.js'
 
 const contact={kind:'ship',role:'Traffic',speed:12,loss:0}
 const surface=navalRegister.filter(u=>u.kind==='ship')
@@ -34,5 +35,28 @@ test('wake extent does not depend on camera, chart coordinates or patrol epoch',
   for(const heading of [0,90,180,359]){
     const pose=Object.freeze({...contact,x:1400,y:-820,heading,time:86400})
     assert.equal(transitWash(pose,kiev),run)
+  }
+})
+
+test('stern wash begins over both packed shafts on each twin-screw escort',()=>{
+  const twins=navalRegister.filter(unit=>shaftOffset(unit)>0)
+  assert.deepEqual(twins.map(u=>u.model).sort(),['adams','kidd','rommel'])
+  for(const unit of twins){
+    const root=navalModel(unit)
+    const p=root.children[0].geometry.attributes.position
+    // The aft ends of the shafts sit at 89% of half-length, below the
+    // waterline. Deduplicate split normals before finding each cap centre.
+    const rings=[new Set(),new Set()]
+    const draft=unit.model==='kidd'?5.85:4.7
+    for(let i=0;i<p.count;i++){
+      if(Math.abs(p.getY(i)+draft*.85)>.35||Math.abs(p.getZ(i)-unit.length*.445)>.025)continue
+      const x=p.getX(i)
+      rings[Number(x>0)].add(x)
+    }
+    for(const [side,ring] of rings.entries()){
+      assert.equal(ring.size,5,unit.model)
+      const center=[...ring].reduce((sum,v)=>sum+v,0)/ring.size
+      assert.ok(Math.abs(center-(side*2-1)*shaftOffset(unit))<.001,unit.model)
+    }
   }
 })
