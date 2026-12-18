@@ -63,3 +63,48 @@ for(const model of ['z36','viic'])test(model+' carries an offset naval cross on 
   for(let i=0;i<position.count;i++)if(!uv.getX(i))
     assert.ok(Math.abs(position.getY(i)+.6*uv.getY(i))<1e-6)
 })
+
+for(const [model,name,ratio] of [['gato','48-star ensign',1.9],['b1','Japanese naval ensign',1.5]]){
+  test(model+' flies a period '+name+' with the upper hoist pinned at UV zero',()=>{
+    const root=navalModel({model})
+    const flag=root.getObjectByName(name)
+    const {position,uv}=flag.geometry.attributes
+    const {width,height,data}=flag.material.map.image
+    assert.equal(width/height,ratio)
+    assert.equal(flag.material.map.flipY,false)
+    const rest=position.array.slice()
+    root.userData.animate(.75)
+    assert.notDeepEqual(position.array,rest)
+    const hoist=[]
+    for(let i=0;i<position.count;i++)if(!uv.getX(i)){
+      hoist.push(uv.getY(i))
+      assert.equal(position.getX(i),0)
+      assert.equal(position.getZ(i),0)
+      assert.ok(Math.abs(position.getY(i)+uv.getY(i)/ratio)<1e-6)
+    }
+    assert.deepEqual(hoist,[0,.25,.5,.75,1])
+    root.userData.animate(2)
+    assert.deepEqual(position.array,rest)
+
+    const rgb=(x,y)=>[...data.slice(4*(y*width+x),4*(y*width+x)+3)]
+    const white=[255,255,255]
+    if(model==='gato'){
+      for(let i=0;i<13;i++)assert.deepEqual(rgb(450,10+i*20),i%2?white:[179,25,66])
+      for(let row=0;row<6;row++){
+        const y=Math.floor((row+.5)*140/6)
+        for(let col=0;col<8;col++){
+          assert.deepEqual(rgb(Math.floor((col+.5)*198/8),y),white)
+          assert.deepEqual(rgb(Math.floor(col*198/8),y),[10,49,97])
+        }
+      }
+    }else{
+      const red=[176,49,63]
+      for(let i=0;i<32;i++){
+        const angle=i*Math.PI/16
+        const at=r=>rgb(Math.floor(350+r*Math.cos(angle)),Math.floor(300+r*Math.sin(angle)))
+        assert.deepEqual(at(148),red)
+        assert.deepEqual(at(200),i%2?white:red)
+      }
+    }
+  })
+}

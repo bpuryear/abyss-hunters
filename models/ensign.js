@@ -2,9 +2,14 @@ import * as T from 'three'
 
 // DataTexture row zero meets the upper hoist at UV (0,0). Keep the star
 // raster independent of DOM/Canvas so Blender can use the identical pixels.
-let texture
+let texture,wartime
 export function ensign(){
-  if(texture)return texture
+  return texture??=usEnsign(false)
+}
+export function ensign48(){
+  return wartime??=usEnsign(true)
+}
+function usEnsign(aligned){
   const width=494,height=260,stripe=height/13,canton=Math.round(width*.4)
   const pixels=new Uint8Array(width*height*4)
   const red=[179,25,66,255],white=[255,255,255,255],blue=[10,49,97,255]
@@ -18,9 +23,12 @@ export function ensign(){
   // the tip to the inner corner of a regular pentagram, 36 degrees away.
   const r=.4*stripe,angle=Math.PI/5,inner=r*Math.sin(angle/2)/Math.sin(1.5*angle)
   const slope=(r-inner*Math.cos(angle))/(inner*Math.sin(angle))
-  for(let row=1;row<=9;row++){
-    for(let col=row%2?1:2;col<12;col+=2){
-      const cx=canton*col/12,cy=7*stripe*row/10
+  // 1912 pattern centres each star in one of 8 by 6 equal cells.
+  const rows=aligned?6:9
+  for(let row=1;row<=rows;row++){
+    for(let col=aligned||row%2?1:2;col<(aligned?16:12);col+=2){
+      const cx=canton*col/(aligned?16:12)
+      const cy=7*stripe*(aligned?(row-.5)/6:row/10)
       for(let y=Math.floor(cy-r);y<cy+r;y++){
         for(let x=Math.floor(cx-r);x<cx+r;x++){
           const dx=x+.5-cx,dy=cy-y-.5
@@ -32,7 +40,7 @@ export function ensign(){
       }
     }
   }
-  return texture=clothTexture(pixels,width,height)
+  return clothTexture(pixels,width,height)
 }
 
 // St George's cross is 2/15 of the hoist, leaving a 336 by 156 canton.
@@ -140,4 +148,26 @@ export function navalCross(){
     pixels.set(d<22||d>=31&&d<37?dark:d<45?white:red,4*(width*y+x))
   }
   return cross=clothTexture(pixels,width,height)
+}
+
+// Imperial Japanese Navy, 1889–1945. Disc diameter is half the hoist,
+// centred 7/18 along the fly. The three fans use slightly different
+// origins so the corner rays meet the edges of the cloth.
+let japanese
+export function japaneseEnsign(){
+  if(japanese)return japanese
+  const width=900,height=600,pixels=new Uint8Array(width*height*4)
+  const red=[176,49,63,255],white=[255,255,255,255]
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const dx=x+.5-350,dy=Math.abs(y+.5-300)
+    const disc=dx*dx+dy*dy<=150*150
+    const angle=dx<0?Math.atan2(dy,-dx+15.55):Math.atan2(dy,dx+11.26)
+    const vertical=Math.atan2(Math.abs(dx-4.98),dy-8.68)
+    const unit=Math.PI/32
+    const ray=angle<unit||angle>3*unit&&angle<5*unit||
+      vertical<unit||vertical>3*unit&&vertical<5*unit||
+      vertical>7*unit&&vertical<9*unit
+    pixels.set(disc||ray?red:white,4*(width*y+x))
+  }
+  return japanese=clothTexture(pixels,width,height)
 }

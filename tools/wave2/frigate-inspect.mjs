@@ -4,6 +4,7 @@ import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
 // Append boats for viic.glb and tclass.glb, in that order.
+// Append pacific for gato.glb and b1.glb, in that order.
 // Append convoy for flower.glb and z36.glb, in that order.
 // Append wartime for tribal.glb and river.glb, in that order.
 // Append tender for Emory S. Land and Yellowstone, in that order.
@@ -15,8 +16,11 @@ const steam=group==='steam',royal=group==='royal',coastal=group==='coastal',sona
 const guided=group==='guided',kresta=group==='kresta'
 const cruiser=guided||kresta
 const tender=group==='tender',wartime=group==='wartime'
-const convoy=group==='convoy',boats=group==='boats'
-const [left,right,leftId,rightId]=boats?
+const pacific=group==='pacific'
+const convoy=group==='convoy',boats=group==='boats'||pacific
+const [left,right,leftId,rightId]=pacific?
+  ['USS Pargo','I-36','SS-264 · Mar 1944','Type B1 · Apr 1944']:
+  boats?
   ['U-569','HMS Tally-Ho','Type VIIC','T class · P317']:
   convoy?
   ['Flower','Type 1936A','Corvette','Destroyer']:
@@ -61,14 +65,14 @@ const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
 shadow.mapSize.set(size/2,size)
 shadow.normalBias=.015
 shadow.camera.up.set(0,0,1)
-const shadowLength=${boats?48:tender?110:cruiser?86:74}
+const shadowLength=${pacific?60:boats?48:tender?110:cruiser?86:74}
 Object.assign(shadow.camera,{left:-32,right:32,bottom:-shadowLength,top:shadowLength,near:55,far:260})
 shadow.camera.updateProjectionMatrix()
 scene.add(sun)
 const fill=new T.DirectionalLight(0xaedcff,${cruiser||tender?1.88:1.5})
 fill.position.set(-80,34,52)
 scene.add(fill)
-const boats=${boats}
+const boats=${boats},pacific=${pacific}
 if(boats){
   // Raking light across the screws, dive planes and underside of the casing.
   const keelLight=new T.DirectionalLight(0xcbe3ef,1.15)
@@ -101,7 +105,23 @@ const poses=boats||convoy?{}:wartime?{
 }
 const steam=${steam},royal=${royal},coastal=${coastal},sonar=${sonar},guided=${guided},kresta=${kresta}
 let ship=0
+function pacificViews(){
+  poses['Bow quarter']=[[0,1.5,ship?-10:-9],[1,.32,-.84],true]
+  poses.Profile=[[0,2,0],[-1,.05,0],true]
+  poses.Overhead=[[0,0,0],[-.0001,1,0],true]
+  poses.Bow=ship?[[0,0,-48],[12,3,-16]]:[[0,0,-42],[11,2,-15]]
+  poses['Deck gun']=ship?[[0,3.4,20.5],[11,6,8]]:[[0,3,-11.4],[8,4,-5]]
+  poses.Tower=ship?[[0,3,-29],[17,14,-26]]:[[0,5,0],[-20,4,-6]]
+  poses.Bridge=ship?[[0,7,-1],[7,9,-8]]:[[0,7,0],[6,8,-5]]
+  poses.Masts=ship?[[0,10.8,0],[14,2,-4]]:[[0,11,0],[18,2,4]]
+  poses['Forward AA']=ship?[[0,3.4,-12],[7,4,-9]]:[[0,5,-5.9],[4,3,-3]]
+  // Look in from port, clear of the I-36 ensign on the starboard side.
+  poses['Aft AA']=ship?[[0,6.2,7.2],[-5.5,4,4]]:[[0,5.5,5.9],[-4.3,3,2.5]]
+  poses.Ensign=ship?[[1.9,7.1,9.4],[5,1,1]]:[[0,5.7,8.5],[5,1,1]]
+  poses.Stern=ship?[[0,-2.5,48],[11,-3,16]]:[[0,-2.5,42],[10,-3,15]]
+}
 function boatViews(){
+  if(pacific)return pacificViews()
   poses['Bow quarter']=[[0,1,ship?-8:-6],[1,.32,-.84],true]
   poses.Profile=[[0,1,0],[-1,.05,0],true]
   poses.Overhead=[[0,0,0],[-.0001,1,0],true]
@@ -266,7 +286,11 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of boats?(ship?[
+    for(const [xs,ys,zs] of pacific?(ship?[
+      [[-5,5],[-5.5,4],[-54.35,54.35]],[[-3,3],[4,14],[-15,10]]
+    ]:[
+      [[-4.5,4.5],[-5.2,3.5],[-47.5,47.5]],[[-3,3],[3.5,16],[-8,10]]
+    ]):boats?(ship?[
       [[-4,4],[-5,3],[-42,42]],[[-2,2],[3,11],[-8,10]]
     ]:[
       [[-3.2,3.2],[-5,2.5],[-33.55,33.55]],[[-2,2],[2.5,10],[-11,9]]
@@ -350,7 +374,12 @@ function inspect(ships){
     }
     current=ships[i]
     ship=i
-    if(boats){
+    if(pacific){
+      const labels=ship?
+        {'Deck gun':'14 cm aft',Tower:'Catapult','Forward AA':'Hangar','Aft AA':'Twin 25 mm'}:
+        {'Deck gun':'4-inch bow','Forward AA':'Forward 20 mm','Aft AA':'Aft 20 mm'}
+      for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
+    }else if(boats){
       const labels=ship?{'Upper AA':'Basket','Lower AA':'Ensign'}:{}
       for(const b of $('angles').children)b.textContent=labels[b.value]||b.value
     }
@@ -428,7 +457,7 @@ header,#ships{justify-content:center;width:100%}
 #ships button{font-size:16px;flex:1}
 #ships span{display:block;margin:3px 0 0;font-size:11px}}
 </style>
-<header><strong>ABYSS　/　${wartime||convoy||boats?'1943':'1980s'}</strong>
+<header><strong>ABYSS　/　${pacific?'1944':wartime||convoy||boats?'1943':'1980s'}</strong>
 <nav id="ships" aria-label="${boats?'Submarine':tender?'Tender':cruiser?'Cruiser':'Escort'}">
 <button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
 <button disabled aria-pressed="false">${right} <span>${rightId}</span></button>

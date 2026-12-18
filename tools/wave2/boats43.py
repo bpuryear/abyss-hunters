@@ -1,4 +1,4 @@
-"""Surfaced submarine crossings, May 1943. Bow +Y, waterline Z=0."""
+"""Surfaced submarine crossings, 1943–44. Bow +Y, waterline Z=0."""
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -10,6 +10,13 @@ import subguns
 # Patrol-clock inspection poses. Pause between looks and close each loop
 # exactly at rest. Neither AA position shares the deck gun's timing.
 poses={
+    'gato':[
+        [(0,0,0),(2.8,-12,8),(4.5,-12,8),(8.4,10,6),(10,10,6),(12,0,0)],
+        [(0,0,0),(1.9,18,23),(4.4,18,23),(7.7,-14,14),(9.2,-14,14),(12,0,0)],
+        [(0,0,0),(3.6,-16,16),(5.6,-16,16),(8.8,16,28),(10.3,16,28),(12,0,0)]],
+    'b1':[
+        [(0,0,0),(3.5,10,6),(5.1,10,6),(8.7,-12,10),(9.8,-12,10),(12,0,0)],
+        [(0,0,0),(2.2,-16,26),(3.9,-16,26),(7.4,18,11),(9.5,18,11),(12,0,0)]],
     'viic':[
         [(0,0,0),(2.4,9,7),(4.2,9,7),(8.5,-11,12),(10,-11,12),(12,0,0)],
         [(0,0,0),(1.7,-19,25),(4.6,-19,25),(7.5,14,11),(9.3,14,11),(12,0,0)],
@@ -51,7 +58,14 @@ def screw(x,y,h,side,beam):
 def build(key):
     import vintage
     begin(key,vintage.boats[key][0])
-    if key=='viic':
+    guns=subguns
+    if key in ('gato','b1'):
+        import pacguns as guns
+        if key=='gato':
+            from pargo import draw
+        else:
+            from i36 import draw
+    elif key=='viic':
         from u569 import draw
     else:
         from tallyho import draw
@@ -65,10 +79,10 @@ def build(key):
         base.pivots.append(pivot)
     base.train,base.elevate=train,elevate
     for (kind,x,y,z,dx,dy),keys in zip(stations,poses[key],strict=True):
-        place(base,getattr(subguns,kind),x,y,z,dx,dy,keys)
+        place(base,getattr(guns,kind),x,y,z,dx,dy,keys)
     smooth.extend(sorted(base.smooth))
     bake_recesses(strength=.66,reach=1.13,deck_height=vintage.Z,freeboard=True)
-    finish(*pin,(base.limits,base.mounts),size=1.3)
+    finish(*pin,(base.limits,base.mounts),size=1.55 if key in ('gato','b1') else 1.3)
 
 
 if __name__=='__main__':
