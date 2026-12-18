@@ -245,7 +245,7 @@ export function mountHelm(container,command,{navigation,inWatch}){
       actual.textContent=display(d,reading)
       if(container.classList.contains('compact')){
         updateGauge(svg,reading,value,max,key)
-        control.update(reading,value,limit)
+        control.update(reading,value,limit,s)
       }
       if(trigger.disabled!==blocked||!trigger.hasAttribute('aria-description')){
         const help=blocked?(key==='speed'?'Speed locked during repair':'Depth locked by trim damage'):

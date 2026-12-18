@@ -91,9 +91,11 @@
   & .fineSpeed button{width:27%}
   & .bellList{display:grid;gap:4px}
   & [data-bell]{
-    display:grid;grid-template-columns:26% 1fr 24%;padding:0 10px;align-items:center;
+    display:grid;grid-template-columns:30% 1fr 23%;padding:0 10px;align-items:center;
     text-align:left;letter-spacing:.05em;text-transform:uppercase
   }
+  & [data-bell] span{white-space:nowrap;letter-spacing:0}
+  & [data-bell] small{font:500 .875rem/1 var(--condensed);text-align:center;text-transform:none;letter-spacing:0}
   & [data-bell] b{text-align:right;text-transform:none;font:500 .875rem var(--mono)}
   & [data-bell] i{
     height:10px;background:linear-gradient(to right,#e9c889 var(--power),#43585e var(--power));

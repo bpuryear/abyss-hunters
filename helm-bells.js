@@ -1,3 +1,4 @@
+import {stopHold} from './live-forecast.js'
 // Bell positions use Sable's supported 0–28 kn order range. The drive
 // may currently be limited. Keep the requested speed separate from it.
 export function mountBells({line,max,commit,cancel}){
@@ -13,7 +14,17 @@ export function mountBells({line,max,commit,cancel}){
   const [minus,plus]=deck.querySelectorAll('.fineSpeed button')
   const now=deck.querySelector('.bellState span'),cap=deck.querySelector('.bellState b')
   const order=deck.querySelector('.fineSpeed span')
-  let target=0
+  const power=bells[0].querySelector('i')
+  const preview=document.createElement('small')
+  preview.hidden=true
+  power.after(preview)
+  let target=0,state,opened=false
+  function showStop(){
+    const label=stopHold(state)
+    preview.hidden=!label
+    power.hidden=!!label
+    if(preview.textContent!==label)preview.textContent=label
+  }
   deck.querySelector('header button').onclick=cancel
   for(const bell of bells)bell.onclick=()=>commit(Number(bell.dataset.bell))
   minus.onclick=()=>commit(target-1)
@@ -28,8 +39,14 @@ export function mountBells({line,max,commit,cancel}){
     bells[(bells.indexOf(e.target)+step+bells.length)%bells.length].focus()
   }
   return {
-    open(){now.parentElement.focus({preventScroll:true})},
-    update(actual,value,limit){
+    open(){
+      opened=true
+      showStop()
+      now.parentElement.focus({preventScroll:true})
+    },
+    update(actual,value,limit,s){
+      state=s
+      if(opened)showStop()
       const current='Current '+actual+' kn'
       const restriction=limit.cause?limit.cause+' max '+limit.max+' kn':''
       if(now.textContent!==current)now.textContent=current
@@ -41,6 +58,6 @@ export function mountBells({line,max,commit,cancel}){
       minus.disabled=value<=0
       plus.disabled=value>=max
     },
-    close(){}
+    close(){opened=false}
   }
 }
