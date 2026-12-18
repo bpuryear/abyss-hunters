@@ -43,3 +43,24 @@ OUT=results/trace-restore node tools/incoming-watch.mjs
 ```
 
 For the previous images supply the same runner with BUILD pointing to an offline 8401ca85 build. The 1440 × 900, 120% comparisons use the same four timestamps on each branch in High and Economy. Movies use 120 clock-stepped frames at 24 fps scaled to 960 × 600. Capture speed under SwiftShader says nothing about native GPU performance. The four chart and exterior replay records match the [main run data](evidence/incoming-watch/report.json) exactly, including the two keyboard replays at 1920 × 1080. The 66 focused tests and both builds passed. The suite passed 1,953 of 1,955 checks. Both outstanding failures are the pre-existing Moss hold text assertions.
+
+## Live camera integration
+
+Build and Art · #402 under #397, #22, #37, #385 and #395. The [reference review](CAMERA_COMBAT.md) separates the boat under command, the camera subject and the target. Use the lower left helm to check whose orders will change. Use the upper left camera caption to check where you are looking. The crew call on the right belongs to Sable even when the camera follows her shot.
+
+| Elapsed | What the captain sees |
+| --- | --- |
+| 02:29 | [Outbound to Petrel](evidence/trace-contact/evade-outward.jpg). Five seconds to evade. [The earlier layout](evidence/trace-contact/before-outward.jpg) offered two ways to return to Sable. |
+| 02:32 | [Home after Evade](evidence/trace-contact/evade-home.jpg). Your boat · Sable identifies the hull. The outgoing report clock continues. |
+| 02:34 | [Pass](evidence/trace-contact/evade-outcome.jpg) or [drive hit](evidence/trace-contact/continue-outcome.jpg). Save, leave and reload at this point. |
+| 03:03 | [Petrel sunk](evidence/trace-contact/evade-impact.jpg). The [earlier message](evidence/trace-contact/before-impact.jpg) said “Torpedo missed” during the impact. “Torpedo missed Sable” explains why the captain is still waiting 11 seconds for launch clearance. |
+
+From the [02:27 save](evidence/incoming-watch/close.json), fire the prepared single, press W, then Home at 02:29. Evade or allow the clock to run. After restoring, press W again at 03:02. The [two runs](evidence/trace-contact/overlap.json) check incoming-88 and order-147 separately against replay, manual helm orders, camera labels, button positions and Petrel's report. The outgoing round remains committed in both branches.
+
+View Sable opens the exterior from the chart and puts keyboard focus on Camera. The exterior keeps Home. While Evade is available its position stays fixed so a repeated click at the previous View Sable position cannot order a maneuver. An independent Astra 6.3 reader correctly distinguished the closing round, the pass, the outbound camera and the threatened boat. They preferred having the extra shortcut beside Evade. They also found the unlabeled own view harder to read. We restored the visible boat caption and kept the single return action requested in #395. Whether the caption offsets that discoverability cost needs another player comparison.
+
+A second independent Astra 6.3 reader saw two unlabeled pairs. They preferred the captioned home view and the named miss. The duplicate View Sable made them suspect they were watching someone else. The first miss wording sounded like a failed outgoing shot. They still could not identify the visible torpedo with certainty or tell when the East hold begins. These are still-frame readings, with no measured reaction times or competitive score.
+
+Run `npm run offline`, then `node tools/incoming-overlap.mjs`, `node tools/incoming-watch.mjs` and `node tools/incoming-frames.mjs`. Use `OUT` to direct each run to a separate directory. Overlap uses 1440×900 at 120%, High. The [watch comparison](evidence/trace-contact/incoming.json) adds 1920×1080 at 100%. The frame check samples High and Economy at 1440×900 and tests keyboard focus and pointer placement. These are Chromium software-rendered, muted replays. The [helicopter regression](evidence/trace-contact/flight.json) used the intermediate integrated build before the caption and outcome text changes. Its chart, High and Economy run records matched the earlier [flight archive](evidence/kite-live/report.json). Reproduce with `node tools/kite-live.mjs`. Last-second cue readability, correspondence to other damaged compartments, live player testing and native Mac timing remain open.
+
+On build be2f6183, Evade held its rectangle in all four chart-to-exterior runs at x 1104.375 and y 184.546875 CSS pixels, 197.609375 × 31. Compare the [High pass](evidence/trace-contact/high-pass-33900.jpg) with the [High hit](evidence/trace-contact/high-hit-34200.jpg) and [Economy hit](evidence/trace-contact/economy-hit-34200.jpg). These frames use the loaded tube. The overlapping shots above use the same departure with the tube fired.

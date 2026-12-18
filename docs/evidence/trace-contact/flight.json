@@ -1,0 +1,396 @@
+{
+  "sha256": "0ea05b906f0ae26036270a87817add66f23ee7342e185739da007155d6c04e2b",
+  "runs": [
+    {
+      "name": "chart",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "options": {
+        "quality": "high",
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "before": "c3bddd4748794b52b804682cb974ab1e21f918da20b062ac21931cd557acc892",
+      "start": {
+        "clock": "02:32",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "advanced": {
+        "clock": "02:33",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "saved": "1e9e94930a9c61df48752f4d0db2a37b8c7b0bbcd890884db7fb18a89c8775a0",
+      "patch": {
+        "key": "drive",
+        "remaining": 0,
+        "finished": 136,
+        "result": "Breach sealed in Drive.",
+        "notice": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn."
+      },
+      "reload": {
+        "clock": "02:33",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "name": "high",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "options": {
+        "quality": "high",
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "before": "c3bddd4748794b52b804682cb974ab1e21f918da20b062ac21931cd557acc892",
+      "start": {
+        "clock": "02:32",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "withdraw": {
+        "original": {
+          "x": 1114.984375,
+          "y": 184.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        "moved": {
+          "x": 1114.984375,
+          "y": 184.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        "point": {
+          "x": 1158.5078125,
+          "y": 239.046875
+        }
+      },
+      "hunt": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "photoExit": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "Your boat · Sable",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "orbit": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "advanced": {
+        "clock": "02:33",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "saved": "1e9e94930a9c61df48752f4d0db2a37b8c7b0bbcd890884db7fb18a89c8775a0",
+      "patch": {
+        "key": "drive",
+        "remaining": 0,
+        "finished": 136,
+        "result": "Breach sealed in Drive.",
+        "notice": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn."
+      },
+      "reload": {
+        "clock": "02:33",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "restored": {
+        "clock": "02:33",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "name": "economy",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "options": {
+        "quality": "economy",
+        "scale": 100,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "before": "c3bddd4748794b52b804682cb974ab1e21f918da20b062ac21931cd557acc892",
+      "start": {
+        "clock": "02:32",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "withdraw": {
+        "original": {
+          "x": 1594.984375,
+          "y": 184.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        "moved": {
+          "x": 1594.984375,
+          "y": 184.546875,
+          "width": 299.015625,
+          "height": 31
+        },
+        "point": {
+          "x": 1638.5078125,
+          "y": 239.046875
+        }
+      },
+      "hunt": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "photoExit": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "home": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "Your boat · Sable",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "return": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "orbit": {
+        "clock": "02:32",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "advanced": {
+        "clock": "02:33",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "saved": "1e9e94930a9c61df48752f4d0db2a37b8c7b0bbcd890884db7fb18a89c8775a0",
+      "patch": {
+        "key": "drive",
+        "remaining": 0,
+        "finished": 136,
+        "result": "Breach sealed in Drive.",
+        "notice": "Emergency crew clear. Breach sealed in Drive. Draining. Water max 26 kn."
+      },
+      "reload": {
+        "clock": "02:33",
+        "owner": "Sable · Manual",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol\nView helicopter",
+        "watch": "",
+        "mode": "own",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      },
+      "restored": {
+        "clock": "02:33",
+        "owner": "SABLE · MANUAL",
+        "crew": "Fleet · Helicopter hunting submarines\nPatrol continues unless you break off for port. Hunt continues either way.\nBreak off · End attacks this patrol",
+        "watch": "Observing · Helicopter",
+        "mode": "observer",
+        "orders": [
+          "36",
+          "9",
+          "38"
+        ]
+      }
+    },
+    {
+      "name": "routine",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "options": {
+        "quality": "economy",
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "seed": 8,
+      "before": "Helicopter overhead\nIntent unknown.",
+      "after": "Fleet · Routine helicopter passage\nNo change to orders.",
+      "mode": "observer"
+    },
+    {
+      "name": "recall",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "options": {
+        "quality": "economy",
+        "scale": 120,
+        "muted": true,
+        "reduceMotion": true
+      },
+      "seed": 10,
+      "before": "Helicopter overhead\nIntent unknown.",
+      "after": "Helicopter departed\nFleet reports recall to another group.",
+      "mode": "own"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

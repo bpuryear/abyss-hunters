@@ -98,6 +98,8 @@ Run `node --test flight-watch.test.js escort-choice.test.js` for the absent-play
 
 ## Incoming torpedo
 
+See [Sable and Petrel under simultaneous attack](INCOMING_TRACE.md#live-camera-integration) for the integrated exterior, crew report and save comparison.
+
 [#397](https://github.com/bpuryear/abyss-hunters/issues/397) · [#22](https://github.com/bpuryear/abyss-hunters/issues/22) · [#37](https://github.com/bpuryear/abyss-hunters/issues/37)
 
 Reid, Hunt Petrel, seed 7. Select Sonar at 00:00, 00:12, 00:24 and 00:36. Select Petrel and prepare Single at 00:48. Launch at 00:52. At 01:28 the first hit opens an uncertain Sonar warning. Prepare another Single at 02:04 and leave it ready. Start both paths at [02:09](evidence/incoming-watch/evade-before.json).
