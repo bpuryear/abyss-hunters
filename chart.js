@@ -1,3 +1,4 @@
+import {confirmedSunk} from './report-events.js'
 import {weaponTrack} from './weapon-track.js'
 import {weaponTrail,weaponMarker} from './chart-weapon.js'
 import {utc,eastReserved,westReserved,morrowPosition,optionalSupplies,optionalMail,mailSite,canVolunteer,surveySite} from './captain-calendar.js'
@@ -1096,7 +1097,11 @@ export function chart(canvas, steer, select, plotting=()=>false,onPair=()=>{},re
           reserve(a,b,14)
           const hit={id:v.id,x:a,y:b}
           hits.push(hit)
-          note(5,a,b,v.kind==='site'?'OFFLINE':'WRECK',small,ink,{hit})
+          // Keep the name on the public contact, independent of selection
+          // and the shorter impact animation. Never recover an expired pose.
+          const named=v.loss===2&&v.role!=='Traffic'&&s.battle?.seen164?.[v.id]===true&&confirmedSunk(s,v.id)
+          const caption=v.kind==='site'?'OFFLINE':named?callout+' · WRECK':'WRECK'
+          note(5,a,b,caption,small,ink,{hit})
           continue
         }
         if(!mini&&Math.hypot(a-x,b-y)>75){

@@ -1,3 +1,4 @@
+import {moss,until} from './test-support/moss.js'
 import {chart} from './chart.js'
 import {startCareerPatrol} from './captain-patrol.js'
 import {forecast,order,step} from './sim.js'
@@ -86,4 +87,34 @@ test('a shared chart position retains the actual endpoint and separates the roun
     assert.ok(Math.hypot(mark.x-x,mark.y)>=30)
   }
   assert.equal(weaponMarker(ctx,{...track,x:200,y:0},same,same,false,0,0).y,0)
+})
+
+test('a named wreck needs its own public confirmation and visible track',t=>{
+  const {s}=moss(true)
+  const canvas=chartCanvas(t)
+  canvas.clientWidth=1440
+  canvas.clientHeight=900
+  const map=chart(canvas)
+  map.adjust('reset',s)
+  function labels(){
+    const text=[]
+    canvas.getContext('2d').fillText=value=>text.push(value)
+    map.draw(watchView(s),s.battle.selected,forecast(s))
+    return text.join(' | ')
+  }
+  const b=s.battle,confirmed=b.career.engagements
+  assert.match(labels(),/KELDA · WRECK/)
+  for(const entry of [{id:'C04',sunkAt:72},{id:'C05',sunkAt:73}]){
+    b.career.engagements=[entry]
+    assert.doesNotMatch(labels(),/KELDA · WRECK/)
+  }
+  b.career.engagements=confirmed
+  b.selected=null
+  until(s,78)
+  assert.doesNotMatch(labels(),/IMPACT/)
+  assert.match(labels(),/KELDA · WRECK/)
+  until(s,191)
+  assert.match(labels(),/KELDA · WRECK/)
+  until(s,192)
+  assert.doesNotMatch(labels(),/KELDA|WRECK/)
 })

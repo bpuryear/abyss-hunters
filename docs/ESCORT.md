@@ -2322,3 +2322,24 @@ node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js crew-*.
 ```
 
 [Control](evidence/sable-hold/control.json) and [revision](evidence/sable-hold/new.json) each passed six offline Chromium cases at 1440×900/120% by keyboard and [1920×1080/150%](evidence/sable-hold/1920-raider-ready-end-other.jpg) by pointer. In four cases the only new command was selecting Tern. Save hashes matched and Continue restored the same selection and restriction. Two cases checked the outgoing shot. Production and offline builds and 243 focused tests passed.
+
+## Which ship is under the impact ring?
+
+[#457](https://github.com/bpuryear/abyss-hunters/issues/457) · At 02:53 on Reid’s return, Tern is close to the reported loss of Kelda. Keep the caption on the wreck’s existing leader. The current selection, the weapon animation and patrol credit cannot supply its name. The full patrol chart uses the visible contact and requires a confirmed sinking of that ship by the current patrol time.
+
+| [Original chart](evidence/confirmed-wreck/control.json) | [Named wreck](evidence/confirmed-wreck/new.json) |
+| --- | --- |
+| ![Wreck near Tern](evidence/confirmed-wreck/before.png) | ![Kelda wreck near Tern](evidence/confirmed-wreck/after.png) |
+
+Two independent Astra readers each received one unlabelled chart crop. Both located Tern. Only the revised reader could identify Kelda. Neither inferred that this particular impact caused the sinking. This tests identification from two stills. Human first-use performance and other chart densities remain open.
+
+Offline Chromium played the same [save](evidence/withdrawal-credit/raider-out-end.json) at 1440×900/120% by keyboard and 1920×1080/150% by pointer. At 02:53 [selecting Tern](evidence/confirmed-wreck/1440-tern.jpg) kept Kelda’s name at the wreck. At 02:59 the [impact ring cleared](evidence/confirmed-wreck/1920-clear.jpg). At 03:12 the report expired and [Continue](evidence/confirmed-wreck/1920-continued.jpg) restored the objective without disclosing the expired position. Both saved journals matched the previous build. Only selection of Tern was added to the inputs. Production and offline builds and 86 focused tests passed.
+
+Use 242e7594 as the control build.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/wreck-old node tools/wreck-label.mjs --baseline
+OUT=results/wreck-new node tools/wreck-label.mjs
+node --test --test-concurrency=2 chart*.test.js report-events.test.js survey.test.js weapon-track.test.js
+```
