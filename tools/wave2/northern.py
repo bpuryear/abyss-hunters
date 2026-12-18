@@ -50,7 +50,15 @@ def shell(step=None):
             numbered=(orlan and .56<=u<=.76) or (key=='kynda' and .27<=u<=.44)
             planking(last,q,palette,split_flare=numbered)
             for s in sides:
-                rail((s*last[0][0],*last[0][1:]),(s*w*B,y,z))
+                # Groznyy's gallery wall interrupts the main-deck rail.
+                start,end=(s*last[0][0],*last[0][1:]),(s*w*B,y,z)
+                if key=='kynda' and u in (.27,.44):
+                    start,end=V(start),V(end)
+                    limit=12.22 if u==.27 else 19.48
+                    corner=start.lerp(end,(limit-start.y)/(end.y-start.y))
+                    if u==.27:end=corner
+                    else:start=corner
+                rail(start,end)
                 def paint(a,b,width,depth,color):
                     p=[]
                     for t,h in [(a,b),(a,b+depth),(a+width,b+depth),(a+width,b)]:

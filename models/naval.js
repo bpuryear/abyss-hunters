@@ -146,6 +146,7 @@ export function deckSun(renderer,sun){
       view==='singleb'&&!!singlebMount({model:root?.userData.naval})||
       view==='mk26'&&!!mk26Mount({model:root?.userData.naval})
     const platform=view==='bridge'&&['kresta2','rommel'].includes(root?.userData.naval)||
+      view==='pairGallery'&&root?.userData.naval==='kynda'||
       (view==='gallery'||view==='bowGallery'||view==='portGallery')&&root?.userData.naval==='kiev'
     const hull=root?.visible&&(platform||close||Object.hasOwn(covers,root.userData.naval))?root.children[0]:null
     if(previous&&previous!==hull)previous.castShadow=previous.receiveShadow=false

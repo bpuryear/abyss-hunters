@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Groznyy’s gun galleries](docs/GROZNYY_GALLERY.md) on art/groznyy-gallery follow #472. Carry the packed Kynda, both distance levels, AK-630 pair camera, close shadow and patrol checks together. The nine pivots and motion keys are unchanged. Build owns combat and merge.
+
 **Art → Build · #215 #397** · [Kiev’s port gallery](docs/KIEV_PORT.md) on art/kiev-port follows #471. Carry the revised flight deck, packed hull, port director retention, Photo preset and station check together. Build owns combat and merge.
 
 **Art → Build · #215 #397** · [Kiev’s starboard bow](docs/KIEV_BOW.md) on art/kiev-bow follows #470. Keep the mesh, director retention in tools/pack-naval.mjs, fleet fingerprint and Photo controls together. Build owns combat and merge.

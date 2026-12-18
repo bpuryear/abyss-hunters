@@ -36,37 +36,74 @@ def battery_decks():
 
 
 def gallery(s):
-    # Both beam guns share the same cantilever. The inboard edge keys into
-    # the bridge casing, and the knees run down to the main deck.
-    outline=[(4.29,11.4),(7.56,11.4),(8.4,12.24),
-             (8.4,19.46),(7.56,20.3),(5,20.3),(5,12.11)]
-    def level(z):
-        return [(s*x,y,z) for x,y in outline[::s]]
-    loft([level(8.93),level(9.25)],ash,'a25944')
-    for y in (11.96,14.72,16.08,19.3):
-        def web(v):
-            return [(s*x,y+v,h) for x,h in
-                    [(4.86,6.03),(5.3,6.03),(8.19,8.96),(4.86,8.96)]][::-s]
-        loft([web(-.087),web(.087)],shade)
-        rod((s*5.3,y,6.07),(s*8.19,y,8.95),.108,steel,4)
-    # Solid spray screen with a light cap below barrel height.
-    inset=[(4.35,11.46),(7.53,11.46),(8.33,12.27),
-           (8.33,19.43),(7.53,20.24),(5,20.24)]
-    def profile(p,q):
-        return [(s*x,y,h) for (x,y),h in
-                [(p,9.24),(p,9.95),(q,9.95),(q,9.24)]]
-    rows=list(map(profile,outline[:-1],inset))
-    for first,last in zip(rows,rows[1:]):
-        for j,c in enumerate((ash,pale,steel)):
-            add([first[j],last[j],last[j+1],first[j+1]][::s],c)
-    add(rows[0][::s],ash)
-    add(rows[-1][::-s],ash)
-    for y in (12.48,14.18,15.85,17.52,19.22):
-        box(s*8.35,y,9.24,.13,.08,.74,steel)
-    box(s*5.73,15.85,9.25,1.4,1.27,1.02,steel,.12,pale)
-    box(s*6.45,15.85,9.37,.06,1,.74,shade)
+    # Groznyy 179, DN-SN-86-04122 and starboard quarter 02151026.
+    # Both guns stand on a deep slab-sided house. Fold the short
+    # projecting ends back to the main deck at the waist.
+    def level(edge,a,b,cut,h):
+        outline=[(4.6,a),(edge-cut,a),(edge,a+cut),(edge,b-cut),(edge-cut,b),(4.6,b)]
+        return [(s*x,y,h) for x,y in outline[::s]]
+    body=level(7.83,11.92,19.78,.27,6.02)
+    rim=level(8.4,11.4,20.3,.84,9.03)
+    loft([body,level(7.92,11.92,19.78,.27,8.45),rim],steel)
+    top=level(8.4,11.4,20.3,.84,9.25)
+    join(rim,top,ash)
+    add(top,'99533e')
+    # Light toe plate and two thin lifelines below the gun sleeves.
+    box(s*8.35,15.85,9.25,.1,7.22,.105,steel,top=pale)
+    for i in range(7):
+        post(s*8.36,12.24+i*1.203,9.25,.028,.7,ash,4)
+    for h in (9.59,9.93):
+        rod((s*8.36,12.24,h),(s*8.36,19.46,h),.022,steel,4)
     for d in sides:
-        box(s*6.5,15.85+.245*d,9.41,.055,.45,.65,ash)
+        y=15.85+d*3.61
+        rail((s*8.36,y,9.25),(s*7.54,y+.8*d,9.25),.67)
+
+    # Narrow brackets at each recess and an external drain with bands.
+    for d in sides:
+        y=15.85+d*3.42
+        for u in (7.26,7.8):
+            rod((s*u,y,7.94),(s*u,y+d*.62,9.04),.078,shade,4)
+        post(s*7.95,y,6.22,.058,2.35,shade,5)
+        for h in (6.52,7.91):
+            box(s*7.91,y,h,.22,.21,.078,steel)
+        circle(s*6.8,15.85+2.45*d,9.262,1.09,.033,'b58c74')
+    # The tall circular screen is inboard between the mounts. Keep the
+    # centre open and the little instrument visible from the upper orbit.
+    x,y=s*5.6,15.85
+    def ring_at(r,h):
+        return [(x+r*cos(i*tau/24),y+r*sin(i*tau/24),h) for i in range(24)]
+    rings=[ring_at(r,h) for r,h in [(.96,9.25),(.96,10.78),(.99,10.8),
+                                     (.99,10.86),(.89,10.86),(.89,9.38)]]
+    for a,b,c in zip(rings,rings[1:],[steel,shade,ash,pale,shade]):
+        join(a,b,c)
+    add(rings[-1],deck)
+    post(x,y,9.25,1.02,.104,shade,24)
+    post(x,y,9.38,.17,1.15,shade,8,.68)
+    rod((x-.33,y,10.51),(x+.33,y,10.51),.107,ash,8)
+    for d in sides:
+        post(x+d*.24,y,10.51,.048,.32,steel,5)
+        rod((x+d*.24,y-.18,10.82),(x+d*.24,y+.15,10.82),.069,black,6)
+
+    # Fine vertical seams and a small access step on the inboard tub.
+    for a in (-1.13,.29,1.42):
+        post(x+s*.957*cos(a),y+.957*sin(a),9.39,.023,1.36,ash,4)
+    for h in (9.49,9.79):
+        box(s*6.64,y-.06,h,.24,.49,.047,shade,top=ash)
+    box(s*4.27,14.32,9.26,.63,1.08,1.21,steel,.06,ash)
+    for h in (9.38,9.92):
+        box(s*4.59,14.32,h,.074,.89,.45,shade)
+        for i in range(3):
+            box(s*4.64,14.32,h+.07+i*.13,.064,.79,.059,ash)
+
+    # Ladder standing off the after wall with curved rim grips.
+    for u in (5.78,6.35):
+        rod((s*u,11.74,6.08),(s*u,11.28,9.81),.034,pale,5)
+        rod((s*u,11.28,9.81),(s*u,11.65,9.82),.034,pale,5)
+        post(s*u,11.65,9.25,.034,.57,pale,4)
+    for i in range(10):
+        h=6.34+i*.31
+        a=11.74-(h-6.08)*.46/3.73
+        rod((s*5.78,a,h),(s*6.35,a,h),.034,ash,4)
 
 
 def draw():

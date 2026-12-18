@@ -1085,10 +1085,12 @@ export function createOcean(canvas){
  const rommelWing={base:[4.4,10.8,-31.8]}
  const bowGallery={base:[11.32,21.21,-40.7]}
  const portGallery={base:[-20.1,12.58,-52.5]}
+ const pairGallery={base:[7.35,10.18,-15.85]}
  const aftGallery={base:[18.65,12.6,82.5]}
  const closeUps={
    phalanxPort:unit=>phalanxMount(unit,-1),
    phalanxStarboard:unit=>phalanxMount(unit,1),
+   pairGallery:unit=>unit?.model==='kynda'?pairGallery:null,
    portGallery:unit=>unit?.model==='kiev'?portGallery:null,
    bowGallery:unit=>unit?.model==='kiev'?bowGallery:null,
    gallery:unit=>unit?.model==='kiev'?aftGallery:null,bridge:unit=>unit?.model==='kresta2'?bridgeWing:unit?.model==='rommel'?rommelWing:null,steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
@@ -1097,6 +1099,7 @@ export function createOcean(canvas){
  let deckDetail=false
  const poses={
    phalanxPort:[-.88,.267,65],phalanxStarboard:[1.01,.25,65],
+   pairGallery:[1.57,.42,102],
    portGallery:[-2.15,.29,118],bowGallery:[2.27,.29,119],gallery:[2.05,.185,130],bridge:[2.33,.185,158],shtorm:[-2.66,.225,70],shtormb:[.39,.25,70],
    volna:[-2.26,.26,66],volnab:[.87,.26,66],
    ak726:[-2.37,.21,68],ak726b:[.57,.25,68],
@@ -1270,7 +1273,7 @@ export function createOcean(canvas){
    const mount=closeUp?.(unit)
    if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)||(closeUp&&!mount)))deckDetail=false
    const pin=deckDetail&&!group&&!inWake&&!sharedOrbit&&pennantPin(unit)
-   const orbit=pin?rad*(deckDetail==='single'||deckDetail==='singleb'||deckDetail==='ak630'||deckDetail==='lamp'||deckDetail==='seacat'||deckDetail==='seadart'||deckDetail==='bofors' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const orbit=pin?rad*(deckDetail==='single'||deckDetail==='singleb'||deckDetail==='ak630'||deckDetail==='pairGallery'||deckDetail==='lamp'||deckDetail==='seacat'||deckDetail==='seadart'||deckDetail==='bofors' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
@@ -1289,7 +1292,7 @@ export function createOcean(canvas){
    if(pin){
      // Frame the after mount as well as the flag. LST-340 flies hers
      // high on the mast, while the oiler flies hers from the stern.
-     if(deckDetail==='bridge'||deckDetail==='gallery'||deckDetail==='bowGallery'||deckDetail==='portGallery')detailPoint.fromArray(mount.base)
+     if(deckDetail==='bridge'||deckDetail==='pairGallery'||deckDetail==='gallery'||deckDetail==='bowGallery'||deckDetail==='portGallery')detailPoint.fromArray(mount.base)
      else if(mount){
        detailPoint.fromArray(mount.base)
        detailPoint.y+=deckDetail==='mk10'||deckDetail==='mk10b'?2.5:deckDetail==='ak630'?1:mount.joint[1]-.32
@@ -1734,7 +1737,7 @@ export function createOcean(canvas){
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
  render.isDeckPose=pose=>pose==='detail'||Object.hasOwn(closeUps,pose)
- render.mountAngles=[...sovietAngles,'bowGallery','portGallery','phalanxPort','phalanxStarboard']
+ render.mountAngles=[...sovietAngles,'pairGallery','bowGallery','portGallery','phalanxPort','phalanxStarboard']
  render.hasGallery=unit=>!!closeUps.gallery(unit)
  render.hasBridge=unit=>!!closeUps.bridge(unit)
  render.hasMount=(unit,view)=>!!closeUps[view]?.(unit)
