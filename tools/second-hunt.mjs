@@ -1,0 +1,141 @@
+// #397 #22 #6. Continue the second patrol after Lynn spent Heavy against Kelda.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {captainKey,loadCaptain} from '../captain-save.js'
+import {clock} from '../operations.js'
+const body=await readFile(process.env.BUILD||'dist/Abyss.html')
+const raw=await readFile('docs/evidence/expired-sinking/wolf.json','utf8')
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const out=process.env.OUT||'results/second-hunt'
+await mkdir(out,{recursive:true})
+const url='http://localhost/play'
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas']})
+const report={sha256:hash(body),fixture:hash(raw),errors:[],runs:[],passed:false}
+async function play(width,height,scale,delay){
+  const id=width+'-'+delay,row={id,scale}
+  report.runs.push(row)
+  const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:raw},{name:'options',value:JSON.stringify({scale,muted:true,followHits:false})}]}
+  ]}})
+  p.setDefaultTimeout(10000)
+  p.on('pageerror',e=>report.errors.push(e.message))
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  const use=q=>width===1440?p.locator(q+':visible').click():p.locator(q+':visible').press('Enter')
+  const act=name=>use('[data-act='+name+']')
+  const shot=name=>p.screenshot({path:out+'/'+id+'-'+name+'.jpg',quality:88})
+  const saved=()=>p.evaluate(k=>localStorage.getItem(k),captainKey)
+  const paused=()=>p.isVisible('#top [data-act=pause].active')
+  const text=q=>p.innerText(q)
+  async function advance(time,rate=4){
+    for(let i=0;i<6&&await text('[data-act=rate]')!==rate+'×';i++)await p.keyboard.press('t')
+    for(let i=0;i<100;i++){
+      if(await p.isVisible('#newCampaignWar'))return
+      const [m,s]=(await text('#clock')).split(':').map(Number)
+      const left=time-60*m-s
+      assert.ok(left>=0,'past '+time)
+      if(!left){
+        if(!await paused())await act('pause')
+        return
+      }
+      if(await paused())await act('pause')
+      await p.clock.fastForward(Math.min(1000,Math.ceil(left*1000/rate)))
+    }
+    assert.fail('timeout advancing to '+time)
+  }
+  async function capture(stage,time){
+    const data=row[stage]={time:await text('#clock'),task:await text('#patrolTaskNow'),
+      crew:await p.isVisible('#crewCall')?await text('#crewCall'):'',
+      weapon:await p.isVisible('#wakeRun')?await text('#wakeRun'):'',
+      helm:await p.evaluate(()=>['heading','speed','depth'].map(id=>document.getElementById(id).value))}
+    console.log(id,stage,data)
+    await shot(stage)
+    assert.equal(data.time,clock(time))
+    return data
+  }
+  async function close(){
+    for(const q of ['#deskClose','#closeWeapons'])if(await p.isVisible(q))await use(q)
+  }
+  async function store(stage){
+    await close()
+    await p.keyboard.press('Escape')
+    await act('leaveCareer')
+    await act('saveCaptainExit')
+    await p.waitForSelector('#continueCareer:visible')
+    const packet=await saved()
+    row[stage]=hash(packet)
+    await writeFile(out+'/'+id+'-'+stage+'.json',packet)
+    await p.reload()
+    await use('#continueCareer')
+    return loadCaptain({getItem:()=>packet}).replay
+  }
+  try{
+    await p.clock.install({time:new Date('2026-01-01')})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await use('#continueCareer')
+    for(const t of [24,36,48]){
+      if(!await p.isVisible('#unitList'))await use('#contactToggle')
+      await p.getByRole('button',{name:'Sonar',exact:true}).press('Enter')
+      await advance(t)
+    }
+    if(!await p.isVisible('#unitList'))await use('#contactToggle')
+    await use('[data-unit=C04]')
+    await use('#ownWeapons')
+    assert.match(await text('#weaponDrawer'),/Heavy spent/)
+    await shot('contact')
+    for(const t of [52,92+delay]){
+      if(t>52&&delay)await advance(88+delay)
+      if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+      await act('prepareSingle')
+      await advance(t)
+      if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
+      await act('fire')
+      await close()
+      await advance(t+36)
+      if(t===52){
+        const first=await capture('first',88)
+        assert.match(first.crew,/Possible torpedo/i)
+        const replay=await store('warning')
+        assert.equal(replay.state.battle.ammo,4)
+        assert.deepEqual(await capture('restored',88),first)
+      }
+    }
+    const result=await capture('second',128+delay)
+    assert.match(result.weapon,/Petrel.*Confirmed sunk/s)
+    assert.match(result.crew,delay?/Incoming torpedo confirmed|Incoming torpedo · Sable/:/Warning ended/)
+    if(delay)await act('evade')
+    await use('#headingEdit')
+    for(let i=0;i<16;i++)await p.keyboard.press('ArrowLeft')
+    await p.keyboard.press('Enter')
+    assert.equal(await p.inputValue('#heading'),'20')
+    await advance(156)
+    await capture('clear',156)
+    const replay=await store('return')
+    assert.equal(replay.state.battle.ammo,3)
+    assert.equal(replay.state.battle.incoming.phase,delay?'miss':'ended')
+    await advance(1272,32)
+    await p.waitForSelector('#newCampaignWar:visible')
+    row.end=await text('#panel')
+    await shot('port')
+    assert.match(row.end,/11,600 t confirmed/)
+    const packet=await saved()
+    await writeFile(out+'/'+id+'-port.json',packet)
+    const slot=loadCaptain({getItem:()=>packet})
+    assert.deepEqual(slot.reports.map(r=>r.sunk),[['C05'],['C04']])
+    assert.equal(slot.reports[1].time,1272)
+    await p.reload()
+    await use('#continueCareer')
+    assert.equal(await text('#panel'),row.end)
+  }catch(e){await shot('failure');throw e}
+  finally{await p.close()}
+}
+try{
+  for(const size of [[1440,900,120],[1920,1080,150]])for(const delay of [0,4])await play(...size,delay)
+  assert.deepEqual(report.errors,[])
+  report.passed=true
+}finally{
+  await browser.close()
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n')
+}

@@ -2804,3 +2804,19 @@ Two independent Astra 6.3 readers saw one frame each. Both predicted a 03:11 upd
 [Two additional 4× runs](evidence/paused-track/fast.json) sampled the countdown every 250 ms with Kelda selected. After three seconds of controlled time the [report arrived](evidence/paused-track/1920-renew-finished.jpg) at 03:11 with 180 seconds of track. The clock continued and Launch remained available. The harness uses the rate menu to select 4×. Toggling the menu twice left the rate at 1× in the initial check.
 
 Build with `npm run build && npm run offline`. Run `node tools/track-window.mjs` with separate OUT directories for normal and `--fast` runs. For the control add `--prior-pause` with BUILD pointing to the 34162fff offline HTML. Offline muted Chromium used 1440×900/120% pointer and 1920×1080/150% keyboard controls. 182 focused tests passed.
+
+## Can Petrel still threaten Sable after sinking?
+
+#397 #22 #6 · Lynn, seed 7, second patrol. The [first hit](evidence/second-hunt/1440-0-first.jpg) damaged Petrel at 01:28. At the same instant Sonar reported a possible torpedo and Tern headed for East exit. Both choices start with the [same saved warning](evidence/second-hunt/1440-0-warning.json). Heavy was spent on Kelda. Sable has four torpedoes left.
+
+| After Continue | Follow-up result | Risk to Sable | Outcome |
+| --- | --- | --- | --- |
+| Prepare Single immediately, launch 01:32 | [Sunk at 02:08](evidence/second-hunt/1440-0-second.jpg) | Warning ended before confirmation | East return at 21:12 |
+| Wait four seconds, prepare, launch 01:36 | [Sunk at 02:12](evidence/second-hunt/1440-4-second.jpg) | Confirmed at 02:10, 22 seconds to respond. Choose Evade while paused. | [Miss](evidence/second-hunt/1920-4-clear.jpg), East return at 21:12 |
+| Same delay and return heading, skip Evade | Sunk at 02:12 | Hit at 02:34 | Flooding loss at 12:34, simulation only |
+
+The first launch (order-52) prompted incoming-88. The second (order-96 in the delayed case) sank Petrel. Only the unanswered threat created damage-154. Both successful paths kept three torpedoes at 02:36. The [operation report](evidence/second-hunt/1920-4-port.jpg) credits Kelda once at 8,400 t and Petrel once at 3,200 t, with both returns at full hull. Reloading the final save reproduced the report text.
+
+Two independent Astra 6.3 readers each saw one 1440-wide sinking frame without the scenario. Both identified Sable, Petrel and the appropriate next action. Both questioned whether the dotted line from the wreck area to East exit was a return order. It depicts Tern’s approach. Flag this for #2 and #397 before changing the chart. These are frame readings. Human play, competitive comparisons and native performance remain open.
+
+Reproduce with `node tools/second-hunt.mjs` against the offline build from 49d02298 and the [second departure](evidence/expired-sinking/wolf.json) at 00:12. Request three Sonar updates, select Petrel and prepare Single. Fire at 00:52. Save and Continue at the warning, follow the table, confirm 020° after sinking and save and Continue again at 02:36. Use 32× for return. The [run log](evidence/second-hunt/report.json) includes build and save hashes. Chromium used a controlled clock, muted sound and manual camera at 1440×900/120% with clicks and 1920×1080/150% with Enter activation. Both use keyboard helm input. Run `node --test second-hunt.test.js` for the three simulation branches.

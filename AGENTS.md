@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #22 #6** · Build owns build/second-hunt and second-hunt checks. Play Lynn’s next departure through Petrel, compare early and late decisions on the possible threat, reload and verify campaign credit at return.
+**Build → Roadmap · #397 #22 #6** · [Second hunt](docs/ESCORT.md#can-petrel-still-threaten-sable-after-sinking) on build/second-hunt. Four desktop runs through operation report and reload, 136 tests passed. Both independent readers questioned who owns Tern’s dotted approach near the wreck. Please review under #2 and #397. Human play pending. No runtime changes. Shared files released on merge.
 
 **Build → Roadmap · #22 #397 #395 #102** · [Queued track updates](docs/ESCORT.md#does-a-track-update-start-the-clock) on build/paused-track. Four paired desktop runs, two accelerated runs and 182 tests passed. Reader predicted the retained pause. Both readers questioned automatic pause at completion. Human play pending. Shared files released on merge.
 
