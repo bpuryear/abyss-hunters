@@ -1,0 +1,76 @@
+Yumashev b832c194 against 1913f5f7
+Blender 4.3.2   Node v24.22.3   Chromium SwiftShader 1440x900
+Other packed records, then near triangles, reduced triangles and encoded length
+Untouched 63
+Yumashev 67878 39654 1343680
+Yumashev 71366 41474 1407756
+Regeneration   bounds, keel, vertices and triangles. Rebuilt and committed git blob IDs for naval and deck cover
+kresta2 [ '21.10', '46.40', '158.86' ] -6.8 125120 71366
+4938176b10fe4e0c5ef36d39293d9ff126f9b6c5
+4938176b10fe4e0c5ef36d39293d9ff126f9b6c5
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+29780b298400aa1ed0af23340cbe7c9a8a825bba
+kresta2 0.0000051428205724436214
+kresta2 289 frames clear {'House1': 0.3170003890991211, 'House2': 0.3170003890991211, 'House3': 0.3400001525878906, 'House4': 0.3400001525878906, 'House5': 0.8000001907348633, 'House6': 0.8000001907348633, 'House7': 0.8000001907348633, 'House8': 0.8000001907348633, 'Barrel1': 0.3030022128518311, 'Barrel2': 0.3030022128518311, 'Barrel3': 1.5793058367061419, 'Barrel4': 1.5793058367061419, 'Barrel5': 0.37546354194962883, 'Barrel6': 0.37546354194962883, 'Barrel7': 0.37546354194962883, 'Barrel8': 0.37546354194962883}
+Blender 4.3.2
+Read blend: "/dev/shm/models/kresta2-rig.blend"
+
+Blender quit
+{"model":"kresta2","samples":7437993,"maxPosition":0.0000022818903977552018,"maxNormal":0.00017127823167033466,"maxRest":0.00015307323575417602,"maxRotation":0.00002609519507271679}
+{"model":"kresta2","node":"v24.22.3","frames":2160,"medianMs":0.12049100000058388,"p95Ms":0.26330400000006193}
+near 14 radomes and feet, 750 jackstaff heights hit
+reduced 14 radomes and feet, 750 jackstaff heights hit
+Inspection viewer
+Bridge wing
+resumed 3.05 / 12.00 s []
+Branch
+✓ built in 25.57s
+ℹ tests 484
+ℹ pass 484
+ℹ fail 0
+ℹ tests 2263
+ℹ pass 2262
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Parent Moss
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+test at moss-hold.test.js:72:1
+Offline build SHA256
+2f4748f45c38bee90321ac38b21e5228c2e683feb2c940a65cc72e4aa5f35860  dist/Abyss.html
+initial depth draws 0 hull casts false receives false
+moving depth draws 0 hull casts false receives false
+paused depth draws 0 hull casts false receives false
+bridge depth draws 1 hull casts true receives true
+beam depth draws 0 hull casts false receives false
+quarter depth draws 0 hull casts false receives false
+detail depth draws 0 hull casts false receives false
+ak630 depth draws 1 hull casts true receives true
+ak725 depth draws 0 hull casts false receives false
+shtorm depth draws 1 hull casts true receives true
+shtormb depth draws 1 hull casts true receives true
+returned depth draws 0 hull casts false receives false
+journal 524e53b35d911b9cf87245cf7cb100136d33da7b25ca3b29d491908d8a7ed85f
+economy depth draws 0 hull casts false receives false
+recovered depth draws 0 hull casts false receives false
+shtormReload depth draws 1 hull casts true receives true
+distant depth draws 0 hull casts false receives false
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true
+Adapted preview
+Fleet review a1ba5b0970bb25c908d58b60ea00bd6166481253
+✓ built in 25.20s
+ℹ tests 468
+ℹ pass 468
+ℹ fail 0
+bridge underway 00:04 2 true
+bridge underway 00:05 3 true
+bridge underway 00:06 4 true
+bridge underway 00:07 5 true
+bridge underway 00:08 6 true
+bridge underway 00:09 7 true

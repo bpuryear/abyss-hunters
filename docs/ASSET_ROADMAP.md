@@ -32,7 +32,9 @@ The [surface wake comparison](CARRIER_WASH.md) addresses the lack of displacemen
 
 The [Kresta gallery pass](KRESTA_WATCH.md) animated the original 27 AK-630s. The [Drozd revision](DROZD_GALLERY.md) brings the six ships to 29. The first blind review preferred the older paint and silhouette. A second trial improved both installations at inspection distance. Measure the cost of transferring intervening fixed geometry before extending the technique. Check low-sun lighting at the scale of the whole ship.
 
-**Next comparison** · On Yumashev, compare the [688 US Navy scan](https://catalog.archives.gov/medialz/stillpix/330-cfd/DN-SN-86-01477.jpeg) with the angular radar domes, repetitive glass and sparse foredeck. Look for a bright brow, grouped bridge panes, round radomes overlapping their braces and low boxes beside Shtorm. Use the number to identify the fit because the catalogue dates disagree. Check the distant ship’s contact with the horizon. Test whether simplifying the rafts and covers at distance saves triangles while preserving all eight faces. Require a dated photograph before placing the small saluting guns.
+[Yumashev 688](YUMASHEV_BRIDGE.md) now has grouped bridge lights, rounded aerial covers and a furnished forecastle. Both detail levels retain the twelve raft cradles and all eight lids. The new mesh costs 1,820 more triangles at distance.
+
+**Next comparison** · At the same bridge angle, compare the solid-looking dishes and uniform glazing with open radar mesh and reflected sky. Check the reduced silhouette against the triangle cost. At Quarter, isolate the distant contact above the horizon and separate side foam from the bow spray. Require a dated photograph before placing the small saluting guns.
 
 ### Register groups
 
