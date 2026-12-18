@@ -2405,6 +2405,9 @@ function drawSea(wall,force=false){
   mark.hidden=!point||station||photo||!patrolLayout(s)
   if(!mark.hidden){
     mark.classList.toggle('left',point.left)
+    mark.classList.toggle('missed',point.missed)
+    const label=point.missed?'Missed Sable':'Incoming'
+    if(mark.firstElementChild.textContent!==label)mark.firstElementChild.textContent=label
     mark.style.transform='translate('+Math.round(point.x)+'px,'+Math.round(point.y)+'px)'
   }
   showAngle($('lookDirection'),station||photo||formation||closeFrame?null:render.viewAngle)

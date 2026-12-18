@@ -1733,7 +1733,7 @@ export function createOcean(canvas){
    if(scope)boat.visible=false
    renderer.render(scene,camera)
    render.incomingMark=null
-   if(flyby&&!flyby.wakeOnly&&b.incoming.phase==='confirmed'&&track?.type==='torpedo'&&!track.impact&&
+   if(flyby&&!flyby.wakeOnly&&track?.type==='torpedo'&&!track.impact&&
       render.followBoat&&!focus&&submerged&&boat.visible){
      const point=eyePoint.copy(pass.root.position).project(camera)
      const x=(1+point.x)*w/2,y=(1-point.y)*h/2
@@ -1742,7 +1742,11 @@ export function createOcean(canvas){
        sight.far=camera.position.distanceTo(pass.root.position)
        hits.length=0
        sight.intersectObject(boat,true,hits)
-       if(!hits.length)render.incomingMark={x,y,left:x>chartWidth+155&&(x<w/2||x>w-sidebar-155)}
+       // The missed round remains visible below Sable while our own
+       // torpedo is still running. Keep its identity through the pass.
+       const missed=b.incoming.phase==='miss'
+       const room=missed?210:155
+       if(!hits.length)render.incomingMark={x,y,missed,left:x>chartWidth+room&&(x<w/2||x>w-sidebar-room)}
      }
    }
  }

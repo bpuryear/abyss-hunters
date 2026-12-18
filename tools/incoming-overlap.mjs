@@ -18,11 +18,13 @@ const origin='http://localhost',url=origin+'/play'
 const baseline=process.argv.includes('--baseline')
 const flightControl=process.argv.includes('--flight-control')
 const captions=process.argv.includes('--captions'),control=process.argv.includes('--control')
-const desktop=process.argv.includes('--desktop')
+const desktop=process.argv.includes('--desktop'),switches=process.argv.includes('--switches')
+const pointer=process.argv.includes('--pointer')
+const passControl=process.argv.includes('--pass-control')
 const viewport=desktop?{width:1920,height:1080}:{width:1440,height:900}
-const options={scale:desktop?100:120,muted:true,reduceMotion:true,quality:'high'}
+const options={scale:desktop?(switches?150:100):120,muted:true,reduceMotion:true,quality:'high'}
 if(captions)options.captions=true
-const report={captions,control,flightControl,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
+const report={pointer,captions,control,flightControl,passControl,switches,sha256:hash(body),fixture:hash(raw),viewport,options,runs:[],errors:[],passed:false}
 await mkdir(OUT,{recursive:true})
 async function play(browser,choice){
   const run={choice,views:[]}
@@ -33,12 +35,13 @@ async function play(browser,choice){
   ]}})
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
-  const use=selector=>p.locator(selector+':visible').press('Enter')
+  const use=selector=>pointer?p.locator(selector+':visible').click():p.locator(selector+':visible').press('Enter')
   const shot=name=>p.screenshot({path:OUT+'/'+choice+'-'+name+'.jpg',quality:90})
   const journal=()=>p.evaluate(key=>localStorage.getItem(key),captainKey)
   const pause='[data-act=pause]',escape='#crewCall [data-act=evade]'
-  async function checkCaption(name,expected=''){
-    const caption=await p.locator('#crewCaption').evaluate(el=>{
+  const missLabel=evade&&!passControl?'Missed Sable':''
+  async function checkLabel(selector,expected){
+    const label=await p.locator(selector).evaluate(el=>{
       const {x,y,width,height}=el.getBoundingClientRect()
       const overlaps=[...document.querySelectorAll('#helm,#crewCall,#watch,#weaponDuty,button')].filter(node=>{
         const r=node.getBoundingClientRect()
@@ -46,15 +49,36 @@ async function play(browser,choice){
       }).map(node=>node.id||node.dataset.act||node.innerText)
       return {text:el.textContent,x,y,width,height,overlaps}
     })
-    run.captions??={}
-    run.captions[name]=caption
-    await shot(name)
-    assert.equal(caption.text,expected)
+    assert.equal(label.text,expected)
     if(expected){
-      const {x,y,width,height,overlaps}=caption
+      const {x,y,width,height,overlaps}=label
       assert.ok(width&&height&&x>=0&&y>=0&&x+width<=viewport.width&&y+height<=viewport.height)
       assert.deepEqual(overlaps,[])
     }
+    return label
+  }
+  async function checkCaption(name,expected=''){
+    run.captions??={}
+    await shot(name)
+    run.captions[name]=await checkLabel('#crewCaption',expected)
+  }
+  async function checkMarker(expected){
+    await p.waitForSelector('#incomingMark',{state:expected?'visible':'hidden',timeout:5000})
+    if(expected)return checkLabel('#incomingMark b',expected)
+  }
+  async function switchViews(expected){
+    run.switches??=[]
+    const before=await journal()
+    for(const key of ['w','Home','p','Escape']){
+      await p.keyboard.press(key)
+      await p.clock.fastForward(100)
+      const label=await checkMarker(key==='w'||key==='p'?'':expected)
+      assert.equal(await p.innerText('#clock'),clock(s.time))
+      assert.equal(await p.isVisible('#game.photo'),key==='p')
+      assert.equal(await p.getAttribute('#watch','data-mode'),key==='w'?'event':'own')
+      run.switches.push({time:s.time,key,marker:!!label,label})
+    }
+    assert.equal(await journal(),before)
   }
   async function advance(end){
     while(s.time<end){
@@ -90,7 +114,9 @@ async function play(browser,choice){
     if(mode==='own')assert.match(view.watch,/Your boat · Sable/i)
     assert.doesNotMatch(view.crew,/Sable · Sable/i)
     assert.equal(view.weapon,'Your torpedo · Petrel')
-    assert.equal(view.marker,name==='home')
+    const expected=mode!=='own'?'':s.time===152?'Incoming':s.time===154?missLabel:''
+    assert.equal(view.marker,!!expected)
+    if(expected)run.views.at(-1).label=await checkMarker(expected)
     if(mode==='event')assert.match(view.watch,/Target · Petrel/i)
     if(name==='impact'){
       if(evade)assert.match(view.crew,/Torpedo missed Sable/)
@@ -135,17 +161,7 @@ async function play(browser,choice){
     await advance(152)
     const home=await sample('home','own')
     assert.match(home.crew,evade?/Sable evading/:/Incoming torpedo · Sable/)
-    if(process.argv.includes('--switches')){
-      run.switches=[]
-      for(const [key,marker] of [['w',false],['Home',true],['p',false],['Escape',true]]){
-        await p.keyboard.press(key)
-        await p.clock.fastForward(100)
-        await p.waitForSelector('#incomingMark',{state:marker?'visible':'hidden',timeout:5000})
-        assert.equal(await p.innerText('#clock'),'02:32')
-        assert.equal(await p.isVisible('#game.photo'),key==='p')
-        run.switches.push({key,marker})
-      }
-    }
+    if(switches)await switchViews('Incoming')
     await advance(154)
     const outcome=await sample('outcome','own')
     assert.match(outcome.crew,evade?/Torpedo missed Sable/:/Torpedo hit Sable/)
@@ -160,6 +176,7 @@ async function play(browser,choice){
         assert.match(outcome.crew,evade?/40s left/:/Drive · Decide in 18s · Timer paused/)
       }
     }
+    if(switches&&evade)await switchViews(missLabel)
     await p.keyboard.press('Escape')
     if(!await p.isVisible('[data-act=leaveCareer]'))await p.keyboard.press('Escape')
     await use('[data-act=leaveCareer]')
@@ -234,10 +251,11 @@ async function play(browser,choice){
         await use(close)
       }
     }
-    if(run.canObserve&&process.argv.includes('--switches')){
+    if(run.canObserve&&switches){
       await use(flightButton)
       await p.waitForSelector('#game.exterior #sea:visible')
       await p.clock.fastForward(100)
+      await checkMarker('')
       run.flight=await p.innerText('#watch')
       assert.match(run.flight,/Observing · Helicopter/i)
       assert.match(await p.innerText('#helm .helmIdentity'),/Sable · Manual/i)
@@ -246,9 +264,13 @@ async function play(browser,choice){
       await shot('flight')
       await p.keyboard.press('Home')
       assert.match(await p.innerText('#watch'),/Your boat · Sable/i)
+      await sample('restored','own')
+      assert.equal(await journal(),saved)
+      await advance(160)
+      await sample('passed','own')
       await p.keyboard.press('v')
       await p.waitForSelector('#map:visible')
-      assert.equal(await journal(),saved)
+      assert.deepEqual(helm(s),orders)
     }
     // Run the long interval on chart, then rejoin the same round just before impact.
     if(run.canObserve){
