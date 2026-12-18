@@ -40,6 +40,13 @@ bands=[2,0,0,1,1]+[0]*(nx-5)
 clip=dict(rows=ny+1,colors=colors,bands=bands,frames=frames,seconds=2)
 (dst/'pennant.json').write_text(json.dumps(clip,separators=(',',':'))+'\n')
 
+designs={'navalCross':('Naval cross',600,360),
+         'ensign48':('48-star ensign',494,260),
+         'japaneseEnsign':('Japanese naval ensign',900,600),
+         'whiteEnsign':('White Ensign',720,360),
+         'sovietEnsign':('Soviet ensign',720,480),
+         'ensign':('Ensign',494,260)}
+
 def ensign_texture(tree,design):
     # Use the same original artwork as the game. Source is top-down sRGB.
     import numpy as np
@@ -48,10 +55,7 @@ def ensign_texture(tree,design):
 const {data}=designs[process.argv[1]]().image
 process.stdout.write(data)"""
     raw=check_output(['node','--input-type=module','-e',script,design],cwd=Path(__file__).resolve().parents[2])
-    title,width,height={'navalCross':('Naval cross',600,360),
-                        'whiteEnsign':('White Ensign',720,360),
-                        'sovietEnsign':('Soviet ensign',720,480),
-                        'ensign':('Ensign',494,260)}[design]
+    title,width,height=designs[design]
     image=b.data.images.new(title,width,height)
     px=np.frombuffer(raw,dtype=np.uint8).reshape(height,width,4)[::-1].astype(np.float32)/255
     image.pixels.foreach_set(px.ravel())
@@ -63,11 +67,16 @@ process.stdout.write(data)"""
 def rig(meta):
     name=meta.name.split('.')[0]
     x,y,z,size=json.loads(meta.read_text())
-    british=name in ('type21','bristol','leander','tribal','river','flower','tclass')
-    soviet=name in ('grisha','petya','kashin','kresta1','kresta2')
-    cross=name in ('z36','viic')
-    ensign=cross or soviet or british or name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone')
-    folds=[sample(i/steps,5/3 if cross else 1.5 if soviet else 2 if british else 1.9) for i in range(steps)] if ensign else frames
+    design=None
+    if name in ('type21','bristol','leander','tribal','river','flower','tclass'):design='whiteEnsign'
+    if name in ('grisha','petya','kashin','kresta1','kresta2'):design='sovietEnsign'
+    if name in ('z36','viic'):design='navalCross'
+    if name in ('ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'):design='ensign'
+    if name=='gato':design='ensign48'
+    if name=='b1':design='japaneseEnsign'
+    ensign=design is not None
+    title,width,height=designs[design] if ensign else ('Yard pennant',0,0)
+    folds=[sample(i/steps,width/height) for i in range(steps)] if ensign else frames
     b.ops.wm.open_mainfile(filepath=str(src/(name+('-rig' if ensign else '')+'.blend')))
     b.context.preferences.filepaths.save_version=0
     sc=b.context.scene
@@ -78,7 +87,7 @@ def rig(meta):
     def local(frame):return [(a,-c,d) for a,d,c in frame]
     mesh.from_pydata(local(folds[0]),[],faces)
     mesh.update()
-    flag=b.data.objects.new('Naval cross' if cross else 'Soviet ensign' if soviet else 'White Ensign' if british else 'Yard pennant',mesh)
+    flag=b.data.objects.new('Yard pennant' if design=='ensign' else title,mesh)
     sc.collection.objects.link(flag)
     flag.location=(x,-z,y)
     flag.scale=(size,)*3
@@ -96,7 +105,7 @@ def rig(meta):
     mat.use_backface_culling=False
     tree=mat.node_tree
     if ensign:
-        node=ensign_texture(tree,'navalCross' if cross else 'sovietEnsign' if soviet else 'whiteEnsign' if british else 'ensign')
+        node=ensign_texture(tree,design)
     else:
         node=tree.nodes.new('ShaderNodeVertexColor')
         node.layer_name='Cloth'

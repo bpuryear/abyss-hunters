@@ -54,7 +54,7 @@ for(const unit of navalRegister){
   // On short hulls a metre-wide fitting still carries a visible part of the profile.
   const carrier=unit.model==='nimitz'
   const largeEscort=['type21','bristol','leander','kashin','belknap','leahy','kresta1','kresta2'].includes(unit.model)
-  const boat=unit.model==='viic'||unit.model==='tclass'
+  const boat=['viic','tclass','gato','b1'].includes(unit.model)
   const wartime=boat||['tribal','river','z36','flower'].includes(unit.model)
   const coastal=unit.model==='grisha'||unit.model==='petya'
   const tender=unit.model==='emory'||unit.model==='yellowstone'

@@ -20,14 +20,15 @@ export function navalModel(unit){
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   const british=['type21','bristol','leander','tribal','river','flower','tclass'].includes(unit.model)
+  const pacific=unit.model==='gato'?'us48':unit.model==='b1'?'japanese':null
   const soviet=['grisha','petya','kashin','kresta1','kresta2'].includes(unit.model)
   const german=unit.model==='viic'||unit.model==='z36'
-  const cloth=asset.pin&&pennant(asset.pin,german?'cross':soviet?'soviet':british?'white':
-    ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model))
+  const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
+    ['ticonderoga','nimitz','brooke','garcia','kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model)))
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
-    if(german||soviet||british||['kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
+    if(pacific||german||soviet||british||['kidd','adams','knox','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)
     root.userData.animate=cloth.sample
   }
