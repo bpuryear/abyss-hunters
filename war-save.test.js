@@ -1,5 +1,6 @@
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
+import {standingDown,warHint} from './captain-flow.js'
 import {patrolTask} from './patrol-task.js'
 import {watchView} from './watch-view.js'
 import assert from 'node:assert/strict'
@@ -92,10 +93,13 @@ test('the heavy upgrade is spent for the full tour after one launch',()=>{
 
 
 for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-reverse','C05','C04',8400]]){
-  test('Free patrol after '+loss+' sunk and '+repair+' under repair still requires a return',()=>{
+  test('Free patrol after '+loss+' sunk and '+repair+' under repair resumes and logs one Guide return',()=>{
+    const frozen=stage=>readFileSync(new URL('./docs/evidence/faslane-stand-down/'+journal+'-'+stage+'.json',import.meta.url),'utf8')
     let raw=readFileSync(new URL('./docs/evidence/sable-next-hunt/'+journal+'.json',import.meta.url),'utf8').trim()
     const storage={getItem:()=>raw,setItem:(_,data)=>raw=data}
     const port=loadCaptain(storage)
+    assert.equal(standingDown(port),true)
+    assert.match(warHint(port),/Standing down at Faslane/)
     const [first]=port.reports
     assert.deepEqual(first.sunk,[loss])
     assert.deepEqual(first.service.repairs,[repair])
@@ -103,7 +107,13 @@ for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-re
     for(const mission of ['wolf','raider','pursuit'])assert.throws(()=>startWarPatrol(port,mission),/unavailable/)
     const next=startWarPatrol(port,'sweep')
     assert.ok(saveWar(port.career,port.journal,next,[[0,'ocean207-2',0,'manual']],raw,storage).ok)
-    const {state:s,inputs}=loadCaptain(storage).replay
+    const active=frozen('active')
+    assert.equal(raw,active)
+    const resumed=loadCaptain(storage)
+    assert.equal(standingDown(resumed),false)
+    assert.match(warHint(resumed),/Chart paused/)
+    assert.deepEqual(resumed.reports,[first])
+    const {state:s,inputs}=resumed.replay
     for(const view of [s,watchView(s)]){
       const task=patrolTask(view)
       assert.equal(task.task,'Return to Faslane')
@@ -117,11 +127,34 @@ for(const [journal,loss,repair,tonnes] of [['empty','C04','C05',3200],['empty-re
       if(!s.result)respond(s)
     }
     assert.equal(s.result,'win')
-    assert.ok(saveWar(port.career,port.journal,s,inputs,raw,storage).ok)
-    const {reports}=loadCaptain(storage)
+    const finish=()=>saveWar(resumed.career,resumed.journal.slice(0,-1),s,inputs,active,storage)
+    assert.ok(finish().ok)
+    assert.equal(finish().reason,'changed')
+    assert.equal(raw,frozen('complete'))
+    assert.equal(standingDown(loadCaptain(storage)),false)
+    assert.match(warHint(loadCaptain(storage)),/Operation report/)
+    const {reports,replay}=loadCaptain(storage)
+    assert.equal(replay,null)
+    assert.deepEqual(reports[0],first)
     assert.equal(reports.length,2)
     assert.equal(tourOver(reports),true)
     assert.deepEqual(reports[1].sunk,[])
     assert.equal(displacement(reports.flatMap(r=>r.sunk)),tonnes)
   })
 }
+
+test('An eligible target or a final operation outcome bypasses stand-down',()=>{
+  const raw=readFileSync(new URL('./docs/evidence/sable-next-hunt/empty.json',import.meta.url),'utf8')
+  const port=loadCaptain({getItem:()=>raw})
+  const [first]=port.reports
+  for(const [change,hint] of [
+    [{service:{...first.service,repairs:[]}},'Patrol report'],
+    [{sunk:['C04','C05']},'Operation report'],
+    [{exit:null},'Command lost'],
+    [{service:{...first.service,delay:86400}},'Operation report']
+  ]){
+    const slot={...port,reports:[{...first,...change}]}
+    assert.equal(standingDown(slot),false)
+    assert.ok(warHint(slot).endsWith(hint))
+  }
+})

@@ -17,7 +17,7 @@ import {startWarPatrol,startCareerPatrol,approachCourses,freeHeading} from './ca
 const warDay=t=>18+Math.floor((21600+t)/nextMorning)
 export const sailingDay=service=>warDay(nextMorning+(service?.delay??0))
 
-export function warService(service,departure=false){
+export function warService(service,departure=false,optional=false){
   if(!service)return ''
   const work=['Inspection']
   if(service.faults||service.points)work.push('repairs')
@@ -34,13 +34,13 @@ export function warService(service,departure=false){
   // Retain exact damage and service times for replay and journal validation.
   const delay=duration(Math.floor(service.delay))
   const elapsed=duration(Math.floor(service.seconds))
-  const schedule=service.delay?
+  const schedule=optional?'Free patrol available · '+stamp(sail)+' UTC':service.delay?
     'Service delayed sailing by '+delay+' · '+duration(Math.ceil(nextMorning-service.delay))+' at sea':
     'Scheduled sailing · '+stamp(sail)+' UTC'
   return `<section class="warService">
     <div class="warRow"><strong>${departure?'Faslane service complete':'Sable service · '+elapsed}</strong><span>${departure?elapsed:stores}</span></div>
     <small>${departure?'Hull 100% · 2 repair kits'+(service.delay?' · Sailing delayed '+delay:''):work.join(' · ')}</small>
-    ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+(service.delay?' · Sail immediately':'')+'</small>'}
+    ${departure?'':'<small>Ready '+stamp(finish)+' UTC'+(service.delay&&!optional?' · Sail immediately':'')+'</small>'}
     ${departure?'':'<small>'+schedule+'</small>'}
   </section>${ship}${traffic}`
 }
@@ -106,8 +106,15 @@ export function campaignHint({career,loss,ended,inPort,replay}){
   return summary.join(' · ')+'\n'+watch.join(' · ')
 }
 
+// A temporary absence changes the port decision, never journal validity.
+export function standingDown({reports,replay}){
+  return !replay&&reports.length===1&&!!reports[0].exit&&!tourOver(reports)&&
+    patrolTargets(reports[0]).length===0
+}
+
 export function warHint({career,replay,reports}){
   const boat='Commander '+career.name+' · HMS Sable · '
+  if(standingDown({reports,replay}))return boat+'Standing down at Faslane\nOperation report available · No further assignment'
   if(!replay)return boat+(!reports.at(-1)?.exit?'Command lost':tourOver(reports)?'Operation report':'Faslane · Patrol report')
   const s=replay.state,b=s.battle
   const {work,blockedRoom}=patrolWork(s)
@@ -183,7 +190,7 @@ export function captainFlow(show,launch,button,home){
         orders(fresh,mission=>{
           if(!prior.raw)return depart(fresh,mission)
           const priorName=prior.career?'Commander '+escapeName(prior.career.name)+'’s campaign':'the unreadable campaign checkpoint'
-          show('Replace saved campaign?','<p>Starting this patrol will replace '+priorName+'.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer">Keep campaign</button>','')
+          show('Replace saved campaign?','<p>Starting this patrol will replace '+priorName+'.</p><button id="replaceCareer">Replace and sail</button><button id="keepCareer" data-keep-board>Keep campaign</button>','')
           document.getElementById('replaceCareer').onclick=()=>depart(fresh,mission)
           const keep=document.getElementById('keepCareer')
           keep.onclick=choices
@@ -253,12 +260,37 @@ export function captainFlow(show,launch,button,home){
     captain=slot.career
     launch(state,inputs)
   }
-  function warPort(){
+  function warPort(viewReport=false,focus='.sail'){
     const {reports}=war,last=reports.at(-1)
     const done=tourOver(reports)
     const names=ids=>ids.map(id=>targets[id].name).join(' and ')
     const sunk=reports.flatMap(r=>r.sunk)
     const total=displacement(sunk).toLocaleString('en-GB')
+    const standby=standingDown(war)
+    const header=`<canvas id="returnChart" aria-hidden="true" width="1600" height="1000"></canvas>
+      ${letterhead((last.exit?'Faslane':'At sea')+' · '+last.stamp,captain.name)}`
+    function display(title,body){
+      show(title,`<div class="warOrders return">${header}${body}</div>`,'',false,'captain')
+      heading()
+      drawReturnChart(document.getElementById('returnChart'),last)
+      document.querySelector('.warOrders '+focus).focus()
+    }
+    function reviewOrders(){
+      orders(war,mission=>depart(war,mission),()=>warPort(false,'#nextWar'))
+    }
+    if(standby&&!viewReport){
+      display('Standing down at Faslane',`
+        <div class="warRow"><strong>${sunk.length?names(sunk)+' sunk':'No confirmed sinking'}</strong><span>${total} t confirmed</span></div>
+        <p>${names(last.service.repairs)} under repair · No further assignment</p>
+        <button class="sail" id="operationReport">Operation report</button>
+        <div class="portChoices">
+          <button id="nextWar">Free patrol · No assigned targets</button>
+          ${button('home','Title screen')}
+        </div>`)
+      document.getElementById('operationReport').onclick=()=>warPort(true)
+      document.getElementById('nextWar').onclick=reviewOrders
+      return
+    }
     const record=reports.map((r,i)=>{
       const assignment=warOrders[r.mission]
       const assignedLoss=assignment.id&&r.sunk.includes(assignment.id)
@@ -271,20 +303,20 @@ export function captainFlow(show,launch,button,home){
     }).join('')
     const next=!last.exit?'No further orders.':last.service?.delay>=86400?'Operation ended during repairs.':done?sunk.length===2?'Convoy route clear. HMS Sable stands down.':'Operation ended. No further patrols.':
       'New orders await at Faslane. Heavy upgrade '+(last.heavySpent?'spent.':'available.')
-    show(!last.exit?'Command lost':done?'Operation report':'Patrol report',`<div class="warOrders return">
-      <canvas id="returnChart" aria-hidden="true" width="1600" height="1000"></canvas>
-      ${letterhead((last.exit?'Faslane':'At sea')+' · '+last.stamp,captain.name)}
+    const homeButton=button('home','Title screen')
+    const actions=standby?
+      `<button class="sail" id="reportBack" data-keep-board>Back</button>
+       <div class="portChoices"><button id="newCampaignWar">New campaign</button>${homeButton}</div>`:
+      (done?'<button id="newCampaignWar" class="sail">New campaign</button>':'<button id="nextWar" class="sail">Review next orders</button>')+homeButton
+    display(!last.exit?'Command lost':done||standby?'Operation report':'Patrol report',`
       ${record}
-      <div class="warRow total"><strong>${done?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
-      ${!done?warService(last.service):''}
-      <p>${next}</p>
-      ${done?'<button id="newCampaignWar" class="sail">New campaign</button>':'<button id="nextWar" class="sail">Review next orders</button>'}
-      ${button('home','Title screen')}</div>`,'',false,'captain')
-    heading()
-    drawReturnChart(document.getElementById('returnChart'),last)
-    const primary=document.getElementById(done?'newCampaignWar':'nextWar')
-    primary.onclick=done?()=>create('',7,warPort):()=>orders(war,mission=>depart(war,mission),warPort)
-    primary.focus()
+      <div class="warRow total"><strong>${done||standby?'Total enemy tonnage sunk':'Enemy tonnage sunk this patrol'}</strong><span>${total} t confirmed</span></div>
+      ${!done?warService(last.service,false,standby):''}
+      ${standby?'':'<p>'+next+'</p>'}
+      ${actions}`)
+    if(standby)document.getElementById('reportBack').onclick=()=>warPort()
+    if(done||standby)document.getElementById('newCampaignWar').onclick=()=>create('',7,()=>warPort(standby,'#newCampaignWar'))
+    else document.getElementById('nextWar').onclick=reviewOrders
   }
   function resume(){
     const slot=takePreview()
@@ -421,7 +453,7 @@ export function captainFlow(show,launch,button,home){
         ${(second??first).yard?`<p class="portYard">${yardSummary(second??first,second?19:18)}</p>`:''}
         <section id="portNext">
           <h3>${nextHeading}</h3>
-          <p>${next}</p>
+          ${standby?'':'<p>'+next+'</p>'}
           ${waitOnly?'':`<div class="portChoices">
             <button class="sail" id="reviewOrders">Review orders</button>
             <button id="previewFree">Preview free patrol</button>

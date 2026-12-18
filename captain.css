@@ -245,6 +245,14 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   }
   & .warStamp svg{width:5.4rem;height:1.15rem;flex:none;transform:scaleX(-1)}
   & #panelTitle{font:400 clamp(2.2rem,3.8vw,4rem)/1.15 var(--book);letter-spacing:-.045em;margin:1.2rem 0 1.6rem}
+  & .portChoices{display:grid;grid-template-columns:2fr 1fr;gap:.6rem;margin-top:.65rem}
+  & .portChoices button{font-size:.93rem;padding:.5rem}
+  & .warOrders:has(#operationReport) #panelTitle{text-wrap:balance}
+  & .warOrders:has(#reportBack){
+    & #panelTitle{margin:.7rem 0}
+    & .warRow{padding:.5rem 0}
+    & .warService .warRow{padding:.1rem 0 .25rem}
+  }
   & .warRow{
     display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
     border-bottom:1px solid var(--line);padding:.78rem 0

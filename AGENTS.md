@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #413 #397 #223 #6** · Build owns build/faslane-stand-down and captain-flow.js. Freeze both Ames histories, check Continue, report, Back, replacement cancellation and optional Free patrol against the original journals.
+**Build → Roadmap · #413 #397 #223 #6** · [Standing down at Faslane](docs/ESCORT.md#standing-down-at-faslane) on build/faslane-stand-down. Both first returns now offer the report first. Free patrol remains optional. Four byte-matched browser paths, two frozen Guide returns and 95 final focused tests passed. Please check whether captains expect orders to appear if they wait. Shared files released on merge.
 
 **Build → Roadmap · #397 #6 #60 #37** · [Returning during an escort attack](docs/ESCORT.md#returning-during-an-escort-attack) on build/sable-escort-resume. Continue now puts public warnings and the cost of breaking off under Sable. Six matched save pairs, ten browser runs and 183 focused tests passed. Please check recognition of the paused clocks in uncoached #8 play. Shared files released on merge.
 

@@ -1,0 +1,49 @@
+{
+  "baseline": true,
+  "sha256": "01fc609ecbaf948d3250556dfb355a83d6fa29139501ad16584495fc00b75c93",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "empty",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "title": "Commander Ames · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n4 torpedoes retained\nInspection\nReady 18 Jun 08:15:15 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "portOverflow": 0
+    },
+    {
+      "name": "empty-reverse",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "title": "Commander Ames · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nPatrol report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n8,400 t confirmed\nSable service · 2 h\n4 torpedoes retained\nInspection\nReady 18 Jun 08:14:27 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nPetrel under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "portOverflow": 0
+    },
+    {
+      "name": "empty",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "188d8dbb68f252e305ab432b7a02bcc72d90269396646655c8c252373953c8a0",
+      "title": "Commander Ames · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:15:15 UTC\nPatrol report\nHMS Sable\nCommander Ames\n18 Jun · Hunt Petrel complete\n15 min 15 s\nReturned via East exit · Hull 100%\n\nPetrel confirmed sunk · 3,200 t. Kelda damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n3,200 t confirmed\nSable service · 2 h\n4 torpedoes retained\nInspection\nReady 18 Jun 08:15:15 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nKelda under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "portOverflow": 18
+    },
+    {
+      "name": "empty-reverse",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "15b6377692e10b1b2e70be73eb8305f7d067ed7d89894c42a40ab0639ab4a5b1",
+      "title": "Commander Ames · HMS Sable · Faslane · Patrol report",
+      "port": "FASLANE · 18 JUNE 1984 · 06:14:27 UTC\nPatrol report\nHMS Sable\nCommander Ames\n18 Jun · Intercept Kelda complete\n14 min 27 s\nReturned via East exit · Hull 100%\n\nKelda confirmed sunk · 8,400 t. Petrel damaged. No tonnage credited.\n\nEnemy tonnage sunk this patrol\n8,400 t confirmed\nSable service · 2 h\n4 torpedoes retained\nInspection\nReady 18 Jun 08:14:27 UTC\nScheduled sailing · 19 Jun 06:00:00 UTC\nPetrel under repair · Unavailable next patrol\nConvoy log · 18 Jun 06:11:30 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane. Heavy upgrade spent.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "portOverflow": 18
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
