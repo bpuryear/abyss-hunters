@@ -1,0 +1,195 @@
+// Run against an isolated build with the matching models/naval.json beside dist/.
+import assert from 'node:assert/strict'
+import {mkdir,readFile} from 'node:fs/promises'
+import {dirname,resolve} from 'node:path'
+import {createHash} from 'node:crypto'
+import {chromium} from 'playwright-core'
+
+const [file,out]=process.argv.slice(2)
+const body=await readFile(file)
+const assets=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
+const url='http://localhost/Abyss.html',errors=[]
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  args:['--disable-accelerated-2d-canvas','--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+console.log(browser.version(),createHash('sha256').update(body).digest('hex'))
+
+// CLIP=1 records two uninterrupted Type 42 patrols into OUT for encoding.
+const clip=process.env.CLIP==='1'
+async function patrol(model,label,count,quality='high'){
+  const {screws=[],batteries=[],pin,triangles,distant}=assets[model]
+  const ranges=screws.map(({start,end})=>[start,end])
+  for(const {range:[a,b,c]} of batteries)ranges.push([a,b],[b,c])
+  assert.equal(ranges.length+Number(!!pin),count)
+  const p=await browser.newPage({offline:true,viewport:{width:1440,height:900},storageState:{cookies:[],
+    origins:[{origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({quality})}]}]}})
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
+  await p.addInitScript(({model,ranges})=>{
+    window.__THREE_DEVTOOLS__=new EventTarget()
+    window.__THREE_DEVTOOLS__.addEventListener('observe',({detail:r})=>{
+      if(!r.isWebGLRenderer||r.domElement.id!=='sea')return
+      const draw=r.renderBufferDirect
+      r.renderBufferDirect=function(camera,scene,g,material,m){
+        const {frame,triangles}=r.info.render
+        const result=draw.apply(this,arguments)
+        let root=m
+        while(root&&root.userData.naval!==model)root=root.parent
+        if(!root||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        if(window.hull?.frame!==frame)window.hull={frame,position:root.position.toArray(),
+          center:root.position.clone().project(camera).toArray(),parts:[],triangles:0}
+        // Hash each local vertex range independently of ship motion and camera changes.
+        const a=g.attributes.position.array,bits=new Uint32Array(a.buffer,a.byteOffset,a.length)
+        function digest(start,end){
+          let h=0
+          for(let i=start*3;i<end*3;i++)h=Math.imul(h^bits[i],16777619)
+          return h
+        }
+        if(m.userData.fabric)window.hull.parts.push(digest(0,a.length/3))
+        else{
+          window.hull.triangles+=r.info.render.triangles-triangles
+          for(const [a,b] of ranges)window.hull.parts.push(digest(a,b))
+        }
+        return result
+      }
+    })
+  },{model,ranges})
+  const start=new Date('2026-01-01')
+  await p.clock.install({time:start})
+  await p.goto(url)
+  await p.clock.pauseAt(new Date(+start+60000))
+  const use=s=>p.locator(s+':visible').press('Enter')
+  const key=k=>p.keyboard.press(k)
+  const tick=(ms=1200)=>p.clock.fastForward(ms)
+  async function follow(){
+    if(!await p.isVisible('#game.exterior #sea'))await key('v')
+    await use('#contactToggle')
+    const row=p.locator('#unitList [data-unit=P5]')
+    assert.ok((await row.innerText()).includes(label))
+    await row.press('Enter')
+    if(await p.isVisible('#patrolDesk'))await key('Escape')
+  }
+  async function frame(name,ms=1200){
+    await p.evaluate(()=>window.hull=null)
+    await tick(ms)
+    const h=await p.evaluate(()=>window.hull)
+    console.log(model,name,await p.textContent('#clock'),h?.triangles,h?.parts)
+    assert.equal(h?.triangles,name==='economy'||quality==='economy'?distant:triangles)
+    assert.ok(h.center.every(v=>Math.abs(v)<1))
+    assert.equal(h.parts.length,name==='economy'&&pin?0:count)
+    assert.ok((await p.textContent(name==='beam'?'#subject':'#watch span')).includes(label))
+    if(['moving','beam','economy'].includes(name))await p.screenshot({path:out+'/'+model+'-'+name+'.jpg',quality:76})
+    return h
+  }
+  await use('#newPatrol')
+  await use('[data-act=planner]')
+  await use('[data-mission=drill]')
+  const options=await p.locator('#transitHull optgroup option').evaluateAll(rows=>rows.map(o=>o.value))
+  assert.equal(options.length,63)
+  assert.equal(new Set(options).size,63)
+  await p.selectOption('#transitHull','transit-'+model)
+  await use('#advancedPlan')
+  await p.fill('#encounterNumber','4')
+  await use('#advancedPlan')
+  await use('[data-act=launchPlan]')
+  await p.waitForSelector('#game.patrolShell')
+  await key('Space')
+  await p.waitForSelector('[data-act=pause].active')
+  await follow()
+  const initial=await frame('initial')
+  if(clip){
+    await key('Space')
+    for(let i=0;i<32;i++){
+      await tick(125)
+      await p.screenshot({path:out+'/'+quality+'-'+i+'.jpg',quality:80})
+      if(i%8===7)console.log(quality,i+1,await p.textContent('#clock'))
+    }
+    assert.equal(await p.textContent('#clock'),'00:04')
+    const final=await p.evaluate(()=>window.hull)
+    assert.notDeepEqual(final.position,initial.position)
+    if(quality==='high')final.parts.forEach((v,i)=>assert.notEqual(v,initial.parts[i]))
+    else assert.deepEqual(final.parts,initial.parts)
+    assert.deepEqual(errors,[])
+    await p.close()
+    return
+  }
+  await key('Space')
+  // The pennant loops in two seconds. Type 42 needs four for both aft mounts.
+  const elapsed=batteries.length?4:1
+  for(let i=1;i<elapsed;i++)await tick(1000)
+  const moving=await frame('moving',1000)
+  assert.notDeepEqual(moving.position,initial.position)
+  moving.parts.forEach((part,i)=>assert.notEqual(part,initial.parts[i]))
+  await key('Space')
+  await p.waitForSelector('[data-act=pause].active')
+  assert.equal(await p.textContent('#clock'),'00:0'+elapsed)
+  await key('p')
+  await p.selectOption('#orbit','beam')
+  await tick()
+  await p.locator('#sea').dispatchEvent('wheel',{deltaY:-490})
+  assert.deepEqual((await frame('beam')).parts,moving.parts)
+  if(pin){
+    await p.selectOption('#orbit','detail')
+    await tick()
+    assert.deepEqual((await p.evaluate(()=>window.hull)).parts,moving.parts)
+    await p.screenshot({path:out+'/'+model+'-detail.jpg',quality:84})
+  }
+  await key('Escape')
+  assert.deepEqual((await frame('returned')).parts,moving.parts)
+  await key('Home')
+  await tick()
+  assert.match(await p.textContent('#watch span'),/Sable/)
+  await key('v')
+  await p.waitForSelector('#map:visible')
+  await key('Escape')
+  await use('[data-act=quit]')
+  await use('[data-act=leaveBattle]')
+  const resume='[data-act=continueBattle]'
+  await p.waitForSelector(resume)
+  const journal=()=>p.evaluate(()=>localStorage.getItem('abyss.single.1'))
+  const saved=await journal()
+  assert.ok(saved.includes('transit-'+model))
+  await p.reload()
+  await use(resume)
+  await p.waitForSelector('#game.patrolShell')
+  await follow()
+  const restored=await frame('restored')
+  assert.deepEqual(restored.parts,moving.parts)
+  assert.equal(await journal(),saved)
+  // playback.js poseBuffer aligns to the current tick on reload. Compare like endpoints below.
+  console.log(model,'live to restored distance',Math.hypot(...restored.position.map((x,i)=>x-moving.position[i])))
+  await p.evaluate(()=>localStorage.setItem('options','{"quality":"economy"}'))
+  await p.reload()
+  await use(resume)
+  await p.waitForSelector('#game.patrolShell')
+  await follow()
+  const low=await frame('economy')
+  assert.deepEqual(low.position,restored.position)
+  if(!pin)assert.deepEqual(low.parts,initial.parts)
+  else{
+    // A focused deck photo is the exception to Economy's hidden cloth.
+    await key('p')
+    await p.selectOption('#orbit','detail')
+    await tick()
+    const close=await p.evaluate(()=>window.hull)
+    assert.equal(close.triangles,triangles)
+    assert.deepEqual(close.parts,moving.parts)
+    await key('Escape')
+    assert.deepEqual((await frame('economy')).parts,[])
+  }
+  assert.equal(await p.textContent('#clock'),'00:0'+elapsed)
+  assert.equal(await journal(),saved)
+  assert.deepEqual(errors,[])
+  await p.close()
+}
+try{
+  if(!clip){
+    await patrol('ticonderoga','Ticonderoga',1)
+    await patrol('typhoon','Typhoon',2)
+  }
+  await patrol('type42','Type 42',8)
+  if(clip)await patrol('type42','Type 42',8,'economy')
+}finally{
+  await browser.close()
+}

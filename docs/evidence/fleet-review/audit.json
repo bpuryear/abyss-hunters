@@ -1,0 +1,834 @@
+{
+ "choices": 63,
+ "cloth": 25,
+ "screws": 4,
+ "batteries": 6,
+ "models": {
+  "losangeles": {
+   "rig": "static",
+   "parts": 0,
+   "near": 15168,
+   "far": 11628,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 654072
+  },
+  "sturgeon": {
+   "rig": "static",
+   "parts": 0,
+   "near": 16632,
+   "far": 12444,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 727464
+  },
+  "swiftsure": {
+   "rig": "static",
+   "parts": 0,
+   "near": 15604,
+   "far": 12160,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 651264
+  },
+  "foxtrot": {
+   "rig": "static",
+   "parts": 0,
+   "near": 12716,
+   "far": 6696,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 573000
+  },
+  "tango": {
+   "rig": "static",
+   "parts": 0,
+   "near": 11064,
+   "far": 5972,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 502296
+  },
+  "oscar": {
+   "rig": "static",
+   "parts": 0,
+   "near": 12232,
+   "far": 8364,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 547176
+  },
+  "perry": {
+   "rig": "battery",
+   "parts": 2,
+   "near": 21999,
+   "far": 13352,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 123750,
+   "meshBytes": 1092882,
+   "activeUs": 215.976,
+   "quietUs": 0.063
+  },
+  "spruance": {
+   "rig": "battery",
+   "parts": 4,
+   "near": 33524,
+   "far": 20236,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 241992,
+   "meshBytes": 1646472,
+   "activeUs": 231.91,
+   "quietUs": 0.03
+  },
+  "type42": {
+   "rig": "battery",
+   "parts": 4,
+   "near": 30542,
+   "far": 16681,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 283050,
+   "meshBytes": 1464036,
+   "activeUs": 254.236,
+   "quietUs": 0.028
+  },
+  "type22": {
+   "rig": "battery",
+   "parts": 4,
+   "near": 31350,
+   "far": 15465,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 268992,
+   "meshBytes": 1545036,
+   "activeUs": 213.601,
+   "quietUs": 0.026
+  },
+  "udaloy": {
+   "rig": "battery",
+   "parts": 6,
+   "near": 24804,
+   "far": 16981,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 256608,
+   "meshBytes": 1192176,
+   "activeUs": 160.573,
+   "quietUs": 0.026
+  },
+  "sovremenny": {
+   "rig": "battery",
+   "parts": 6,
+   "near": 26618,
+   "far": 17749,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 348318,
+   "meshBytes": 1283220,
+   "activeUs": 143.956,
+   "quietUs": 0.03
+  },
+  "alfa": {
+   "rig": "screw",
+   "parts": 1,
+   "near": 9390,
+   "far": 5414,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 17046,
+   "meshBytes": 346764,
+   "activeUs": 8.973,
+   "quietUs": 0.019
+  },
+  "kilo": {
+   "rig": "screw",
+   "parts": 1,
+   "near": 9822,
+   "far": 5776,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 19908,
+   "meshBytes": 362556,
+   "activeUs": 8.313,
+   "quietUs": 0.019
+  },
+  "typhoon": {
+   "rig": "screw",
+   "parts": 2,
+   "near": 15732,
+   "far": 10604,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 45594,
+   "meshBytes": 623616,
+   "activeUs": 36.398,
+   "quietUs": 0.019
+  },
+  "resolution": {
+   "rig": "screw",
+   "parts": 1,
+   "near": 11842,
+   "far": 7130,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 23688,
+   "meshBytes": 453276,
+   "activeUs": 14.107,
+   "quietUs": 0.018
+  },
+  "emory": {
+   "rig": "static",
+   "parts": 0,
+   "near": 22514,
+   "far": 14426,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 1197468
+  },
+  "yellowstone": {
+   "rig": "static",
+   "parts": 0,
+   "near": 20814,
+   "far": 13470,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 1105956
+  },
+  "ugra": {
+   "rig": "static",
+   "parts": 0,
+   "near": 19432,
+   "far": 11396,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 1031808
+  },
+  "edenton": {
+   "rig": "static",
+   "parts": 0,
+   "near": 12908,
+   "far": 7004,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 651720
+  },
+  "nimitz": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 17280,
+   "far": 14468,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 905280,
+   "activeUs": 18.898,
+   "quietUs": 0.021
+  },
+  "forrestal": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 17146,
+   "far": 14334,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 899004,
+   "activeUs": 12.794,
+   "quietUs": 0.021
+  },
+  "kittyhawk": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 17808,
+   "far": 14960,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 933024,
+   "activeUs": 9.636,
+   "quietUs": 0.021
+  },
+  "kiev": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 18310,
+   "far": 17138,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 954852,
+   "activeUs": 9.631,
+   "quietUs": 0.016
+  },
+  "kirov": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 24450,
+   "far": 15270,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 1297980,
+   "activeUs": 10.746,
+   "quietUs": 0.016
+  },
+  "kresta1": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 18718,
+   "far": 11942,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 994212,
+   "activeUs": 16.85,
+   "quietUs": 0.028
+  },
+  "kresta2": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 18590,
+   "far": 11846,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 985044,
+   "activeUs": 9.559,
+   "quietUs": 0.016
+  },
+  "kynda": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 13790,
+   "far": 9426,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 727140,
+   "activeUs": 9.832,
+   "quietUs": 0.016
+  },
+  "ticonderoga": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 16994,
+   "far": 11418,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 855708,
+   "activeUs": 9.657,
+   "quietUs": 0.016
+  },
+  "longbeach": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 17250,
+   "far": 10644,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 906828,
+   "activeUs": 9.554,
+   "quietUs": 0.016
+  },
+  "belknap": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 13822,
+   "far": 8250,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 725748,
+   "activeUs": 9.666,
+   "quietUs": 0.016
+  },
+  "leahy": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 13258,
+   "far": 8340,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 694092,
+   "activeUs": 9.576,
+   "quietUs": 0.016
+  },
+  "virginia": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 14698,
+   "far": 8654,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 762924,
+   "activeUs": 9.551,
+   "quietUs": 0.016
+  },
+  "california": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 15440,
+   "far": 9270,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 803376,
+   "activeUs": 9.596,
+   "quietUs": 0.016
+  },
+  "leander": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 16574,
+   "far": 8374,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 856692,
+   "activeUs": 9.561,
+   "quietUs": 0.016
+  },
+  "type21": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 15646,
+   "far": 7366,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 810948,
+   "activeUs": 9.824,
+   "quietUs": 0.016
+  },
+  "bristol": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 20894,
+   "far": 10874,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 1051620,
+   "activeUs": 9.841,
+   "quietUs": 0.016
+  },
+  "kashin": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 19412,
+   "far": 10312,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 1007256,
+   "activeUs": 9.803,
+   "quietUs": 0.016
+  },
+  "grisha": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 12870,
+   "far": 8006,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 668052,
+   "activeUs": 9.755,
+   "quietUs": 0.017
+  },
+  "petya": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 12838,
+   "far": 6614,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 665364,
+   "activeUs": 9.75,
+   "quietUs": 0.016
+  },
+  "kidd": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 16216,
+   "far": 11148,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 854544,
+   "activeUs": 10.325,
+   "quietUs": 0.016
+  },
+  "knox": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 12216,
+   "far": 8018,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 638880,
+   "activeUs": 9.708,
+   "quietUs": 0.016
+  },
+  "garcia": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 11852,
+   "far": 7684,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 619608,
+   "activeUs": 29.102,
+   "quietUs": 0.023
+  },
+  "brooke": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 10868,
+   "far": 6968,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 566040,
+   "activeUs": 12.047,
+   "quietUs": 0.023
+  },
+  "adams": {
+   "rig": "cloth",
+   "parts": 1,
+   "near": 12792,
+   "far": 8536,
+   "calls": [
+    2,
+    1
+   ],
+   "bytes": 3840,
+   "meshBytes": 673344,
+   "activeUs": 9.826,
+   "quietUs": 0.022
+  },
+  "u27": {
+   "rig": "static",
+   "parts": 0,
+   "near": 10990,
+   "far": 9110,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 570612
+  },
+  "eclass": {
+   "rig": "static",
+   "parts": 0,
+   "near": 13188,
+   "far": 11362,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 688248
+  },
+  "huszar": {
+   "rig": "static",
+   "parts": 0,
+   "near": 8214,
+   "far": 5998,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 398100
+  },
+  "sloop": {
+   "rig": "static",
+   "parts": 0,
+   "near": 9084,
+   "far": 6320,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 446904
+  },
+  "novara": {
+   "rig": "static",
+   "parts": 0,
+   "near": 14080,
+   "far": 9108,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 690816
+  },
+  "gaa": {
+   "rig": "static",
+   "parts": 0,
+   "near": 13960,
+   "far": 8436,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 692832
+  },
+  "viic": {
+   "rig": "static",
+   "parts": 0,
+   "near": 15554,
+   "far": 11946,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 809964
+  },
+  "tclass": {
+   "rig": "static",
+   "parts": 0,
+   "near": 14466,
+   "far": 10940,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 753228
+  },
+  "z36": {
+   "rig": "static",
+   "parts": 0,
+   "near": 15142,
+   "far": 6560,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 774660
+  },
+  "flower": {
+   "rig": "static",
+   "parts": 0,
+   "near": 9437,
+   "far": 6924,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 489318
+  },
+  "river": {
+   "rig": "static",
+   "parts": 0,
+   "near": 11399,
+   "far": 5472,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 587682
+  },
+  "tribal": {
+   "rig": "static",
+   "parts": 0,
+   "near": 13389,
+   "far": 6180,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 686214
+  },
+  "b1": {
+   "rig": "static",
+   "parts": 0,
+   "near": 12212,
+   "far": 8774,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 633816
+  },
+  "gato": {
+   "rig": "static",
+   "parts": 0,
+   "near": 12432,
+   "far": 8638,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 647040
+  },
+  "essex": {
+   "rig": "static",
+   "parts": 0,
+   "near": 15404,
+   "far": 9916,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 807384
+  },
+  "casablanca": {
+   "rig": "static",
+   "parts": 0,
+   "near": 11710,
+   "far": 7878,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 607188
+  },
+  "cimarron": {
+   "rig": "static",
+   "parts": 0,
+   "near": 16868,
+   "far": 12916,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 854760
+  },
+  "lst": {
+   "rig": "static",
+   "parts": 0,
+   "near": 8236,
+   "far": 6228,
+   "calls": [
+    1,
+    1
+   ],
+   "bytes": 0,
+   "meshBytes": 433224
+  }
+ }
+}
