@@ -1,0 +1,205 @@
+// node tools/wave2/frigate-inspect.mjs brooke.glb garcia.glb Inspect.html
+// Both original GLBs and all viewer code travel together for file:// review.
+import {build} from 'esbuild'
+import {readFile,writeFile} from 'node:fs/promises'
+
+const [brooke,garcia,output]=process.argv.slice(2)
+if(!output)throw Error('Expected brooke.glb garcia.glb Inspect.html')
+const data=await Promise.all([brooke,garcia].map(path=>readFile(path,'base64')))
+const license=await readFile('node_modules/three/LICENSE','utf8')
+const {outputFiles}=await build({stdin:{resolveDir:process.cwd(),contents:`
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+const $=id=>document.getElementById(id)
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.1,4000)
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+$('stage').append(renderer.domElement)
+const controls=new OrbitControls(camera,renderer.domElement)
+controls.minDistance=2
+controls.maxDistance=3500
+let dirty=true
+controls.addEventListener('change',()=>dirty=true)
+
+scene.add(new T.HemisphereLight(0xd4e8ff,0x958e86,1.55))
+const sun=new T.DirectionalLight(0xffefd6,2.45)
+sun.position.set(85,120,-76)
+sun.castShadow=true
+// Align the long edge of the shadow map with the keel.
+const shadow=sun.shadow, size=Math.min(renderer.capabilities.maxTextureSize,
+  matchMedia('(pointer:coarse)').matches?2048:4096)
+shadow.mapSize.set(size/2,size)
+shadow.normalBias=.015
+shadow.camera.up.set(0,0,1)
+Object.assign(shadow.camera,{left:-32,right:32,bottom:-74,top:74,near:55,far:260})
+shadow.camera.updateProjectionMatrix()
+scene.add(sun)
+const fill=new T.DirectionalLight(0xaedcff,1.5)
+fill.position.set(-80,34,52)
+scene.add(fill)
+
+// Whole-ship presets fit the hull and mast separately. Close-up camera
+// offsets are in metres, shared across both ships for direct comparison.
+const poses={
+ 'Bow quarter':[[0,8,-7],[1,.38,-.69],true],
+ 'Profile':[[0,11,0],[1,.06,0],true],
+ 'Port quarter':[[0,8,7],[-1,.42,.69],true],
+ 'Overhead':[[0,5,0],[-.0001,1,0],true],
+ 'Forward gun':[[0,7.5,-37],[12,6,-9]],
+ 'Bridge':[[0,12,-14],[20,8,-21]],
+ 'Mast':[[0,22,0],[-39,8,-32]],
+ 'Aft mount':[[0,10,22],[15,7,11]],
+ 'Stern':[[0,3,53],[-23,15,24]]
+}
+let selected='Bow quarter'
+function preset(name){
+  selected=name
+  const [target,offset,whole]=poses[name]
+  controls.target.fromArray(target)
+  const back=new T.Vector3().fromArray(offset)
+  if(name==='Overhead' && camera.aspect<1)back.set(0,1,.0001)
+  if(whole){
+    back.normalize()
+    const right=new T.Vector3().crossVectors(camera.up,back).normalize()
+    const up=new T.Vector3().crossVectors(back,right)
+    const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
+    let distance=0
+    for(const [xs,ys,zs] of [
+      [[-7,7],[-5,8],[-64,64]],[[-6,6],[8,16],[-23,26]],[[-5,5],[15,33],[-9,9]]
+    ])for(const x of xs)for(const y of ys)for(const z of zs){
+      const p=new T.Vector3(x,y,z).sub(controls.target)
+      const extent=Math.max(Math.abs(p.dot(right))/camera.aspect,Math.abs(p.dot(up)))
+      distance=Math.max(distance,p.dot(back)+1.08*extent/slope)
+    }
+    back.multiplyScalar(distance)
+  }else back.multiplyScalar(Math.max(1,1.42/camera.aspect))
+  camera.position.copy(controls.target).add(back)
+  controls.update()
+  dirty=true
+  for(const b of $('angles').children)b.setAttribute('aria-pressed',b.textContent===name)
+}
+for(const name of Object.keys(poses)){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.onclick=()=>preset(name)
+  $('angles').append(b)
+}
+function resize(){
+  const {clientWidth:w,clientHeight:h}=$('stage')
+  renderer.setSize(w,h)
+  camera.aspect=w/h
+  camera.updateProjectionMatrix()
+  preset(selected)
+}
+new ResizeObserver(resize).observe($('stage'))
+resize()
+
+async function load(id){
+  const raw=atob($(id).textContent),bytes=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+  $(id).remove()
+  const g=await new GLTFLoader().parseAsync(bytes.buffer,'')
+  const clip=g.animations[0]
+  if(!clip?.duration)throw Error('Missing animation for '+id)
+  g.scene.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true})
+  const mixer=new T.AnimationMixer(g.scene)
+  mixer.clipAction(clip).play()
+  return {model:g.scene,mixer,duration:clip.duration}
+}
+function inspect(ships){
+  const seek=$('seek'),play=$('play')
+  let current,t=0,last=performance.now()
+  let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  function setPlaying(value){
+    playing=value
+    play.textContent=playing?'Pause':'Play'
+    last=performance.now()
+    dirty=true
+  }
+  function select(i){
+    // Keep orbit, zoom and relative clip position when changing ships.
+    if(current){
+      scene.remove(current.model)
+      t=t/current.duration*ships[i].duration
+    }
+    current=ships[i]
+    scene.add(current.model)
+    seek.max=current.duration
+    Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+    dirty=true
+  }
+  Array.from($('ships').children).forEach((b,i)=>{
+    b.disabled=false
+    b.onclick=()=>select(i)
+  })
+  select(0)
+  setPlaying(playing)
+  play.disabled=seek.disabled=false
+  play.onclick=()=>setPlaying(!playing)
+  seek.oninput=()=>{setPlaying(false);t=Number(seek.value)}
+  $('status').hidden=true
+  renderer.setAnimationLoop(now=>{
+    if(!playing&&!dirty)return
+    const {mixer,duration}=current
+    if(playing)t=(t+Math.max(0,Math.min(.1,(now-last)/1000)))%duration
+    last=now
+    $('time').textContent=t.toFixed(2)+' / '+duration.toFixed(2)+' s'
+    seek.value=t
+    mixer.setTime(t)
+    renderer.render(scene,camera)
+    dirty=false
+  })
+}
+Promise.all(['brooke','garcia'].map(load)).then(inspect).catch(e=>{$('status').textContent=e.message})
+`},bundle:true,minify:true,write:false,format:'iife'})
+
+await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Abyss · USS Brooke &amp; USS Garcia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer{padding:14px 3vw;display:flex;align-items:center;gap:1.2em}
+header{border-bottom:1px solid #31414c}
+strong{font:600 13px monospace;letter-spacing:.14em;color:#e8b96d}
+#ships{display:flex;padding:0}
+#ships button{font:18px Georgia}
+#ships span{font:12px monospace;letter-spacing:.05em;margin-left:6px}
+small{margin-left:auto;color:#b4c8d2}
+main{flex:1;min-height:130px;position:relative;background:radial-gradient(ellipse at 50% 43%,#485a65,#1c2b36 62%,#101e27)}
+canvas{display:block;position:absolute;inset:0}
+#status{position:absolute;z-index:1;left:5%;top:5%}
+nav{display:flex;justify-content:center;flex-wrap:wrap;padding:12px 2vw 0;gap:6px}
+button{color:inherit;border:1px solid #41535d;border-radius:4px;background:#162832;padding:10px 13px;cursor:pointer}
+button[aria-pressed=true]{color:#111c24;background:#e8b96d}
+button:hover{border-color:#e8b96d}
+#play{width:74px}
+input{flex:1;min-width:30px;accent-color:#e8b96d;cursor:pointer;height:32px}
+output{font:13px monospace;min-width:15ch;text-align:right}
+@media(max-width:1030px),(max-height:500px){
+small{display:none}button{padding:9px 8px}strong{font-size:10px}
+header,footer{gap:8px;padding:6px 3vw}nav{padding-top:6px;gap:4px}
+output{font-size:11px}}
+@media(max-height:500px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:start}button{white-space:nowrap}}
+@media(max-width:560px){
+header strong{display:none}
+header,#ships{justify-content:center;width:100%}
+#ships button{font-size:16px;flex:1}
+#ships span{display:block;margin:3px 0 0;font-size:11px}}
+</style>
+<header><strong>ABYSS　/　1980s</strong>
+<nav id="ships" aria-label="Frigate">
+<button disabled aria-pressed="true">USS Brooke <span>FFG-1</span></button>
+<button disabled aria-pressed="false">USS Garcia <span>FF-1040</span></button>
+</nav>
+<small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
+<main id="stage"><span id="status" role="status">Loading both frigates…</span></main>
+<nav id="angles" aria-label="Camera"></nav>
+<footer><button disabled id="play">Pause</button><input aria-label="Clip time in seconds" type="range" disabled id="seek" min="0" step=".01" value="0"><output id="time"></output></footer>
+<script type="application/octet-stream" id="brooke">${data[0]}</script>
+<script type="application/octet-stream" id="garcia">${data[1]}</script>
+<script>${outputFiles[0].text.replaceAll('</script','<\\/script')}</script>
+<pre hidden>${license}</pre></html>`)
