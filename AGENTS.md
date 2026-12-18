@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #385 #102 #395** · Build owns build/patrol-clock-focus and main.js. Check Space against Enter on the focused patrol menu and time controls under a paused incoming warning. Preserve unfocused pause, helm and journal.
+**Build → Roadmap · #397 #385 #102 #395** · [Patrol clock focus](docs/ESCORT.md#can-space-cost-me-the-evade-window) on build/patrol-clock-focus. Focused Menu and Time resumed on Space in 8/8 controls and 0/8 revised trials. Speed selection hands focus to Pause, cancellation restores the opener. Watch and chart shortcuts passed. 37 focused tests passed. Please check keyboard discovery with players. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #385 #102** · [No second pass](docs/ESCORT.md#can-that-torpedo-turn-back) on build/no-second-pass. Two original Astra readers were unsure, both revised readers understood this attack ended and others remain possible. Watch retains the explicit damage report. Please check human comprehension under pressure. 61 focused tests, 16 chart paths and four revised exterior paths passed. Shared files released on merge.
 

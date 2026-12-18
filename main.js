@@ -3746,7 +3746,16 @@ document.onclick=e=>{
     start(sortie(front,+target.dataset.sector))
     return
   }
-  if(target?.dataset.rate){cancelSeek();rate=+target.dataset.rate;refresh();sound?.cue('click');return}
+  if(target?.dataset.rate){
+    cancelSeek()
+    rate=+target.dataset.rate
+    refresh()
+    // After committing a patrol rate, Space still controls the clock.
+    // Cancelling the chooser instead leaves focus on its opener.
+    if($('game').classList.contains('patrolShell'))act('pause').focus({preventScroll:true})
+    sound?.cue('click')
+    return
+  }
   const a=target?.dataset.act
   if(!a)return
   if(a==='coast')plotting=false
@@ -3894,7 +3903,7 @@ document.onkeydown=e=>{
       $('toggleAhead').click()
       return
     }
-    if(e.code==='Space'&&e.target.closest('#sightBook button, #mastBank button, #opticalControls button, #dismissTips, #patrolDesk, #boatCommand, [data-act=trackWeapon], [data-act=returnSable], #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
+    if(e.code==='Space'&&e.target.closest('#top .timer button, #sightBook button, #mastBank button, #opticalControls button, #dismissTips, #patrolDesk, #boatCommand, [data-act=trackWeapon], [data-act=returnSable], #ownWeapons, button[aria-controls="patrolDesk"], #helm button, #helm input, #depthAhead button'))return
   }
   if(measuring&&e.code==='Escape'){e.preventDefault();endMeasure();refresh();return}
   if(e.code==='KeyY'&&!$('toggleAhead').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')){

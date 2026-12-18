@@ -1221,3 +1221,13 @@ Run `npm run build` and `npm run offline`. Set a separate OUT directory per comm
 - `node tools/incoming-overlap.mjs --switches --captions` for [laptop keyboard](evidence/second-pass/laptop.json) and `node tools/incoming-overlap.mjs --switches --desktop --pointer` for [desktop clicks and camera shortcuts](evidence/second-pass/desktop.json). Compare with the [original laptop](evidence/passing-round/laptop.json) and [desktop](evidence/passing-round/pointer.json). Both resolutions use muted Chromium at 1440×900/120% or 1920×1080/150%.
 
 All four revised exterior paths reached 03:03 with unchanged saved journal hashes and weapon records. Both damage paths matched their original run data exactly. 61 focused tests passed with `node --test *incoming*.test.js *weapon*.test.js crew-handoff.test.js launch-panel.test.js`.
+
+## Can Space cost me the evade window?
+
+#397 · #385 · #102 · #395. Load the Hunt Petrel save at 02:27 with seven seconds left to evade. Focus the patrol menu or Time. On ee7d9eec, Space [resumed play](evidence/patrol-clock-focus/before.jpg) in all eight trials while Enter opened the intended control. We froze browser time and immediately paused again in those trials. This measures unwanted resumes, not hits.
+
+The patrol clock now follows the [Contacts keyboard convention](CAMERA_COMBAT.md#reopening-contacts-without-resuming-combat). Space and Enter open [Time](evidence/patrol-clock-focus/time.jpg) or the [patrol menu](evidence/patrol-clock-focus/menu.jpg). Escape returns to the opener. Choosing a speed moves focus to Pause so Space still controls the clock after selection and a Watch round trip. The chart keeps its pause shortcut.
+
+Run `npm run build`, `npm run offline` and `OUT=results/clock-test node tools/escort-timer-keys.mjs`. For the [control](evidence/patrol-clock-focus/before.json) set BUILD to the ee7d9eec offline file and add `--baseline` with a different OUT. [Revised runs](evidence/patrol-clock-focus/after.json) use the same incoming-watch/close.json, controlled clock, muted Chromium, reduced motion and chart and exterior cameras at 1440×900/120% and 1920×1080/150%. The harness focuses each control directly, sends a repeated keydown and releases it. This does not assess keyboard discoverability or human response time.
+
+All 16 revised opening trials preserved pause, camera, helm and journal. No unintended resume occurred. All four speed checks per build used pointer or keyboard selection, K, Escape and Space. One running second at 2× advanced to 02:29 with five seconds left to evade. 37 focused tests passed with `node --test *clock*.test.js *incoming*.test.js crew-handoff.test.js *input*.test.js`.
