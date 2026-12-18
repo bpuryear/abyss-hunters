@@ -1,6 +1,7 @@
 """RN escorts, 1987 visual study. All stations in metres, bow +Y."""
 from slip import *
-from batteries import mk8, seadart, gcm
+from batteries import mk8, gcm
+import bristol_dart
 from batteries.rig import place
 from frigate_pair import bake_recesses, door, vents, director
 from cg47 import lifering
@@ -373,7 +374,7 @@ def draw(key,z):
     base.train,base.elevate=train,elevate
     place(base,mk8,0,y,h,0,1,[(0,0,0),(3,21,13),(5,21,13),(9,-24,6),(12,0,0)])
     if large:
-        place(base,seadart,0,-46,z-2.35,0,-1,[(0,0,0),(4,-29,38),(6,-29,38),(9,24,18),(12,0,0)])
+        place(base,bristol_dart,0,-46,z-2.35,0,-1,[(0,0,0),(4,-29,38),(6,-29,38),(9,24,18),(12,0,0)])
         for s in sides:
             place(base,gcm,s*6.6,25,9.5,s,0,[(0,0,0),(3+s,23*s,24),(5,23*s,24),
                                             (8,-18*s,9),(10,-18*s,9),(12,0,0)])

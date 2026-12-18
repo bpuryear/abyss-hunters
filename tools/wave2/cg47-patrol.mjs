@@ -3,7 +3,7 @@
 // BEFORE_BOFORS=1 checks the four 1944 refits before the Photo preset.
 // LIVE_BOFORS=1 MODEL=lst checks Keep angle in motion instead of save/reload.
 // LIVE_RAILS=1 MODEL=kidd follows both arms through a reversal.
-// LIVE_RAILS=1 MODEL=type21 or leander follows the Sea Cat launcher.
+// LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -54,6 +54,7 @@ const parent=process.env.BEFORE==='1'
 const before=parent&&!(signal&&asset.batteries?.length)
 const bofors=(carrier||!!support)&&!before&&process.env.BEFORE_BOFORS!=='1'
 const cat=['type21','leander'].includes(model)&&!parent
+const dart=model==='bristol'&&!parent
 const mk26=['kidd','virginia','ticonderoga'].includes(model)&&!parent
 const lamps=signal&&!parent?(model==='flower'?2:1):0
 // California's low halyard remains inside the renderer's culling volume.
@@ -83,8 +84,8 @@ if(escort){
 }else assert.equal(ranges.length,asset.batteries?(model==='nimitz'?10:8):0)
 await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
-const rails=cat||mk26
-const launcher=cat?'seacat':'mk26'
+const rails=cat||mk26||dart
+const launcher=dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
 const live=process.env.LIVE_BOFORS==='1'||railRun
@@ -190,7 +191,10 @@ async function patrol(){
             const metric=rails?offset:distance
             const nearest=stations.reduce((a,b)=>metric(a)<metric(b)?a:b)
             window.ship.station=stations.indexOf(nearest)
-            if(rails?offset(nearest)<.25:distance(nearest)<12)subjectRange=nearest.range
+            // A tall pedestal places the pivot above center. Measure the full
+            // assembly whenever its pivot projects inside the view circle.
+            const radius=model==="bristol"?1:.25
+            if(rails?offset(nearest)<radius:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
             const v=ship.position.clone()
@@ -264,7 +268,7 @@ async function patrol(){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -299,6 +303,7 @@ async function patrol(){
   }
   assert.equal(await p.locator('#orbit #mk26Angle[value=mk26]:not([hidden])').count(),Number(mk26))
   assert.equal(await p.locator('#orbit #seacatAngle[value=seacat]:not([hidden])').count(),Number(cat))
+  assert.equal(await p.locator('#orbit #seadartAngle[value=seadart]:not([hidden])').count(),Number(dart))
   async function checkRails(name){
     await p.selectOption('#orbit',launcher)
     const view=await frame(name)
@@ -345,7 +350,7 @@ async function patrol(){
         const hinge=first.station*2
         assert.notEqual(s.mounts[hinge],first.mounts[hinge])
         assert.notEqual(s.mounts[hinge+1],first.mounts[hinge+1])
-        await p.screenshot({path:out+'/underway.jpg',quality:91})
+        await p.screenshot({path:out+'/underway.jpg',timeout:120000,quality:91})
       }
     }
     assert.match(await p.textContent('#clock'),/^00:09( |$)/)
