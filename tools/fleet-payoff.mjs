@@ -118,6 +118,8 @@ async function play(width,height,scale,name,choice){
     if(!baseline){
       assert.equal(await p.innerText('#panelTitle'),prior?'Orders preview':'Patrol 2 of 2')
       assert.equal((await p.innerText('#sailWar')).toLowerCase(),prior?'accept and sail':'lock final assignment and sail')
+      assert.equal(await p.innerText('#warBack'),'Back')
+      assert.doesNotMatch(row.board,/Sailing skips to departure/)
       if(eligible)assert.match(row.board,/Sighted 18 Jun 06:00:12 UTC/i)
       row.boardFits=await p.locator('#panel').evaluate(el=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&
         [...el.querySelectorAll('button')].every(b=>{
@@ -157,6 +159,11 @@ async function play(width,height,scale,name,choice){
 }
 try{
   for(const size of [[1440,900,120],[1920,1080,150]]){
+    if(process.argv.includes('--mixed')){
+      // Free patrol alongside real assignments still commits the final choice.
+      await play(...size,'current','sweep')
+      continue
+    }
     if(!baseline)for(const choice of ['wolf','pursuit','sweep'])await play(...size,'current',choice)
     for(const [name,choice] of [['sweep-port','pursuit'],['sweep-port','wolf'],['raider-port','pursuit'],['notebook','raider'],['kelda','sweep'],['petrel','pursuit'],['terminal','end']])
       await play(...size,name,choice)

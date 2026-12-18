@@ -284,7 +284,8 @@ export function captainFlow(show,launch,button,home){
     const preview=assignmentState(slot,choices[0])
     const patrol=slot.reports.length+1
     const title=patrol===1?'War orders':'Patrol '+patrol+' of '+warPatrolLimit
-    const sailLabel=patrol===warPatrolLimit?'Lock final assignment and sail':'Accept and sail'
+    const optional=patrol===warPatrolLimit&&standingDown(slot)
+    const sailLabel=optional?'Sail on final free patrol':patrol===warPatrolLimit?'Lock final assignment and sail':'Accept and sail'
     show(title,`<div class="warOrders departure">
       ${letterhead((slot.reports.length?'Sail · ':'')+campaignStamp(preview,true),slot.career.name)}
       ${sunk.length?'<p>'+targets[sunk[0]].name+' confirmed sunk on the previous patrol.</p>':''}
@@ -294,8 +295,8 @@ export function captainFlow(show,launch,button,home){
       <div class="warRow"><strong>Return via either exit</strong><span>${patrolBudget(preview)} available</span></div>
       <p>${warInventory(preview.battle,true)}</p>
       <small id="verticalOrder"></small>
-      <button class="sail" id="sailWar">${sailLabel}</button>
-      <button id="warBack" data-keep-board>Back</button></div>`,'',false,'captain')
+      <button class="sail" id="sailWar"${optional?' aria-label="'+sailLabel+'"':''}>${sailLabel}</button>
+      <button id="warBack" data-keep-board>${optional?'Back to port':'Back'}</button></div>`,'',false,'captain')
     heading()
     const buttons=document.querySelectorAll('[data-war]')
     function choose(key){
@@ -304,7 +305,7 @@ export function captainFlow(show,launch,button,home){
       const listed=patrolTargets(preview.battle.career)
       const secondary=listed.find(id=>id!==assignment.id)
       document.getElementById('warBrief').textContent=key==='sweep'?
-        optionalTargetLine(listed)+'. '+assignment.brief+(standingDown(slot)?' Sailing skips to departure.':''):
+        optionalTargetLine(listed)+'. '+assignment.brief+(optional?' Sailing skips to departure.':''):
         assignment.brief+(secondary?' Sinking '+targets[secondary].name+' earns tonnage only.':'')
       document.getElementById('verticalOrder').textContent=!listed.length?'VLS · No eligible target.':
         listed.includes('C05')?'VLS · Surface only. Can damage Kelda. W tracks the launch.':

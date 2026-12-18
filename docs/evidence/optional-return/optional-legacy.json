@@ -1,0 +1,61 @@
+{
+  "control": false,
+  "sha256": "03e2dff8b43a8fed0593306400163c438da9cda2799e988f9af69bcabd9879c2",
+  "runs": [
+    {
+      "id": "1440-first",
+      "scale": 120,
+      "initial": "fa624b46d76ecf9b43f3972c059fe07dd21c9948990706dcfc8c9b4b46ae2819",
+      "errors": [],
+      "open": true,
+      "next": "Next departure · 19 June · 06:00 UTC\n\nLark is due to cover Morrow at 06:15 UTC. West Pier pickup will be optional.\n\nReview orders\nPreview free patrol",
+      "restored": "fa624b46d76ecf9b43f3972c059fe07dd21c9948990706dcfc8c9b4b46ae2819"
+    },
+    {
+      "id": "1440-late",
+      "scale": 120,
+      "initial": "5c4927b06b3e7a751cd099bd7c29237d24008fb098a25a33b16cf9ac0165f22b",
+      "errors": [],
+      "open": true,
+      "next": "Next report\n\nStill at sea for the 19 June 06:00 departure. No further sailing this morning.",
+      "restored": "5c4927b06b3e7a751cd099bd7c29237d24008fb098a25a33b16cf9ac0165f22b"
+    },
+    {
+      "id": "1440-second",
+      "scale": 120,
+      "initial": "8dee5f7a6578ac1f90600cf6f2fb82dc5f97bd06595eb71cea12947b4771e5e5",
+      "errors": [],
+      "open": true,
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "restored": "8dee5f7a6578ac1f90600cf6f2fb82dc5f97bd06595eb71cea12947b4771e5e5"
+    },
+    {
+      "id": "1920-first",
+      "scale": 150,
+      "initial": "fa624b46d76ecf9b43f3972c059fe07dd21c9948990706dcfc8c9b4b46ae2819",
+      "errors": [],
+      "open": true,
+      "next": "Next departure · 19 June · 06:00 UTC\n\nLark is due to cover Morrow at 06:15 UTC. West Pier pickup will be optional.\n\nReview orders\nPreview free patrol",
+      "restored": "fa624b46d76ecf9b43f3972c059fe07dd21c9948990706dcfc8c9b4b46ae2819"
+    },
+    {
+      "id": "1920-late",
+      "scale": 150,
+      "initial": "5c4927b06b3e7a751cd099bd7c29237d24008fb098a25a33b16cf9ac0165f22b",
+      "errors": [],
+      "open": true,
+      "next": "Next report\n\nStill at sea for the 19 June 06:00 departure. No further sailing this morning.",
+      "restored": "5c4927b06b3e7a751cd099bd7c29237d24008fb098a25a33b16cf9ac0165f22b"
+    },
+    {
+      "id": "1920-second",
+      "scale": 150,
+      "initial": "8dee5f7a6578ac1f90600cf6f2fb82dc5f97bd06595eb71cea12947b4771e5e5",
+      "errors": [],
+      "open": true,
+      "next": "Next report\n\nReykjavík talks continue. A joint statement is due at 06:45 UTC.",
+      "restored": "8dee5f7a6578ac1f90600cf6f2fb82dc5f97bd06595eb71cea12947b4771e5e5"
+    }
+  ],
+  "passed": true
+}

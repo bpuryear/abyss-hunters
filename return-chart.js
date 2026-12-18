@@ -19,14 +19,9 @@ export function drawReturnChart(canvas,{chart,exit}){
   ctx.strokeStyle=ctx.fillStyle='#eac581'
   ctx.lineWidth=2
   ctx.beginPath()
-  ctx.arc(0,0,11,0,2*Math.PI)
-  for(let i=0;i<4;i++){
-    ctx.rotate(Math.PI/2)
-    ctx.moveTo(6,0)
-    ctx.lineTo(19,0)
-  }
+  ctx.arc(0,0,5,0,2*Math.PI)
   ctx.stroke()
   ctx.textAlign='center'
   ctx.font='600 18px monospace'
-  ctx.fillText('RETURN · '+exit.toUpperCase(),0,-30)
+  ctx.fillText('Returned via '+exit,0,-18)
 }

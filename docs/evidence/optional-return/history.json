@@ -1,0 +1,65 @@
+{
+  "baseline": false,
+  "sha256": "03e2dff8b43a8fed0593306400163c438da9cda2799e988f9af69bcabd9879c2",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "west",
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "initial": "677206fdf11a5ec3f4d8e551e168dbdae5b0651359c19ae334a089505a6de336",
+      "continued": "FASLANE · 18 JUNE 1984 · 06:19:13 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\n1 VLS round retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:19:13 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "continuedOverflow": 0,
+      "continuedMarker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via West exit",
+          0,
+          -18
+        ]
+      ],
+      "restored": "FASLANE · 18 JUNE 1984 · 06:19:13 UTC\nPatrol report\nHMS Sable\nCommander Reid\n18 Jun · Free patrol\n19 min 13 s\nReturned via West exit · Hull 100%\n\nNo confirmed sinking.\n\nEnemy tonnage sunk this patrol\n0 t confirmed\nSable service · 2 h\n6 torpedoes retained\n1 VLS round retained\nWeapons → Heavy · 1 launch left · Uses 1 torpedo\nInspection (2 h)\nReady 18 Jun 08:19:13 UTC · Wait for scheduled sailing\nScheduled sailing · 19 Jun 06:00:00 UTC · 24 h at sea\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNew orders await at Faslane.\n\nREVIEW NEXT ORDERS\nTitle screen",
+      "restoredOverflow": 0,
+      "restoredMarker": [
+        [
+          "arc",
+          0,
+          0,
+          5,
+          0,
+          6.283185307179586
+        ],
+        [
+          "fillText",
+          "Returned via West exit",
+          0,
+          -18
+        ]
+      ]
+    },
+    {
+      "name": "overdue",
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "initial": "1a8f53bd1a95285076770f7f5bb6b4a451e9c35b01a2edbfeeb9dd72d549926b",
+      "continued": "AT SEA · 20 JUNE 1984 · 06:00:00 UTC\nCommand lost\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n47 min 15 s\nReturned via East exit · Hull 60%\n\nNo confirmed sinking.\n\n19 Jun · Hunt Petrel incomplete\n21 h 13 min 20 s\nOverdue. Command ended.\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "continuedOverflow": 0,
+      "continuedMarker": [],
+      "restored": "AT SEA · 20 JUNE 1984 · 06:00:00 UTC\nCommand lost\nHMS Sable\nCommander Reid\n18 Jun · Intercept Kelda incomplete\n47 min 15 s\nReturned via East exit · Hull 60%\n\nNo confirmed sinking.\n\n19 Jun · Hunt Petrel incomplete\n21 h 13 min 20 s\nOverdue. Command ended.\n\nNo confirmed sinking.\n\nTotal enemy tonnage sunk\n0 t confirmed\nConvoy log · 18 Jun 06:09:19 UTC · Fjord reached the pilot station.\n\nNo further orders.\n\nNEW CAMPAIGN\nTitle screen",
+      "restoredOverflow": 0,
+      "restoredMarker": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
