@@ -1029,7 +1029,7 @@ export function createOcean(canvas){
  const detailPoint=new T.Vector3()
  const closeUps={bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount}
  let deckDetail=false
- const poses={bofors:[.75,.47,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1592,7 +1592,7 @@ export function createOcean(canvas){
    // Loss, scale changes, switching ships and Economy all end the test.
    const lit=pin&&deckDetail==='lamp'&&!eco&&!submerged&&contacts.get(focus.id)
    showLamps(lit?.visible&&lit.userData.lamps?lit:null)
-   shadeDeck(pin&&!light&&!submerged?contacts.get(focus.id):null,detailPoint)
+   shadeDeck(pin&&!light&&!submerged?contacts.get(focus.id):null,detailPoint,deckDetail)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
  }
@@ -1664,8 +1664,8 @@ export function createOcean(canvas){
    ;[a,e,r]=(submerged&&!sharedOrbit&&submergedPhotos[pose])||poses[pose]
    // Mirror only the starting angle. Port and starboard then drag alike.
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
-   // Look over the bow rail and the inner edges of the twin tubs.
-   if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.36;e=.64;r=78}
+   // Keep LST muzzles off the bright rim and show all four mouths on Hornet.
+   if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.72;e=.62;r=80}
    else if(deckDetail==='bofors'&&unit?.model==='casablanca'){a=.58;e=.67}
    else if(deckDetail==='bofors'&&unit?.model==='cimarron'){a=.52;e=.64}
    else if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13

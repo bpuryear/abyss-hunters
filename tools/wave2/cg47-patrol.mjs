@@ -1,7 +1,7 @@
 // node tools/wave2/cg47-patrol.mjs dist/Abyss.html results/cg47 [nimitz]
 // MODEL=<escort id> selects an escort. Add BEFORE=1 for the parent build.
 // BEFORE_BOFORS=1 checks the four 1944 refits before the Photo preset.
-// SHADOWS=0 checks a refitted cruiser build predating the live deck shadows.
+// SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile} from 'node:fs/promises'
@@ -213,11 +213,12 @@ try{
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
-    const shadow=nuclear&&!before&&process.env.SHADOWS!=='0'&&detail
+    const battery=bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
+    const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery)
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
     console.log(name,'depth draws',count,'hull casts',s.hullCasts,'receives',s.receives)
-    assert.equal(count,Number(shadow&&name!=='zoomed'),name+' shadow draw count')
+    assert.equal(count,Number(shadow&&name!=='zoomed'&&name!=='boforsZoom'),name+' shadow draw count')
     assert.equal(s.hullCasts,shadow,name+' hull caster')
     assert.equal(s.receives,shadow,name+' hull receiver')
     if(landmarks.length&&(name==='detail'||name==='recovered')){
@@ -294,7 +295,17 @@ try{
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
   }
-  if(bofors)boforsView=await checkBofors('bofors')
+  if(bofors){
+    boforsView=await checkBofors('bofors')
+    await p.locator('#sea').dispatchEvent('wheel',{deltaY:-70})
+    const zoom=await frame('boforsZoom')
+    assert.deepEqual(zoom.mounts,moving.mounts)
+    assert.ok(Math.hypot(...zoom.eye.map((x,i)=>x-boforsView.eye[i]))>.1,'Bofors zoom moved')
+    // The wheel labels the orbit Free. Restore the named preset before
+    // checking that Switch boat drops an unavailable camera.
+    await p.selectOption('#orbit','bofors')
+    await tick()
+  }
   if(lamps){
     await p.selectOption('#orbit','lamp')
     await checkLamp('lamp')
