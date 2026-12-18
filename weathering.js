@@ -74,6 +74,9 @@ const paint=`
   #endif
   float rust=upright*smoothstep(.56,.9,runoff+.18*(coating-.5))*
              (.06+.24*mottling+.21*seam)*nearPlates;
+  #ifdef ABYSS_ADAMS
+    rust*=.55;
+  #endif
   #ifdef SUB_FINISH
     rust*=.07+.48*smoothstep(.57,.94,mottling)*seam;
   #endif
@@ -156,6 +159,21 @@ const paint=`
     float footing=cover.g*smoothstep(-.4,-.08,delta);
     yPaint*=1.-receiver*max(.55*canopy,.75*footing);
   }
+  #endif
+  #ifdef ABYSS_ADAMS
+    // Reuse the existing paint grain. Dark wet steel on the lower hull
+    // gives way to chalked paint above and cooler horizontal non-skid.
+    vec3 coat=diffuseColor.rgb;
+    float chroma=max(coat.r,max(coat.g,coat.b))-min(coat.r,min(coat.g,coat.b));
+    float grey=smoothstep(.025,.105,coat.g)*(1.-smoothstep(.37,.64,chroma/max(.05,coat.g)));
+    float sidePaint=upright*grey*(1.-yardMount)*(1.-smoothstep(.49,.68,coat.g));
+    float damp=1.-smoothstep(.55,2.85,stain+.35*(runoff-.5));
+    float streak=smoothstep(.71,.98,runoff+.15*(coating-.5))*nearPlates;
+    float dry=smoothstep(4.5,8.5,yardPos.y);
+    yPaint*=1.+sidePaint*(.06+.16*dry-.43*damp-streak*vec3(.04,.095,.13));
+    float nonSkid=smoothstep(.79,.98,yardNormal.y)*(1.-yardMount)*
+      (1.-smoothstep(.12,.24,coat.g))*smoothstep(.02,.07,coat.g);
+    yPaint*=1.+nonSkid*(-.22+.22*(coating-.5)*nearPlates);
   #endif
   #ifdef ABYSS_PACIFIC
     // Hull-space stains would travel across a mechanism as it trains.
