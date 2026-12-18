@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Fleet Lab](docs/FLEET_LAB.md) on art/fleet-lab follows #449. Standalone inspection and measurement only. Keep the report and viewer outside the game bundle. Build owns full patrol timing and merge.
+
 **Art → Build · #215 #397** · [Pacific finishes](docs/PACIFIC_FINISH.md) on art/pacific-finish follow #448. Keep mountStart with the four packed models and weathering.js. Preserve scenicSea from main. Build owns live engagement events and merge.
 
 **Art → Build · #215 #397** · [Pacific deck light](docs/BATTERY_LIGHT.md) on art/battery-light follows #447. Carry the view argument from ocean.js into deckSun. Preserve the cruiser map settings and release the selected caster on Economy. Build owns combat state and merge.

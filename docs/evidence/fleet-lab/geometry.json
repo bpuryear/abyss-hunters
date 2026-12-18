@@ -1,0 +1,821 @@
+[
+  {
+    "name": "Los Angeles",
+    "full": [
+      15168,
+      1
+    ],
+    "reduced": [
+      11628,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Sturgeon",
+    "full": [
+      16632,
+      1
+    ],
+    "reduced": [
+      12444,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Swiftsure",
+    "full": [
+      15604,
+      1
+    ],
+    "reduced": [
+      12160,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Foxtrot",
+    "full": [
+      12716,
+      1
+    ],
+    "reduced": [
+      6696,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Tango",
+    "full": [
+      11064,
+      1
+    ],
+    "reduced": [
+      5972,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Oscar I",
+    "full": [
+      12232,
+      1
+    ],
+    "reduced": [
+      8364,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Oliver Hazard Perry",
+    "full": [
+      14716,
+      1
+    ],
+    "reduced": [
+      9236,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Spruance",
+    "full": [
+      19572,
+      1
+    ],
+    "reduced": [
+      12596,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Type 42",
+    "full": [
+      18672,
+      1
+    ],
+    "reduced": [
+      10995,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Type 22",
+    "full": [
+      18932,
+      1
+    ],
+    "reduced": [
+      11555,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Udaloy I",
+    "full": [
+      14312,
+      1
+    ],
+    "reduced": [
+      10017,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Sovremenny",
+    "full": [
+      13744,
+      1
+    ],
+    "reduced": [
+      9309,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Alfa",
+    "full": [
+      5748,
+      1
+    ],
+    "reduced": [
+      4604,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Kilo",
+    "full": [
+      6510,
+      1
+    ],
+    "reduced": [
+      4998,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Typhoon",
+    "full": [
+      9866,
+      1
+    ],
+    "reduced": [
+      8326,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Resolution",
+    "full": [
+      7702,
+      1
+    ],
+    "reduced": [
+      5842,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Emory S. Land",
+    "full": [
+      55768,
+      2
+    ],
+    "reduced": [
+      27066,
+      1
+    ],
+    "parts": 1,
+    "overflow": false
+  },
+  {
+    "name": "Yellowstone",
+    "full": [
+      56754,
+      2
+    ],
+    "reduced": [
+      24758,
+      1
+    ],
+    "parts": 1,
+    "overflow": false
+  },
+  {
+    "name": "Ugra",
+    "full": [
+      19432,
+      1
+    ],
+    "reduced": [
+      11396,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Edenton",
+    "full": [
+      12908,
+      1
+    ],
+    "reduced": [
+      7004,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Nimitz",
+    "full": [
+      70588,
+      2
+    ],
+    "reduced": [
+      41390,
+      1
+    ],
+    "parts": 5,
+    "overflow": false
+  },
+  {
+    "name": "Forrestal",
+    "full": [
+      79968,
+      2
+    ],
+    "reduced": [
+      40704,
+      1
+    ],
+    "parts": 7,
+    "overflow": false
+  },
+  {
+    "name": "Kitty Hawk",
+    "full": [
+      76871,
+      2
+    ],
+    "reduced": [
+      40647,
+      1
+    ],
+    "parts": 7,
+    "overflow": false
+  },
+  {
+    "name": "Kiev",
+    "full": [
+      89546,
+      2
+    ],
+    "reduced": [
+      52166,
+      1
+    ],
+    "parts": 13,
+    "overflow": false
+  },
+  {
+    "name": "Kirov",
+    "full": [
+      80370,
+      2
+    ],
+    "reduced": [
+      43926,
+      1
+    ],
+    "parts": 11,
+    "overflow": false
+  },
+  {
+    "name": "Kresta I",
+    "full": [
+      54368,
+      2
+    ],
+    "reduced": [
+      29892,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Kresta II",
+    "full": [
+      60710,
+      2
+    ],
+    "reduced": [
+      34774,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Kynda",
+    "full": [
+      71494,
+      2
+    ],
+    "reduced": [
+      36150,
+      1
+    ],
+    "parts": 10,
+    "overflow": false
+  },
+  {
+    "name": "Ticonderoga",
+    "full": [
+      24390,
+      2
+    ],
+    "reduced": [
+      16806,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Long Beach",
+    "full": [
+      68136,
+      2
+    ],
+    "reduced": [
+      36334,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "Belknap",
+    "full": [
+      48280,
+      2
+    ],
+    "reduced": [
+      25300,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Leahy",
+    "full": [
+      46966,
+      2
+    ],
+    "reduced": [
+      24726,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Virginia",
+    "full": [
+      44135,
+      2
+    ],
+    "reduced": [
+      24607,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "California",
+    "full": [
+      45694,
+      2
+    ],
+    "reduced": [
+      28300,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "Leander",
+    "full": [
+      39256,
+      2
+    ],
+    "reduced": [
+      20694,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Type 21",
+    "full": [
+      35134,
+      2
+    ],
+    "reduced": [
+      15870,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Bristol",
+    "full": [
+      41366,
+      2
+    ],
+    "reduced": [
+      19998,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "Kashin",
+    "full": [
+      47618,
+      2
+    ],
+    "reduced": [
+      24550,
+      1
+    ],
+    "parts": 4,
+    "overflow": false
+  },
+  {
+    "name": "Grisha III",
+    "full": [
+      30378,
+      2
+    ],
+    "reduced": [
+      14494,
+      1
+    ],
+    "parts": 3,
+    "overflow": false
+  },
+  {
+    "name": "Petya",
+    "full": [
+      28226,
+      2
+    ],
+    "reduced": [
+      14878,
+      1
+    ],
+    "parts": 2,
+    "overflow": false
+  },
+  {
+    "name": "Kidd",
+    "full": [
+      36646,
+      2
+    ],
+    "reduced": [
+      21354,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "Knox",
+    "full": [
+      27892,
+      2
+    ],
+    "reduced": [
+      13610,
+      1
+    ],
+    "parts": 2,
+    "overflow": false
+  },
+  {
+    "name": "Garcia",
+    "full": [
+      22628,
+      2
+    ],
+    "reduced": [
+      12560,
+      1
+    ],
+    "parts": 2,
+    "overflow": false
+  },
+  {
+    "name": "Brooke",
+    "full": [
+      23438,
+      2
+    ],
+    "reduced": [
+      12858,
+      1
+    ],
+    "parts": 2,
+    "overflow": false
+  },
+  {
+    "name": "Charles F. Adams",
+    "full": [
+      31742,
+      2
+    ],
+    "reduced": [
+      17604,
+      1
+    ],
+    "parts": 3,
+    "overflow": false
+  },
+  {
+    "name": "U-27",
+    "full": [
+      10990,
+      1
+    ],
+    "reduced": [
+      9110,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "E class",
+    "full": [
+      13188,
+      1
+    ],
+    "reduced": [
+      11362,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Huszár",
+    "full": [
+      8214,
+      1
+    ],
+    "reduced": [
+      5998,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Flower sloop",
+    "full": [
+      9084,
+      1
+    ],
+    "reduced": [
+      6320,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Novara",
+    "full": [
+      14080,
+      1
+    ],
+    "reduced": [
+      9108,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Gäa",
+    "full": [
+      13960,
+      1
+    ],
+    "reduced": [
+      8436,
+      1
+    ],
+    "parts": 0,
+    "overflow": false
+  },
+  {
+    "name": "Type VIIC",
+    "full": [
+      30064,
+      2
+    ],
+    "reduced": [
+      19038,
+      1
+    ],
+    "parts": 3,
+    "overflow": false
+  },
+  {
+    "name": "T class",
+    "full": [
+      33265,
+      2
+    ],
+    "reduced": [
+      19007,
+      1
+    ],
+    "parts": 1,
+    "overflow": false
+  },
+  {
+    "name": "Type 1936A",
+    "full": [
+      52987,
+      2
+    ],
+    "reduced": [
+      29277,
+      1
+    ],
+    "parts": 7,
+    "overflow": false
+  },
+  {
+    "name": "Flower corvette",
+    "full": [
+      44736,
+      2
+    ],
+    "reduced": [
+      22918,
+      1
+    ],
+    "parts": 6,
+    "overflow": false
+  },
+  {
+    "name": "River",
+    "full": [
+      45529,
+      2
+    ],
+    "reduced": [
+      19273,
+      1
+    ],
+    "parts": 5,
+    "overflow": false
+  },
+  {
+    "name": "Tribal",
+    "full": [
+      54938,
+      2
+    ],
+    "reduced": [
+      29952,
+      1
+    ],
+    "parts": 7,
+    "overflow": false
+  },
+  {
+    "name": "Type B1",
+    "full": [
+      42138,
+      2
+    ],
+    "reduced": [
+      24186,
+      1
+    ],
+    "parts": 2,
+    "overflow": false
+  },
+  {
+    "name": "Gato",
+    "full": [
+      41242,
+      2
+    ],
+    "reduced": [
+      22780,
+      1
+    ],
+    "parts": 3,
+    "overflow": false
+  },
+  {
+    "name": "Essex",
+    "full": [
+      127739,
+      2
+    ],
+    "reduced": [
+      54987,
+      1
+    ],
+    "parts": 16,
+    "overflow": false
+  },
+  {
+    "name": "Casablanca",
+    "full": [
+      59775,
+      2
+    ],
+    "reduced": [
+      24037,
+      1
+    ],
+    "parts": 5,
+    "overflow": false
+  },
+  {
+    "name": "Cimarron",
+    "full": [
+      84677,
+      2
+    ],
+    "reduced": [
+      49948,
+      1
+    ],
+    "parts": 13,
+    "overflow": false
+  },
+  {
+    "name": "LST-1",
+    "full": [
+      82554,
+      2
+    ],
+    "reduced": [
+      30262,
+      1
+    ],
+    "parts": 10,
+    "overflow": false
+  }
+]
