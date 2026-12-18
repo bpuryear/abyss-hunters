@@ -71,7 +71,7 @@ function evadeOrder(s,hold=0){
   const target=s.contacts.find(v=>v.id===prep.id)
   if(!target)return ''
   const horizon=hold||evadeSeconds
-  if(left>horizon)return hold?'':' Evade now keeps the '+target.name+' order.'
+  if(left>horizon)return hold?' Launch is manual.':' Evade now keeps the '+target.name+' order.'
   if(reportCovers(s,target,horizon))return ' '+target.name+' · Track update in progress.'
   const last=left-updateSeconds-1
   const busy=b.observation?.until-s.time

@@ -109,7 +109,7 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   const prepared=structuredClone(b.prepared),targets=helm(s)
   issue('evade')
   assert.equal(incomingCall(s)[0],'Sable evading · Torpedo incoming')
-  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 45s left')
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 45s left. Launch is manual.')
   assert.deepEqual(helm(s),targets)
   reject('evade')
   reject('fire')
@@ -117,7 +117,7 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   until(hit+66)
   assert.equal(incomingCall(s)[0],'Torpedo missed Sable · No second pass')
   assert.ok(watchEntries(s,s.time,[]).lines.includes('Sonar · Incoming torpedo passed Sable. No new damage.'))
-  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 21s left')
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 21s left. Launch is manual.')
   assert.equal(b.incoming.phase,'miss')
   assert.ok(!b.incoming.damageId)
   assert.ok(b.lastOwn<0)
@@ -125,7 +125,7 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   reject('evade')
   reload()
   until(hit+86)
-  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 1s left')
+  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 1s left. Launch is manual.')
   reject('fire')
   assert.deepEqual(b.prepared,prepared)
   assert.equal(b.ammo,5)
@@ -400,4 +400,25 @@ for(const renew of [false,true])test('Petrel at the last update second · '+(ren
   else reject('fire')
   assert.equal(b.ammo,renew?4:5)
   reload()
+})
+
+test('manual launch reminder requires a public order that survives Evade',()=>{
+  const {s,b,hit,until,issue}=patrol()
+  until(hit+36)
+  issue('prepare','single')
+  until(hit+42)
+  issue('select','P8')
+  issue('evade')
+  const read=()=>incomingCall(watchView(s))[1]
+  b.reportUntil.C04=s.time+46
+  assert.match(read(),/Launch is manual/)
+  b.reportUntil.C04--
+  assert.match(read(),/Start Petrel update/)
+  assert.doesNotMatch(read(),/Launch is manual/)
+  b.reportUntil.C04++
+  delete b.seen164.C04
+  assert.doesNotMatch(read(),/Petrel|Launch is manual/)
+  b.seen164.C04=true
+  b.prepared=null
+  assert.doesNotMatch(read(),/Petrel|Launch is manual/)
 })

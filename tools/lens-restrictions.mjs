@@ -11,6 +11,7 @@ import {defaultKeys,keyLabels} from '../shortcuts.js'
 import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/lens-restrictions'
+const mast=process.argv.includes('--mast')
 const gate=process.argv.includes('--gate'),control=process.argv.includes('--control')
 const prior=process.argv.includes('--prior-orders')
 const identity=process.argv.includes('--identity')
@@ -36,7 +37,7 @@ record(inputs,s,'mast',true)
 until(40)
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
-const report={prior,identity,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={prior,identity,mast,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
   const keys=width===1920?{...defaultKeys,scope:'KeyX'}:defaultKeys
@@ -119,7 +120,7 @@ async function play(width,height,scale){
     assert.match(await p.innerText(action('standDown')),/Keep round/i)
     assert.ok(!await p.isVisible(action('fire')+':enabled'))
     if(gate&&!control){
-      const cue=id==='C05'?'Selected':'Select, keep view'
+      const cue=id==='C05'?'Selected':'Confirm, keep view'
       const button=p.locator(unit('C05'))
       assert.equal(await button.locator('i').innerText(),cue)
       assert.equal(await p.getByRole('button',{name:new RegExp('Kelda · Target.*'+cue)}).and(button).count(),1)
@@ -141,6 +142,42 @@ async function play(width,height,scale){
     await use('#ownWeapons')
     assert.ok(await p.isVisible(action('fire')+':enabled'))
     await use('#closeWeapons')
+    if(mast){
+      await p.keyboard.press('v')
+      await p.clock.fastForward(100)
+      await p.waitForSelector('#game.exterior #sea:visible')
+      await use('#contactToggle')
+      await use(unit('P8'))
+      await p.clock.fastForward(100)
+      await shot('mast')
+      row.access=await p.locator('#mastBank').evaluate(bank=>{
+        const r=bank.getBoundingClientRect()
+        const desk=document.querySelector('#patrolDesk').getBoundingClientRect()
+        return {clearance:desk.top-r.bottom,buttons:[...bank.querySelectorAll('button')].filter(el=>el.checkVisibility()).map(el=>{
+          const b=el.getBoundingClientRect()
+          return {id:el.id,enabled:!el.disabled,clear:[b.left+3,b.right-3].every(x=>
+            [b.top+3,b.bottom-3].every(y=>el.contains(document.elementFromPoint(x,y))))}
+        })}
+      })
+      console.log(width,row.access)
+      assert.ok(row.access.buttons.find(b=>b.id==='scopeEnter').enabled)
+      if(control){
+        assert.ok(row.access.clearance<0)
+        assert.ok(!row.access.buttons.find(b=>b.id==='scopeEnter').clear)
+        return
+      }
+      assert.ok(row.access.clearance>=7&&row.access.buttons.every(b=>b.clear))
+      await use('#scopeEnter')
+      await p.waitForSelector('#game.scoping')
+      assert.ok(await p.isVisible(paused))
+      assert.equal(await p.innerText('#clock'),'00:40')
+      assert.equal(await p.innerText('#ownWeapons small'),'Reselect ship')
+      await shot('through')
+      await use('#scopeExit')
+      assert.ok(await p.isVisible('#game.exterior:not(.scoping)'))
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),captainKey),store.raw)
+      return
+    }
     await use('#scopeEnter')
     await p.waitForSelector('#game.scoping')
     row.initial=await view()

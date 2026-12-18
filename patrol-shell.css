@@ -224,10 +224,11 @@
     & #unitList:not([hidden]){display:grid;gap:6px;margin:0}
     & #unitList button[aria-pressed=true]{border-left:4px solid var(--mint);color:var(--mint)}
   }
-  /* Anchor the wartime watch below the clock. Reports fill the space
-     down to the live message without moving the station controls. */
+  /* In Exterior the mast controls share the right edge with Contacts. */
+  &.exterior:has(#mastBank:not([hidden])){--contacts-top:calc(var(--tools-top) + 48px)}
+  /* Keep the heading anchored while the report list scrolls. */
   &:has(#boatCommand:not([hidden])) #patrolDesk[data-page=Contacts]{
-    --watch-top:max(112px,calc(100% - 47rem));
+    --watch-top:max(var(--contacts-top,112px),calc(100% - 47rem));
     top:var(--watch-top);bottom:auto;
     max-height:calc(100% - var(--watch-top) - var(--desk-bottom));
     & #surveyStations:not([hidden]){grid-template-rows:auto auto minmax(1.1rem,auto)}
@@ -250,6 +251,8 @@
     & #unitList button>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55em}
     /* Keep the prepared row stable when its action changes to Selected. */
     & #unitList button[data-target]>div{flex-direction:column}
+    /* Match the two-line target heading so the action fits at 150%. */
+    & #unitList button[data-target] time::before{display:block}
     & #unitList button:has(time[hidden]):not(:has(em))>div{grid-column:1/-1}
     & #unitList i:not(:empty){
       white-space:normal;

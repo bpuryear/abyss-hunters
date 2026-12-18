@@ -203,7 +203,7 @@ test('the prepared target survives inspection without claiming launch or hiding 
   assert.equal(cue(target),'Selected')
   box.ownerDocument.activeElement=traffic
   b.selected='P8'
-  for(const [camera,text] of [['keep','Select, keep view'],['home','Select & return to Sable'],['lens','Select & return to lens']]){
+  for(const [camera,text] of [['keep','Confirm, keep view'],['home','Select & return to Sable'],['lens','Select & return to lens']]){
     render(()=>camera)
     assert.equal(cue(target),text)
     assert.equal(target.dataset.target,'true')

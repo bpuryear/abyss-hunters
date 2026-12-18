@@ -1,0 +1,588 @@
+{
+  "control": false,
+  "contacts": true,
+  "priorCue": false,
+  "sha256": "1fb9d47c86d1ae58326186988351e0e30583bb8decc5e6b4d1e1059d964fde53",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inspect": true,
+      "selected": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "traffic": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nConfirm Petrel in Contacts. Launch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "chart": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": false,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          330.109375,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.\nView Sable",
+        "mastGap": -19.1875,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "exterior": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "home": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "held": {
+        "time": "02:27",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "end": {
+        "time": "03:12",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "release": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Reselect ship",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "confirmed": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Ready",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "inspect": false,
+      "selected": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "chart": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": false,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          330.109375,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.\nView Sable",
+        "mastGap": -19.1875,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "exterior": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "home": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "held": {
+        "time": "02:27",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "end": {
+        "time": "03:12",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "release": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Ready",
+        "box": [
+          1017,
+          357.296875,
+          394,
+          80.625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "inspect": true,
+      "selected": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "traffic": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nConfirm Petrel in Contacts. Launch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "chart": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": false,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          353.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.\nView Sable",
+        "mastGap": -30,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "exterior": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "home": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "held": {
+        "time": "02:27",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "end": {
+        "time": "03:12",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "release": {
+        "name": "Petrel · Target\nConfirm, keep view",
+        "cue": "Confirm, keep view",
+        "selected": "P8",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Reselect ship",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "confirmed": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Ready",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "inspect": false,
+      "selected": "Battle orders\nSable evading · Torpedo incoming · Evade blocks Sable’s launches · 45s left. Launch is manual.\n\nCommander Reid · HMS Sable\n18 June · 06:02:27 UTC · Hunt Petrel\n\nReturn deadline · 23 h 57 min 33 s remaining\nObjective\nSink Petrel\nWeapons\n5 torpedoes · 1 VLS round (No surface target) · Heavy upgrade available\nReturn\nStay inside the East exit circle for 210 s without interruption. Traffic resets the hold. Press Q to compare exits.\n\nSingle torpedo · Target Petrel · Loaded · Launch suspended\n\nLaunch manually in Weapons when evasion ends. Stand down keeps the round.\n\nHelm and chart controls\nBack to Orders · Stay paused\nResume at 1×",
+      "chart": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": false,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          353.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.\nView Sable",
+        "mastGap": -30,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "exterior": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "home": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "02:27",
+        "weapon": "Hold · 45s",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "Sable evading · Torpedo incoming · Paused\nEvade blocks Sable’s launches · 45s left. Launch is manual.",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      },
+      "held": {
+        "time": "02:27",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "end": {
+        "time": "03:12",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "target": "Target · Petrel",
+        "stock": "5 torpedoes · 1 VLS round"
+      },
+      "release": {
+        "name": "Petrel · Target\nSelected",
+        "cue": "Selected",
+        "selected": "C04",
+        "owner": "SABLE · MANUAL",
+        "exterior": true,
+        "camera": "own",
+        "time": "03:12",
+        "weapon": "Ready",
+        "box": [
+          1497,
+          391.375,
+          394,
+          96.5625
+        ],
+        "fits": true,
+        "hit": true,
+        "helm": true,
+        "crew": "",
+        "mastGap": 8,
+        "mast": [
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

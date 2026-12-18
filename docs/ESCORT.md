@@ -2631,3 +2631,28 @@ The [earlier crosshair](evidence/optional-return/prior.jpg) looked like a destin
 The 20 ordinary and terminal runs matched across the [earlier build](evidence/optional-return/mixed-control.json) and [first revision](evidence/optional-return/mixed-final.json), including both first boards and all 18 departure hashes and starting tracks. After adding the accessible label to the optional button, the [mixed choices](evidence/optional-return/optional-mixed.json) matched again at both sizes. All [six archived port checks](evidence/optional-return/optional-legacy.json) retained the original journals. The 86 targeted tests passed.
 
 Build with `npm run build && npm run offline`. Use separate OUT directories for `node tools/stand-down.mjs`, `node tools/stand-down.mjs --history`, `node tools/fleet-payoff.mjs`, `node tools/fleet-payoff.mjs --mixed` and `node tools/port-continue.mjs`. The control used dfb76101 with its own scripts.
+
+## Does confirming Petrel order a launch?
+
+#395 #397 #22 #102 #385 #73 · Reid at 02:27 has a Single torpedo loaded for Petrel and an incoming warning. During Evade, inspecting Royal Viking Star leaves the loaded target on Petrel. The row for the prepared target says “Confirm, keep view” when selection preserves the camera. Returning Home changes the camera independently. The crew states that launch is manual when the current report lasts beyond the hold. If the report might expire first, the track deadline still takes priority.
+
+Three independent Astra 6.3 readers predicted outcomes from one paused exterior frame each. Each named Sable as the controlled boat, Royal Viking Star as selected and Petrel as the target. Both the [original](evidence/petrel-contacts/reef.jpg) and [confirmation wording alone](evidence/petrel-contacts/bank.jpg) left automatic firing unclear. The [manual launch reminder](evidence/petrel-contacts/islet.jpg) reader expected a separate order but questioned where to issue it and whether confirmation changes the selection. These observations cannot establish a comparative win. A separate reviewer noted the distance from the lower-left helm to the warning and Weapons. Compare [temporary information and sightlines](https://gameaccessibilityguidelines.com/avoid-placing-essential-temporary-information-outside-the-players-eye-line/) and [Cold Waters p. 10](https://github.com/pclaurent/ColdWaters/blob/e945c357f67787efccea3d0850637dda09fe9b15/Docs/Cold_Waters_Operations_Manual.pdf) on distinct contact and tube selection.
+
+At 1920×1080/150% the prepared row shrank from 176.125 to 149.875 CSS pixels between [release](evidence/petrel-contacts/1920-traffic-release.jpg) and [confirmation](evidence/petrel-contacts/1920-traffic-confirmed.jpg). The row below moved into the old hit area. Splitting the report timer across the two lines already used for target and action gives the action room. Another check found Contacts [covering the mast controls](evidence/petrel-contacts/covered.jpg) by 19.1875 pixels at 1440×900/120% and 30 at 1920×1080/150%. The exterior desk now reserves the mast row when visible.
+
+Two more independent Astra 6.3 readers each saw one 1440×900 release frame. The [traffic reader](evidence/petrel-contacts/1440-traffic-release.jpg) chose the Petrel row and expected to keep the camera and all rounds. They questioned whether the shortcut in Weapons kept the same view. The [Petrel reader](evidence/petrel-contacts/1440-petrel-release.jpg) chose Launch and expected four torpedoes left but could not tell whether the camera would follow the weapon. Both named Sable. These are predictions. The release checks stop at an enabled Launch.
+
+With VLS loaded for Kelda and traffic selected, [Contacts clears all three visible mast controls](evidence/petrel-contacts/clear.jpg) by 8 CSS pixels at both sizes. [Lens entry](evidence/petrel-contacts/lens.jpg) and exit worked while paused at 00:40 and Weapons still required reselection. Compare [overlap](evidence/petrel-contacts/mast-prior.json) and [clearance](evidence/petrel-contacts/mast-verified.json). The earlier probe also counted a hidden sights button. Only visible buttons count in the revised corner checks. Both [lens restrictions](evidence/petrel-contacts/petrel-lens.json) runs passed.
+
+Rebuild with `npm run build && npm run offline`. Run each check with a separate OUT directory in muted, offline Chromium with a controlled clock.
+
+```sh
+OUT=results/petrel-stable node tools/evade-confirm.mjs --contacts
+OUT=results/mast-verified node tools/lens-restrictions.mjs --mast
+OUT=results/petrel-lens node tools/lens-restrictions.mjs --gate
+OUT=results/petrel-cues node tools/contact-cues.mjs
+```
+
+For 9e8125b6 use its offline HTML as BUILD with the current tools. Add `--prior-cue` to the first command and `--control` to the second. [Eight drill and war runs](evidence/petrel-contacts/petrel-cues.json) covered pointer and keyboard selection at both desktop sizes with 100% and 120% UI. All 205 focused tests passed. Human comprehension, audio and M2 frame times remain unmeasured.
+
+[Four control runs](evidence/petrel-contacts/petrel-prior.json) and [four revised runs](evidence/petrel-contacts/petrel-stable.json) paired 1440×900/120% clicks and 1920×1080/150% Enter with each selection. Chart, Exterior and Home preserved the inspected ship. At 03:12 keeping Petrel selected enabled Launch. Inspecting traffic required confirming Petrel first. Neither path spent ammunition or changed the saved patrol. Helm orders, camera mode and clock matched the control at corresponding checkpoints. The target rectangle stayed fixed from [release](evidence/petrel-contacts/release.jpg) through [confirmation](evidence/petrel-contacts/confirmed.jpg) at both sizes.

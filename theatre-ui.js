@@ -224,7 +224,7 @@ function updateUnitList(s,focusId,$,act,selected,contactCamera){
     // and camera effects still belong to this row, launch stays in Weapons.
     const target=!!effect&&b.prepared?.id===v.id&&b.seen164?.[v.id]===true
     const selectTarget=target&&camera==='keep'&&pressed==='false'
-    const action=selectTarget?'Select, keep view':effect
+    const action=selectTarget?'Confirm, keep view':effect
     const heading=target?name+' · Target':name
     if(target&&!row.dataset.target)row.dataset.target='true'
     else if(!target&&row.dataset.target)delete row.dataset.target

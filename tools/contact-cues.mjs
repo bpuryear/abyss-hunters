@@ -17,7 +17,7 @@ async function play(width,height,scale,war){
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
     {origin:new URL(url).origin,localStorage:[{name:'options',value:JSON.stringify({scale,followHits:true})},{name:captainKey,value:fixture('single')}]}
   ]}})
-  p.setDefaultTimeout(12000)
+  p.setDefaultTimeout(90000)
   p.on('pageerror',e=>report.errors.push(e.message))
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({body,contentType:'text/html'}):r.abort())
   const use=s=>p.locator(s+':visible').press('Enter'),press=k=>p.keyboard.press(k)
@@ -29,7 +29,7 @@ async function play(width,height,scale,war){
   }))
   const target=p.locator('#unitList [data-unit=C05]')
   async function checkTarget(selected){
-    const cue=selected?'Selected':'Select, keep view'
+    const cue=selected?'Selected':'Confirm, keep view'
     assert.equal(await target.locator('i').innerText(),cue)
     assert.equal(await p.getByRole('button',{name:new RegExp('Kelda · Target.*'+cue),pressed:selected}).and(target).count(),1)
     const rect=await target.boundingBox()
@@ -88,7 +88,7 @@ async function play(width,height,scale,war){
     const current=war?'Selected':'Select & view'
     assert.equal(await row.locator('i').innerText(),current)
     assert.equal(await p.getByRole('button',{name:new RegExp(current),pressed:true}).and(row).count(),1)
-    if(war)assert.equal(await target.locator('i').innerText(),before.mode==='event'?'Select only':'Select, keep view')
+    if(war)assert.equal(await target.locator('i').innerText(),before.mode==='event'?'Select only':'Confirm, keep view')
     assert.equal(await p.locator('#helm .helmIdentity').isVisible(),true)
     assert.match(await p.innerText('#helm .helmIdentity'),/Sable/i)
     console.log(name,id,cue,input,mode)

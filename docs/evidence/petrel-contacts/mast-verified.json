@@ -1,0 +1,62 @@
+{
+  "prior": false,
+  "identity": false,
+  "mast": true,
+  "sha256": "1fb9d47c86d1ae58326186988351e0e30583bb8decc5e6b4d1e1059d964fde53",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "scope": "F",
+      "access": {
+        "clearance": 8,
+        "buttons": [
+          {
+            "id": "scopeDepth",
+            "enabled": false,
+            "clear": true
+          },
+          {
+            "id": "mastToggle",
+            "enabled": true,
+            "clear": true
+          },
+          {
+            "id": "scopeEnter",
+            "enabled": true,
+            "clear": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "scope": "X",
+      "access": {
+        "clearance": 8,
+        "buttons": [
+          {
+            "id": "scopeDepth",
+            "enabled": false,
+            "clear": true
+          },
+          {
+            "id": "mastToggle",
+            "enabled": true,
+            "clear": true
+          },
+          {
+            "id": "scopeEnter",
+            "enabled": true,
+            "clear": true
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
