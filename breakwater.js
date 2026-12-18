@@ -1,3 +1,4 @@
+import {advancePassage,interruptPassage} from './escort-passage.js'
 import {stocked} from './contact-watch.js'
 import {ceasefireAt,accord} from './captain-calendar.js'
 import {advanceCareer,warTarget} from './captain-watch.js'
@@ -43,7 +44,7 @@ export function validFleet(c){
     c.journal.every((e,i)=>validDay(c,e,i))&&
     validVoyage(c)&&(c.result==='win')===c.fleet.slice(0,3).every(n=>n===2)
 }
-export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':'Under way'
+export const status=v=>v.loss===2?v.kind==='site'?'Offline':'Lost':v.loss?'Damaged':v.kind==='site'?'Online':v.atAnchor?'At anchor':'Under way'
 export const patrolWindow=(c,i)=>[330,280,375][i]+(c.fleet[2]===2?60:0)
 export function assemble(s,legacy=false,version=7){
   const b=s.battle,c=b.c,i=b.index
@@ -183,6 +184,11 @@ export function commit(s,report){
 }
 export function runTheatre(s,report,finish,random){
   const b=s.battle
+  const group=b.passage
+  if(group&&advancePassage(group,s.contacts,s.time)==='arrival'){
+    const seen=s.contacts.filter(v=>group.members.includes(v.id)&&b.seen164[v.id])
+    if(seen.length)log(s,report,seen.map(v=>v.name).join(' and ')+' · At anchor.')
+  }
   for(const v of s.contacts){
     if(v.role==='Traffic'){
       const t=b.traffic
@@ -195,7 +201,11 @@ export function runTheatre(s,report,finish,random){
       v.speed=0
       log(s,report,v.name+' stopped. Machinery flooded.')
     }
-    if(s.single&&v.id==='C06'&&moveEscort(s,v))continue
+    if(s.single&&v.id==='C06'&&moveEscort(s,v)){
+      delete v.atAnchor
+      continue
+    }
+    if(group?.phase==='under way'&&group.members.includes(v.id))continue
     if(v.kind==='sub')v.heading=(v.heading+.3)%360
     const a=v.heading*Math.PI/180
     v.x+=Math.sin(a)*v.speed*.514444
@@ -270,6 +280,7 @@ export function runTheatre(s,report,finish,random){
   }
   if(s.single){
     const message=updateCrossing(s)
+    if(group)interruptPassage(group,s.contacts,b.sweep,s.time)
     if(message){
       b.report=b.cue?b.report+' '+message:message
       report(s,b.wake?.automatic?message:b.report)

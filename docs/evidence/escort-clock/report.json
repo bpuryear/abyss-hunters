@@ -1,0 +1,29 @@
+{
+  "sha256": "1f7843237c89a3b074a972410566ccf19bdbf978c12b58979d8ba8da3d033da5",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "name": "observer",
+      "width": 1440,
+      "height": 900,
+      "before": "OBSERVING · TERNVIEW 309° NWCAMERA\nReturn to Sable [Home]\nUnder way · Length 123 m",
+      "after": "OBSERVING · TERNVIEW 308° NWCAMERA\nReturn to Sable [Home]\nAt anchor · Length 123 m",
+      "arrival": [
+        "Kelda and Tern · At anchor."
+      ],
+      "restored": true
+    },
+    {
+      "name": "chart",
+      "width": 1920,
+      "height": 1080,
+      "arrival": [
+        "Kelda and Tern · At anchor."
+      ],
+      "restored": true
+    }
+  ],
+  "errors": [],
+  "date": "18 June 1984 · 06:08:25 UTC",
+  "passed": true
+}

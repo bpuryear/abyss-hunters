@@ -1,0 +1,112 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {startCareerPatrol} from './captain-patrol.js'
+import {campaignStamp} from './captain-calendar.js'
+import {advancePassage} from './escort-passage.js'
+import {moveConvoy} from './convoy.js'
+import {crossingTraffic} from './bluewater.js'
+import {moveTransit} from './traffic.js'
+import {moveEscort} from './crossing.js'
+import {step,order} from './sim.js'
+import {respond} from './combat-watch.js'
+import {watchView} from './watch-view.js'
+import {contactStatus} from './contact-status.js'
+import {record,encodeBattle,decodeBattle} from './single-check.js'
+import {warReport} from './war-patrol.js'
+
+function patrol(seed,mission,second=false){
+  const s=startCareerPatrol(mission,second,seed)
+  const inputs=[[0,'ocean207-2',0,'manual']]
+  function issue(key,value=null){
+    record(inputs,s,key,value)
+    if(key==='select')s.battle.selected=value
+    else assert.notEqual(order(s,key,value),false)
+  }
+  function tick(){step(s);respond(s);assert.equal(s.result,null)}
+  function reload(){
+    const raw=encodeBattle(s,inputs)
+    assert.equal(JSON.parse(raw)[0],106)
+    const replay=decodeBattle(raw,mission,second)
+    assert.deepEqual(replay.state,s)
+    assert.equal(encodeBattle(replay.state,replay.inputs),raw)
+  }
+  return {s,issue,tick,reload}
+}
+const unit=(s,id)=>s.contacts.find(v=>v.id===id)
+const pose=v=>[v.x,v.y,v.heading,v.speed,v.loss]
+for(const [seed,mission,second,arrival] of [[7,'raider',false,505],[8,'sweep',false,574],[10,'raider',true,567]]){
+  test(mission+' '+seed+' · two groups keep their schedules without Sable and during observation',()=>{
+    const {s,issue,tick,reload}=patrol(seed,mission,second)
+    const b=s.battle,group=b.passage
+    // No ownship, orders, survey state or camera in the independent world.
+    const alone=structuredClone({contacts:s.contacts.filter(v=>v.kind==='ship'||v.role==='Traffic'),
+      battle:{traffic:b.traffic,convoy:b.convoy,passage:group}})
+    const transit=alone.contacts.find(v=>v.role==='Traffic')
+    issue('speed',0)
+    for(let t=1;t<=600;t++){
+      alone.time=t
+      moveTransit(transit,alone.battle.traffic,t)
+      advancePassage(alone.battle.passage,alone.contacts,t)
+      moveConvoy(alone.battle.convoy,t,crossingTraffic(alone))
+      if([420,432,444,456].includes(s.time))issue('survey','Sonar')
+      if(s.time===480)issue('select','C06')
+      tick()
+      assert.ok(!('passage' in watchView(s).battle))
+      assert.deepEqual(group,alone.battle.passage)
+      for(const id of group.members)assert.deepEqual(pose(unit(s,id)),pose(unit(alone,id)))
+      assert.deepEqual(b.convoy.members.map(pose),alone.battle.convoy.members.map(pose))
+      if([1,90,arrival-1,arrival,600].includes(t))reload()
+      if(t===arrival)assert.match(campaignStamp(s,true),second?/19 June 1984/:/18 June 1984/)
+    }
+    assert.equal(group.arrived,arrival)
+    assert.equal(group.phase,'arrived')
+    const lead=unit(s,'C05')
+    assert.ok(Math.hypot(lead.x-group.destination.x,lead.y-group.destination.y)<.01)
+    for(const id of group.members)assert.equal(contactStatus(s,unit(s,id)),'At anchor')
+    assert.deepEqual(s.logTimes.filter((_,i)=>s.log[i]==='Kelda and Tern · At anchor.'),[arrival])
+    assert.deepEqual(b.career.engagements,[])
+    assert.deepEqual(warReport(s).sunk,[])
+    assert.equal(b.ammo,6)
+    assert.ok(!b.sweep)
+  })
+}
+test('silent arrival reveals neither vessel, a single active report names only its subject',()=>{
+  for(const seen of [false,true]){
+    const {s,issue,tick}=patrol(7,'raider')
+    while(s.time<506){
+      if(seen&&s.time===420)issue('survey','Sonar')
+      tick()
+    }
+    assert.equal(s.battle.passage.arrived,505)
+    assert.deepEqual(s.log.filter(v=>v.includes('At anchor')),seen?['Kelda · At anchor.']:[])
+    assert.ok(!watchView(s).contacts.some(v=>v.id==='C06'))
+  }
+})
+for(const id of ['C04','C05'])test(id+' hit releases Tern before the crossing takes control',()=>{
+  const {s,issue,tick,reload}=patrol(7,'sweep')
+  while(!s.battle.seen164[id]){
+    issue('survey','Sonar')
+    for(let i=0;i<12;i++)tick()
+  }
+  issue('select',id)
+  issue('prepare','single')
+  for(let i=0;i<4;i++)tick()
+  issue('fire')
+  while(!s.battle.sweep&&s.time<130)tick()
+  assert.ok(s.battle.sweep)
+  assert.equal(s.battle.passage.interrupted,s.time)
+  assert.equal(s.battle.passage.cause,id==='C04'?'Tern reassigned':'C05 hit')
+  reload()
+  const expected={...unit(s,'C06')}
+  assert.ok(moveEscort({battle:s.battle,time:s.time+1},expected))
+  tick()
+  assert.deepEqual(pose(unit(s,'C06')),pose(expected))
+  reload()
+})
+test('105 preserves the original independent courses and re-encodes exactly',()=>{
+  const raw='[105,7,120,[[0,"ocean207-2",0,"manual"],[0,"survey","Sonar"]],93788618]'
+  const {state,inputs}=decodeBattle(raw,'raider')
+  assert.equal(unit(state,'C06').heading,240)
+  assert.ok(!Object.hasOwn(state.battle,'passage'))
+  assert.equal(encodeBattle(state,inputs),raw)
+})

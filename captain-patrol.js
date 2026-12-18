@@ -1,3 +1,5 @@
+import {assignPassage} from './escort-passage.js'
+import {placeFleet} from './coast-motion.js'
 import {warOrders,targets} from './war-patrol.js'
 import {warMissions,warTarget} from './captain-watch.js'
 import {mailSite,recorderSite,ferryDue,campaignSeeds,patrolArea,pierSite,reliefScheduled,surveySite} from './captain-calendar.js'
@@ -14,7 +16,7 @@ export const approachCourses={
 
 export const freeHeading=linden=>linden?22:338
 
-export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false){
+export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=false,linden=false,freePier=false,volunteerPier=true,sunk=[],heavySpent=false,escortClock=true){
   if(!campaignSeeds.includes(seed))throw Error('Unknown campaign seed')
   if(!warMissions.includes(mission)&&!['ferry','free','onward','replacement','survey','explore','recovery'].includes(mission))throw Error('Unknown patrol')
   const s=startEncounter(seed,false,0,true,'ocean207-2','manual')
@@ -29,6 +31,10 @@ export function startCareerPatrol(mission,larkSailing=false,seed=7,morrowWindow=
     if(sunk.includes(target))throw Error('Target already sunk')
     s.contacts=s.contacts.filter(v=>!sunk.includes(v.id))
     b.career={mission,war:true,legacy:true,second:!!larkSailing,sunk:[...sunk],engagements:[],initialHeavySpent:heavySpent,heavySpent}
+    if(escortClock){
+      b.passage=assignPassage(s.contacts,seed,!!larkSailing)
+      if(b.passage)placeFleet(s)
+    }
     b.rival=target?targets[target].name:'Free hunt'
     b.assignmentDue=s.deadline
     return s

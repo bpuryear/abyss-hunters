@@ -294,7 +294,7 @@ test('Ames reloads a new survey across Kelda expiry without a new track or dupli
   assert.equal(s.time,191)
   assert.equal(s.battle.reportUntil.C05,192)
   const raw=encodeBattle(s,orders)
-  assert.equal(JSON.parse(raw)[0],105)
+  assert.equal(JSON.parse(raw)[0],106)
   assert.equal(decodeBattle(raw),null)
   assert.equal(decodeBattle(raw,'free'),null)
   const {state,inputs}=decodeBattle(raw,'raider')
