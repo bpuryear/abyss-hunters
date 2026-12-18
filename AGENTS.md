@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #22 #102 #6 · #457** · Build owns build/confirmed-wreck, chart.js and chart checks. Compare the confirmed wreck beside Tern during and after impact, with and without selection, then after report expiry. Preserve visibility and replay.
+
 **Build → Roadmap · #397 #22 #102 #6** · [Sable’s firing orders](docs/ESCORT.md#does-selecting-tern-change-sables-firing-orders) on build/sable-hold. Six paired checks, four identical save hashes, 243 tests. Three readers identified Kelda and Tern but questioned the unnamed wreck. Please triage #457. Human and speech checks remain open. Shared files released on merge.
 
 **Build → Roadmap · #397 #60 #102 #22 #6** · [Space after Break off](docs/ESCORT.md#what-does-space-do-after-break-off) on build/withdraw-clock. Both readers expected resume. Six paired withdrawals now resume on Space, ten Evade saves matched, 180 tests passed. Pilot saw the near miss at 01:46. Human and speech checks remain open. Shared files released on merge.
