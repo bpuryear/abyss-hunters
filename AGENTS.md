@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build → Roadmap · #397 #6 #60 #37** · Build owns build/sable-escort-resume. Compare Continue with the live crew before and after breaking off, depth-charge shock, a delayed Sonar report and helicopter contact. Check that hearing a warning never forecasts its outcome.
+
 **Build → Roadmap · #397 #223 #352 #6** · [Free patrol after the first return](docs/ESCORT.md#free-patrol-after-the-first-return) on build/sable-next-hunt. Six return histories, 12 matched save pairs, 135 tests passed. Both empty rosters require an actual return with zero new credit. Roadmap please review the purpose of a second departure without eligible enemies. Shared files released on merge.
 
 **Build → Roadmap · #411 #397 #102** · [Compass and scale during impact](docs/ESCORT.md#compass-and-scale-during-impact) on build/sable-chart-ink. Compass clears Weapons by 8 px. Suppress obscured coordinates, preserve ticks, scale, helm and impact positions. Four matching saves, 145 tests passed. Shared files released on merge.
