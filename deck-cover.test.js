@@ -177,12 +177,15 @@ test('40 mm close-ups share the cruiser map without leaking its direction or sca
   assert.equal(sun.castShadow,false)
 })
 
-test('Pacific gun fittings keep their paint boundary across both index ranges',()=>{
-  for(const model of ['essex','casablanca','cimarron','lst']){
+test('Moving gun fittings keep their paint boundary across both index ranges',()=>{
+  for(const model of ['essex','casablanca','cimarron','lst','adams','knox']){
     const {root,shader,material}=transitHull(model)
     const {batteries,vertices,distant}=assets[model]
     const first=shader.uniforms.mountStart.value
-    assert.equal(material.defines.ABYSS_PACIFIC,1)
+    const escort=model==='adams'||model==='knox'
+    assert.equal(material.defines.ABYSS_MOUNTS,1)
+    assert.equal(material.defines.ABYSS_PACIFIC,escort?undefined:1)
+    assert.equal(material.defines.ABYSS_ENAMEL,escort?1:undefined)
     assert.equal(first,batteries[0].range[0])
     assert.equal(vertices,batteries.at(-1).range[2])
     const geometry=root.children[0].geometry

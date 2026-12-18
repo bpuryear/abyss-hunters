@@ -35,7 +35,7 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,mk10Mount,mk10bMount,singleMount,singlebMount,mk26Mount,sparrowMount,seacatMount,seadartMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,steamMount,mk42Mount,mk42bMount,mk10Mount,mk10bMount,singleMount,singlebMount,mk26Mount,sparrowMount,seacatMount,seadartMount,akMount,twinMount,lampMount,boforsMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
@@ -1027,9 +1027,9 @@ export function createOcean(canvas){
  const snow=marineSnow(uniforms)
  scene.add(snow)
  const detailPoint=new T.Vector3()
- const closeUps={mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
+ const closeUps={steam:steamMount,mk42:mk42Mount,mk42b:mk42bMount,mk10:mk10Mount,mk10b:mk10bMount,single:singleMount,singleb:singlebMount,mk26:mk26Mount,bofors:boforsMount,lamp:lampMount,ak630:akMount,ak725:twinMount,sparrow:sparrowMount,seacat:seacatMount,seadart:seadartMount}
  let deckDetail=false
- const poses={mk10:[-2.11,.025,72],mk10b:[2.23,.28,70],single:[2.13,.16,129],singleb:[.83,.26,130],mk26:[1.04,.62,69],bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],seacat:[1.17,.195,66],seadart:[.27,.23,117],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={steam:[.92,.24,69],mk42:[-2.31,.195,81],mk42b:[.86,.245,82],mk10:[-2.11,.025,72],mk10b:[2.23,.28,70],single:[2.13,.16,129],singleb:[.83,.26,130],mk26:[1.04,.62,69],bofors:[1.04,.62,86],lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],seacat:[1.17,.195,66],seadart:[.27,.23,117],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1222,6 +1222,8 @@ export function createOcean(canvas){
        detailPoint.fromArray(mount.base)
        detailPoint.y+=deckDetail==='mk10'||deckDetail==='mk10b'?2.5:deckDetail==='ak630'?1:mount.joint[1]-.32
        if(deckDetail==='single'||deckDetail==='singleb')detailPoint.y-=.62
+       if(deckDetail==='mk42'||deckDetail==='mk42b')detailPoint.z+=Math.sign(mount.base[2])*1.24
+       if(deckDetail==='steam')detailPoint.y-=.55
        if(deckDetail==='seadart')detailPoint.y-=.67
        if(deckDetail==='lamp')detailPoint.y+=.17
        if(deckDetail==='bofors'){
@@ -1650,6 +1652,8 @@ export function createOcean(canvas){
    }
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.hasSteam=unit=>!!steamMount(unit)
+ render.hasMk42b=unit=>!!mk42bMount(unit)
  render.hasMk10=unit=>!!mk10Mount(unit)
  render.hasMk10b=unit=>!!mk10bMount(unit)
  render.hasSingle=unit=>!!singleMount(unit)
@@ -1675,6 +1679,7 @@ export function createOcean(canvas){
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
    // Leahy trains her second launcher aft. Both on Long Beach face forward.
    if(deckDetail==='mk10b'&&unit?.model==='leahy')a=Math.PI-a
+   if(deckDetail==='steam'&&unit?.model==='knox'){a=1.24;e=.24;r=60}
    if(deckDetail==='single'&&unit?.model==='brooke'){a=.89;e=.16}
    // Keep LST muzzles off the bright rim and show all four mouths on Hornet.
    if(deckDetail==='bofors'&&unit?.model==='lst'){a=2.72;e=.62;r=80}

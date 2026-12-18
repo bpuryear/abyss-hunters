@@ -163,6 +163,7 @@ def shell():
         for i in range(5):
             a=i*tau/5
             rod((x,-L*.884,-D*.85),(x+1.64*cos(a),-L*.884-.4,-D*.85+1.64*sin(a)),.46,'957446',6,.55)
+    steam=key in ('adams','knox')
     for s in sides:
         for u in (.67,-.76,-.9):
             x=s*B*.56
@@ -170,6 +171,8 @@ def shell():
             box(x,L*u,Z+rise-.08,.92,1.88,.32,shade,.15)
             for j in sides:
                 post(x,L*u+j*.5,Z+rise+.24,.2,.47,black)
+                if steam and u>0:
+                    post(x,L*u+j*.5,Z+rise+.69,.237,.058,shade,10,.94)
         if key=='kidd':
             # Keep the windlass and anchor cables well ahead of the gun.
             post(s*1.54,65.52,Z+.66,.68,.98,steel,10)
@@ -178,6 +181,24 @@ def shell():
             continue
         a=(s*.93,L*.706,Z+.82)
         b=(s*1.12,L*.921,Z+2.29)
+        if steam:
+            # Cast base, dark cable groove, flared lip and brake cover.
+            x,y=a[:2]
+            post(x,y,Z+.65,.639,.39,shade,14,.92)
+            post(x,y,Z+1.04,.58,.085,steel,14)
+            post(x,y,Z+1.125,.466,.238,black,14,1.06)
+            post(x,y,Z+1.363,.609,.081,steel,14,.96)
+            post(x,y,Z+1.444,.291,.091,shade,10,.84)
+            post(x,y,Z+1.535,.164,.043,pale,6)
+            # Keep the cable just above the rising forecastle and drop
+            # its end into the dark oval of the hawse.
+            rod((x,y,Z+1.21),b,.11,black,6)
+            for i in range(6):
+                u=(i+1)*.022+.023
+                rod((x-.14,y+u*(b[1]-y),Z+1.21+u*1.08),
+                    (x+.14,y+u*(b[1]-y),Z+1.21+u*1.08),.048,shade,4)
+            oval(*b,.56,.72,.19,ink,7)
+            continue
         post(*a[:2],Z+.53,.55,.79,shade)
         post(*a[:2],Z+1.32,.66,.13,pale)
         rod(a,b,.135,black)

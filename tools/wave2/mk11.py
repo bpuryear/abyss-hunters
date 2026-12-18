@@ -8,6 +8,10 @@ def _race():
     post(0,0,.3,2.79,.104,black,32)
     for s in sides:
         box(s*2.857,0,.022,.112,.19,.284,red)
+        # Raked feet around the stationary drum, below the rotating rim.
+        for d in sides:
+            rod((s*2.33,d*2.33,.089),(s*1.99,d*1.99,.257),.156,ash,8,.84)
+            rod((s*2.09,d*2.09,.201),(s*2.04,d*2.04,.23),.161,steel,8)
 
 
 def _carriage(axis):
@@ -31,6 +35,9 @@ def _carriage(axis):
         for off,width,col in [(.01,1.41,deck),(.042,1.29,steel)]:
             box(0,s*(1.205+off)+rake*.206,.957,width,.052,1.123,col,
                 dy=rake*1.123)
+        for h in (1.10,1.86):
+            for x in (-.61,.61):
+                box(x,s*1.26+rake*(h-.751),h,.083,.085,.097,ash)
         for i in range(3):
             box(0,s*1.28+rake*(.54+i*.138),1.291+i*.138,.641,.069,.051,ash)
     rod((-1.07,0,axis),(1.07,0,axis),.88,ash,20)
@@ -46,37 +53,41 @@ def _carriage(axis):
 
 
 def _guide(s):
-    # Cross-sections of the deep heel, long beam and beveled nose.
-    x=s*1.547
-    rows=[]
-    for a,w,b,t in [(-2.067,.562,-.309,.313),(-1.776,.617,-.361,.367),
-                    (-.752,.607,-.415,.443),(.519,.61,-.413,.465),
-                    (1.772,.519,-.305,.308),(2.038,.478,-.233,.192)]:
-        rows.append([(u,a,h) for u,h,_ in ring(x,(b+t)/2,0,w,t-b,.086)[::-1]])
-    loft(rows,pale,steel)
-    rod((s*1.186,0,0),(s*1.636,0,0),.719,steel,16)
-    rod((s*1.636,0,0),(s*1.741,0,0),.679,ash,16,.924)
-    # Saddle over the shaft, with a raised oval-ended access plate.
-    box(x,.033,.436,.534,1.453,.131,ash,.131,pale)
-    box(x,.139,.567,.394,.931,.032,shade,.114)
-    box(x,.139,.599,.331,.859,.037,pale,.088)
-    for a in (-.104,.39):
-        box(x,a,.636,.279,.061,.031,steel)
-    # Twin running strips and spaced shoes on the missile side.
-    for h in (-.133,.133):
-        box(s*1.792,.004,h-.078,.105,3.612,.156,deck)
-        box(s*1.851,.004,h-.048,.035,3.62,.096,'908979')
-        for a in (-1.405,.842,1.642):
-            box(s*1.874,a,h-.094,.092,.229,.188,black)
-            box(s*1.916,a,h-.069,.054,.127,.138,steel)
-    # Heel stops project across the rail slot behind the fins.
-    box(s*1.789,-1.945,-.387,1.043,.299,.771,steel,.064,ash)
-    rod((s*1.937,-2.104,0),(s*1.937,-2.152,0),.283,ash,12)
-    rod((s*1.937,-2.152,0),(s*1.937,-2.183,0),.184,shade,12)
-    for h in (-.15,.15):
-        rod((s*2.097,-1.81,h),(s*2.097,-1.719,h),.076,black,8)
-    box(x,1.201,.328,.279,.471,.083,ash,dy=-.061)
-    box(x,1.256,.411,.212,.139,.018,shade)
+    # Adams-class side views show a deep swept cheek above the track.
+    # Keep its entire inboard face clear of the fixed web except at the shaft.
+    def cheek(inner,outer,profile,col):
+        loft([[(s*x,a,h) for a,h in profile[::s]] for x in (inner,outer)],col)
+
+    cheek(1.241,1.794,[(-1.777,-.665),(1.412,-.665),(1.412,-.132),
+                       (1.30,.028),(.139,.642),(-.276,.642),
+                       (-1.637,.095),(-1.777,-.125)],ash)
+    # Outboard spindle fairing and its projecting squared shoulder.
+    rod((s*1.186,0,0),(s*1.245,0,0),.719,steel,16)
+    rod((s*1.79,0,0),(s*1.86,0,0),.554,shade,16)
+    rod((s*1.86,0,0),(s*2.388,0,0),.494,ash,16,.95)
+    rod((s*2.388,0,0),(s*2.504,0,0),.469,ash,16,.73)
+    rod((s*2.504,0,0),(s*2.536,0,0),.339,pale,16,.59)
+    box(s*2.088,0,.251,.697,.49,.458,ash,.057,pale,t=.895)
+    # Narrow upper inspection cover set off by its dark gasket.
+    for x,w,a,h,col in [(1.79,.106,1.354,-.534,shade),
+                        (1.896,.062,1.302,-.483,steel)]:
+        cheek(x,x+w,[(.587,h),(a,h),(a,-.145),(a-.109,-.046),
+                     (.91,-.046),(.827,-.142),(.587,-.142)],col)
+    box(s*1.967,.967,-.394,.056,.597,.182,ash)
+    for a in (-1.336,-.966):
+        box(s*1.817,a,-.538,.074,.276,.323,steel,.028)
+    # Twin bare running strips with spaced shoes and a fork at the nose.
+    for x in (1.39,1.664):
+        box(s*x,.021,-.759,.15,3.582,.105,deck)
+        box(s*x,.021,-.791,.092,3.59,.034,'908979')
+        for a in (-1.363,.733,1.562):
+            box(s*x,a,-.838,.206,.198,.096,black)
+            box(s*x,a,-.871,.155,.129,.054,steel)
+        rod((s*x,1.29,-.228),(s*x,1.67,-.723),.081,steel,6)
+    # Broad heel stop, with a step down below the empty slot.
+    cheek(1.232,1.904,[(-1.813,-1.164),(-1.68,-1.164),(-1.68,-.648),
+                       (-1.596,-.413),(-1.596,-.063),(-1.813,-.063)],steel)
+    rod((s*1.564,-1.809,-.943),(s*1.564,-1.862,-.943),.187,shade,10)
 
 
 def launcher(y,z,sign,limits):

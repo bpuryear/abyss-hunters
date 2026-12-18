@@ -7,7 +7,7 @@ varying vec3 yardNormal;
 uniform float yardLoss;
 uniform vec3 yardScars;
 uniform float yardLength;
-#ifdef ABYSS_PACIFIC
+#ifdef ABYSS_MOUNTS
 flat varying float yardMount;
 #endif
 #ifdef ABYSS_STEEL
@@ -168,6 +168,12 @@ const paint=`
     yPaint*=1.+grit*.15+upper*(vec3(.35,.075,.01)-vec3(.16,.20,.23)*drip);
     vec3 fitting=diffuseColor.rgb*vec3(1.29,1.17,1.08);
     yPaint=mix(yPaint,fitting*(1.+.24*iron),yardMount);
+  #elif defined(ABYSS_ENAMEL)
+    // Moving fittings carry their own baked recess shading. Hull-space
+    // seams and pits would otherwise slide across the painted shields.
+    yPaint=mix(yPaint,diffuseColor.rgb*vec3(1.13,1.06,1.01),yardMount);
+  #endif
+  #ifdef ABYSS_MOUNTS
     pit*=1.-yardMount;
     tide*=1.-yardMount;
     mottling=mix(mottling,.5,yardMount);
@@ -219,7 +225,10 @@ export function weatherHull(model){
   }
   const {mountStart}=model.userData
   for(const mat of materials){
-    if(mountStart!==undefined)mat.defines={...mat.defines,ABYSS_PACIFIC:1}
+    if(mountStart!==undefined){
+      mat.defines={...mat.defines,ABYSS_MOUNTS:1}
+      if(!mat.defines.ABYSS_ENAMEL)mat.defines.ABYSS_PACIFIC=1
+    }
     if(model.userData.subFinish)mat.defines={...mat.defines,SUB_FINISH:1}
     const previous=mat.onBeforeCompile
     // Capture before wrapping. Three's default key is the hook source.
@@ -233,7 +242,7 @@ export function weatherHull(model){
       if(mountStart!==undefined)shader.uniforms.mountStart={value:mountStart}
       shader.vertexShader=`varying vec3 yardPos;
         varying vec3 yardNormal;
-        #ifdef ABYSS_PACIFIC
+        #ifdef ABYSS_MOUNTS
           uniform int mountStart;
           flat varying float yardMount;
         #endif
@@ -241,7 +250,7 @@ export function weatherHull(model){
         shader.vertexShader.replace('#include <begin_vertex>',
           `#include <begin_vertex>
           yardPos=position;yardNormal=normal;
-          #ifdef ABYSS_PACIFIC
+          #ifdef ABYSS_MOUNTS
             yardMount=float(gl_VertexID>=mountStart);
           #endif
           `)

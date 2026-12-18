@@ -7,10 +7,14 @@ def _train(axis):
     box(0,0,.401,3.18,2.22,.149,steel,.18,deck)
     # Narrow the drive case to clear the lower edges as the cells elevate.
     box(0,0,.55,2.77,1.21,.076,shade,.114,ash,t=.84)
+    # Drive housings below the high, open waist of the mount.
+    box(0,-.79,.55,1.294,.38,.247,steel,.048,ash)
+    rod((-.78,.844,.812),(.78,.844,.812),.186,shade,10)
     for s in sides:
-        box(0,s*.825,.55,1.294,.312,.158,steel)
-        box(0,s*.978,.565,.946,.063,.117,ash)
-        box(0,s*1.014,.602,.288,.041,.04,deck)
+        box(s*.531,.824,.55,.415,.512,.541,steel,.069,pale)
+        rod((s*.531,1.074,.865),(s*.531,1.125,.865),.161,ash,8)
+        rod((s*.531,1.121,.865),(s*.531,1.14,.865),.07,deck,8)
+        rod((s*.11,.844,.812),(s*.351,.844,.812),.209,ash,10)
         # The two trunnion standards occupy the long slots in the roof plan.
         x=s*1.017
         outline=[(-1.079,.52),(1.079,.52),(.429,axis+.108)]
@@ -23,19 +27,50 @@ def _train(axis):
             box(x,end*1.047,.504,.276,.043,.094,deck)
 
 
-def _door(x,end,h):
-    # Raised rectangular seals and a round inspection plug on each cover.
+# SeaForces Mk 25 photos 008 and 009 (Blue Ridge). Knox's own photos
+# resolve the slots and plain sides but not the hardware on the end faces.
+def _cover(x,h):
     def rim(y,w):
-        return [(a,end*y,b) for a,b,_ in ring(x,h,0,w,w)[::-end]]
-    a,b,c=rim(1.975,.902),rim(2.026,.855),rim(2.026,.768)
-    join(a,b,steel)
-    join(b,c,pale if end>0 else ash)
-    d=rim(2.012,.734)
-    join(c,d,shade)
-    add(d,'c3cac7' if end>0 else steel)
-    rod((x,end*2.009,h+.117),(x,end*2.038,h+.117),.086,
-        white if end>0 else deck,8)
-    box(x,end*2.035,h-.383,.26,.051,.058,steel)
+        return [(a,y,b) for a,b,_ in ring(x,h,0,w,w)[::-1]]
+    a,b,c=rim(1.975,.905),rim(2.017,.889),rim(2.017,.832)
+    join(a,b,shade)
+    join(b,c,ash)
+    d=rim(2.029,.819)
+    join(c,d,pale)
+    add(d,'c3cac7')
+    for s in sides:
+        box(x+s*.43,2.016,h-.074,.045,.043,.148,steel)
+
+
+def _diaphragm(x,h):
+    # Dark, dished exhaust cover with a projecting clip at each top corner.
+    def rim(y,r):
+        return [(x+r*cos(i*tau/12),-y,h+r*sin(i*tau/12)) for i in range(12)]
+    a,b,c=rim(1.975,.45),rim(2.024,.423),rim(2.049,.287)
+    join(a,b,black)
+    join(b,c,'46525a')
+    d=rim(2.011,.121)
+    join(c,d,'34404a')
+    add(d,black)
+    for s in sides:
+        box(x+s*.362,-2.039,h+.356,.155,.157,.091,steel,top=pale)
+
+
+def _roof(axis):
+    # Two continuous transverse angles. Three short ties span each slot
+    # above its trunnion (Nassau, SeaForces Mk 25 photo 007).
+    z=axis+.927
+    for s in sides:
+        y=s*1.634
+        box(0,y,z-.013,4.064,.048,.127,ash,top=white)
+        box(0,y+s*.045,z+.114,4.064,.138,.026,pale,top=white)
+        for a in (-.315,0,.315):
+            box(s*1.017,a,z-.117,.235,.099,.13,steel,top=pale)
+        # Paired fastener rows on the pale top sheets.
+        for x in (s*.478,s*1.556):
+            for a in (-1.815,-.871,.871,1.815):
+                for dx in (-.142,0,.142):
+                    add(ring(x+dx,a,z+.006,.037,.045),steel)
 
 
 def _cells(axis):
@@ -48,19 +83,16 @@ def _cells(axis):
         for x in (s*.478,s*1.556):
             box(x,0,axis-.927,.922,3.912,1.854,'aab6b8',top='d7dcd5')
             for end in sides:
-                box(x,end*1.96,axis-.924,.92,.034,1.848,deck)
+                box(x,end*1.96,axis-.924,.92,.034,1.848,deck if end>0 else ash)
                 for h in (axis-.461,axis+.461):
-                    _door(x,end,h)
-                box(x,end*1.824,axis+.926,.91,.073,.022,pale)
-        for a in (-1.691,0,1.691):
-            box(s*1.017,a,axis+.752,.236,.284,.161,ash,top=pale)
-        # Flush side joint and end clamps on the exposed outer shell.
-        box(s*2.018,0,axis-.021,.023,3.908,.042,shade)
-        for a in (-1.819,1.819):
-            box(s*2.032,a,axis-.922,.036,.067,1.844,ash)
-        for a,b,r,col in [(2.012,2.062,.301,steel),(2.062,2.089,.224,ash),
-                          (2.089,2.107,.119,shade)]:
-            rod((s*a,0,axis),(s*b,0,axis),r,col,10)
+                    if end>0:
+                        _cover(x,h)
+                    else:
+                        _diaphragm(x,h)
+        # The trunnions are inboard. Only sheet joints cross the outer skin.
+        box(s*2.018,0,axis-.012,.017,3.908,.024,steel)
+        box(s*2.018,0,axis+.872,.019,3.91,.054,pale)
+    _roof(axis)
 
 
 def launcher(y,z,sign,limits):

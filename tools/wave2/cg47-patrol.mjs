@@ -5,6 +5,7 @@
 // LIVE_RAILS=1 MODEL=kidd follows both arms through a reversal.
 // LIVE_RAILS=1 MODEL=type21, leander or bristol follows the aft launcher.
 // LIVE_RAILS=1 MODEL=leahy, longbeach or california also accepts SECOND=1 for station two.
+// LIVE_RAILS=1 MODEL=adams or knox accepts STATION=mk42 or (Adams only) mk42b.
 // SHADOWS=0 checks the parent before adding shadows to the selected view.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -87,9 +88,11 @@ await mkdir(out,{recursive:true})
 const url='http://localhost/Abyss.html',errors=[]
 const ten=['leahy','belknap','longbeach'].includes(model)&&!parent
 const single=['brooke','california'].includes(model)&&!parent
+const steam=['adams','knox'].includes(model)&&!parent
+const gunView=name=>steam&&name.startsWith('mk42')
 const paired=ten&&model!=='belknap'||single&&model==='california'
-const rails=cat||mk26||dart||ten||single
-const launcher=single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
+const rails=cat||mk26||dart||ten||single||steam
+const launcher=steam?'steam':single?'single':ten?'mk10':dart?'seadart':cat?'seacat':'mk26'
 const railRun=process.env.LIVE_RAILS==='1'
 if(railRun)assert.ok(rails)
 const live=process.env.LIVE_BOFORS==='1'||railRun
@@ -197,7 +200,7 @@ async function patrol(){
             window.ship.station=stations.indexOf(nearest)
             // A tall pedestal places the pivot above center. Measure the full
             // assembly whenever its pivot projects inside the view circle.
-            const radius=['bristol','belknap','leahy','longbeach','brooke','california'].includes(model)?1:.25
+            const radius=['bristol','belknap','leahy','longbeach','brooke','california','adams','knox'].includes(model)?1:.25
             if(rails?offset(nearest)<radius:distance(nearest)<12)subjectRange=nearest.range
           }
           if(subjectRange){
@@ -251,7 +254,7 @@ async function patrol(){
     console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
-    const battery=rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
+    const battery=gunView(name)||rails&&name.startsWith(launcher)||bofors&&(name==='bofors'||name==='boforsReload'||name==='boforsZoom')
     const shadow=process.env.SHADOWS!=='0'&&(nuclear&&!before&&detail||battery)
     const count=s.depthDraws-previousDraws
     previousDraws=s.depthDraws
@@ -267,12 +270,12 @@ async function patrol(){
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    if(!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(!gunView(name)&&!name.startsWith(launcher)&&!name.startsWith('bofors')&&name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','bofors','mk26','seacat','seadart','mk10','mk10b','single','singleb','steam','mk42','mk42b','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -312,13 +315,20 @@ async function patrol(){
   assert.equal(await p.locator('#orbit #mk10bAngle[value=mk10b]:not([hidden])').count(),Number(ten&&paired))
   assert.equal(await p.locator('#orbit #singleAngle[value=single]:not([hidden])').count(),Number(single))
   assert.equal(await p.locator('#orbit #singlebAngle[value=singleb]:not([hidden])').count(),Number(single&&paired))
+  for(const key of ['steam','mk42','mk42b']){
+    const option=p.locator('#orbit #'+key+'Angle[value='+key+']:not([hidden])')
+    assert.equal(await option.count(),Number(steam&&(key!=='mk42b'||model==='adams')))
+  }
   async function checkRails(name){
     const second=name.startsWith(launcher+'b')
-    await p.selectOption('#orbit',second?launcher+'b':launcher)
+    await p.selectOption('#orbit',gunView(name)?name:second?launcher+'b':launcher)
     const view=await frame(name)
     console.log(name,'station',view.station,'bounds',view.bounds)
     assert.deepEqual(view.mounts,moving.mounts)
-    assert.equal(view.station,second?1:ten||model==='virginia'||model==='california'?0:1)
+    const expected=gunView(name)?Number(name==='mk42b'):
+      steam?asset.batteries.length-1:second?1:
+      ten||model==='virginia'||model==='california'?0:1
+    assert.equal(view.station,expected)
     const [left,right,bottom,top]=view.bounds
     assert.ok(left>-.94&&right<.94&&bottom>-.80&&top<.94,launcher+' framing')
     assert.ok(right-left>.25,launcher+' close-up')
@@ -344,7 +354,9 @@ async function patrol(){
   if(railRun){
     const second=process.env.SECOND==='1'
     if(second)assert.ok(paired)
-    const first=await checkRails(second?launcher+'b':launcher)
+    const station=steam&&process.env.STATION|| (second?launcher+'b':launcher)
+    if(steam)assert.ok(['steam','mk42'].includes(station)||model==='adams'&&station==='mk42b')
+    const first=await checkRails(station)
     await use('[data-act=keepPhoto]')
     await tick()
     await use('[data-act=pause]')
@@ -452,6 +464,8 @@ async function patrol(){
   }
   if(rails){
     await checkRails(launcher)
+    if(steam)await checkRails('mk42')
+    if(steam&&model==='adams')await checkRails('mk42b')
     if(paired)await checkRails(launcher+'b')
     await use('[data-act=switchBoat]')
     assert.equal(await p.locator('#'+launcher+'Angle:not([hidden])').count(),0)
