@@ -16,6 +16,19 @@ export function mk10bMount(unit){
   if(unit?.model==='leahy'||unit?.model==='longbeach')return hulls[unit.model].batteries[1]
 }
 
+// Use the packed train and elevation groups directly. Both Kynda twins
+// face aft on separate decks, the other two ships have opposing pairs.
+const sovietViews={
+  kresta1:{volna:0,volnab:1},
+  kynda:{volna:2,ak726:3,ak726b:4},
+  kashin:{volna:1,volnab:2,ak726:0,ak726b:3},
+  petya:{ak726:0,ak726b:1}
+}
+export function sovietMount(unit,view){
+  const index=sovietViews[unit?.model]?.[view]
+  if(Number.isInteger(index))return hulls[unit.model].batteries[index]
+}
+
 // Adams has gun 52 abaft the stacks. Both escorts end with their launcher.
 export const mk42Mount=unit=>steamMount(unit)&&hulls[unit.model].batteries[0]
 export const mk42bMount=unit=>unit?.model==='adams'?hulls.adams.batteries[1]:undefined
@@ -114,7 +127,8 @@ export function deckSun(renderer,sun){
   const pose=new T.Matrix4()
   let previous,version
   return (root,point,view)=>{
-    const close=view==='bofors'&&!!boforsStations(root?.userData.naval)||
+    const close=!!sovietMount({model:root?.userData.naval},view)||
+      view==='bofors'&&!!boforsStations(root?.userData.naval)||
       view==='seacat'&&!!seacatMount({model:root?.userData.naval})||
       view==='seadart'&&!!seadartMount({model:root?.userData.naval})||
       view==='mk10'&&!!mk10Mount({model:root?.userData.naval})||
@@ -181,7 +195,10 @@ export function navalModel(unit){
   const cloth=asset.pin&&pennant(asset.pin,pacific??(german?'cross':soviet?'soviet':british?'white':
     ['ticonderoga','nimitz','forrestal','kittyhawk','brooke','garcia','kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model)))
   // These six hulls end with the mount groups and their pedestals.
-  if(boforsStations(unit.model)||steamMount(unit))root.userData.mountStart=asset.batteries[0].range[0]
+  // On Groznyy the moving scanner follows the last battery. It uses
+  // the same finish so paint stays attached as the aerial turns.
+  const enamel=!!steamMount(unit)||Object.hasOwn(sovietViews,unit.model)
+  if(boforsStations(unit.model)||enamel)root.userData.mountStart=asset.batteries[0].range[0]
   if(covers[unit.model]){
     const cover=new T.DataTexture(gunzipSync(decode(covers[unit.model])),128,1024,T.RGFormat)
     cover.magFilter=cover.minFilter=T.LinearFilter
@@ -192,7 +209,7 @@ export function navalModel(unit){
   }
   if(cloth){
     material.defines={...material.defines,ABYSS_GALLERY:1}
-    if(steamMount(unit))material.defines.ABYSS_ENAMEL=1
+    if(enamel)material.defines.ABYSS_ENAMEL=1
     // Reuse the Atlantic steel finish to keep seams from dominating the freeboard.
     if(asset.lift||pacific||german||soviet||british||['kidd','adams','knox','longbeach','california','virginia','belknap','leahy','emory','yellowstone'].includes(unit.model))material.defines.ABYSS_ATLANTIC=1
     root.add(cloth.mesh)

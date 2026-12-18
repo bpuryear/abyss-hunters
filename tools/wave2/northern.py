@@ -124,12 +124,15 @@ def forecastle(rows,number):
 
 
 selected=sys.argv[sys.argv.index("--")+2:]
+base.empty_volna='--empty-volna' in selected
+if base.empty_volna:selected.remove('--empty-volna')
 for key,L,B,D,Z,rise,stern in [
     ('kirov',126,14.25,9.1,8.25,4.28,.736),
     ('kresta1',78.25,8.5,6,5.64,3.02,.685),
     ('kresta2',79.25,8.45,6,5.87,3.4,.708),
     ('kynda',71.35,7.9,5.3,6.05,2,.639)]:
     if selected and key not in selected:continue
+    base.escort_726=key=='kynda'
     begin(key,2*L)
     if key=='kirov':
         import orlan

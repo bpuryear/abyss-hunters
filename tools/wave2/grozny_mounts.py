@@ -83,6 +83,9 @@ def draw():
         keys=[(0,0,0),(delay,0,0),(delay+2.75,yaw,pitch),
               (delay+4,yaw,pitch),(delay+7,-yaw,7),
               (delay+8,-yaw,7),(12,0,0)]
+        if artist is volna:
+            # The forward guides dip before the return sweep.
+            keys.insert(4,(delay+5,yaw,7))
         place(base,artist,x,y,z,dx,dy,keys)
 
     battery_decks()

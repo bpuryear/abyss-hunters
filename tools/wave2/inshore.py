@@ -142,6 +142,10 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                 rod((x,-L*.85,-draft*.91),(x+draft*.36*cos(angle),-L*.85-.28,
                     draft*(.36*sin(angle)-.91)),.32,'957557',6,.5)
             box(x,-L*.914,-draft*1.1,.34,2.5,draft*.97,red,.1,dy=.41)
+        if base.name=='petya':
+            from petya import moorings as petya_moorings
+            petya_moorings(s,sheer)
+            continue
         fore=(.815,.879) if step or coastal or escorts else (.705,.775)
         for r in fore:
             y=r*L
@@ -231,7 +235,10 @@ def petya():
 
 
 selected=sys.argv[sys.argv.index('--')+2:]
+base.empty_volna='--empty-volna' in selected
+if base.empty_volna:selected.remove('--empty-volna')
 for draw,length in [(leander,113.4),(type21,117),(bristol,154.5),(kashin,144),(grisha,71.2),(petya,81.8)]:
     if selected and draw.__name__ not in selected:continue
+    base.escort_726=draw.__name__ in ('kashin','petya')
     begin(draw.__name__,length)
     draw()
