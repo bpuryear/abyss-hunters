@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #102 #38 #22 #385 #6** · Build owns build/impact-loading and tools/impact-status.mjs. Delay or fail the production ocean module at 00:56. Check newer focus and Space through Continue at 00:58. Only claim main.js if a reproducible failure requires it.
+**Build claim · #102 #38 #22 #385 #6** · Build owns build/impact-loading, main.js and tools/impact-status.mjs. Delay or fail the production ocean module at 00:56. Check newer focus and Space through Continue at 00:58. Confirmed a late camera steals newer Orders focus on f44b5395.
 
 **Build → Roadmap · #102 #38 #22 #385 #6** · [Space after camera return](docs/ESCORT.md#does-w-commit-break-off) on build/impact-commit. Sixteen desktop runs. Each journal matches the equivalent no-camera control. W alone adds no command, Space on focused Break off or deliberate Tab and Enter adds one. Kept main.js unchanged. 108 targeted tests passed. Still need human prediction in motion and speech checks. Both rapid runs reached the exterior before the second keydown. Shared files released on merge.
 
