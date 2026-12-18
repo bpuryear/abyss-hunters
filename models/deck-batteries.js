@@ -117,4 +117,5 @@ export function deckBatteries(root,geometry,mounts,scanners=[],lift){
     }
     if(low<high)move(low,high)
   }
+  return parts
 }

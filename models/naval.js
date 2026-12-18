@@ -38,6 +38,10 @@ export function twinStations(model){
 }
 export const twinMount=unit=>twinStations(unit?.model)?.find(m=>m.side!==-1)
 
+// In north_atlantic.py the shuttered projectors are the last stations.
+const lampCount=model=>model==='flower'?2:['tribal','river','z36'].includes(model)?1:0
+export const lampMount=unit=>lampCount(unit?.model)?hulls[unit.model].batteries.at(-1):undefined
+
 // The battery animation updates the hull position buffer in place. Use that
 // same mesh for one close-up depth pass, without any duplicate pose work.
 export function deckSun(renderer,sun){
@@ -90,7 +94,11 @@ export function navalModel(unit){
   const sub=unit.kind==='sub'
   const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
     roughness:sub?.64:.78,metalness:sub?.1:.04})
-  if(asset.batteries||asset.scanners)deckBatteries(root,hull,asset.batteries??[],asset.scanners,asset.lift)
+  if(asset.batteries||asset.scanners){
+    const parts=deckBatteries(root,hull,asset.batteries??[],asset.scanners,asset.lift)
+    const count=lampCount(unit.model)
+    if(count)root.userData.lamps=parts.slice(-count)
+  }
   root.add(new T.Mesh(hull,material))
   root.userData.subFinish=sub
   const british=['type21','bristol','leander','tribal','river','flower','tclass'].includes(unit.model)

@@ -16,7 +16,8 @@ const carrier=model==='essex'||model==='casablanca'
 const pacific=model==='gato'||model==='b1'
 const boat=pacific||model==='viic'||model==='tclass'
 const german=model==='viic'||model==='z36'
-const wartime=!!support||carrier||boat||['tribal','river','z36','flower'].includes(model)
+const signal=['tribal','river','z36','flower'].includes(model)
+const wartime=!!support||carrier||boat||signal
 const tender=['emory','yellowstone'].includes(model)
 const nuclear=['longbeach','california','virginia'].includes(model)
 const longEscort=nuclear||model==='kirov'||kiev||jets||model==='cimarron'||carrier||tender||['kidd','belknap','leahy','kresta1','kresta2'].includes(model)
@@ -43,7 +44,11 @@ const escort={
   garcia:['Garcia',126.3,13.5,2],brooke:['Brooke',126.3,13.5,2],
   kidd:['Kidd',171.6,16.8,6],adams:['Charles F. Adams',133.2,14.3,3],knox:['Knox',133.5,14.25,2]
 }[model]
-const before=process.env.BEFORE==='1'
+const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
+// The parent of the lamp change already has the wartime deck refits.
+const parent=process.env.BEFORE==='1'
+const before=parent&&!(signal&&asset.batteries?.length)
+const lamps=signal&&!parent?(model==='flower'?2:1):0
 // California's low halyard remains inside the renderer's culling volume.
 const flagCulledInDetail=!before&&(jets||kiev||['kirov','kynda','longbeach','virginia'].includes(model))
 assert.ok(escort||['nimitz','ticonderoga'].includes(model))
@@ -58,7 +63,6 @@ if(escort){
     shape:support?.shape??(kiev||jets||carrier?'carrier':boat?'sub':tender?'cargo':'escort')
   })
 }
-const { [model]:asset }=JSON.parse(await readFile(resolve(dirname(file),'../models/naval.json')))
 const ranges=(asset.batteries??[]).flatMap(({range:[a,b,c]})=>[[a,b],[b,c]])
 for(const scanner of asset.scanners??[])ranges.push(scanner.range)
 if(asset.lift)ranges.push(asset.lift.range)
@@ -119,8 +123,12 @@ try{
           }
           return result
         }
+        if(!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        // The lenses draw independently of the hull, in either submission order.
+        if(window.lenses?.frame!==frame)window.lenses={frame,ids:new Set()}
+        if(m.name==='Signal lens')window.lenses.ids.add(m.id)
         const ship=m.parent
-        if(ship?.userData.naval!==model||!camera.isPerspectiveCamera||r.info.render.triangles===triangles)return result
+        if(ship?.userData.naval!==model)return result
         // There can be a second Type 1936A on screen. Follow keeps the
         // selected crossing closest. Never mix one hull with another's flag.
         const distance=camera.position.distanceTo(ship.position)
@@ -183,11 +191,15 @@ try{
   }
   let previousDraws=0
   async function frame(name,ms=1200,far=false){
-    await p.evaluate(()=>window.ship=null)
+    await p.evaluate(()=>{window.ship=window.lenses=null})
     await tick(ms)
-    const s=await p.evaluate(()=>window.ship)
-    console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
+    const [s,countLit]=await p.evaluate(()=>[window.ship,window.lenses?.ids.size])
+    const lit=name==='lamp'||name==='lampReload'
+    if(lamps)console.log(name,'signal lenses',countLit)
+    assert.equal(countLit,lit?lamps:0,name+' signal lens meshes')
     assert.deepEqual(errors,[])
+    if(name==='switched')return
+    console.log(name,await p.textContent('#clock'),s?.triangles,s?.mounts,s?.cloth,s?.eye.map(Math.round))
     assert.equal(s?.triangles,far?asset.distant:asset.triangles)
     const detail=['detail','recovered','zoomed'].includes(name)
     const shadow=nuclear&&!before&&process.env.SHADOWS!=='0'&&detail
@@ -205,12 +217,12 @@ try{
     // The twin view can include the masthead on the smaller subjects.
     // Verify the ensign and its paused pose whenever it is submitted.
     const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
-    if(name!=='ak725')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
+    if(name!=='ak725'&&!lit&&name!=='lampKept')assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&s.cloth!==null&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','ak725','lamp','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -237,6 +249,14 @@ try{
   const paused=await frame('paused')
   assert.deepEqual(paused.parts,moving.parts)
   await key('p')
+  async function checkLamp(name){
+    assert.match(await p.textContent("#clock"),/^00:03( |$)/)
+    const view=await frame(name)
+    assert.deepEqual(view.mounts,name==="lampKept"?initial.mounts:moving.mounts)
+    if(view.cloth!==null)assert.equal(view.cloth,moving.cloth)
+  }
+  const lampOption=p.locator('#orbit #lampAngle[value=lamp]:not([hidden])')
+  assert.equal(await lampOption.count(),Number(!!lamps))
   let detailEye
   for(const angle of ['beam','quarter','detail']){
     await p.selectOption('#orbit',angle)
@@ -247,6 +267,16 @@ try{
     const view=await frame(angle)
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+  }
+  if(lamps){
+    await p.selectOption('#orbit','lamp')
+    await checkLamp('lamp')
+    const subject=await p.innerText('#subject')
+    await use('[data-act=switchBoat]')
+    assert.notEqual(await p.innerText('#subject'),subject)
+    assert.equal(await lampOption.count(),0)
+    assert.equal(await p.inputValue('#orbit'),'quarter')
+    await frame('switched')
   }
   if(['kiev','kirov','kynda','kresta1','kresta2','grisha'].includes(model)&&!before){
     await p.selectOption('#orbit','ak630')
@@ -304,6 +334,18 @@ try{
   await key('Escape')
   assert.deepEqual((await frame('distant',1200,true)).mounts,initial.mounts)
   assert.equal(await p.textContent('#clock'),'00:03')
+  if(lamps){
+    // Photo borrows High. Keeping its camera restores Economy lighting.
+    await key('p')
+    await p.selectOption('#orbit','lamp')
+    await checkLamp('lampReload')
+    await use('[data-act=keepPhoto]')
+    await checkLamp('lampKept')
+    await key('p')
+    assert.equal(await p.inputValue('#orbit'),'lamp')
+    await key('Escape')
+    assert.equal(await p.textContent('#clock'),'00:03')
+  }
   assert.equal(await journal(),saved)
 }finally{
   await browser.close()

@@ -35,10 +35,11 @@ import {floatPose,eyeWave,seaShader as swell} from './float.js'
 import {squall} from './squall.js'
 import {coastRange} from './horizon.js'
 import {regions,vesselFor} from './regions.js'
-import {navalModel,skySheen,pennantPin,deckSun,sparrowMount,akMount,twinMount} from './models/naval.js'
+import {navalModel,skySheen,pennantPin,deckSun,sparrowMount,akMount,twinMount,lampMount} from './models/naval.js'
 import {historical,patrolContact} from './historical.js'
 import {shipEffects} from './ship-effects.js'
 import {installGrounding} from './grounding-hull.js'
+import {signalLights} from './models/signal-light.js'
 import {weatherHull} from './weathering.js'
 import {skyShader} from './atmosphere.js'
 import {escort} from './escort.js'
@@ -1021,12 +1022,13 @@ export function createOcean(canvas){
  filteredLight(boat,uniforms.water)
  scene.add(boat,sun,sun.target,ambient)
  const shadeDeck=deckSun(renderer,sun)
+ const showLamps=signalLights()
  scene.fog=new T.FogExp2(0x116276,.004)
  const snow=marineSnow(uniforms)
  scene.add(snow)
  const detailPoint=new T.Vector3()
  let deckDetail=false
- const poses={ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
+ const poses={lamp:[.76,.18,70],ak725:[.86,.51,66],ak630:[2.09,.315,70],sparrow:[1.22,.20,66],detail:[1.95,.18,105],low:[2.18,.105,105],quarter:[2.18,.205,105],beam:[Math.PI/2,.04,122],bow:[2.82,-.11,95],overhead:[1.57,1.28,145]}
  let sharedOrbit=false,autoElevation=false,lowOrbit=true
  let [a,e,r]=poses.low,az=a,el=e,rad=r,last,drag
  canvas.style.touchAction='none'
@@ -1180,7 +1182,7 @@ export function createOcean(canvas){
      az=a;el=e;rad=r;focusAngle=angle
      // A contact can disappear while the simulation clock is paused.
      const publicIds=s.contacts?.filter(publicTrack).map(c=>c.id).join(',')
-     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,deckDetail,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
+     const key=[eco,bed?.id,publicIds,singleLock?.id,group?.x,group?.y,group?.radius,light,fraction,poseFraction,turnYaw,render.followBoat,render.bridgeInset,autoElevation,lowOrbit,deckDetail,focus?.loss,bluewater,inWake,b?.wake?.run?.start,t,w,h,width,height,offset,sidebar,chartWidth,focusId,a,e,r,s.time,b?.departure,motion.azimuth,motion.elevation,motion.zoom].join('|')
      if(!force&&cached===key)return
      cached=key
    }else cached=''
@@ -1192,11 +1194,11 @@ export function createOcean(canvas){
    displayed.surfacedTransit=!!(unit?.model&&unit.kind==='sub'&&focus?.depth===0)
    const ownLow=lowOrbit&&!focus&&bluewater&&!sharedOrbit
    const distance=ownLow?submergedOrbit(rad,depth):seaOrbit(rad,convoy)
-   const closeUp=deckDetail==='sparrow'||deckDetail==='ak630'||deckDetail==='ak725'
-   const mount=closeUp&&(deckDetail==='ak630'?akMount(unit):deckDetail==='ak725'?twinMount(unit):sparrowMount(unit))
+   const closeUp=deckDetail==='sparrow'||deckDetail==='ak630'||deckDetail==='ak725'||deckDetail==='lamp'
+   const mount=closeUp&&(deckDetail==='lamp'?lampMount(unit):deckDetail==='ak630'?akMount(unit):deckDetail==='ak725'?twinMount(unit):sparrowMount(unit))
    if(deckDetail&&(!focus||focus.loss||!pennantPin(unit)||(closeUp&&!mount)))deckDetail=false
    const pin=deckDetail&&!group&&!inWake&&!sharedOrbit&&pennantPin(unit)
-   const orbit=pin?rad*(deckDetail==='ak630' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
+   const orbit=pin?rad*(deckDetail==='ak630'||deckDetail==='lamp' ? .082 : .155):bluewater&&!sharedOrbit?Math.max(distance,(unit?.length??105)*.5+12):
      focus&&unit?.model&&!sharedOrbit?transitOrbit(unit.length,rad):
      orbitDistance(unit?.length??105,focus?.kind==='site',sharedOrbit,rad,b?.offshore&&!!focus)
    const elevation=autoElevation&&depth-origin.y>8?-.055:el
@@ -1218,6 +1220,7 @@ export function createOcean(canvas){
      if(mount){
        detailPoint.fromArray(mount.base)
        detailPoint.y+=deckDetail==='ak630'?1:mount.joint[1]-.32
+       if(deckDetail==='lamp')detailPoint.y+=.17
        if(deckDetail==='ak725'){
          // Centre between the housing and the muzzle through the full clip.
          if(mount.side)detailPoint.x+=mount.side
@@ -1580,6 +1583,10 @@ export function createOcean(canvas){
      fish?.hide()
      dolphins?.hide()
    }
+   // The light is an inspection effect on an already visible subject.
+   // Loss, scale changes, switching ships and Economy all end the test.
+   const lit=pin&&deckDetail==='lamp'&&!eco&&!submerged&&contacts.get(focus.id)
+   showLamps(lit?.visible&&lit.userData.lamps?lit:null)
    shadeDeck(pin&&!light&&!submerged?contacts.get(focus.id):null,detailPoint)
    backdrop(renderer,camera,width,height,!force&&!frozen&&!render.nativeWater&&!eco)
    renderer.render(scene,camera)
@@ -1636,6 +1643,7 @@ export function createOcean(canvas){
    }
  }
  const submergedPhotos={bow:[2.66,-.16,76],quarter:[2.34,.145,80],beam:[Math.PI/2,.04,85]}
+ render.hasLamp=unit=>!!lampMount(unit)
  render.hasAK725=unit=>!!twinMount(unit)
  render.hasAK630=unit=>!!akMount(unit)
  render.hasSparrow=unit=>!!sparrowMount(unit)
@@ -1643,7 +1651,7 @@ export function createOcean(canvas){
  render.preset=(pose,submerged=false,unit=null)=>{
    if(pose==='free')deckDetail=false
    if(!Object.hasOwn(poses,pose))return
-   deckDetail=pose==='detail'||pose==='sparrow'||pose==='ak630'||pose==='ak725'?pose:false
+   deckDetail=pose==='detail'||pose==='sparrow'||pose==='ak630'||pose==='ak725'||pose==='lamp'?pose:false
    lowOrbit=pose==='low'
    lastMotion=null
    autoElevation=false
@@ -1651,7 +1659,8 @@ export function createOcean(canvas){
    // Mirror only the starting angle. Port and starboard then drag alike.
    if(deckDetail==='detail'&&pennantPin(unit)?.[0]<0)a=-a
    // Leave the entire forward elevator in frame throughout travel.
-   if(deckDetail==='ak630'&&unit?.model==='grisha')a=.87
+   if(deckDetail==='lamp'&&unit?.model==='flower')a=1.13
+   else if(deckDetail==='ak630'&&unit?.model==='grisha')a=.87
    else if(deckDetail==='ak725'&&unit?.model==='grisha'){a=.61;e=.32}
    else if(deckDetail==='detail'&&(unit?.model==='forrestal'||unit?.model==='kittyhawk')){
      a=1.98;e=.42;r=235
