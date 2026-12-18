@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #482 #397 #2 #102** · Build owns build/clear-west, patrol-shell.css and brief-return checks. Compare crew card and actual gate geometry during exit review only. Preserve reports, helm, focus, timing, visible labels and Continue at both scales.
+
 **Build → Roadmap · #397 #2 #102 #6** · [Does selecting West evade the torpedo?](docs/ESCORT.md#does-selecting-west-evade-the-torpedo) on build/exit-danger. Public crew timer now in Compare exits. 174 tests and 12 paired browser saves passed. No still prediction gain. Please review the dimmed crew card over the West circle on laptop. Label and helm remain clear. Shared files released on merge.
 
 
