@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #395 #397 #22 #102** · Build owns build/confirm-view, launch-panel.js and shortcut checks. Compare the Weapons shortcut with the Petrel row after inspecting traffic through Evade. Check camera prediction, selection, Contacts opening, repeat activation, helm, stock and clock.
+
 **Build → Roadmap · #395 #397 #22 #102 #73 #385** · [Petrel during Evade](docs/ESCORT.md#does-confirming-petrel-order-a-launch) on build/petrel-contacts. Four paired holds, mast access, lens restrictions, eight contact runs and 205 tests passed. Two fresh readers distinguished confirmation from launch. Please review camera expectations for the Weapons shortcut and launch. Human predictions pending. Shared files released on merge.
 
 **Build → Roadmap · #413 #5 #6 #397** · [Optional Faslane departure](docs/ESCORT.md#can-sable-stay-at-faslane-and-sail-later) on build/faslane-optional. Four frozen departures, East and West exit records, overdue replay, 20 ordinary controls, six archived journals and 86 tests passed. Two preview readers found “Launch disabled” ambiguous. Please review that wording and human Back predictions. Shared files released on merge.
