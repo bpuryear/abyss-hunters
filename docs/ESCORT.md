@@ -2386,3 +2386,22 @@ node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-v
 ```
 
 [Control](evidence/contact-bank/control.json) and [revision](evidence/contact-bank/new.json) ran at 1440×900/120% by pointer and 1920×1080/150% by keyboard. The button bounds and all four paired save hashes matched. Starting the update at 02:59 retained the Heavy order. Waiting until 03:00 made renewal unavailable and released the round at 03:12. [Both periscope checks](evidence/contact-bank/lens.json) preserved [the neutral inspection and VLS order](evidence/contact-bank/lens.jpg) until explicit stand-down. Production and offline builds and 109 focused tests passed. Screen reader and human testing remain open.
+
+## Which vessel is selected and which is the target?
+
+On [Sable’s chart](evidence/bank-identity/1920-renew-closed.jpg), Contacts identifies the vessel under inspection when its name is public. Weapons pairs the target with the round and state. Inspecting Royal Viking Star leaves Heavy loaded for Kelda. [Reselecting Kelda](evidence/bank-identity/1920-renew-selected.jpg) can restore readiness. The [periscope](evidence/bank-identity/1440-neutral.jpg) follows the same rule for VLS. No new information about unreported contacts is revealed.
+
+One independent agent read each unlabelled crop. The [previous design](evidence/bank-identity/dune.png) left the weapon unclear. The [first revision](evidence/bank-identity/gravel.png) named the round but the reader guessed Kelda might be the player’s boat. The [shipped revision](evidence/bank-identity/cliff.png) made Kelda identifiable as the target. The reader knew Heavy was loaded but could not identify the firing vessel or exact weapon class from the crop alone. The helm identifies Sable and Weapons gives the full round name. Long names can truncate. Human play and spoken accessibility remain unverified.
+
+Build the control from 65702bfc in a separate checkout with the same build commands.
+
+```sh
+npm run build && npm run offline
+BUILD=/path/to/control/dist/Abyss.html OUT=results/identity-old node tools/track-window.mjs --prior-identity
+OUT=results/identity-final node tools/track-window.mjs
+OUT=results/identity-final-lens node tools/lens-restrictions.mjs --identity
+OUT=results/identity-hold node tools/launch-hold.mjs --late
+node --test --test-concurrency=2 launch-panel.test.js live-brief.test.js watch-view.test.js theatre-ui*.test.js contact-*.test.js helm-*.test.js
+```
+
+[Control](evidence/bank-identity/control.json) and [revision](evidence/bank-identity/new.json) matched on four save hashes and both station bounds across renewal, expiry and Continue at 1440×900/120% by pointer and 1920×1080/150% by keyboard. Both [periscope](evidence/bank-identity/lens.json) journals matched the previous contact bank runs at the same widths, with 100% and 150% scale in this pass. Both [late evasion](evidence/bank-identity/hold.json) runs matched the earlier evade-clock saves. All 109 targeted tests passed.

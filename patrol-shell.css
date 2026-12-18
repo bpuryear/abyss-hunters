@@ -80,6 +80,13 @@
       display:block;grid-row:1;color:var(--mint);white-space:nowrap;
       font:600 min(.875rem,19px)/25px var(--condensed);letter-spacing:0;text-transform:none
     }
+    & :is(#ownWeapons,#contactToggle) small[data-detail]{
+      line-height:1;max-width:calc(clamp(80px,5.25rem,112px) - 3px)
+    }
+    & :is(#ownWeapons,#contactToggle) small[data-detail]::before{
+      content:attr(data-detail);display:block;overflow:hidden;text-overflow:ellipsis;
+      font-size:clamp(13px,.8rem,17px);line-height:1.1;color:#faf7eb
+    }
     & #ownWeapons.ready small{color:#ffcf88}
   }
   & #crewCaption:not(:empty){

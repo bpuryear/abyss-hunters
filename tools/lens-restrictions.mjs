@@ -12,6 +12,7 @@ import {record} from '../single-check.js'
 
 const out=process.env.OUT||'results/lens-restrictions'
 const prior=process.argv.includes('--prior-orders')
+const identity=process.argv.includes('--identity')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/play',hash=x=>createHash('sha256').update(x).digest('hex')
 await mkdir(out,{recursive:true})
@@ -34,7 +35,7 @@ record(inputs,s,'mast',true)
 until(40)
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
-const report={prior,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={prior,identity,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--mute-audio'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale){
   const keys=width===1920?{...defaultKeys,scope:'KeyX'}:defaultKeys
@@ -145,6 +146,21 @@ async function play(width,height,scale){
     assert.match(await p.innerText(unit('P8')),/Transit|Traffic/i)
     await use(unit('P8'))
     await check('neutral','P8')
+    if(identity){
+      row.bank=await p.evaluate(()=>['contactToggle','ownWeapons'].map(id=>{
+        const b=document.getElementById(id),small=b.querySelector('small')
+        const style=getComputedStyle(small,'::before')
+        const ctx=document.createElement('canvas').getContext('2d')
+        ctx.font=style.font
+        return {label:b.getAttribute('aria-label'),detail:style.content,
+          fits:b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1&&
+            ctx.measureText(small.dataset.detail).width<=small.clientWidth+1}
+      }))
+      assert.ok(row.bank.every(b=>b.fits))
+      assert.match(row.bank[0].detail,/Royal Viking Star/)
+      assert.match(row.bank[1].detail,/Target · Kelda/)
+      assert.match(row.bank[1].label,/VLS · Loaded · Target Kelda/)
+    }
     assert.ok(!await p.isVisible(action('fire')))
     await brief('neutralBrief')
     if(!await p.isVisible('#weaponDrawer'))await use('#ownWeapons')
@@ -155,11 +171,13 @@ async function play(width,height,scale){
     await use(action('standDown'))
     await restricted('prepareVls')
     for(const kind of ['Single','Heavy'])assert.ok(await p.isVisible(action('prepare'+kind)+':enabled'))
+    if(identity)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),null)
     await shot('stood-down')
     await use(action('prepareSingle'))
     assert.deepEqual(await view(),row.aim)
     assert.match(await p.innerText('#tubeNote'),/Single/i)
     assert.ok(await p.isVisible(action('fire')+':disabled'))
+    if(identity)assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Single torpedo')
     await shot('single')
     if(await p.isVisible('#deskClose'))await use('#deskClose')
     await use('#closeWeapons')
@@ -184,7 +202,7 @@ async function play(width,height,scale){
   finally{await p.close()}
 }
 try{
-  await play(1440,900,120)
+  await play(1440,900,identity?100:120)
   await play(1920,1080,150)
   assert.deepEqual(report.errors,[])
   report.passed=true

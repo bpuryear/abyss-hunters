@@ -1,0 +1,750 @@
+{
+  "baseline": false,
+  "priorBank": false,
+  "priorIdentity": true,
+  "sha256": "40b499104ae63d9fa12d977da4ffdd4feb5ef8bcb181ed1d64b1945edbe7533a",
+  "runs": [
+    {
+      "id": "1440-renew",
+      "scale": 120,
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:59 UTC\nFleet · Routine helicopter passage · No change to orders.\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 1 s remaining",
+      "closed": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1019.8125,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        }
+      },
+      "open": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nSelect Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "selection": {
+        "focus": "weaponTarget",
+        "contacts": true,
+        "update": "Update Kelda track · Takes 12 s",
+        "mode": "own"
+      },
+      "controls": {
+        "covered": [],
+        "crew": true,
+        "flight": true,
+        "update": true
+      },
+      "selected": {
+        "bank": {
+          "contact": "CONTACTS\nKelda",
+          "order": "WEAPONS\nReady · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nHeavy · Ready to launch · Launch keeps time paused\nTo wait longer, choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "repeat": {
+        "bank": {
+          "contact": "CONTACTS\nKelda",
+          "order": "WEAPONS\nReady · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nHeavy · Ready to launch · Launch keeps time paused\nTo wait longer, choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 12 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nUpdating Kelda · 11 s\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 179 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "c501d9b191ac2e2876ab20423e91d7c66dfeafdaa215ca646faa26cc1644726d",
+      "restoredHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 48 s remaining",
+      "restored": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1019.8125,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        }
+      },
+      "reload": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 179 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1440-lapse",
+      "scale": 120,
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:59 UTC\nFleet · Routine helicopter passage · No change to orders.\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 1 s remaining",
+      "closed": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1019.8125,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        }
+      },
+      "open": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nSelect Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 12 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nToo late to update · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · Heavy · Previous track expired · Order cancelled · Round retained",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "6b516bff78a807de73272003f3ea994d61ceb22961615f57c465913b56f66837",
+      "restoredHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 48 s remaining",
+      "restored": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1019.8125,
+            806.203125,
+            100.796875,
+            76.796875
+          ]
+        }
+      },
+      "reload": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS",
+          "box": [
+            919.015625,
+            806.203125,
+            100.796875,
+            76.796875
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · Heavy · Previous track expired · Order cancelled · Round retained",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1920-renew",
+      "scale": 150,
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:59 UTC\nFleet · Routine helicopter passage · No change to orders.\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 1 s remaining",
+      "closed": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1455,
+            975,
+            112,
+            88
+          ]
+        }
+      },
+      "open": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nSelect Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "selection": {
+        "focus": "weaponTarget",
+        "contacts": true,
+        "update": "Update Kelda track · Takes 12 s",
+        "mode": "own"
+      },
+      "controls": {
+        "covered": [],
+        "crew": true,
+        "flight": true,
+        "update": true
+      },
+      "selected": {
+        "bank": {
+          "contact": "CONTACTS\nKelda",
+          "order": "WEAPONS\nReady · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nHeavy · Ready to launch · Launch keeps time paused\nTo wait longer, choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "repeat": {
+        "bank": {
+          "contact": "CONTACTS\nKelda",
+          "order": "WEAPONS\nReady · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nHeavy · Ready to launch · Launch keeps time paused\nTo wait longer, choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round\nLaunch · Kelda",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 12 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nUpdating Kelda · 11 s\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 179 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "c501d9b191ac2e2876ab20423e91d7c66dfeafdaa215ca646faa26cc1644726d",
+      "restoredHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 48 s remaining",
+      "restored": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1455,
+            975,
+            112,
+            88
+          ]
+        }
+      },
+      "reload": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 179 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nKelda track updated\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    },
+    {
+      "id": "1920-lapse",
+      "scale": 150,
+      "hint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:02:59 UTC\nFleet · Routine helicopter passage · No change to orders.\nHeavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 57 min 1 s remaining",
+      "closed": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS\nLoaded · Kelda",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1455,
+            975,
+            112,
+            88
+          ]
+        }
+      },
+      "open": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "02:59",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 13 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nSelect Kelda, then choose Update in Contacts now · Takes 12 s · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "next": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS\nLoaded · Kelda",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:00",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nOrder · Kelda\nTrack · 12 s left\nSelect Kelda in Contacts\nHeavy torpedo loaded · Reselect to enable launch\nToo late to update · Order cancels at expiry\nLaunch uses 1 torpedo + the Heavy upgrade · A hit would sink Kelda\nStand down · Keep round",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Order · Kelda",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "end": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · Heavy · Previous track expired · Order cancelled · Round retained",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      },
+      "saved": "6b516bff78a807de73272003f3ea994d61ceb22961615f57c465913b56f66837",
+      "restoredHint": "Commander Reid · HMS Sable · Intercept Kelda · 18 June · 06:03:12 UTC\nChart and timers paused · East exit selected · 1 VLS round aboard\nReturn deadline · 23 h 56 min 48 s remaining",
+      "restored": {
+        "contact": {
+          "text": "CONTACTS\nTraffic",
+          "label": "Contacts · Traffic selected",
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ]
+        },
+        "weapon": {
+          "text": "WEAPONS",
+          "label": null,
+          "detail": "none",
+          "fits": true,
+          "box": [
+            1455,
+            975,
+            112,
+            88
+          ]
+        }
+      },
+      "reload": {
+        "bank": {
+          "contact": "CONTACTS\nTraffic",
+          "order": "WEAPONS",
+          "box": [
+            1343,
+            975,
+            112,
+            88
+          ],
+          "fits": true,
+          "active": true
+        },
+        "clock": "03:12",
+        "drawer": "Sable · Weapons\nClose\nObjective · Sink Kelda\n6 torpedoes · 1 VLS round (Kelda only)\nSelected · Traffic\nProtected traffic · Hold fire\nKelda · Heavy · Previous track expired · Order cancelled · Round retained",
+        "stock": "6 torpedoes · 1 VLS round",
+        "target": "Selected · Traffic",
+        "helm": [
+          "36",
+          "9",
+          "38"
+        ],
+        "clipped": false
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

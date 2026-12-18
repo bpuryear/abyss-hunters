@@ -46,7 +46,7 @@ async function play(width,height,scale,war){
       assert.deepEqual(after,before)
       await press('Escape')
     }
-    if(war)assert.equal(await p.innerText('#ownWeapons small'),'Ready · Kelda')
+    if(war)assert.equal(await p.innerText('#ownWeapons small'),baseline?'Ready · Kelda':'Single ready')
     if(view==='Chart'){
       await p.locator('#map').focus()
       assert.equal(await p.locator('#map:focus').count(),1)
@@ -113,13 +113,14 @@ async function play(width,height,scale,war){
     for(const input of ['pointer','keys']){
       if(war){
         const ready=await p.innerText('#ownWeapons small')
-        assert.match(ready,/Ready · Kelda/)
+        assert.equal(ready,'Single ready')
+        assert.equal(await p.getAttribute('#ownWeapons small','data-detail'),'Target · Kelda')
         await select('P8','Select only',input,'own')
-        assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
+        assert.equal(await p.innerText('#ownWeapons small'),'Single loaded')
         assert.ok(!await p.isVisible('[data-act=fire]:enabled'))
         await press('Home')
         assert.equal(await p.locator('#unitList [data-unit=P8]').getAttribute('aria-pressed'),'true')
-        assert.equal(await p.innerText('#ownWeapons small'),'Loaded · Kelda')
+        assert.equal(await p.innerText('#ownWeapons small'),'Single loaded')
         assert.ok((await read()).paused)
         await shot(input+'-inspecting')
         const back=p.locator('[data-act=preparedContact]:visible')

@@ -9,10 +9,10 @@ import {preparedSummary,updateLaunch} from './launch-panel.js'
 
 function panel(s,scoping=false,key,paused=true){
   const fields={}
+  const element=()=>({attributes:{},getAttribute(k){return this.attributes[k]},
+    setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}})
   function get(id){
-    return fields[id]??={lastElementChild:{},classList:{toggle(key,value){this[key]=value}},
-      attributes:{},getAttribute(k){return this.attributes[k]},
-      setAttribute(k,v){this.attributes[k]=v},removeAttribute(k){delete this.attributes[k]}}
+    return fields[id]??={...element(),lastElementChild:element(),classList:{toggle(key,value){this[key]=value}}}
   }
   const before=structuredClone(s)
   updateLaunch(s,get,get,paused,false,scoping,key)
@@ -37,10 +37,13 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(preparedSummary(s),round+' · Target Kelda · Loaded · Reselect to launch')
   const loaded=panel(s)
   assert.equal(loaded.contactToggle.lastElementChild.textContent,'Traffic')
-  assert.equal(loaded.contactToggle.getAttribute('aria-label'),'Contacts · Traffic selected')
+  assert.equal(loaded.contactToggle.getAttribute('aria-label'),'Contacts · Traffic selected · Royal Viking Star · Observation only')
+  assert.equal(loaded.contactToggle.lastElementChild.getAttribute('data-detail'),'Royal Viking Star')
+  assert.equal(loaded.ownWeapons.lastElementChild.getAttribute('data-detail'),'Target · Kelda')
+  assert.equal(loaded.ownWeapons.getAttribute('aria-label'),'Weapons · '+round+' · Loaded · Target Kelda')
   assert.equal(loaded.weaponWindow.textContent,'Track · '+(192-s.time)+' s left')
   assert.ok(loaded.ownWeapons.classList.ordering&&!loaded.ownWeapons.classList.ready)
-  assert.equal(loaded.ownWeapons.lastElementChild.textContent,'Loaded · Kelda')
+  assert.equal(loaded.ownWeapons.lastElementChild.textContent,round.split(' ')[0]+' loaded')
   assert.ok(loaded.fire.hidden&&loaded.fire.disabled&&!loaded.preparedContact.hidden)
   assert.match(loaded.tubeNote.textContent,/loaded · Reselect to enable launch/)
   assert.equal(panel(s,true).tubeNote.textContent,kind==='vls'?'VLS loaded · Reselect Kelda, then leave lens [F] to launch in Weapons':loaded.tubeNote.textContent)
@@ -73,7 +76,9 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   if(kind==="vls")assert.equal(lens.fire.textContent,"VLS · Review only")
   assert.ok(ready.ownWeapons.classList.ordering&&ready.ownWeapons.classList.ready)
   assert.equal(ready.contactToggle.lastElementChild.textContent,'Kelda')
-  assert.equal(ready.ownWeapons.lastElementChild.textContent,'Ready · Kelda')
+  assert.equal(ready.contactToggle.lastElementChild.getAttribute('data-detail'),undefined)
+  assert.equal(ready.ownWeapons.getAttribute('aria-label'),'Weapons · '+round+' · Ready · Target Kelda')
+  assert.equal(ready.ownWeapons.lastElementChild.textContent,round.split(' ')[0]+' ready')
   assert.ok(!ready.fire.hidden&&!ready.fire.disabled&&ready.preparedContact.hidden)
   // Isolate the crew hold without triggering a second encounter.
   const held=structuredClone(s)
@@ -107,6 +112,8 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.equal(preparedSummary(s),'')
   const expired=panel(s)
   assert.equal(expired.contactToggle.lastElementChild.textContent,'Traffic')
+  assert.equal(expired.ownWeapons.lastElementChild.getAttribute('data-detail'),undefined)
+  assert.equal(expired.ownWeapons.getAttribute('aria-label'),undefined)
   assert.ok(expired.weaponWindow.hidden)
   assert.ok(expired.preparedContact.hidden&&expired.fire.hidden)
   assert.ok(!expired.ownWeapons.classList.ordering)
@@ -575,6 +582,8 @@ test('the shared fire control drops an old launch cost when leaving wartime patr
   updateLaunch({},id=>fields[id],id=>fields[id],true,false)
   assert.equal(fields.contactToggle.lastElementChild.textContent,'')
   assert.equal(fields.contactToggle.getAttribute('aria-label'),undefined)
+  assert.equal(fields.ownWeapons.getAttribute('aria-label'),undefined)
+  assert.equal(fields.ownWeapons.lastElementChild.getAttribute('data-detail'),undefined)
   assert.equal(fields.launchCost.textContent,'')
   assert.equal(fields.fire.getAttribute('aria-describedby'),'launchCost')
 })

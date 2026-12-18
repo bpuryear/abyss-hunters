@@ -1,3 +1,4 @@
+import {vesselFor} from './regions.js'
 import {patrolWork,trackedTarget} from './patrol-task.js'
 import {patchCause,patchOffer,patchBlocked,patchSeconds} from './patch.js'
 import {crewCalls} from './crew-call.js'
@@ -273,6 +274,17 @@ function magazineAdvice(s,choice,scoping){
   return choice?names[choice]+' chosen. No weapon prepared. Select a live contact in Contacts.':'Choose a round or inspect a report. No weapon prepared.'
 }
 
+function stationReading(button,reading,detail,label){
+  const slot=button.lastElementChild
+  text(slot,reading)
+  if(detail){
+    if(slot.getAttribute('data-detail')!==detail)slot.setAttribute('data-detail',detail)
+  }else if(slot.getAttribute('data-detail'))slot.removeAttribute('data-detail')
+  if(label){
+    if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label)
+  }else if(button.getAttribute('aria-label'))button.removeAttribute('aria-label')
+}
+
 // A magazine choice spends nothing. Inspection and a crew order can
 // refer to different ships, but a launch must match the original order.
 export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'){
@@ -282,13 +294,11 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const v=panel.hidden?null:s.contacts.find(v=>v.id===b.selected)
   const inspected=v?.role==='Traffic'?'Traffic':v&&b.seen164?.[v.id]===true?v.name:''
   const contacts=$('contactToggle')
-  if(contacts.lastElementChild.textContent!==inspected){
-    text(contacts.lastElementChild,inspected)
-    contacts.classList.toggle('inspecting',!!inspected)
-    if(inspected)contacts.setAttribute('aria-label','Contacts · '+inspected+' selected')
-    else contacts.removeAttribute('aria-label')
-  }
+  const vessel=v?.role==='Traffic'&&(b.reports166||b.c?.transit)?vesselFor(b.c,v.id)?.name:''
+  stationReading(contacts,inspected,vessel,inspected&&('Contacts · '+inspected+' selected'+(vessel?' · '+vessel+' · Observation only':'')))
+  contacts.classList.toggle('inspecting',!!inspected)
   if(panel.hidden){
+    stationReading($('ownWeapons'),'','','')
     // Other modes reuse the fire button and its accessible description.
     text($('launchCost'),'')
     act('fire').setAttribute('aria-describedby','launchCost')
@@ -355,7 +365,13 @@ export function updateLaunch(s,$,act,paused,following,scoping=false,scopeKey='F'
   const weapons=$('ownWeapons')
   // The boat cannot fire again even when an earlier shot is still running.
   // The flight strip and drawer keep reporting that shot separately.
-  text(weapons.lastElementChild,withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):hold?'Hold · '+hold+'s':prep?ready?(loaded?'Loaded · ':'Ready · ')+label:'Prep '+(prep.readyAt-s.time)+' s':names[choice]||'Standby')
+  const reading=withdrawn?'Hold fire':flight?(b.committedKind==='vls'?'In flight':'In water'):
+    hold?'Hold · '+hold+'s':prep?ready?names[prep.kind]+(loaded?' loaded':' ready'):'Prep '+(prep.readyAt-s.time)+' s':
+    names[choice]||'Standby'
+  const round=prep&&!withdrawn&&!flight?weaponName(prep.kind):''
+  const detail=round&&ready&&!hold?'Target · '+label:round
+  const state=ready&&!hold?(loaded?'Loaded':'Ready'):reading
+  stationReading(weapons,reading,detail,round&&('Weapons · '+round+' · '+state+' · Target '+label))
   weapons.classList.toggle('ordering',withdrawn||!flight&&!!(prep||hold))
   weapons.classList.toggle('ready',!fire.disabled)
   weapons.classList.toggle('loaded',!!loaded)

@@ -9,6 +9,7 @@ import {respond} from '../combat-watch.js'
 import {saveWar,captainKey,loadCaptain} from '../captain-save.js'
 import {record} from '../single-check.js'
 const out=process.env.OUT||'results/track-window',baseline=process.argv.includes('--baseline')
+const priorIdentity=process.argv.includes('--prior-identity')
 const priorBank=process.argv.includes('--prior-bank')
 const body=await readFile(process.env.BUILD||'dist/Abyss.html')
 const url='http://localhost/watch',hash=x=>createHash('sha256').update(x).digest('hex')
@@ -29,7 +30,7 @@ issue('select','P8')
 const store={getItem(){return this.raw??null},setItem(_,value){this.raw=value}}
 assert.ok(saveWar({version:2,name:'Reid',seed:7},[],s,inputs,null,store).ok)
 await writeFile(out+'/start.json',store.raw+'\n')
-const report={baseline,priorBank,sha256:hash(body),runs:[],errors:[],passed:false}
+const report={baseline,priorBank,priorIdentity,sha256:hash(body),runs:[],errors:[],passed:false}
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas'],executablePath:process.env.CHROME||'/usr/bin/chromium'})
 async function play(width,height,scale,renew){
   const id=width+'-'+(renew?'renew':'lapse'),row={id,scale}
@@ -51,6 +52,32 @@ async function play(width,height,scale,renew){
       await p.clock.fastForward(1000)
     }
     if(!await p.isVisible('[data-act=pause].active'))await act('pause')
+  }
+  async function closed(stage){
+    const state=row[stage]=await p.evaluate(()=>{
+      const read=id=>{
+        const button=document.getElementById(id),small=button.querySelector('small')
+        const r=button.getBoundingClientRect()
+        return {text:button.innerText,label:button.getAttribute('aria-label'),
+          detail:getComputedStyle(small,'::before').content,
+          fits:button.scrollWidth<=r.width+1&&button.scrollHeight<=r.height+1&&small.scrollWidth<=small.clientWidth+1,
+          box:[r.x,r.y,r.width,r.height]}
+      }
+      return {contact:read('contactToggle'),weapon:read('ownWeapons')}
+    })
+    await p.screenshot({path:out+'/'+id+'-'+stage+'.jpg',quality:90})
+    assert.ok(!await p.isVisible('#patrolDesk')&&!await p.isVisible('#weaponDrawer'))
+    for(const k of ['contact','weapon']){
+      assert.ok(state[k].fits)
+      assert.deepEqual(state[k].box,row.closed[k].box)
+    }
+    if(priorIdentity)return
+    assert.match(state.contact.detail,/Royal Viking Star/)
+    assert.match(state.contact.label,/Traffic.*Royal Viking Star/)
+    if(stage==='closed'||renew){
+      assert.match(state.weapon.detail,/Target · Kelda/)
+      assert.match(state.weapon.label,/Heavy torpedo.*Loaded.*Target Kelda/)
+    }else assert.equal(state.weapon.detail,'none')
   }
   async function sample(stage){
     await p.clock.fastForward(100)
@@ -78,9 +105,12 @@ async function play(width,height,scale,renew){
       if(priorBank)assert.doesNotMatch(r.bank.contact,/Traffic|Kelda/)
       else{
         assert.ok(r.bank.contact.includes(name))
-        assert.equal(await p.getAttribute('#contactToggle','aria-label'),'Contacts · '+name+' selected')
+        assert.ok((await p.getAttribute('#contactToggle','aria-label')).includes(name))
       }
-      if(r.target==='Order · Kelda')assert.ok(r.bank.order.includes((reselected?'Ready':'Loaded')+' · Kelda'))
+      if(r.target==='Order · Kelda'){
+        const old=(reselected?'Ready':'Loaded')+' · Kelda'
+        assert.ok(r.bank.order.includes(priorBank||priorIdentity?old:reselected?'Heavy ready':'Heavy loaded'))
+      }
     }
     assert.deepEqual(r.helm,row.open.helm)
     return r
@@ -95,6 +125,7 @@ async function play(width,height,scale,renew){
     if(!baseline)assert.match(row.hint,/Heavy torpedo · Target Kelda · Loaded · Reselect to launch · Track expires in 13 s/)
     await p.screenshot({path:out+'/'+id+'-preview.jpg',quality:90})
     await use('#continueCareer')
+    if(!baseline&&!priorBank)await closed('closed')
     await use('#ownWeapons')
     const open=await sample('open')
     assert.equal(open.target,'Order · Kelda')
@@ -193,6 +224,7 @@ async function play(width,height,scale,renew){
       assert.doesNotMatch(row.restoredHint,/Ready to launch|Track expires in 13 s/)
     }
     await use('#continueCareer')
+    if(!baseline&&!priorBank)await closed('restored')
     await use('#ownWeapons')
     assert.deepEqual(await sample('reload'),end)
   }finally{await p.close()}

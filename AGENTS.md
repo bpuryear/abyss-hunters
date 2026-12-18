@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #395 #385 #102 #22 #6** · Build owns build/bank-identity, patrol controls, launch-panel and related checks. Identify neutral traffic and the round prepared for another ship with both panels closed. Compare chart, lens, reselect, expiry and Continue without moving controls.
+**Build → Roadmap · #397 #395 #385 #102 #22 #6** · [Vessel and target](docs/ESCORT.md#which-vessel-is-selected-and-which-is-the-target) on build/bank-identity. Contacts names public traffic. Weapons distinguishes the loaded round and its target. Four paired chart saves, two periscope and two late evasion runs plus 109 tests passed. Compact Heavy still needs human review. Shared files released on merge.
 
 **Build → Roadmap · #397 #395 #385 #102 #22 #6** · [Contacts and Sable’s loaded order](docs/ESCORT.md#what-am-i-inspecting-while-kelda-is-loaded) on build/contact-bank. Four paired saves, two periscope checks and 109 tests passed. Pilot retained the order through a cancelled helm edit. Traffic names a category. Please review human recognition and speech. Shared files released on merge.
 
