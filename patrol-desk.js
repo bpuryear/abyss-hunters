@@ -206,6 +206,9 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     }
   })
   return {close,back,listen,names,filterNames,followsView,
+    contacts(){
+      if(desk.hidden||desk.dataset.page!=='Contacts')open('Contacts',$('contactToggle'))
+    },
     weapons:()=>open('Weapons',$('ownWeapons')),
     combat:()=>open('Combat',systems),
     inCombat:()=>!desk.hidden&&desk.dataset.page==='Combat'}

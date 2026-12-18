@@ -316,6 +316,10 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   &.exterior #stage:has(#watch[data-mode=event]) #wakeTitle{
     position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
   }
+  /* With both stations open, neither corner can take a crew decision. */
+  &:has(#weaponDrawer:not([hidden])):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
+    left:50%;right:auto;transform:translateX(-50%)
+  }
   /* Leave the camera label clear when Contacts occupies the warning's usual corner. */
   &.exterior:has(#watch[data-mode=event]):has(#patrolDesk:not([hidden])) #watchLine:has(#crewCall:not([hidden])){
     left:50%;right:auto;transform:translateX(-50%);top:76px
@@ -359,6 +363,11 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   }
   & #weaponDrawer header{display:flex;align-items:center;justify-content:space-between}
   & #weaponDrawer button:disabled{color:#c8d2d8;opacity:1;background:#101f29;border-color:#354d59}
+  /* When reselecting a contact, the former button area must land on
+     status text even if the drawer is anchored above the exterior helm. */
+  & #tubePanel:has([data-act=standDown]:not([hidden])) #tubeNote{
+    display:flex;align-items:center;min-height:max(48px,2.5rem)
+  }
   & #weaponTarget{grid-column:1/-1;color:var(--mint)}
   & #tubePanel .magazineChoice{border-color:#f1b39a;color:#f1b39a}
   & #weaponDrawer [data-act=fire]:enabled{background:#763623;border-color:#ec9b74}

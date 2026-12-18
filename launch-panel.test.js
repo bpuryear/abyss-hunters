@@ -33,7 +33,13 @@ for(const kind of ['single','heavy','vls'])test(kind+' distinguishes inspection,
   assert.ok(loaded.tubeMeter.hidden&&loaded.orderTrack.hidden)
   const urgent=structuredClone(s)
   urgent.battle.reportUntil.C05=s.time+13
-  assert.match(panel(urgent).orderTrack.textContent,/Start 12 s update now in Contacts · Order cancels in 13 s/)
+  assert.match(panel(urgent).orderTrack.textContent,/Select Kelda, then choose Update in Contacts now · 12 s · Order cancels in 13 s/)
+  urgent.battle.selected='C05'
+  assert.match(panel(urgent).orderTrack.textContent,/To wait longer, choose Update in Contacts now/)
+  urgent.battle.incoming={phase:'confirmed',evaded:s.time,resume:s.time+14}
+  assert.doesNotMatch(panel(urgent).orderTrack.textContent,/To wait longer/)
+  urgent.battle.incoming=null
+  urgent.battle.selected='P8'
   urgent.battle.observation={station:'Sonar',until:s.time+4}
   assert.match(panel(urgent).orderTrack.textContent,/Watch busy · 4 s/)
   urgent.battle.observation={station:'Track',id:'C05',until:s.time+12}

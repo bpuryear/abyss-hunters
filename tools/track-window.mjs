@@ -78,9 +78,55 @@ async function play(width,height,scale,renew){
     const open=await sample('open')
     assert.equal(open.target,'Order · Kelda')
     assert.ok(!await p.isVisible('[data-act=fire]'))
-    if(!baseline)assert.match(open.drawer,/Start 12 s update now/)
+    if(!baseline)assert.match(open.drawer,/Select Kelda, then choose Update in Contacts now/)
     if(renew){
+      const back=p.locator('[data-act=preparedContact]:visible')
+      const rect=await back.boundingBox()
+      const point={x:rect.x+rect.width/2,y:rect.y+rect.height/2}
       await act('preparedContact')
+      await p.clock.fastForward(100)
+      row.selection=await p.evaluate(({x,y})=>{
+        const hit=document.elementFromPoint(x,y)?.closest('button')
+        return {focus:document.activeElement.id,under:hit?.dataset.act,contacts:!document.querySelector('#patrolDesk').hidden,
+          update:document.querySelector('[data-act=updateContact]').textContent,
+          mode:document.querySelector('#watch').dataset.mode}
+      },point)
+      row.controls=await p.evaluate(rect=>{
+        const covered=[]
+        for(const el of document.querySelectorAll('#weaponDrawer button:not([hidden])')){
+          const r=el.getBoundingClientRect()
+          if(rect.x<r.right&&rect.x+rect.width>r.left&&rect.y<r.bottom&&rect.y+rect.height>r.top)
+            covered.push(el.dataset.act||el.id)
+        }
+        const clear=q=>{
+          const el=document.querySelector(q),r=el.getBoundingClientRect()
+          return r.width>0&&r.height>0&&[.1,.5,.9].every(u=>el.contains(document.elementFromPoint(r.left+r.width*u,r.top+r.height/2)))
+        }
+        return {covered,crew:clear('#crewTask'),flight:clear('[data-act=viewFlight]'),update:clear('[data-act=updateContact]')}
+      },rect)
+      console.log(id,row.selection)
+      const selected=await sample('selected')
+      assert.equal(row.selection.focus,'weaponTarget')
+      assert.equal(row.selection.mode,'own')
+      assert.equal(row.selection.update,'Update Kelda track · 12 s')
+      assert.equal(selected.clock,open.clock)
+      if(width===1440)await p.mouse.click(point.x,point.y)
+      else await p.keyboard.press('Enter')
+      const repeat=await sample('repeat')
+      if(!baseline){
+        assert.deepEqual(row.controls,{covered:[],crew:true,flight:true,update:true})
+        assert.match(selected.drawer,/To wait longer, choose Update in Contacts now/)
+        assert.ok(row.selection.contacts)
+        assert.ok(!row.selection.under)
+        assert.deepEqual(repeat,selected)
+        assert.ok(await p.isVisible('[data-act=updateContact]:enabled'))
+        assert.ok(await p.isVisible('[data-act=fire]:enabled'))
+      }else if(repeat.target!==selected.target){
+        await p.reload()
+        await use('#continueCareer')
+        await use('#ownWeapons')
+        await act('preparedContact')
+      }
       if(!await p.isVisible('#patrolDesk'))await use('#contactToggle')
       await act('updateContact')
       await use('[data-unit=P8]')

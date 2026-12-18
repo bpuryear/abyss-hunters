@@ -17,7 +17,7 @@ const text=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 
 // The assigned crew follows the original report even during inspection.
 // Keep ticking seconds outside the live status announcement.
-function orderTrack(s,prep,target,hold){
+function orderTrack(s,prep,target,hold,canLaunch){
   const b=s.battle,job=b.observation
   if(!prep){
     // Reuse the recorded cancellation, including after reload. An old
@@ -32,9 +32,10 @@ function orderTrack(s,prep,target,hold){
     const card=b.reports166?.find(r=>r.id===prep.id)
     return card?.station==='Track'&&s.time-card.time<8?target.name+' track updated · '+left+' s left':''
   }
+  const select=canLaunch?'To wait longer, choose':b.selected===prep.id?'Choose':'Select '+target.name+', then choose'
   const action=left<=updateSeconds?'Too late to update':
     job?'Watch busy · '+(job.until-s.time)+' s':
-    left===updateSeconds+1?'Start '+updateSeconds+' s update now in Contacts':'Update in Contacts · '+updateSeconds+' s'
+    select+' Update in Contacts'+(left===updateSeconds+1?' now':'')+' · '+updateSeconds+' s'
   return action+' · Order cancels in '+left+' s'
 }
 
@@ -112,7 +113,7 @@ export function updateLaunch(s,$,act,paused,following){
     meter.max=flight?b.pending-b.departure:prepSeconds[prep.kind]
     meter.value=meter.max-Math.max(0,(flight?b.pending:prep.readyAt)-s.time)
   }
-  const trackLine=orderTrack(s,prep,target,hold)
+  const trackLine=orderTrack(s,prep,target,hold,!fire.disabled)
   $('orderTrack').hidden=!trackLine
   text($('orderTrack'),trackLine)
   let note

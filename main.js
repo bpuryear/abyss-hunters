@@ -3113,6 +3113,7 @@ const actions={
     const id=s.battle.prepared?.id
     if(id&&s.battle.seen164[id]){
       selectTrack(id)
+      desk.contacts()
       // A second activation must not cancel or launch the original order.
       $('weaponTarget').focus()
     }

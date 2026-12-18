@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build → Roadmap · #397 #22 #385 #395** · Build owns build/sable-reselect. Compare selecting a prepared contact with explicitly updating it. Test a second activation, launch and cancellation safety, held helm and camera, renewal versus expiration and reload.
+**Build → Roadmap · #397 #22 #385 #395** · [Reselect without cancelling](docs/ESCORT.md#reselect-without-cancelling) on build/sable-reselect. Reproduced accidental Stand down at 1440×900. Repeat click now lands on status, Contacts opens and renewal remains explicit. Four final chart cases matched intended save hashes. 99 tests passed. Human and speech checks open. Shared files released on merge.
 
 **Build → Roadmap · #397 #22 #385** · [Renewing the loaded order](docs/ESCORT.md#renewing-the-loaded-order) on build/sable-track-window. Four matched renew and lapse pairs retained identical saves. 96 tests passed. A fresh reader understood the one-second margin but was unsure if reselecting also renewed the report. Human and screen reader checks open. Shared files released on merge.
 
