@@ -54,7 +54,7 @@ def shafts(half_length, beam, draft, twin=False):
         box(s*beam*.24,-half_length*.93,-draft*1.04,.23,1.84,draft*.99,red,.074,dy=.41)
 
 
-def compact_painter():
+def compact_painter(fixed=False):
     # The AK-630 source from the destroyer yard uses a colour per course
     # and separate flat and curved faces. Keep those calls local to it.
     def curved(points,c):
@@ -78,12 +78,27 @@ def compact_painter():
         rings([[V(p)+i*cos(q*tau/n)+j*sin(q*tau/n) for q in range(n)]
                for p in (a,b)],c,caps=cap)
 
-    return SimpleNamespace(v=base.v,limits=base.limits,mounts=base.mounts,pivots=base.pivots,
-                           train=base.train,elevate=base.elevate,face=add,curved=curved,
-                           loft=rings,rod=strut)
+    painter=SimpleNamespace(v=base.v,face=add,curved=curved,loft=rings,rod=strut)
+    if fixed:
+        painter.train=lambda: None
+        painter.elevate=lambda pivot: None
+    else:
+        painter.limits,painter.mounts,painter.pivots=base.limits,base.mounts,base.pivots
+        painter.train,painter.elevate=base.train,base.elevate
+    return painter
+
+
+def stowed_ak630(x,y,z,side):
+    # Share the Grisha miniature, with no joint cuts in the static hull.
+    first=len(base.v)
+    ak630.draw(compact_painter(fixed=True))
+    for i in range(first,len(base.v)):
+        a,b,c=base.v[i]
+        base.v[i]=(x+side*b,y-side*a,z+c)
 
 
 def equip(key,z):
+    base.smooth=set()
     if key=='grisha':
         import grisha, osa
         pin,stations=grisha.draw(z)
@@ -100,6 +115,21 @@ def equip(key,z):
                [(0,0,0),(2,-15,25),(4,-15,25),(7,21,47),(9,21,47),(12,0,0)]]
         for s in sides:
             clips.append([(0,0,0),(1,0,0),(4+s,22*s,26),(6,22*s,26),(10,-23*s,12),(12,0,0)])
+    elif key in ('kresta1','kresta2'):
+        if key=='kresta1':
+            import drozd as ship, volna as launcher
+            clips=[[(0,0,0),(3,19,11),(5,19,11),(9,-14,17),(12,0,0)],
+                   [(0,0,0),(1,0,0),(4,-16,16),(6,-16,16),(10,17,10),(12,0,0)]]
+        else:
+            import yumashev as ship, shtorm as launcher
+            clips=[[(0,0,0),(1,0,0),(4,-14,18),(7,-14,18),(10,12,7),(12,0,0)],
+                   [(0,0,0),(3,13,12),(5,13,12),(8,-13,16),(10,-13,16),(12,0,0)]]
+        pin,stations=ship.draw(z)
+        artists=[launcher,launcher,ak725,ak725]
+        for s in sides:
+            lead=s if key=='kresta1' else -s
+            clips.append([(0,0,0),(4+lead,18*lead,13),(6,18*lead,13),
+                          (9-lead,-22*lead,8),(12,0,0)])
     elif key=='kashin':
         import kashin, ak726, volna
         pin,stations=kashin.draw(z)
@@ -115,7 +145,6 @@ def equip(key,z):
         clips=[[(0,0,0),(3,22,11),(6,22,11),(9,-14,6),(12,0,0)],
                [(0,0,0),(1,0,0),(4,-23,14),(6,-23,14),(10,18,8),(12,0,0)]]
     base.limits,base.mounts,base.pivots=[],[],[]
-    base.smooth=set()
     def train():
         base.limits.append(len(base.v))
     def elevate(pivot):
@@ -126,7 +155,7 @@ def equip(key,z):
         assert kind==artist.__name__.split('.')[-1]
         place(compact_painter() if artist is ak630 else base,artist,*station,keys)
     smooth.extend(sorted(base.smooth))
-    if key in ('kashin','leander'):
+    if key in ('kashin','leander','kresta1','kresta2'):
         bake_recesses(strength=.91,reach=2.85,deck_height=z,freeboard=True)
     else:
         bake_recesses(strength=.78,reach=2.05,deck_height=z)

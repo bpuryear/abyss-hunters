@@ -8,7 +8,10 @@ oxide='aa5440'
 lip='b2bdc3'
 blue='84959e'
 
-def shell():
+def shell(refit=False):
+    rows=[]
+    if refit:
+        from coastal import planking, shafts
     # A broad, flat run and a flared, rising bow. Separate widths at rail and boot.
     last=None
     for u,w,m,d in [(-1,stern,stern-.16,.22),(-.96,stern+.056,stern-.045,.34),
@@ -24,9 +27,11 @@ def shell():
         for scale,depth in [(.908,.56),(.79,.79),(.54,.96),(.22,1)]:
             q.append((m*B*scale,y-rake-.44+max(-u,0)**8*depth*4,-D*d*depth))
         q.extend([(-x,b,c) for x,b,c in q[::-1]])
+        rows.append(q)
         if last:
             colors=[lip,blue,white,black,'924739','8a4033','803b32','69332e']
-            join(last,q,[oxide]+colors+['632f2c']+colors[::-1])
+            plate=planking if refit else join
+            plate(last,q,[oxide]+colors+['632f2c']+colors[::-1])
             for s in sides:
                 rail((s*last[0][0],*last[0][1:]),(s*w*B,y,z))
                 def paint(a,b,width,depth,color):
@@ -48,6 +53,10 @@ def shell():
         last=q
     add(last,blue)
     oval(0,L*.836,-D*.56,B*.34,L*.103,D*.45,'713932',16)
+    if refit:
+        shafts(L,B,D,True)
+        rail((-B*stern,-L,Z),(B*stern,-L,Z))
+        return rows
     for s in sides:
         x=s*B*.39
         rod((x,-L*.6,-D*.44),(x,-L*.873,-D*.68),.31,red,8)
@@ -172,34 +181,48 @@ def kirov():
         block(0,y,Z,7.42,8.71,4.18)
     pad(-107,9.35)
 
-def kresta(second):
-    fore=32 if second else 35
-    level(-53,fore,Z,12.11,3.06)
-    level(-53,-31,Z+3.06,10.11,3.04)
-    shutter(-53,5.65)
-    level(-25,fore-4,Z+3.06,10.32,3.09)
-    level(8,fore-5,Z+6.15,9.79,3.11)
-    bridge(fore-8.61,Z+9.26,10.68)
-    tower(13 if second else 15,Z+9.26,17.11 if second else 15.13,6.48,'wide' if second else 'small')
-    stack(0,-3,Z+6.15,12.9,7.82)
-    if second:
-        tower(-18,Z+6.15,13,5.4,'small')
-        cup(0,-42,Z+6.1,2.24)
-    else:
-        mast(-17,Z+6.15,14.8,2.91)
-        cup(0,-37,Z+6.1,2.88)
+def forecastle(rows,number):
+    from royal_names import _beam, _glyphs, _stroke
+    eight=[[(1,5),(0,6),(0,9),(1,10),(4,10),(5,9),(5,6),(4,5),(1,5),
+            (0,4),(0,1),(1,0),(4,0),(5,1),(5,4),(4,5)]]
     for s in sides:
-        boat(s*6.91,2.15,Z)
-        boat(s*6.91,-14,Z)
-        box(s*5.43,fore-1,Z,2.14,7.62,3.05,steel,.46)
-        block(s*5.58,fore-1,Z+3.06,3.58,10.53,3.32 if second else 2.32)
-        cup(s*4.1,-22,Z+6.15,1.43)
-    rafts(-32)
-    rafts(17)
-    block(0,fore+8,Z,6.52,8.41,3.1)
-    block(0,fore+17,Z+.38,4.59,5.4,2.54)
-    cup(0,fore-1,Z+3.06,2.2)
-    pad(-65,5.85)
+        # Inclined white pennants with a narrow trailing shadow on the flare.
+        for j,c in enumerate(number):
+            for offset,color,shift in [(.052,ink,-.096),(.092,white,0)]:
+                def project(p):
+                    h=1.46+.274*p.y+shift
+                    y=.37*L+s*((j-1)*2.36+(p.x-2.5)*.27-shift)-.22*(h-2.8)
+                    return (s*(_beam(rows,y,h)+offset),y,h)
+                for path in eight if c=='8' else _glyphs[c]:
+                    _stroke(path,.53,project,color)
+
+        # Paired capstans, black lead plates and chain from wildcat to hawse.
+        x=s*1.52
+        y=L*.795
+        h=sheer(.795)
+        post(x,y,h-.21,.86,.49,shade,12)
+        post(x,y,h+.27,.56,.73,steel,12,.87)
+        post(x,y,h+.42,.64,.16,black,12)
+        post(x,y,h+.94,.65,.14,ash,12)
+        post(x,y,h+1.07,.28,.085,steel)
+        for i in range(2):
+            px=x+s*2.47
+            py=y+.81*i
+            post(px,py,h-.18,.21,.91,deck)
+            post(px,py,h+.71,.26,.09,ash)
+        for i in range(21):
+            t=i/20
+            u=.795+.127*t
+            p=V((x+s*(.51-.77*t),u*L,sheer(u)+.21+max(0,.29-1.72*t)))
+            if i:
+                rod(last,p,.114,black,6)
+                axis=V((.18,0,0)) if i%2 else V((0,0,.16))
+                rod(p-axis,p+axis,.075,shade,5)
+            last=p
+        post(p.x,p.y,p.z-.36,.39,.42,shade,10)
+        post(p.x,p.y,p.z+.045,.26,.03,ink)
+    post(0,.974*L,sheer(.974)-.11,.062,2.84,pale,6,.69)
+
 
 def kynda():
     level(-29,29,Z,10.72,3.05)
@@ -218,12 +241,19 @@ def kynda():
     block(0,-43,Z,5.24,6.35,3.87)
     pad(-58,5.26)
 
+selected=sys.argv[sys.argv.index("--")+2:]
 for key,L,B,D,Z,rise,stern,draw in [
     ('kirov',126,14.25,9.1,8.25,4.28,.736,kirov),
-    ('kresta1',78.25,8.5,6,5.64,3.02,.685,lambda:kresta(False)),
-    ('kresta2',79.25,8.45,6,5.87,3.4,.708,lambda:kresta(True)),
+    ('kresta1',78.25,8.5,6,5.64,3.02,.685,None),
+    ('kresta2',79.25,8.45,6,5.87,3.4,.708,None),
     ('kynda',71.35,7.9,5.3,5.19,2.82,.639,kynda)]:
+    if selected and key not in selected:continue
     begin(key,2*L)
+    if draw is None:
+        from coastal import equip
+        forecastle(shell(True),'097' if key=='kresta1' else '688')
+        equip(key,Z)
+        continue
     shell()
     draw()
     post(0,-L+.42,Z,.094,6.18,pale,6,.72)
