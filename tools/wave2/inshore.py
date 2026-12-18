@@ -9,14 +9,23 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
     global L,B,Z
     L,B,Z=length/2,beam/2,freeboard
     prev=None
-    for u,f in [(-1,stern),(-.94,.67*stern+.33),(-.86,.41*stern+.59),
+    rows=[]
+    stations=[(-1,stern),(-.94,.67*stern+.33),(-.86,.41*stern+.59),
                 (-.76,.23*stern+.77),(-.64,.1*stern+.9),(-.5,.988),
                 (-.34,1),(-.17,1),(0,1),(.16,.999),(.32,.983),(.46,.945),
                 (.58,.879),(.68,.788),(.77,.661),(.85,.504),(.91,.341),
-                (.96,.17),(1,.013)]:
+                (.96,.17),(1,.013)]
+    # Bristol's low quarterdeck begins aft of the after Type 909.
+    step=2.35 if base.name=='bristol' else 0
+    amazon=base.name=='type21'
+    royal=amazon or bool(step)
+    if step:
+        stations[6:6]=[(-.462,.991),(-.46,.9911)]
+    for u,f in stations:
         bow=max(0,u)**3
         aft=max(0,-u)**5
         h=Z+rise*max(0,(u-.48)/.52)**1.76
+        if u<-.46:h-=step
         y=u*L
         a=f*B
         b=a*(.992-.16*aft-.56*bow)
@@ -29,22 +38,49 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
             add(q[::-1],steel)
         else:
             cs=[pale,random.choice(plates),black,red,'874139','773530','713533']
-            join(prev,q,[floor]+cs+['64302c']+cs[::-1])
+            if amazon:
+                # Hard chine rising from the waterline to the anchor pocket.
+                def knuckle(row):
+                    a,b=map(V,row[1:3])
+                    t=max(0,(a.y/L-.32)/.68)
+                    p=b.lerp(a,.14+.45*t)
+                    p.x+=min(t*1.57,p.x*.33)*min(1,(1-t)*5)
+                    return row[:2]+[p]+row[2:-2]+[(-p.x,p.y,p.z)]+row[-2:]
+                cs.insert(2,'81949f')
+                join(knuckle(prev),knuckle(q),[floor]+cs+['64302c']+cs[::-1])
+            else:
+                join(prev,q,[floor]+cs+['64302c']+cs[::-1])
             for s in sides:
                 def p(t,r):
                     v=V(prev[1]).lerp(V(q[1]),t).lerp(V(prev[2]).lerp(V(q[2]),t),r)
+                    if amazon:
+                        k=V(knuckle(prev)[2]).lerp(V(knuckle(q)[2]),t)
+                        a,b=[V(prev[i]).lerp(V(q[i]),t) for i in (1,2)]
+                        v=a.lerp(k,(a.z-v.z)/(a.z-k.z)) if v.z>=k.z else k.lerp(b,(k.z-v.z)/(k.z-b.z))
                     return (s*(v.x+.055),v.y,v.z)
                 def stain(t,r,w,h,c):
                     add([p(t,r),p(t,r+h),p(t+w,r+h),p(t+w,r)][::s],c)
-                for i in range(3):
+                for i in range(1 if royal else 3):
                     t=.07+i*.32+random.uniform(0,.17)
-                    stain(t,.04,.054,.057,deck)
-                    stain(t,.097,.028,random.uniform(.04,.48),random.choice(grime))
-                if -.85<u<.78 and u not in (-.34,.16):
-                    for t in (.23,.48,.73):
+                    if royal:
+                        if u not in (-.46,-.462,.32,.16) and u<.85:
+                            stain(t,.04,.041,.055,shade)
+                            stain(t,.095,.021,random.uniform(.04,.28),'8a9292')
+                    else:
+                        stain(t,.04,.054,.057,deck)
+                        stain(t,.097,.028,random.uniform(.04,.48),random.choice(grime))
+                if -.85<u<.78 and u not in (-.34,.16,-.46) and (not royal or u in (-.64,-.17,.46)):
+                    for t in ((.28,.46) if royal else (.23,.48,.73)):
                         a1,b1,c1=p(t,.33)
-                        rod((a1-s*.34,b1,c1),(a1+s*.02,b1,c1),.145,ink,7)
-                if u>.87:
+                        rod((a1-s*.34,b1,c1),(a1+s*.02,b1,c1),.132 if royal else .145,ink,7)
+                if royal and u==.91:
+                    stain(.18,.17,.58,.235,deck)
+                    stain(.34,.41,.106,.43,rust)
+                    rod(p(.45,.26),p(.46,.49),.21,shade,7)
+                    for t in (.09,.83):
+                        rod(p(.46,.47),p(t,.34),.133,steel,6)
+                        rod(p(t,.34),p(t,.24),.172,pale,5,.18)
+                elif not royal and u>.87:
                     stain(.38,.21,.23,.12,black)
                     stain(.43,.33,.075,.53,rust)
                 i=(s*prev[0][0],*prev[0][1:])
@@ -53,8 +89,12 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
                     rod(i,j,.12,ash)
                 else:
                     rail(i,j)
+        rows.append(q)
         prev=q
     add(q,steel)
+    if royal:
+        from royal_names import markings
+        markings(rows,base.name=='bristol')
     oval(0,L*.795,-draft*.68,B*.31,L*.142,draft*.61,'5f3737',14)
     for s in sides:
         x=s*B*.45
@@ -65,15 +105,18 @@ def shell(length,beam,draft,freeboard,rise,stern,rake):
             rod((x,-L*.85,-draft*.91),(x+draft*.36*cos(angle),-L*.85-.28,
                 draft*(.36*sin(angle)-.91)),.32,'957557',6,.5)
         box(x,-L*.914,-draft*1.1,.34,2.5,draft*.97,red,.1,dy=.41)
-        for r in (.705,.775):
+        fore=(.815,.879) if step else (.705,.775)
+        for r in fore:
             y=r*L
             z=Z+rise*((r-.48)/.52)**1.76
             post(s*1.39,y,z-.29,.45,1.04,shade)
             post(s*1.39,y,z+.75,.54,.14,black)
-        rod((s*1.39,L*.775,Z+rise*.4+.63),(s*.65,L*.94,Z+rise*.95),.096,black)
-        for r in (-.94,-.61,.44,.81):
-            x=s*B*(.39 if r==.81 else .63)
+        rod((s*1.39,L*fore[1],Z+rise*(.63 if step else .4)+.63),(s*.65,L*.94,Z+rise*.95),.096,black)
+        moorings=(-.94,-.61,.44,.77) if step else (-.94,-.61,.44,.81)
+        for r in moorings:
+            x=s*B*(.39 if r>.75 else .63)
             z=Z+rise*max(0,(r-.48)/.52)**1.76
+            if r<-.46:z-=step
             box(x,L*r,z-.15,.69,1.5,.31,shade)
             for d in sides:
                 post(x,L*r+.41*d,z+.16,.2,.47,black)
@@ -277,64 +320,16 @@ def leander():
 
 def type21():
     colors(landing_pad=True)
-    shell(117,12.7,4.18,4.61,2.42,.69,6.87)
-    block(.2,30,Z,9.95,2.9)
-    box(0,16,Z+2.9,9.62,24,2.67,ash,.94,deck,-.9,.88)
-    pilot(22,Z+5.57,8.68,6.1)
-    tower(12,Z+5.57,4.43,15.41,1.86)
-    lookout(10.76,20.64,5.7,4.5)
-    for s in sides:
-        rod((s*2.1,10.94,20.64),(s*3,-8,21.82),.04,shade)
-        for i in range(8):
-            box(s*4.56,10+i*1.4,9.1,.21,.8,.51,glass)
-    block(-16,.2,Z,7.2,3.21)
-    chimney(0,-4,Z+3.21,5.84,7.18,9.01,2.22)
-    block(-36,-16,Z,9.22,5.41)
-    block(-28,-17,Z+5.41,6.24,2.52)
-    for s in sides:
-        boat(s*5.05,-10.47,Z+.31)
-        post(s*3,-8,Z+3.21,.13,14.61,ash,5,.38)
-    rafts(3,Z,5.53)
-    rafts(-23,Z,5.5)
-    shroud(40,Z+.56,4.29,2.74)
-    shroud(-23,Z+7.93,2.84,1.73)
-    landing(-54,-36,4.18,True)
-    ensign(3.92,-29,Z+5.41)
+    shell(117,12.7,4.18,4.61,3.04,.69,6.87)
+    from royal import draw
+    draw('type21',Z)
 
 
 def bristol():
     colors(landing_pad=True)
     shell(154.5,16.8,5.74,5.83,2.44,.75,7.02)
-    block(1,41,Z,13.07,3.13)
-    block(7,34,Z+3.13,11.84,3.14)
-    block(13,30,Z+6.27,9.91,2.61)
-    pilot(26,Z+8.88,10.86,6.32)
-    mast(17,Z+8.88,15.93,2.24)
-    chimney(0,6,Z+3.13,5.58,7.74,12.33,2)
-    block(-36,-8,Z,12.52,6.31)
-    for s in sides:
-        chimney(s*3.74,-14,Z+6.31,3.64,6.71,7.8,1.17)
-        boat(s*6.54,-3.47,Z)
-    box(0,-23,Z+6.31,3.41,4.57,15.3,black,.49,dy=-1.1,t=.68)
-    for i,d in enumerate([7.8,10.9,13.7,15.3]):
-        box(0,-23-d*.07,Z+6.31+d,10-i*1.8,2,.36,black)
-        for s in sides:post(s*(4.7-i*.89),-23-d*.07,Z+6.31+d,.08,2.4,black,4)
-    stays((15.13,28.98),(-24.1,27.32))
-    lookout(-23.27,20.11,6.47,6.63)
-    post(0,-24,Z+21.61,.68,2.4,black)
-    box(0,-24,Z+24,6.67,.73,2.16,shade)
-    for y,z in [(37,Z+3.13),(-32,Z+6.31)]:
-        post(0,y,z,1.74,2.34,ash,12)
-        rounded(0,y,z+3.39,2.18,2.18,2.25,white)
-    block(-43,-36,Z,8.24,2.77)
-    for s in sides:
-        rod((s*3,-39,Z+2.77),(s*3,-44,14.44),.108,white)
-    for y in [5,31]:rafts(y,Z,7.39,4)
-    rafts(-28,Z,7.26,4)
-    shroud(53,Z+.22,5.17,3)
-    shroud(-48,Z,4.67,2.1)
-    landing(-74,-56,5.43)
-    ensign(4.6,-33,Z+6.31)
+    from royal import draw
+    draw('bristol',Z)
 
 
 def kashin():
@@ -416,6 +411,8 @@ def petya():
     ensign(0,-22,Z+2.44)
 
 
+selected=sys.argv[sys.argv.index('--')+2:]
 for draw,length in [(leander,113.4),(type21,117),(bristol,154.5),(kashin,144),(grisha,71.2),(petya,81.8)]:
+    if selected and draw.__name__ not in selected:continue
     begin(draw.__name__,length)
     draw()

@@ -1,5 +1,7 @@
 # Working agreements
 
+**Art → Build · #215 #397** · [Amazon and Bristol, fits, LOD checks and patrols](docs/RN_ESCORTS.md) on art/rn-escorts follows #414. Keep both packed entries, the RN reduction in tools/pack-naval.mjs, Atlantic finish and White Ensign. The three shared mount builders match #398. Tested Coastal drill 4 on High and Economy with reload. Build owns combat and merge. Exact light AA stations and native GPU timing remain open.
+
 ## Build agent ↔ roadmap agent
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.

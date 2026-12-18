@@ -3,10 +3,11 @@
 import {build} from 'esbuild'
 import {readFile,writeFile} from 'node:fs/promises'
 
-// Append steam when inspecting adams.glb and knox.glb.
+// Append steam for adams.glb and knox.glb, or royal for type21.glb and bristol.glb.
 const [first,second,output,group]=process.argv.slice(2)
-const steam=group==='steam'
-const [left,right]=steam?['Charles F. Adams','Knox']:['Brooke','Garcia']
+const steam=group==='steam',royal=group==='royal'
+const [left,right,leftId,rightId]=royal?['HMS Amazon','HMS Bristol','F169','D23']:
+  steam?['USS Charles F. Adams','USS Knox','DDG-2','FF-1052']:['USS Brooke','USS Garcia','FFG-1','FF-1040']
 if(!output)throw Error('Expected two GLBs and Inspect.html')
 const data=await Promise.all([first,second].map(path=>readFile(path,'base64')))
 const license=await readFile('node_modules/three/LICENSE','utf8')
@@ -44,8 +45,8 @@ const fill=new T.DirectionalLight(0xaedcff,1.5)
 fill.position.set(-80,34,52)
 scene.add(fill)
 
-// Whole-ship presets fit the hull and mast separately. Close-up camera
-// offsets are in metres, shared across both ships for direct comparison.
+// Whole-ship presets fit the hull and mast separately at a shared scale.
+// Close-ups use metres in glTF coordinates (starboard, up, aft).
 const poses={
  'Bow quarter':[[0,8,-7],[1,.38,-.69],true],
  'Profile':[[0,11,0],[1,.06,0],true],
@@ -57,18 +58,26 @@ const poses={
  'Aft mount':[[0,10,22],[15,7,11]],
  'Stern':[[0,3,53],[-23,15,24]]
 }
-const steam=${steam}
+const steam=${steam},royal=${royal}
 let ship=0
-if(steam){
-  poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
-  poses.Profile[0][1]=16
+if(steam||royal){
+  if(steam)poses['Forward gun']=[[0,8.1,-43],[12,6,-9]]
+  poses.Profile[0][1]=royal?14:16
   poses['After deck']=poses.Stern
   delete poses.Stern
 }
+if(royal)poses['Light AA']=null
 let selected='Bow quarter'
 function preset(name){
   selected=name
-  if(steam){
+  if(royal){
+    poses['Light AA']=ship?[[7.12,10.95,-25],[6.21,3.66,6.34]]:[[5.42,8.69,0],[4.71,2.12,3.82]]
+    poses['Forward gun']=[[0,ship?8:6.3,ship?-58:-34],[12,6,-9]]
+    poses.Bridge=ship?[[0,13,-21],[23,10,-20]]:[[0,11,-18],[20,9,-21]]
+    poses.Mast=ship?[[-1,22,0],[-50,12,-29]]:[[0,21,2],[-43,11,-27]]
+    poses['Aft mount']=ship?[[0,6.3,46],[12,7,10]]:[[0,11.5,33.7],[4.6,4,10]]
+    poses['After deck']=[[0,5,ship?60:47],[-23,22,23]]
+  }else if(steam){
     poses.Bridge=[[0,13,ship?-19:-30],[22,9,-21]]
     poses.Mast=[[0,25.7,ship?3:-19],[-44,8,-33]]
     poses['Aft mount']=ship?[[0,9.4,59],[11,6,12]]:[[0,10.6,43],[12,6,11]]
@@ -84,7 +93,9 @@ function preset(name){
     const up=new T.Vector3().crossVectors(back,right)
     const slope=Math.tan(T.MathUtils.degToRad(camera.fov/2))
     let distance=0
-    for(const [xs,ys,zs] of steam?[
+    for(const [xs,ys,zs] of royal?[
+      [[-9,9],[-7,9],[-78,78]],[[-9,9],[9,18],[-37,37]],[[-7,7],[18,36],[-20,20]]
+    ]:steam?[
       [[-7,7],[-6,9],[-67,67]],[[-7,7],[9,17],[-35,33]],[[-7,7],[17,41],[-24,7]]
     ]:[
       [[-7,7],[-5,8],[-64,64]],[[-6,6],[8,16],[-23,26]],[[-5,5],[15,33],[-9,9]]
@@ -139,14 +150,14 @@ function inspect(ships){
     dirty=true
   }
   function select(i){
-    // Keep orbit, zoom and relative clip position when changing ships.
+    // Keep relative clip position and retarget ship-specific presets.
     if(current){
       scene.remove(current.model)
       t=t/current.duration*ships[i].duration
     }
     current=ships[i]
     ship=i
-    if(steam)preset(selected)
+    if(steam||royal)preset(selected)
     scene.add(current.model)
     seek.max=current.duration
     Array.from($('ships').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -179,7 +190,7 @@ Promise.all(['first','second'].map(load)).then(inspect).catch(e=>{$('status').te
 
 await writeFile(output,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Abyss · USS ${left} &amp; USS ${right}</title>
+<title>Project Abyss · ${left} &amp; ${right}</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#e4ecef;background:#0b161d;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
@@ -213,8 +224,8 @@ header,#ships{justify-content:center;width:100%}
 </style>
 <header><strong>ABYSS　/　1980s</strong>
 <nav id="ships" aria-label="Escort">
-<button disabled aria-pressed="true">USS ${left} <span>${steam?'DDG-2':'FFG-1'}</span></button>
-<button disabled aria-pressed="false">USS ${right} <span>${steam?'FF-1052':'FF-1040'}</span></button>
+<button disabled aria-pressed="true">${left} <span>${leftId}</span></button>
+<button disabled aria-pressed="false">${right} <span>${rightId}</span></button>
 </nav>
 <small>Drag to orbit　 /　 Scroll to zoom　 /　 Right drag to pan</small></header>
 <main id="stage"><span id="status" role="status">Loading both escorts…</span></main>
