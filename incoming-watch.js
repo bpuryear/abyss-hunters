@@ -100,7 +100,9 @@ export function incomingCall(s){
     const title=r.phase==='miss'?'Torpedo missed Sable · No second pass':'Sable evading · Torpedo incoming'
     if(holdingFire(s.battle))return [title,'Evade ends in '+hold+'s.']
     const note=evadeOrder(s,hold)
-    return [title,'Evade blocks Sable’s launches · '+hold+'s left'+(note?'.'+note:'')]
+    const helm=s.battle.guided?'Auto helm':'You still steer'
+    const restriction=r.phase==='confirmed'?helm+' · Launch hold ':'Evade blocks Sable’s launches · '
+    return [title,restriction+hold+'s left'+(note?'.'+note:'')]
   }
 }
 

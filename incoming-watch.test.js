@@ -110,7 +110,9 @@ test('Evade on confirmation keeps helm and prepared round, blocks firing for exa
   const prepared=structuredClone(b.prepared),targets=helm(s)
   issue('evade')
   assert.equal(incomingCall(s)[0],'Sable evading · Torpedo incoming')
-  assert.equal(incomingCall(s)[1],'Evade blocks Sable’s launches · 45s left. Launch is manual.')
+  assert.equal(incomingCall(s)[1],'You still steer · Launch hold 45s left. Launch is manual.')
+  const guided={...s,battle:{...b,guided:true}}
+  assert.equal(incomingCall(guided)[1],'Auto helm · Launch hold 45s left. Launch is manual.')
   assert.deepEqual(helm(s),targets)
   reject('evade')
   reject('fire')

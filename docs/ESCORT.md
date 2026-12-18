@@ -3517,3 +3517,20 @@ For both controls together run the same script with BUILD pointing to the 64bd3b
 One Astra reader per choice at 1440×900/120% pointer and 1920×1080/150% keyboard. Both [unanswered](evidence/last-second/1920-wait-reload-restored.jpg) readers would press Evade. Both [accepted](evidence/last-second/1920-evade-reload-restored.jpg) readers understood the launch hold but questioned who steers. Evade leaves the helm unchanged. No human timing or hardware result.
 
 Run `npm run offline && node tools/last-second.mjs`. The script reconstructs the start using tools/wolf-hunt-journal.mjs and saves captures and journals under results/last-second.
+
+### Who steers after Evade?
+
+#487 #397 #395 #22 · Wolf seed 7, 02:37. On the [original laptop](evidence/last-second/1440-evade-reload-restored.jpg) and [desktop](evidence/last-second/1920-evade-reload-restored.jpg) two fresh Astra readers inferred manual steering from the dials but both wondered whether Evade would take over. A third reader understood [the first edit](evidence/evade-helm/draft.jpg), which pushed “left” to a second line. The [shorter laptop](evidence/evade-helm/laptop.jpg) and [desktop](evidence/evade-helm/desktop.jpg) call keeps the timer on one line. Both new readers understood manual steering and 45 seconds of launch hold. Neither inferred the outcome. One still thought a maneuver was needed. Evade requires no additional helm input. These were independent still readings, with no human timing result.
+
+[Eight chart runs](evidence/evade-helm/chart.json) matched [the previous runs](evidence/last-second/report.json) except for the accepted call. Both the unchanged warning and the miss or hit at 02:38 were checked. Journal hashes, Watch and helm matched at 1× uninterrupted and 4× restored. The guided helm branch has a unit test only. Withdrawal keeps its separate until-port restriction.
+
+A separate reader of the [impact camera](evidence/evade-helm/impact.jpg) identified Petrel as sunk, Sable as still under manual control and the incoming threat as unresolved. The [camera test](evidence/evade-helm/views.json) follows or skips Petrel’s impact on Lynn’s second patrol, then enters a 020° heading after Evade and returns to port. An initial port comparison caught the archived “Hull 100%” label. The test now expects the current “Hull integrity 100%” in those two lines and compares the rest of the report and entire saved journal exactly.
+
+Reproduce in muted offline Chromium at 1440×900/120% and 1920×1080/150%.
+
+```sh
+npm run build && npm run offline
+OUT=results/eh-final node tools/last-second.mjs
+OUT=results/eh-views node tools/second-hunt.mjs --camera --hull
+node --test --test-concurrency=3 incoming-*.test.js crew-handoff.test.js evade-withdraw.test.js live-brief.test.js war-*.test.js *watch*.test.js launch-panel.test.js flight-*.test.js escort-*.test.js
+```

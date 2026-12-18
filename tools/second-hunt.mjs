@@ -273,7 +273,7 @@ async function play(width,height,scale,delay,mode='chart'){
     if(camera){
       assert.deepEqual(result.helm,prior.second.helm)
       assert.ok(await paused())
-      assert.match(await text('#crewCall'),/Evade blocks Sable’s launches · 45s left/)
+      assert.match(await text('#crewCall'),/You still steer · Launch hold 45s left/)
       if(mode==='follow'){
         await p.clock.fastForward(100)
         await shot('evading')
@@ -307,7 +307,8 @@ async function play(width,height,scale,delay,mode='chart'){
     await writeFile(out+'/'+id+'-port.json',packet)
     if(camera){
       assert.equal(packet,await readFile('docs/evidence/second-hunt/1440-4-port.json','utf8'))
-      assert.equal(row.end,prior.end)
+      // The archived operation report predates the hull integrity label.
+      assert.equal(row.end,prior.end.replaceAll('Hull 100%','Hull integrity 100%'))
     }
     const slot=loadCaptain({getItem:()=>packet})
     assert.deepEqual(slot.reports.map(r=>r.sunk),[['C05'],['C04']])
