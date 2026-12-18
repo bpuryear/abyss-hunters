@@ -550,7 +550,13 @@ def save():
             s=a.spaces.active;s.shading.color_type='VERTEX';s.overlay.show_overlays=False
             s.region_3d.view_distance=L*2.65;s.region_3d.view_rotation=V((1,.48,.36)).to_track_quat('Z','Y')
     ob.select_set(True)
-    export_rig(ob,limits,mounts,out,scanners)
+    if mounts:
+        export_rig(ob,limits,mounts,out,scanners)
+    else:
+        # The era yard shares this painter but exports ordinary static hulls.
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
+        bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_vertex_color='ACTIVE',export_animations=False)
     if '--review' in sys.argv:
         sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=9;sc.cycles.use_denoising=False
         sc.world=bpy.data.worlds.new('Sky');sc.world.color=(.75,.84,.93)

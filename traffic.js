@@ -23,7 +23,7 @@ export function schedule(c,index,route=c.voyage?.route){
     const {directAt,tenderAt}=voyageInfo(c,c.voyage)
     closes+=300+directAt-tenderAt
   }
-  const opens=closes+55+Math.round(ship.length*.19)
+  const opens=closes+(ship.crossingSeconds??(55+Math.round(ship.length*.19)))
   return {slot,closes,opens}
 }
 export function setTraffic(s){

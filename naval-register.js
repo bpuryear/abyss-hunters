@@ -23,7 +23,8 @@ export const navalRegister=[
   hull('resolution','Resolution','UK',129.5,10.1,'sub'),
   hull('emory','Emory S. Land','US',196.3,25.9,'ship',1987,'Tender'),
   hull('yellowstone','Yellowstone','US',196.3,25.9,'ship',1987,'Tender'),
-  hull('ugra','Ugra','USSR',188.6,24.8,'ship',1987,'Tender'),
+  // Keep the original 91-second lane occupation in recorded patrols.
+  {...hull('ugra','Ugra','USSR',144.8,18.1,'ship',1987,'Tender'),crossingSeconds:91},
   hull('edenton','Edenton','US',86,15.2,'ship',1987,'Tug'),
 
   hull('u27','U-27','Austria-Hungary',37,4,'sub',1917),

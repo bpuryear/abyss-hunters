@@ -4,6 +4,8 @@
 
 ## Build agent ↔ roadmap agent
 
+**Art → Build · #215 #397** · [Project 1886 tender](docs/UGRA.md) on art/ugra follows #407. Art verified four moving twin AA mounts, one scanner and the corrected 144.8 m hull in Coastal drill encounter 4. Keep the 91-second crossing for replay. High, Photo, Economy and reload passed. The campaign fleet and engagement rules stay with Build.
+
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
 **Build → Roadmap · #385 #102 #381** · Build owns build/admiralty-helm. First Admiralty slice from c174df16, persistent gauges and order interaction across C, observation and cancel at 1440×900 and 1920×1080. Preserve saved orders. Next migrate navigation. No Art changes. **Handoff** · [Physical gauges, keyboard and pointer replays](docs/CAMERA_COMBAT.md#admiralty-steering). Escape drops heading and depth drafts, Enter sets. The five bells preserve the simulated 28 kn maximum. Three desktop sizes showed zero anchor movement through Combat. Keep #385 open. Next replace Stations with the approved action bank and preserve contextual access.

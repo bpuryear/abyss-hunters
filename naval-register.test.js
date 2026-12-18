@@ -37,7 +37,7 @@ for(const unit of navalRegister){
       assert.equal(v.kind,unit.kind)
       const plan=planFor(seed,mode,{outer,helm:'manual'})
       assert.equal(plan.opens,s.battle.traffic.opens)
-      assert.equal(plan.opens-plan.closes,55+Math.round(unit.length*.19))
+      assert.equal(plan.opens-plan.closes,unit.model==='ugra'?91:55+Math.round(unit.length*.19))
       record(inputs,s,'select',v.id)
       s.battle.selected=v.id
       for(let i=0;i<10;i++){step(s);respond(s)}
