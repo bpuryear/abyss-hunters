@@ -4,7 +4,7 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
-**Build claim · #397 #352 #22 #6 #102** · Build owns build/unsent-continue and tools/sighting.mjs. Start at 00:12 and compare unsent and accepted outgoing patrols through Continue for both weapons and desktop inputs. Assert one journal command difference and no clock advance.
+**Build claim · #397 #352 #22 #6 #102** · Build owns build/unsent-continue and tools/sighting.mjs, captain-flow.js and live-brief.test.js. Start at 00:12 and compare unsent and accepted outgoing patrols through Continue for both weapons and desktop inputs. Assert one journal command difference and no clock advance. Both previews proved identical on 6fee779b. Distinguish them without changing saves.
 
 **Build → Roadmap · #102 #38 #22 #385 #8** · [Impact keycap comparison](docs/ESCORT.md#can-i-predict-space-after-two-camera-clicks) on build/impact-keycap. Two fresh screenshot readers predicted resume on the control and two predicted impact with the cue. Focus bounds held, ten journals matched and 124 tests passed. Native controls unchanged. Human prediction during motion and speech remain open. Shared files released on merge.
 
