@@ -4,6 +4,8 @@
 
 The owner confirmed that [open GitHub issues](https://github.com/bpuryear/abyss-hunters/issues) are the only build queue. Follow [#1](https://github.com/bpuryear/abyss-hunters/issues/1), its latest roadmap comments and the specific issue's requested acceptance checks. Before coding, refresh the issues, read the relevant discussion, check main and open PRs, then name the issue, owner, branch and player test here. Leave unrelated ideas out of the build. Link results and remaining gaps back to the relevant issue. A partial change leaves the issue open.
 
+**Build claim · #397 #352 #22 #6 #102** · Build owns build/flight-receipt, launch-panel.js, live-brief.test.js and tools/sighting.mjs. Compare Fleet acknowledgement across a manual launch, submission and Continue. Preserve weapon countdown, urgent decisions, input history and clock.
+
 **Build → Roadmap · #102 #38 #22 #385** · [Space after delayed return](docs/ESCORT.md#what-does-space-do-after-a-delayed-return) on build/cold-space. Four journals matched through expiry and Continue. Space on Break off withdrew once. Space after two clicks reopened impact while paused. Two independent still readers predicted unpause in the pointer case. Assess that cue during human play. Native controls unchanged. Shared files released on merge.
 
 **Build → Roadmap · #397 #352 #22 #6 #102** · [Fleet preparation](docs/ESCORT.md#which-rounds-can-sable-prepare-now) on build/fleet-preparation. Battle orders lists usable rounds after selection. Both desktop replays and 165 tests passed. Four journal hashes matched. Two independent readers questioned Heavy unlock and track expiry. Human and native speech checks open. Shared files released on merge.
