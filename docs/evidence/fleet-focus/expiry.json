@@ -1,0 +1,56 @@
+{
+  "expiry": true,
+  "jump": false,
+  "navigation": false,
+  "urgent": false,
+  "oldReceipt": false,
+  "paired": false,
+  "oldPreview": false,
+  "outgoing": false,
+  "oldBrief": false,
+  "oldButtons": false,
+  "spend": false,
+  "oldCost": false,
+  "magazine": false,
+  "late": false,
+  "preparing": false,
+  "prior": false,
+  "oldRows": false,
+  "checkSources": false,
+  "inspect": false,
+  "oldOrders": false,
+  "sha256": "86c741ef1704814a2f3accd2779992531d3b3e03888de408c74c8692d51a731f",
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scale": 120,
+      "method": "keyboard",
+      "mission": "sweep",
+      "sensors": {
+        "x": 1017,
+        "y": 177,
+        "width": 394,
+        "height": 147.109375
+      },
+      "restored": "deskClose"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scale": 150,
+      "method": "pointer",
+      "mission": "raider",
+      "sensors": {
+        "x": 1497,
+        "y": 179.796875,
+        "width": 394,
+        "height": 167.578125
+      },
+      "restored": "deskClose"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

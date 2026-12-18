@@ -19,7 +19,8 @@ const oldButtons=oldOrders||oldCost||process.argv.includes('--old-buttons')
 const magazine=spend||process.argv.includes('--magazine')
 const oldRows=process.argv.includes('--old-rows'),checkSources=magazine||inspect||process.argv.includes('--sources')
 const urgent=process.argv.includes('--urgent'),oldReceipt=process.argv.includes('--old-receipt')
-const navigation=process.argv.includes('--navigation'),priorOwner=process.argv.includes('--prior-owner')
+const expiry=process.argv.includes('--jump-expiry'),jump=process.argv.includes('--jump')
+const navigation=jump||process.argv.includes('--navigation'),priorOwner=process.argv.includes('--prior-owner')
 const paired=navigation||process.argv.includes('--paired'),oldPreview=process.argv.includes('--old-preview')
 const outgoing=paired||process.argv.includes('--outgoing')
 const late=process.argv.includes('--late')
@@ -47,6 +48,10 @@ function checkpoints(mission){
   while(s.time<12)tick()
   assert.equal(s.battle.reportUntil.C05,192)
   issue('select','C05')
+  if(expiry){
+    while(s.time<191)tick()
+    return {initial:checkpoint()}
+  }
   const start=paired?checkpoint():null
   if(outgoing){
     issue('prepare',mission==='sweep'?'single':'vls')
@@ -68,7 +73,7 @@ function checkpoints(mission){
 }
 
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--disable-accelerated-2d-canvas','--mute-audio']})
-const report={navigation,urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
+const report={expiry,jump,navigation,urgent,oldReceipt,paired,oldPreview,outgoing,oldBrief,oldButtons,spend,oldCost,magazine,late,preparing,prior,oldRows,checkSources,inspect,oldOrders,sha256:createHash('sha256').update(body).digest('hex'),browser:browser.version(),runs:[],errors:[]}
 async function play(width,height,scale,method,hunt=false,departure){
   const mission=departure??(urgent?'raider':method==='pointer'?'raider':'sweep')
   const warning=hunt?'watch-hunt/before':'escort-choice/early-before'
@@ -77,14 +82,14 @@ async function play(width,height,scale,method,hunt=false,departure){
     :checkpoints(mission)
   const run={width,height,scale,method,mission,inputs,...(urgent&&{warning})}
   const store=(stage,value)=>writeFile(out+'/'+mission+'-'+stage+'.json',value+'\n')
-  if(!urgent&&!checkSources){
+  if(!urgent&&!checkSources&&!expiry){
     await store('initial',initial)
     await store('accepted',accepted)
     if(returning)await store('returning',returning)
   }
   report.runs.push(run)
   const p=await browser.newPage({offline:true,viewport:{width,height},storageState:{cookies:[],origins:[
-    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:initial},{name:'options',value:JSON.stringify({scale,...(urgent&&{muted:true,captions:true})})}]}
+    {origin:new URL(url).origin,localStorage:[{name:captainKey,value:initial},{name:'options',value:JSON.stringify({scale,...(expiry&&{keys:{pause:'KeyX',view:'KeyV',log:'KeyK',rate:'KeyT'}}),...(urgent&&{muted:true,captions:true})})}]}
   ]}})
   p.setDefaultTimeout(15000)
   p.on('pageerror',e=>report.errors.push(e.message))
@@ -585,7 +590,44 @@ async function play(width,height,scale,method,hunt=false,departure){
     await resume(submitAt)
     return replay.inputs
   }
+  async function expireJump(){
+    await p.clock.install({time:new Date('2026-01-01')})
+    await p.goto(url)
+    await p.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await resume(191)
+    const key=name=>p.keyboard.press(name)
+    const active=()=>p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act)
+    await p.locator('#contactToggle').press('Space')
+    assert.equal(await active(),'deskClose')
+    assert.ok(await p.isVisible('#fleetJump'))
+    run.sensors=await p.locator('#surveyStations').boundingBox()
+    await key('Shift+ArrowDown')
+    assert.equal(await active(),'deskClose')
+    await key('Tab')
+    assert.notEqual(await active(),'submitSighting')
+    await key('Shift+Tab')
+    assert.equal(await active(),'deskClose')
+    await key('ArrowDown')
+    assert.equal(await active(),'submitSighting')
+    await shot('last')
+    await key('x')
+    await p.clock.fastForward(1000)
+    assert.equal(await p.innerText('#clock'),clock(192))
+    assert.ok(!await button.isVisible())
+    assert.ok(!await p.isVisible('#fleetJump'))
+    run.restored=await active()
+    assert.equal(run.restored,'deskClose')
+    await key('ArrowDown')
+    assert.equal(await active(),'deskClose')
+    assert.deepEqual(await p.locator('#surveyStations').boundingBox(),run.sensors)
+    await shot('expired')
+    await key('Space')
+    assert.equal(await active(),'contactToggle')
+    assert.equal(await p.innerText('#clock'),clock(192))
+    assert.equal(await raw(),initial)
+  }
   try{
+    if(expiry)return await expireJump()
     if(urgent)return await urgentDecision()
     if(magazine)return await weaponsFirst()
     if(checkSources)return await sources()
@@ -619,6 +661,26 @@ async function play(width,height,scale,method,hunt=false,departure){
     assert.ok(await button.isEnabled())
     if(navigation)run.offer=await receiptView()
     await shot('contacts')
+    if(jump&&keys){
+      const active=()=>p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.act)
+      const stations=()=>p.locator('#surveyStations').boundingBox()
+      const sensors=await stations()
+      assert.equal(await active(),'deskClose')
+      assert.ok(await p.isVisible('#fleetJump'))
+      await p.keyboard.press('ArrowDown')
+      assert.equal(await active(),'submitSighting')
+      assert.ok(!await p.isVisible('#fleetJump'))
+      await p.keyboard.press('ArrowUp')
+      assert.equal(await active(),'deskClose')
+      await p.keyboard.press('ArrowDown')
+      assert.equal(await active(),'submitSighting')
+      assert.deepEqual(await stations(),sensors)
+      assert.deepEqual(await receiptView(),run.offer)
+      assert.equal(await raw(),unsent)
+      assert.equal(await p.innerText('#clock'),clock(submitAt))
+      await shot('focused')
+      run.jump={sensors,focus:await active()}
+    }
     await use('[data-act=submitSighting]')
     await checkAccepted()
     run.accepted=await button.innerText()
@@ -626,6 +688,12 @@ async function play(width,height,scale,method,hunt=false,departure){
       run.receipt=await receiptView()
       assert.deepEqual(run.receipt,run.offer)
       assert.equal(await p.evaluate(()=>document.activeElement.id),'deskClose')
+    }
+    if(jump&&keys){
+      assert.ok(!await p.isVisible('#fleetJump'))
+      await p.keyboard.press('ArrowDown')
+      assert.equal(await p.evaluate(()=>document.activeElement.id),'deskClose')
+      assert.deepEqual(await p.locator('#surveyStations').boundingBox(),run.jump.sensors)
     }
     await shot('accepted')
     if(keys)await p.keyboard.press('Escape')

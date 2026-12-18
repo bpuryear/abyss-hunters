@@ -307,6 +307,9 @@ main#home nav button:focus-visible{outline-color:#f1b39a}
   background:#763623;border-color:#ec9b74;color:#fff4eb;font-weight:700
 }
 #tubePanel [data-act=prepareVls]{grid-column:1/-1}
+/* Keep the station controls stationary as the report changes. */
+#fleetJump{display:none;color:#ffcf88;font:600 14px var(--display)}
+#patrolDesk[data-page=Contacts]:has(#deskClose:focus-visible):has(#deskBody [data-act=submitSighting]:enabled:not([hidden])) #fleetJump{display:block}
 /* Acknowledgement replaces the action in the same grid cell. */
 #game.patrolShell #patrolDesk #deskBody button[data-act=submitSighting]{
   min-height:calc(2lh + 15px)

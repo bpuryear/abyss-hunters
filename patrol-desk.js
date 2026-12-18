@@ -168,7 +168,22 @@ export function mountDesk(game,$,act,onOrders,onCombatClose,onListenClose){
     else body.append('No contacts reported')
   }
   desk.addEventListener('keydown',e=>{
-    if(desk.dataset.page!=='Names'||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+    // Focus only. Submitting still requires a separate native activation.
+    if(desk.dataset.page==='Contacts'&&!e.shiftKey&&!e.repeat){
+      const send=body.querySelector('[data-act=submitSighting]:enabled:not([hidden])')
+      if(!send)return
+      const close=$('deskClose')
+      if(e.target===close&&e.key==='ArrowDown'){
+        e.preventDefault()
+        send.focus()
+      }else if(e.target===send&&e.key==='ArrowUp'){
+        e.preventDefault()
+        close.focus()
+      }
+      return
+    }
+    if(desk.dataset.page!=='Names')return
     const step=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0
     if(!step)return
     const rows=[...body.querySelectorAll('button:not([hidden])')]

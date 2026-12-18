@@ -1963,3 +1963,21 @@ OUT=results/owner-launch node tools/launch-call.mjs
 ```
 
 All eight [revised navigation runs](evidence/fleet-navigation/report.json) matched the corresponding [control](evidence/fleet-navigation/control.json) on both journal hashes, inputs, receipt geometry, previews and Tab counts. The accepted command was the only difference from keeping the report. The disabled receipt stayed visible after Continue. Focus moved to Close after acceptance and returned to Contacts on dismissal. The revised strip cleared the timer and objective. Eight launch and cancellation checks and 133 focused tests passed. Human play and M2 performance remain unverified.
+
+## Can I reach Send without cycling through every contact?
+
+[#397](https://github.com/bpuryear/abyss-hunters/issues/397) · #352 #22 #6 #102 · [Keyboard hint](evidence/fleet-focus/hint.jpg) · [Send focused](evidence/fleet-focus/focused.jpg) · [After expiry](evidence/fleet-focus/expired.jpg)
+
+When Contacts opens, Close still has focus. With an eligible local Kelda sighting, Down from Close focuses Send in one press. Up from Send returns to Close. Space or Enter on Send is a separate decision. The shortcut disappears after acceptance or expiry. The sensors and live contact list retain their order. A blind Astra reader understood that Down would only move focus and leave the game paused.
+
+Run `npm run build && npm run offline` then the following. The first command replays the [original Tab route](evidence/fleet-navigation/report.json) with the additional focus check. It tries Down, Up and Down before activation, so the zero Tab count for Send records an already focused control. Other Tab counts cover the longer save and reload procedure.
+
+```sh
+OUT=results/fleet-jump node tools/sighting.mjs --jump
+OUT=results/fleet-expire node tools/sighting.mjs --jump-expiry
+OUT=results/fleet-jump-urgent node tools/sighting.mjs --urgent
+```
+
+The [expiry check](evidence/fleet-focus/expiry.json) opens Contacts by targeting the opener directly, verifies Shift+Down and the normal Tab path, then moves to Send at 03:11. X resumes the clock. At 03:12 focus returns to Close. Down cannot recall the expired order. Space closes Contacts and restores focus to its opener. Both layouts kept sensor bounds and stored saves intact. The hint is visual. Native screen reader announcements and human performance remain unverified.
+
+[Eight paired navigation runs](evidence/fleet-focus/fleet-jump.json) matched all 16 prior journal hashes and receipt bounds. [Four urgent replays](evidence/fleet-focus/fleet-jump-urgent.json) kept Break off available and matched all eight [previous hashes](evidence/withdrawal-label/urgent.json). 139 focused tests passed.
