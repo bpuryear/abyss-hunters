@@ -15,6 +15,22 @@ export function sparrowMount(unit){
   return hulls[unit.model].batteries.find(m=>m.side===1&&m.base[2]<0&&m.joint[0]===0)
 }
 
+// The Kresta miniatures are stowed in the static mesh (drozd and
+// yumashev waist galleries). The other ships carry animated groups.
+const stowed={
+  kresta1:[-1,1].map(side=>({side,base:[6.21*side,10.74,-10.21]})),
+  kresta2:[-1,1].flatMap(side=>[6.67,1.7].map(y=>({side,base:[7.16*side,8.87,-y]})))
+}
+export function akStations(model){
+  if(model==='kresta1'||model==='kresta2')return stowed[model]
+  const count={kiev:8,kirov:8,kynda:4,grisha:1}[model]
+  if(count)return hulls[model].batteries.slice(-count)
+}
+export function akMount(unit){
+  return akStations(unit?.model)?.reduce((best,m)=>
+    m.side!==-1&&(!best||m.base[2]<best.base[2])?m:best,undefined)
+}
+
 // The battery animation updates the hull position buffer in place. Use that
 // same mesh for one close-up depth pass, without any duplicate pose work.
 export function deckSun(renderer,sun){

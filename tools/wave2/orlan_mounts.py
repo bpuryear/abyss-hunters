@@ -136,6 +136,18 @@ def shelf(s,y):
                     [(11.36,8.25),(11.92,8.25),(14.75,11.61),(11.36,11.61)]][::-s]
         loft([web(-.105),web(.105)],shade)
         rod(pt(11.92,v,8.32),pt(14.75,v,11.58),.126,ash,4)
+    # The October 1985 forward view shows a raised, clipped after
+    # position and a short step between the two guns on each side.
+    if y>0:
+        def pad(z):
+            return [pt(x,v,z) for x,v in [(11,-5),(14,-5),(14.83,-4.17),
+                    (14.83,-1.55),(14.22,-.94),(11,-.94)][::s]]
+        loft([pad(11.98),pad(12.55)],steel)
+        loft([pad(12.55),pad(12.62)],ash,'924e3c')
+        for i in range(2):
+            box(s*12.1,y-.44-i*.26,12,.91,.28,.2*(i+1),steel,top=pale)
+        for sign in sides:
+            rod(pt(12.1+sign*.45,-.32,12),pt(12.1+sign*.45,-1,12.64),.039,ash,4)
     # Share a single stanchion at each chamfer.
     line=list(map(V,level(12)))
     up=V((0,0,.72))
@@ -178,7 +190,8 @@ def draw():
         for y in (43,-54):
             lag=(1 if s>0 else .25)+(.75 if y<0 else 0)
             for i in sides:
-                occupy(CloseIn,s*13.2,y+i*3,12,s,0,lag+.25*i+.125,
+                z=12.62 if y>0 and i<0 else 12
+                occupy(CloseIn,s*13.2,y+i*3,z,s,0,lag+.25*i+.125,
                        s*(24 if y>0 else -24),19+i)
     smooth.extend(sorted(base.smooth))
     return base.limits,base.mounts

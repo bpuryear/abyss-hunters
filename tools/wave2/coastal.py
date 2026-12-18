@@ -97,13 +97,31 @@ def compact_painter(fixed=False):
 def stowed_ak630(x,y,z,side):
     # Share the Grisha miniature, with no joint cuts in the static hull.
     first=len(base.v)
+    start=len(base.f)
     ak630.draw(compact_painter(fixed=True))
+    base.stowed.append((start,len(base.f),z))
     for i in range(first,len(base.v)):
         a,b,c=base.v[i]
         base.v[i]=(x+side*b,y-side*a,z+c)
 
 
+def check_stowed():
+    # These guns and their neighbours share the same fixed hull in
+    # the exported rig. Check their separate faces before joining.
+    from mathutils.bvhtree import BVHTree
+    for start,end,z in base.stowed:
+        gun=[f for f in base.f[start:end] if min(base.v[i][2] for i in f)>z+.001]
+        rest=base.f[:start]+base.f[end:]
+        a=BVHTree.FromPolygons(base.v,gun)
+        b=BVHTree.FromPolygons(base.v,rest)
+        hits=a.overlap(b)
+        assert not hits,(base.name,'stowed gun',start,hits[:2])
+    if base.stowed:
+        print(base.name,len(base.stowed),'stowed guns clear')
+
+
 def equip(key,z):
+    base.stowed=[]
     base.smooth=set()
     if key=='grisha':
         import grisha, osa
@@ -160,6 +178,7 @@ def equip(key,z):
     for (kind,*station),artist,keys in zip(stations,artists,clips,strict=True):
         assert kind==artist.__name__.split('.')[-1]
         place(compact_painter() if artist is ak630 else base,artist,*station,keys)
+    check_stowed()
     smooth.extend(sorted(base.smooth))
     if key in ('kashin','leander','kresta1','kresta2'):
         bake_recesses(strength=.91,reach=2.85,deck_height=z,freeboard=True)

@@ -2236,7 +2236,10 @@ function photoSubject(){
   $('detailAngle').hidden=!available
   const launcher=available&&render.hasSparrow(unit)
   $('sparrowAngle').hidden=!launcher
-  if((!available&&$('orbit').value==='detail')||(!launcher&&$('orbit').value==='sparrow'))$('orbit').value='quarter'
+  const gun=available&&render.hasAK630(unit)
+  $('akAngle').hidden=!gun
+  if((!available&&$('orbit').value==='detail')||
+     (!launcher&&$('orbit').value==='sparrow')||(!gun&&$('orbit').value==='ak630'))$('orbit').value='quarter'
 }
 function setPhoto(on,keep=false){
   if(on===photo||!external)return
@@ -2288,7 +2291,7 @@ $('priority').onchange=e=>{order(s,'priority',Number(e.target.value));refresh()}
 function photoAngle(){
   const pose=$('orbit').value
   render.preset(pose,!focusId&&s.battle?.bluewater&&s.depth>=30,
-    pose==='detail'||pose==='sparrow'?vesselFor(s.battle?.c,focusId):null)
+    pose==='detail'||pose==='sparrow'||pose==='ak630'?vesselFor(s.battle?.c,focusId):null)
 }
 $('orbit').onchange=photoAngle
 function drawSea(wall,force=false){

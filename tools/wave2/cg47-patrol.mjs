@@ -189,13 +189,13 @@ try{
         assert.ok(Math.abs(x)<.94&&y>-.8&&y<.94&&Math.abs(z)<1,model+' deck framing')
     }
     // At the lift, parked helicopter or aft battery the island and masthead flag are outside the frustum.
-    const offFlag=name==='sparrow'||(flagCulledInDetail&&detail)
+    const offFlag=name==='ak630'||name==='sparrow'||(flagCulledInDetail&&detail)
     assert.equal(s.cloth===null,far||offFlag||((tender||wartime)&&before))
     if(escort&&!far&&!offFlag&&asset.pin){
       assert.equal(s.flag,before?'Yard pennant':support||carrier||model==='gato'?'48-star ensign':model==='b1'?'Japanese naval ensign':german?'Naval cross':soviet?'Soviet ensign':royal?'White Ensign':'U.S. ensign')
       assert.equal(s.textured,!before)
     }
-    if(['moving','beam','quarter','detail','sparrow','economy','recovered'].includes(name))
+    if(['moving','beam','quarter','detail','sparrow','ak630','economy','recovered'].includes(name))
       await p.screenshot({timeout:120000,path:out+'/'+name+'.jpg',quality:91})
     return {...s,parts:s.cloth===null?s.mounts:[...s.mounts,s.cloth]}
   }
@@ -232,6 +232,11 @@ try{
     const view=await frame(angle)
     if(angle==='detail')detailEye=view.eye
     assert.deepEqual(view.parts,flagCulledInDetail&&angle==='detail'?moving.mounts:moving.parts)
+  }
+  if(['kiev','kirov','kynda','kresta1','kresta2','grisha'].includes(model)&&!before){
+    await p.selectOption('#orbit','ak630')
+    const gun=await frame('ak630')
+    assert.deepEqual(gun.mounts,moving.mounts)
   }
   if((jets||model==='nimitz')&&!before){
     await p.selectOption('#orbit','sparrow')
