@@ -12,6 +12,8 @@ Ten existing contact slots also gain the artwork. In 1917 these are U-27, Gäa, 
 
 ## New vessels
 
+See the [1987 submarine refit](NORTHERN_FOUR.md) for current models, moving screws, comparisons and photo references.
+
 Each name opens a pair of in-game views captured at 1440 × 900. The left-to-right scale changes with the follow camera. Use the fleet plate for comparing lengths.
 
 | Year | Broadside and quarter | Navy | Role | Length in metres |

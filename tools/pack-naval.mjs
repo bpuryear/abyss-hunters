@@ -4,20 +4,44 @@ import {gzipSync} from 'node:zlib'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {Box3,Vector3} from 'three'
+import {Box3,Mesh,Vector3} from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {navalRegister} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
-const entries={}
+// Optional model names rebuild only the selected boats in the packed register.
+const selected=new Set(process.argv.slice(3))
+for(const id of selected)assert(navalRegister.some(unit=>unit.model===id),id)
+const entries=selected.size?JSON.parse(readFileSync('models/naval.json','utf8')):{}
 for(const unit of navalRegister){
+  if(selected.size&&!selected.has(unit.model))continue
   const path=join(process.argv[2],unit.model+'.glb')
   const bytes=readFileSync(path)
   const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
   scene.updateMatrixWorld(true)
   const meshes=[]
   scene.traverse(o=>{if(o.isMesh)meshes.push(o)})
-  assert.equal(meshes.length,1,path)
-  const [mesh]=meshes
+  // Append the rigid spans to the original hull once at export. Each
+  // screw owns its vertices, even when a bearing meets the hub.
+  let [mesh]=meshes
+  const screws=[]
+  if(meshes.length>1){
+    assert.equal(mesh.name,unit.model)
+    let start=mesh.geometry.attributes.position.count
+    const buffers=[mesh.geometry.clone().applyMatrix4(mesh.matrixWorld)]
+    for(const part of meshes.slice(1)){
+      const {turns}=part.userData
+      assert(part.parent===mesh&&!part.isSkinnedMesh&&part.name.endsWith('Screw'))
+      assert(Number.isInteger(turns)&&turns!==0)
+      assert(part.material===mesh.material)
+      const end=start+part.geometry.attributes.position.count
+      const pivot=part.getWorldPosition(new Vector3()).toArray()
+      screws.push({name:part.name,start,end,pivot,turns})
+      buffers.push(part.geometry.clone().applyMatrix4(part.matrixWorld))
+      start=end
+    }
+    mesh=new Mesh(mergeGeometries(buffers),mesh.material)
+  }
   const bounds=new Box3().setFromObject(mesh,true)
   const size=bounds.getSize(new Vector3())
   console.log(unit.model,size.toArray().map(n=>n.toFixed(2)),bounds.min.y.toFixed(1),mesh.geometry.attributes.position.count,mesh.geometry.index.count/3)
@@ -52,11 +76,12 @@ for(const unit of navalRegister){
   const large=[],small=[]
   for(let i=0;i<idx.length;i+=3){
     const size=pieces.get(root(idx[i])).getSize(pt)
-    const batch=Math.max(size.x,size.y,size.z)>cutoff?large:small
+    const rotor=screws.length&&idx[i]>=screws[0].start
+    const batch=rotor||Math.max(size.x,size.y,size.z)>cutoff?large:small
     batch.push(idx[i],idx[i+1],idx[i+2])
   }
   geo.setIndex(large.concat(small))
   const {binary,...stats}=packMesh(mesh)
-  entries[unit.model]={...stats,distant:large.length/3,data:gzipSync(binary,{level:9}).toString('base64')}
+  entries[unit.model]={...stats,distant:large.length/3,...(screws.length&&{screws}),data:gzipSync(binary,{level:9}).toString('base64')}
 }
 writeFileSync('models/naval.json',JSON.stringify(entries,null,1)+'\n')
