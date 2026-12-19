@@ -6,7 +6,8 @@ import {compassHold} from './compass-hold.js'
 import {followTurn} from './follow-turn.js'
 import {shingleBed} from './models/shingle-bed.js'
 import {kelpBed} from './models/kelp-bed.js'
-import {showAtlanticLife} from './models/patrol-life.js'
+import {gannets} from './models/gannets.js'
+import {atlanticChart,showAtlanticLife} from './models/patrol-life.js'
 import {pod} from './models/pod.js'
 import {shoal} from './models/shoal.js'
 import {pinView,pinnedView} from './stationary-view.js'
@@ -1049,7 +1050,7 @@ export function createOcean(canvas){
  const rain=squall(scene,uniforms.lensPlane)
  const forward=new T.Vector3(),wetSun=new T.Color(),wetFog=new T.Color()
  const models=new Map(),fires=new Map(),stock=new Map()
- let coast,coastKey,fish,dolphins
+ let coast,coastKey,fish,dolphins,birds
  function periodModel(c,id){
    const key=c.region+':'+id+':'+(vesselFor(c,id)?.model??'')
    if(!models.has(key)){
@@ -1716,7 +1717,12 @@ export function createOcean(canvas){
    rain(camera,t,s.storm,submerged&&!lens,light)
    trail.underwater(s,seaTime,submerged&&boat.visible&&!inWake&&camera.position.lengthSq()<400*400,height,region?wakeLift(s,boat.userData.bottom,clearance):undefined)
    trail.draw(s,t,light,!submerged)
-   const wildlife=showAtlanticLife(b,submerged,eco,focus||group||inWake||transit>0)
+   const away=focus||group||inWake||transit>0
+   if(bluewater&&!submerged&&!eco&&!away&&atlanticChart(b)){
+     birds??=gannets(scene,sun.position,uniforms)
+     birds(s.x,s.y,heading,depth,camera,s.time+fraction,height,uniforms.storm.value,bed)
+   }else birds?.hide()
+   const wildlife=showAtlanticLife(b,submerged,eco,away)
    if(wildlife){
      const swim=s.time+fraction
      fish??=shoal(scene,sun.position)

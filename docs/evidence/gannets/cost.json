@@ -1,0 +1,16 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "setupMs": 5.7033289999999965,
+  "p50Ms": 0.0035349999999993997,
+  "p95Ms": 0.005318999999985863,
+  "frames": 36000,
+  "empty": 19226,
+  "near": 2842,
+  "far": 54666,
+  "close": 43,
+  "maxCloseRun": 7,
+  "peakDraws": 2,
+  "peakTriangles": 12924,
+  "peakCandidates": 19
+}
