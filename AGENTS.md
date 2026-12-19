@@ -964,6 +964,8 @@ Always use GPT-6.3 Astra (`gpt-6.3-astra`) for every subagent on this project.
 
 ## 3D asset ownership
 
+Art · [#37](https://github.com/bpuryear/abyss-hunters/issues/37) on `art/keel-wear` owns the grounding finish. See the [two patrol routes and separate two-hull comparison](docs/KEEL_WEAR.md). Leave simulation rules and camera controls to Build.
+
 The dedicated art asset thread owns all 3D asset creation and edits, including procedural models embedded in game code, materials, textures and animation assets. Leave asset changes and their pull requests to that thread. Gameplay agents should record visual issues, reference views and integration needs here and focus their changes on simulation, controls, UI and testing.
 
 Art request · [Live periscope station #73](https://github.com/bpuryear/abyss-hunters/issues/73). Please supply a movable mast and a named lens anchor for each playable submarine on the art branch. Document the local forward and up axes, stowed and raised transforms and scale in game metres. Provide matched side and waterline views at both limits so gameplay can attach the camera without guessing offsets. Keep the simulation footprint unchanged.
