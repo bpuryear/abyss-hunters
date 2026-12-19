@@ -9,47 +9,64 @@ import {AnimationMixer,LoopOnce,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {historical} from '../historical.js'
 import {later} from '../fleet-late.js'
-import {batteryPose,secondaryPose} from '../models/iowa-motion.js'
+import {batteryPose,secondaryPose,guardPose} from '../models/iowa-motion.js'
 
 const output=resolve(process.argv[2]||'/tmp/iowa-blender')
 const path=join(output,'Iowa-1987')
 const script=fileURLToPath(new URL('./iowa-export.py',import.meta.url))
 const model=historical(later[0][6],1987)
-const {battery,secondaries,poseBattery}=model.userData
+const {battery,secondaries,guards,poseBattery}=model.userData
 const {geometry,material}=model.children[0]
-assert(!geometry.index && material.vertexColors)
+assert(geometry.index && material.vertexColors)
 const {position,normal,color}=geometry.attributes
 const fps=24, duration=24
-const frames=Array.from({length:duration*fps+1},(_,frame)=>batteryPose(frame/fps).concat(secondaryPose(frame/fps)))
+const groups=[
+  {rigs:battery,prefix:'Turret',children:3,pose:batteryPose},
+  {rigs:secondaries,prefix:'Twin',children:2,pose:secondaryPose},
+  {rigs:guards,prefix:'Guard',children:1,pose:guardPose}
+]
+const frames=Array.from({length:duration*fps+1},(_,frame)=>groups.map(g=>g.pose(frame/fps)))
 
 // Every input triangle must belong to exactly one rigid part. The remaining
 // triangles stay in the hull, including the fixed barbettes.
-const parts=[],assigned=new Uint8Array(position.count)
+const parts=[],assigned=new Array(position.count)
 function part(name,parent,{pivot,ranges},angles){
   const corners=[]
   for(const [start,end] of ranges){
-    assert(start>=0 && end<=position.count && start%3===0 && end%3===0 && start<end)
+    assert(start>=0 && end<=position.count && start<end)
     for(let i=start;i<end;i++){
-      assert.equal(assigned[i],0)
-      assigned[i]=1
-      corners.push(i)
+      assert.equal(assigned[i],undefined)
+      assigned[i]=corners
     }
   }
-  assert(corners.length)
   return {name,parent,pivot,corners,angles}
 }
 assert.equal(battery.length,3)
 assert.equal(secondaries.length,6)
-battery.concat(secondaries).forEach((turret,i)=>{
-  const name=i<3?'Turret'+(i+1):'Twin'+(i-2)
-  parts.push(part(name,'Hull',turret,frames.map(frame=>frame[i].yaw)))
-  assert.equal(turret.rifles.length,i<3?3:2)
-  turret.rifles.forEach((rifle,j)=>{
-    parts.push(part('Rifle'+(i+1)+'_'+(j+1),name,rifle,frames.map(frame=>frame[i].pitch[j])))
+assert.equal(guards.length,4)
+let mountNumber=0
+for(const [group,{rigs,prefix,children}] of groups.entries()){
+  rigs.forEach((turret,i)=>{
+    mountNumber++
+    const name=prefix+(i+1)
+    const poses=frames.map(frame=>frame[group][i])
+    parts.push(part(name,'Hull',turret,poses.map(p=>p.yaw)))
+    assert.equal(turret.rifles.length,children)
+    turret.rifles.forEach((rifle,j)=>{
+      const child=prefix==='Guard'?'Cluster'+(i+1):'Rifle'+mountNumber+'_'+(j+1)
+      parts.push(part(child,name,rifle,poses.map(p=>p.pitch[j])))
+    })
   })
-})
+}
 const corners=[]
-assigned.forEach((used,i)=>{if(!used) corners.push(i)})
+for(let i=0;i<geometry.index.count;i+=3){
+  const [a,b,c]=geometry.index.array.subarray(i,i+3)
+  assert.equal(assigned[a],assigned[b])
+  assert.equal(assigned[a],assigned[c])
+  const owner=assigned[a]??corners
+  owner.push(a,b,c)
+}
+assert(parts.every(part=>part.corners.length))
 parts.unshift({name:'Hull',pivot:[0,0,0],corners})
 
 mkdirSync(output,{recursive:true})
@@ -68,7 +85,6 @@ assert.equal(animations[0].duration,duration)
 const mixer=new AnimationMixer(scene)
 const action=mixer.clipAction(animations[0]).setLoop(LoopOnce,1)
 action.clampWhenFinished=true
-action.play()
 for(const {name,parent,corners} of parts){
   const node=scene.getObjectByName(name)
   if(parent) assert.equal(node.parent.name,parent)
@@ -78,9 +94,7 @@ for(const {name,parent,corners} of parts){
 }
 const got=new Vector3(),want=new Vector3()
 let maxError=0,maxNormalError=0,maxPaintError=0
-for(const [frame,pose] of frames.entries()){
-  poseBattery(pose.slice(0,3),pose.slice(3))
-  mixer.setTime(frame/fps)
+function compare(frame){
   scene.updateMatrixWorld()
   for(const {name,parent,corners} of parts){
     if(frame && !parent) continue
@@ -98,5 +112,14 @@ for(const [frame,pose] of frames.entries()){
     }
   }
 }
-console.log({triangles:position.count/3,frames:frames.length,maxError,maxNormalError,maxPaintError})
+// A viewer that leaves the clip stopped should show the first pose too.
+poseBattery(...frames[0])
+compare(0)
+action.play()
+for(const [frame,pose] of frames.entries()){
+  poseBattery(...pose)
+  mixer.setTime(frame/fps)
+  compare(frame)
+}
+console.log({triangles:geometry.index.count/3,frames:frames.length,maxError,maxNormalError,maxPaintError})
 assert(maxError<1e-4 && maxNormalError<1e-3 && maxPaintError<1e-4)

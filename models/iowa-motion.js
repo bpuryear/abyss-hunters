@@ -26,9 +26,23 @@ export function secondaryPose(seconds){
   }))
 }
 
+// Display sweeps with a short dwell at either end. Offset the four
+// mounts so they do not turn in unison.
+export function guardPose(seconds){
+  const phase=(seconds%24)*Math.PI/12
+  return [-1,1].flatMap(s=>[0,1].map(i=>{
+    const t=phase*(i+2)+s*.83+i*1.64
+    const pan=Math.tanh(1.65*Math.sin(t))
+    return {
+      yaw:-s*(Math.PI/2+(i?.24:-.24)+.44*pan),
+      pitch:[.24+.17*Math.cos(2*t+.58)]
+    }
+  }))
+}
+
 // Each vertex belongs to exactly one moving part or the fixed hull.
 // Keep only the moving spans in rest space. The same spans supply the
-// Blender hierarchy and the game's single unindexed hull draw.
+// Blender hierarchy and the game's single indexed hull draw.
 export function rigBattery(geometry,battery){
   const {position,normal}=geometry.attributes
   function save(part){

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {Raycaster,Vector3} from 'three'
 import {historical} from './historical.js'
 import {fleets,vesselFor} from './regions.js'
-import {batteryPose,secondaryPose} from './models/iowa-motion.js'
+import {batteryPose,secondaryPose,guardPose} from './models/iowa-motion.js'
 import {weatherHull} from './weathering.js'
+import {indexDeck} from './models/iowa-index.js'
+import {deckBuffers} from './models/fleet-faces.js'
 
 const ship=vesselFor({region:2},'P6')
 const build=()=>historical(ship,1987)
@@ -28,6 +30,8 @@ test('Only scheduled 1987 Iowa gets the new battery and plating',()=>{
   assert.deepEqual(g.boundingBox.getSize(new Vector3()).toArray().filter((_,i)=>i!==1),[33,270])
   const {position,normal,color}=g.attributes
   assert.ok(position.count<20000*3)
+  assert.ok(g.index.array instanceof Uint16Array)
+  assert.ok(g.index.count<=25000*3)
   for(const a of [position,normal,color]){
     assert.equal(a.count,position.count)
     assert.ok(a.array.every(Number.isFinite))
@@ -74,7 +78,7 @@ test('Battery movement is rigid, independent per rifle and deterministic through
     assert.ok(Math.abs(vector(n,last(t)).length()-1)<1e-5)
   }
   animateDeck(12,11,.4,false,0)
-  assert.ok(g.drawRange.count>0&&g.drawRange.count<.8*p.count)
+  assert.ok(g.drawRange.count>0&&g.drawRange.count<.8*g.index.count)
   const distant=p.version
   animateDeck(20,11,.4,false,0)
   assert.equal(p.version,distant)
@@ -129,4 +133,79 @@ test('Twins train outboard, point aft at the stern and accept independent elevat
   }
   animateDeck(0,0,0,true,0)
   assert.deepEqual(tips(),rest)
+})
+
+test('Four close-in positions keep the radar on the housing as each cluster elevates',()=>{
+  const boat=build(),{guards,poseBattery,animateDeck}=boat.userData
+  const g=boat.children[0].geometry,p=g.attributes.position
+  assert.deepEqual(guardPose(24),guardPose(0))
+  assert.equal(guards.length,4)
+  assert.deepEqual(guards.map(t=>t.pivot.map(Math.round)),
+    [[-7,22,-21],[-7,22,4],[7,22,-21],[7,22,4]])
+  const cue=angles=>poseBattery(batteryPose(0),secondaryPose(0),angles)
+  const tips=()=>guards.map(t=>vector(p,t.rifles[0].ranges.at(-1)[1]-1))
+  for(const t of guards)assert.equal(t.rifles.length,1)
+  for(let i=0;i<guards.length;i++){
+    const angles=guardPose(0)
+    cue(angles)
+    const before=p.array.slice(),original=tips()
+    angles[i].pitch[0]+=.1
+    cue(angles)
+    for(const [j,pt] of tips().entries()){
+      if(i===j)assert.ok(pt.y>original[j].y+.15)
+      else assert.deepEqual(pt,original[j])
+    }
+    for(const t of guards)for(const [a,b] of t.ranges)
+      assert.deepEqual(p.array.subarray(3*a,3*b),before.subarray(3*a,3*b))
+  }
+  animateDeck(4,12,0,true,0)
+  const moving=p.array.slice()
+  animateDeck(5,12,0,false,0)
+  const end=g.drawRange.count
+  assert.ok(end<=17500*3)
+  const visible=new Set(g.index.array.subarray(0,end))
+  for(const t of guards)for(const part of [t,...t.rifles]){
+    const [core,detail]=part.ranges
+    for(let i=core[0];i<core[1];i++)assert(visible.has(i))
+    for(let i=detail[0];i<detail[1];i++)assert(!visible.has(i))
+  }
+  animateDeck(4,12,0,true,0)
+  assert.deepEqual(p.array,moving)
+})
+
+test('Iowa close-in sweeps stay outboard and repeat without drift',()=>{
+  const boat=build(),{guards,animateDeck}=boat.userData
+  const g=boat.children[0].geometry,p=g.attributes.position
+  const rest=guards.map(t=>vector(p,t.rifles[0].ranges[0][1]-1))
+  for(let frame=0;frame<=24*24;frame++){
+    animateDeck(frame/24,10,.5,true,0)
+    for(const [i,t] of guards.entries()){
+      const r=t.rifles[0],tip=vector(p,r.ranges[0][1]-1)
+      const [x,y,z]=t.pivot
+      assert.ok((tip.x-x)*Math.sign(x)>1.65)
+      assert.ok(tip.y>y+1.74)
+      const pivot=new Vector3(...r.pivot)
+      const yaw=guardPose(frame/24)[i].yaw
+      const base=new Vector3(x,y,z)
+      pivot.sub(base).applyAxisAngle(new Vector3(0,1,0),yaw).add(base)
+      assert.ok(Math.abs(tip.distanceTo(pivot)-rest[i].distanceTo(new Vector3(...r.pivot)))<1e-5)
+    }
+  }
+})
+
+test('Indexing preserves seam colors, normals, moving boundaries and the cloth strip',()=>{
+  const b=deckBuffers(8)
+  const a=[0,0,0],c=[1,1,0],d=[0,1,0]
+  for(const tint of [0xddddee,0x445577,0x445577,0x445577]){
+    b.tri(tint,a,[1,0,0],c)
+    b.tri(tint,a,c,d)
+  }
+  const g=b.finish(),reference=g.clone()
+  const house={ranges:[[12,18]],rifles:[]}
+  indexDeck(g,[house],18)
+  assert.deepEqual(house.ranges,[[8,12]])
+  assert.equal(g.attributes.position.count,18)
+  const flat=g.toNonIndexed()
+  for(const key of ['position','normal','color'])
+    assert.ok(flat.attributes[key].array.every((v,i)=>v===reference.attributes[key].array[i]),key)
 })
