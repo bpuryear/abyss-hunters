@@ -23,5 +23,33 @@ export function packMesh(mesh){
   }
   const arrays=[new Float32Array(position.array),n,c,new Uint16Array(g.index.array)]
   const binary=Buffer.concat(arrays.map(a=>Buffer.from(a.buffer)))
-  return {vertices:position.count,triangles:g.index.count/3,binary}
+  const result={vertices:position.count,triangles:g.index.count/3,binary}
+  if(g.attributes._battery)result.batteries=batteryRanges(mesh,g)
+  return result
+}
+
+function batteryRanges(mesh,g){
+  const {position:p,_battery:groups}=g.attributes,idx=g.index.array
+  const batteries=JSON.parse(mesh.userData.batteries)
+  assert.equal(batteries.length,6)
+  // The exporter may split UVs and normals. Measure the final vertex runs
+  // and reject interleaving rather than assuming Blender vertex indices.
+  let cursor=0
+  for(const [i,mount] of batteries.entries()){
+    const house=1+i*2
+    while(cursor<p.count&&!groups.getX(cursor))cursor++
+    const start=cursor
+    while(cursor<p.count&&groups.getX(cursor)===house)cursor++
+    const barrel=cursor
+    while(cursor<p.count&&groups.getX(cursor)===house+1)cursor++
+    assert(start<barrel&&barrel<cursor)
+    mount.range=[start,barrel,cursor]
+  }
+  assert.equal(cursor,p.count)
+  for(let i=0;i<idx.length;i+=3){
+    const part=groups.getX(idx[i])
+    assert.equal(part,groups.getX(idx[i+1]))
+    assert.equal(part,groups.getX(idx[i+2]))
+  }
+  return batteries
 }

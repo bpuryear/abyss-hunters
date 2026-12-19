@@ -8,8 +8,12 @@ import {Box3,Vector3} from 'three'
 import {navalRegister} from '../naval-register.js'
 import {packMesh} from './pack-mesh.mjs'
 
-const entries={}
+// Optional model names rebuild only the selected boats in the packed register.
+const selected=new Set(process.argv.slice(3))
+for(const id of selected)assert(navalRegister.some(unit=>unit.model===id),id)
+const entries=selected.size?JSON.parse(readFileSync('models/naval.json','utf8')):{}
 for(const unit of navalRegister){
+  if(selected.size&&!selected.has(unit.model))continue
   const path=join(process.argv[2],unit.model+'.glb')
   const bytes=readFileSync(path)
   const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
