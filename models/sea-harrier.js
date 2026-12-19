@@ -1,5 +1,5 @@
 // Parked Fleet Air Arm FRS.1. Local origin on deck, nose towards -Z.
-export function seaHarrier({quad,tri,pole,near,gradient},x,y,z,yaw=0){
+export function seaHarrier({quad,tri,pole,near,gradient,footprint},x,y,z,yaw=0){
   const c=Math.cos(yaw),s=Math.sin(yaw)
   const p=(u,h,v)=>[x+c*u+s*v,y+h,z+c*v-s*u]
   const grey=0x83909b,light=0x9eacb5,edge=0xb5bfc4,shadow=0x566370,belly=0x3e4c59
@@ -67,7 +67,7 @@ export function seaHarrier({quad,tri,pole,near,gradient},x,y,z,yaw=0){
   }
   function contact(u,v,w,l){
     const rim=circle(10,(a,b)=>p(u+w*a,.014,v+l*b))
-    rim.forEach((a,i)=>gradient([p(u,.014,v),black],[a,0x465156],[rim[(i+1)%10],0x465156]))
+    footprint(()=>rim.forEach((a,i)=>gradient([p(u,.014,v),black],[a,0x465156],[rim[(i+1)%10],0x465156])))
   }
   pole(edge,p(0,1.45,-3.49),p(0,.297,-3.75),.085)
   pole(steel,p(0,1.03,.69),p(0,.36,.95),.118)

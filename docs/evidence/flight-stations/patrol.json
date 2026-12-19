@@ -1,0 +1,1304 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "ship": {
+    "name": "Invincible",
+    "nation": "UK",
+    "kind": "ship",
+    "length": 210,
+    "beam": 28,
+    "shape": "carrier",
+    "resilience": 3,
+    "caption": "The three sisters were Invincible, Illustrious and Ark Royal."
+  },
+  "runs": [
+    {
+      "quality": "high",
+      "mode": "quiet",
+      "sha256": "d60780b4c0773ceb56b1f004c371c46d80a94de4414f152be26c7ccf97e7c582",
+      "shots": [
+        {
+          "file": "high-quiet-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "70b11c9235c32058dffdb2544bbfc2c9b4b3060961ff62947b0bf5cd5bf0cf4d"
+        },
+        {
+          "file": "high-quiet-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "86975476d8e93866d5c59eead3492ddd9d61faaf62144fb8b653547deed46983"
+        },
+        {
+          "file": "high-quiet-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "5726eb8c7ec8b1c77ec00ce04736db0dadfd303c2d309fa5e652a78642d7b1ca"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ],
+      "comparison": [
+        {
+          "file": "high-quiet-normal.png",
+          "baseline": "high-baseline-normal.png",
+          "identical": false,
+          "triangleDelta": 532,
+          "callDelta": 0
+        },
+        {
+          "file": "high-quiet-close.png",
+          "baseline": "high-baseline-close.png",
+          "identical": false,
+          "triangleDelta": 532,
+          "callDelta": 0
+        },
+        {
+          "file": "high-quiet-restored.png",
+          "baseline": "high-baseline-restored.png",
+          "identical": false,
+          "triangleDelta": 532,
+          "callDelta": 0
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "mode": "baseline",
+      "sha256": "6bb25a93d8ab5bafb9e35bba649b71a349d945c6e0a474476af5e740cd05597b",
+      "shots": [
+        {
+          "file": "high-baseline-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17072,
+            "piece": 0,
+            "parked": {
+              "Rescue": 2552,
+              "Tractor": 809,
+              "Harrier": 1808
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "fb400d5ecd7aaac45ef534f9167123b9095c5c14d6abd868da0c0f2755fda006"
+        },
+        {
+          "file": "high-baseline-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17072,
+            "piece": 0,
+            "parked": {
+              "Rescue": 2552,
+              "Tractor": 809,
+              "Harrier": 1808
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "114764e2a13c639f61cdec95c5fc605084c97570bd23926ad9d721652c721910"
+        },
+        {
+          "file": "high-baseline-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17072,
+            "piece": 0,
+            "parked": {
+              "Rescue": 2552,
+              "Tractor": 809,
+              "Harrier": 1808
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "edc45db4368bc64517b1cb9dfd88a6810541b3400f55e9e41dc49e2550e570d3"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ]
+    },
+    {
+      "quality": "high",
+      "mode": "staged",
+      "sha256": "d60780b4c0773ceb56b1f004c371c46d80a94de4414f152be26c7ccf97e7c582",
+      "shots": [
+        {
+          "file": "high-staged-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "7fa8cf7688ffd2e9079f53bcafda232bb402e3c471eab0e990cfca1bae01043e"
+        },
+        {
+          "file": "high-staged-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "d58d80225262466373b13db7d578f9e2a6e3cee3eb71a508324a6447c262e974"
+        },
+        {
+          "file": "high-staged-interrupted.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 9,
+            "width": 1440,
+            "calls": 2,
+            "hull": 14406,
+            "piece": 3084,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              14.6,
+              43
+            ],
+            "pose": 874639.0849811444
+          },
+          "sha256": "bea8cfa3a4a09c554ae2739ecb865e063d89d6aa963537428565170ca390d5e3"
+        },
+        {
+          "file": "high-staged-open.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 11,
+            "width": 1440,
+            "calls": 2,
+            "hull": 14406,
+            "piece": 3084,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              14.6,
+              43
+            ],
+            "pose": 847402.8939647089
+          },
+          "sha256": "9ffd514751bc4e68fdf8e1499a8f67b39d62e494f517f7b1f9859fb3ca859e25"
+        },
+        {
+          "file": "high-staged-lift.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 13,
+            "width": 1440,
+            "calls": 2,
+            "hull": 14406,
+            "piece": 3084,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              34.6,
+              43
+            ],
+            "pose": 849105.7185813462
+          },
+          "sha256": "a04f16d61cfd52b836557db3dc2d8db3d04f1023f122b67568f1dd04d16b50ad"
+        },
+        {
+          "file": "high-staged-empty.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 15,
+            "width": 1440,
+            "calls": 1,
+            "hull": 14406,
+            "piece": 0,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "5de3ed4643a19c2215f9c163d80c9f285207ed93257a51fc72ef2f08053631b9"
+        },
+        {
+          "file": "high-staged-returned.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 17,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "d58d80225262466373b13db7d578f9e2a6e3cee3eb71a508324a6447c262e974"
+        },
+        {
+          "file": "high-staged-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 1440,
+            "calls": 1,
+            "hull": 17604,
+            "piece": 0,
+            "parked": {
+              "Rescue": 3084,
+              "Tractor": 809,
+              "Harrier": 1768
+            },
+            "contacts": {
+              "Rescue": 114,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "5726eb8c7ec8b1c77ec00ce04736db0dadfd303c2d309fa5e652a78642d7b1ca"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ]
+    },
+    {
+      "quality": "economy",
+      "mode": "quiet",
+      "sha256": "d60780b4c0773ceb56b1f004c371c46d80a94de4414f152be26c7ccf97e7c582",
+      "shots": [
+        {
+          "file": "economy-quiet-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "393fb96204b1b0316a56af5efc5c37a92c53e943c91ed617683e659c932e26a6"
+        },
+        {
+          "file": "economy-quiet-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "d92dcb95d5bc38974f62f97b4fb2986468544feb632d8387875c85fc9322932b"
+        },
+        {
+          "file": "economy-quiet-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "51c46bf778fbfd20b2dcba81c8db97f10c40ef2bd71b98727e3426249485b26f"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ],
+      "comparison": [
+        {
+          "file": "economy-quiet-normal.png",
+          "baseline": "economy-baseline-normal.png",
+          "identical": false,
+          "triangleDelta": 0,
+          "callDelta": 0
+        },
+        {
+          "file": "economy-quiet-close.png",
+          "baseline": "economy-baseline-close.png",
+          "identical": false,
+          "triangleDelta": 0,
+          "callDelta": 0
+        },
+        {
+          "file": "economy-quiet-restored.png",
+          "baseline": "economy-baseline-restored.png",
+          "identical": false,
+          "triangleDelta": 0,
+          "callDelta": 0
+        }
+      ]
+    },
+    {
+      "quality": "economy",
+      "mode": "baseline",
+      "sha256": "6bb25a93d8ab5bafb9e35bba649b71a349d945c6e0a474476af5e740cd05597b",
+      "shots": [
+        {
+          "file": "economy-baseline-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1668
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "fb4b852d00ae52ca646db064b368e98206b535b7db3dcaf5c124c363328f9348"
+        },
+        {
+          "file": "economy-baseline-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1668
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "154022a439fc82ff7ef5757b9eb9dfabd88acccaff5e435e59dd88483cd86add"
+        },
+        {
+          "file": "economy-baseline-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1668
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 0,
+              "Harrier": 0
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "d919a27383cb5c26e48b512b173dd29bab1f1f79452d44c2985a452dee7137da"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ]
+    },
+    {
+      "quality": "economy",
+      "mode": "staged",
+      "sha256": "d60780b4c0773ceb56b1f004c371c46d80a94de4414f152be26c7ccf97e7c582",
+      "shots": [
+        {
+          "file": "economy-staged-normal.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 5,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              172.45714593685,
+              25.817669350793075,
+              -121.97058566091482
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.2943618607889498,
+              0.16697371243667475,
+              0.9978859434563676
+            ]
+          },
+          "sha256": "393fb96204b1b0316a56af5efc5c37a92c53e943c91ed617683e659c932e26a6"
+        },
+        {
+          "file": "economy-staged-close.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 7,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "d92dcb95d5bc38974f62f97b4fb2986468544feb632d8387875c85fc9322932b"
+        },
+        {
+          "file": "economy-staged-interrupted.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 9,
+            "width": 480,
+            "calls": 2,
+            "hull": 10379,
+            "piece": 1392,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              14.6,
+              43
+            ],
+            "pose": 423193.9987924862
+          },
+          "sha256": "5fdc48b581a39824b9abe51f808eb585349271a68c7ebf8fadc65375b3f59520"
+        },
+        {
+          "file": "economy-staged-open.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 11,
+            "width": 480,
+            "calls": 2,
+            "hull": 10379,
+            "piece": 1392,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              14.6,
+              43
+            ],
+            "pose": 395957.8077760506
+          },
+          "sha256": "c47da56e917941979785f2daf1c2866db6a52ae6bdaa716970a3b761b638b571"
+        },
+        {
+          "file": "economy-staged-lift.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 13,
+            "width": 480,
+            "calls": 2,
+            "hull": 10379,
+            "piece": 1392,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ],
+            "pivot": [
+              8.7,
+              34.6,
+              43
+            ],
+            "pose": 397310.52918472904
+          },
+          "sha256": "e9c58e0dabc39453046cc408b7800c526ff9d3d6957f1dcb75ad76d5d287d21f"
+        },
+        {
+          "file": "economy-staged-empty.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 15,
+            "width": 480,
+            "calls": 1,
+            "hull": 10379,
+            "piece": 0,
+            "parked": {
+              "Rescue": 0,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 0,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "a3dadd4a56f7a8ff0bb7dc1824ef88f74e2a2661102743d122b8e4324456e341"
+        },
+        {
+          "file": "economy-staged-returned.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 17,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              99.74778873358252,
+              83.16086187275945,
+              22.225441065700807
+            ],
+            "position": [
+              -1710.018306517214,
+              40.26918868156505,
+              -99.50580061230892
+            ],
+            "station": [
+              -0.62614894185683,
+              -0.04843149452952154,
+              0.9953349049258572
+            ]
+          },
+          "sha256": "d92dcb95d5bc38974f62f97b4fb2986468544feb632d8387875c85fc9322932b"
+        },
+        {
+          "file": "economy-staged-restored.png",
+          "subject": "Observing AI · Transit",
+          "clock": "00:01",
+          "draw": {
+            "frame": 2,
+            "width": 480,
+            "calls": 1,
+            "hull": 11849,
+            "piece": 0,
+            "parked": {
+              "Rescue": 1392,
+              "Tractor": 180,
+              "Harrier": 1628
+            },
+            "contacts": {
+              "Rescue": 78,
+              "Tractor": 36,
+              "Harrier": 40
+            },
+            "eye": [
+              173.40109815125757,
+              26.0306147104612,
+              -120.9603104570281
+            ],
+            "position": [
+              -1704.95982131028,
+              40.27362696747815,
+              -99.01400884243236
+            ],
+            "station": [
+              -0.29533926534921634,
+              0.16672933360119915,
+              0.9978853044035616
+            ]
+          },
+          "sha256": "51c46bf778fbfd20b2dcba81c8db97f10c40ef2bd71b98727e3426249485b26f"
+        }
+      ],
+      "errors": [],
+      "contact": "Transit\nInvincible\nObservation only\n1.71 km",
+      "home": "Your boat · Sable",
+      "journalSha256": "5bf392bc57093e86d9022e171fdb1ac84327b1db22da31d6343a85fb3807c5f8",
+      "inputs": [
+        [
+          0,
+          "offshore",
+          0
+        ],
+        [
+          0,
+          "select",
+          "P5"
+        ]
+      ]
+    }
+  ],
+  "passed": true,
+  "browser": "156.0.8078.79"
+}

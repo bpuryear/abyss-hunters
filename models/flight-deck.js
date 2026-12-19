@@ -1,6 +1,6 @@
 // Invincible, P5 in the Norwegian Sea. Local metres, bow at -Z.
 // Keep the shadow under the flight deck open between the hanging galleries.
-export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
+export function flightDeck({block,quad,tri,pole,gradient,near,contact},L,B,y){
   const steel=0x798b90,light=0xa1afb0,pale=0xb7c4bf,shade=0x53666c,deep=0x303f46
   const glass=0x1d343e,black=0x222d32,white=0xd7d4bb,gold=0xc3a978
   const d=y+4.6
@@ -166,8 +166,8 @@ export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
   // aircraft behind the island and outboard of the painted centre strip.
   // Inset the tyre and chock contact patch into the existing gradient.
   // Sharing its four outer vertices keeps the shading continuous at deck level.
-  function chockWheel(edge,x,z,r){
-    const point=(u,h,v)=>[x+u*r,d+h,z+v*r]
+  function chockWheel(name,edge,x,z,r,width=r){
+    const point=(u,h,v)=>[x+u*width,d+h,z+v*r]
     const patch=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([u,v])=>
       [point(u*.52,.024,v*1.26),0x111b21])
     for(let i=0;i<4;i++){
@@ -177,7 +177,7 @@ export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
     }
     gradient(patch[0],patch[1],patch[2])
     gradient(patch[0],patch[2],patch[3])
-    near(()=>{
+    near(()=>contact(name,()=>{
       for(const s of [-1,1]){
         // Rise alongside the tyre's lower facet, clear of its first corner.
         const end=u=>[point(u,.024,s*.48),point(u,.47*r,s*.9),point(u,.024,s*1.24)]
@@ -187,15 +187,18 @@ export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
         quad(0xd89f3e,a[0],b[0],b[1],a[1])
         quad(0xe8b754,a[1],b[1],b[2],a[2])
       }
-    })
+    }))
   }
-  function shadeDeck(rows){
+  function shadeDeck(name,rows){
+    contact(name,()=>shadeRows(name,rows))
+  }
+  function shadeRows(name,rows){
     let previous
     for(const [z,width,core,wheels] of rows){
       const row=[-1,-.42,.42,1].map(t=>[[8.7+t*width,d+.024,z],Math.abs(t)===1?0x465156:core])
       if(previous)for(let i=0;i<3;i++){
         const edge=[previous[i],row[i],row[i+1],previous[i+1]]
-        if(wheels?.[i])chockWheel(edge,...wheels[i])
+        if(wheels?.[i])chockWheel(name,edge,...wheels[i])
         else{
           gradient(edge[0],edge[1],edge[2])
           gradient(edge[0],edge[2],edge[3])
@@ -204,11 +207,11 @@ export function flightDeck({block,quad,tri,pole,gradient,near},L,B,y){
       previous=row
     }
   }
-  const nose=[8.7,39.65,.28],port=[8.7-1.78,44.4,.36],starboard=[8.7+1.78,44.4,.36]
-  shadeDeck([[37.4,1.3,0x465156],[39,1.99,0x384247],[40.3,2.56,0x2b3539,[null,nose]],
+  const nose=[8.7,39.65,.28,.56],port=[8.7-1.78,44.4,.36],starboard=[8.7+1.78,44.4,.36]
+  shadeDeck('Rescue',[[37.4,1.3,0x465156],[39,1.99,0x384247],[40.3,2.56,0x2b3539,[null,nose]],
     [41,2.88,0x222c30],[43.6,3.14,0x212c32],[45.2,2.97,0x263237,[port,null,starboard]],
     [46.7,2.41,0x313c40],[48.4,1.68,0x384247],[51.2,1.36,0x40494f],[53.5,.64,0x465156]])
-  shadeDeck([[29.92,1,0x465156],[30.94,1.54,0x222a30],[32.9,1.62,0x20292f],
+  shadeDeck('Tractor',[[29.92,1,0x465156],[30.94,1.54,0x222a30],[32.9,1.62,0x20292f],
     [33.87,1,0x3e484c],[34.35,.93,0x2f383c],[35.32,.92,0x303a3f],[35.95,.73,0x465156]])
   // Long island with a forward glazed overhang and lower aft gallery.
   const x=B*.35

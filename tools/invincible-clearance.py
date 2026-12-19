@@ -26,6 +26,25 @@ for obj in parked:
 for a, b in combinations(parked, 2):
     assert not craft[a].overlap(craft[b]), (a.name, b.name)
 
+# In the flight export the blades and heads are separate children. Exclude
+# the intended head-to-shaft and hinge contacts, check the swept blades.
+blades = [obj for obj in scene.objects if obj.name.startswith("Blade")]
+if blades:
+    assert len(blades) == 4
+    tail = scene.objects["TailRotor"]
+    for tick in range(scene.frame_end * 2 + 1):
+        scene.frame_set(tick // 2, subframe=(tick % 2) / 2)
+        rotors = {obj: tree(obj) for obj in blades + [tail]}
+        for a, b in combinations(rotors, 2):
+            assert not rotors[a].overlap(rotors[b]), (tick / 2, a.name, b.name)
+        for obj, part in rotors.items():
+            assert not part.overlap(fixed), (tick / 2, obj.name, "Hull")
+            for other in parked:
+                if obj == tail and other.name == "Rescue":
+                    continue  # The tail hub encloses its shaft.
+                assert not part.overlap(craft[other]), (tick / 2, obj.name, other.name)
+    print("Blade clearance passed", scene.frame_end * 2 + 1, "samples")
+
 for frame in range(scene.frame_start, scene.frame_end + 1):
     scene.frame_set(frame)
     parts = {obj: tree(obj) for obj in moving}
